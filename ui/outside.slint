@@ -1,0 +1,110 @@
+// What sets a pane apart from the page outside its edge, the theme's way (src/look/outside.rs;
+// "something outside the panes, only outside"): a shade or a light fading out from
+// its edge, a little further below than above where it is lifted, and a ring round it, each as the
+// theme's family has it (Theme.outside-*). Only outside: the shade is drawn as a box shadow of the
+// pane's shape and shown through four windows round the pane, never under it, where it would
+// darken or tint a pane of glass from behind. Laid in a pane as its first child, at its size.
+//
+// A part of the frame against the window's edges (`side`: 1 top, 2 bottom, 3 left, 4 right; 0 for
+// all round) has it only along the side that meets the page, and a column's from under the page's
+// bar (`start`), never where the frame's parts meet each other.
+
+import { Theme } from "theme.slint";
+
+component Shade inherits Rectangle {
+    in property <length> radius;
+    in property <length> pane-width;
+    in property <length> pane-height;
+    // Where the pane is in this window.
+    in property <length> pane-x;
+    in property <length> pane-y;
+    // A window outside the pane's straight edges: square.
+    clip: true;
+    border-radius: 0px;
+    Rectangle {
+        x: root.pane-x;
+        y: root.pane-y;
+        width: root.pane-width;
+        height: root.pane-height;
+        border-radius: root.radius;
+        // Opaque, for Slint to cast the shade of its shape (BoxShadowOptions: a shape that is not is
+        // shaded by what is drawn in it, here nothing); never seen, the windows being outside it.
+        background: Theme.bg.with-alpha(1);
+        drop-shadow-color: Theme.outside-shade;
+        drop-shadow-blur: Theme.outside-reach;
+        drop-shadow-offset-y: Theme.outside-drop;
+    }
+}
+
+export component OutsideEdge {
+    in property <length> radius;
+    in property <int> side;
+    in property <length> start;
+    property <length> reach: Theme.outside-reach + Theme.outside-drop;
+    property <bool> shaded: Theme.outside-shade.alpha > 0 && Theme.outside-reach > 0;
+    property <bool> ringed: Theme.outside-ring.alpha > 0 && Theme.outside-ring-width > 0;
+    x: 0;
+    y: 0;
+    // Above, below, left and right of the pane, each window as wide as the shade reaches.
+    if root.shaded && (root.side == 0 || root.side == 1): Shade {
+        x: root.side == 0 ? -root.reach : 0;
+        y: -root.reach;
+        width: root.side == 0 ? root.width + 2 * root.reach : root.width;
+        height: root.reach;
+        radius: root.radius;
+        pane-x: -self.x;
+        pane-y: root.reach;
+        pane-width: root.width;
+        pane-height: root.height;
+    }
+    if root.shaded && (root.side == 0 || root.side == 2): Shade {
+        x: root.side == 0 ? -root.reach : 0;
+        y: root.height;
+        width: root.side == 0 ? root.width + 2 * root.reach : root.width;
+        height: root.reach;
+        radius: root.radius;
+        pane-x: -self.x;
+        pane-y: -root.height;
+        pane-width: root.width;
+        pane-height: root.height;
+    }
+    if root.shaded && (root.side == 0 || root.side == 3): Shade {
+        x: -root.reach;
+        y: root.start;
+        width: root.reach;
+        height: root.height - root.start;
+        radius: root.radius;
+        pane-x: root.reach;
+        pane-y: -root.start;
+        pane-width: root.width;
+        pane-height: root.height;
+    }
+    if root.shaded && (root.side == 0 || root.side == 4): Shade {
+        x: root.width;
+        y: root.start;
+        width: root.reach;
+        height: root.height - root.start;
+        radius: root.radius;
+        pane-x: -root.width;
+        pane-y: -root.start;
+        pane-width: root.width;
+        pane-height: root.height;
+    }
+    // The ring: all round a pane that floats, along the page's side of a part of the frame.
+    if root.ringed && root.side == 0: Rectangle {
+        x: -Theme.outside-ring-width;
+        y: -Theme.outside-ring-width;
+        width: root.width + 2 * Theme.outside-ring-width;
+        height: root.height + 2 * Theme.outside-ring-width;
+        border-radius: root.radius + Theme.outside-ring-width;
+        border-width: Theme.outside-ring-width;
+        border-color: Theme.outside-ring;
+    }
+    if root.ringed && root.side != 0: Rectangle {
+        x: root.side == 3 ? -Theme.outside-ring-width : root.side == 4 ? root.width : 0;
+        y: root.side == 1 ? -Theme.outside-ring-width : root.side == 2 ? root.height : root.start;
+        width: root.side == 1 || root.side == 2 ? root.width : Theme.outside-ring-width;
+        height: root.side == 1 || root.side == 2 ? Theme.outside-ring-width : root.height - root.start;
+        background: Theme.outside-ring;
+    }
+}

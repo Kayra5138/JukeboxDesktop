@@ -1,0 +1,291 @@
+{
+  "music": {
+    "least": 1,
+    "most": 60,
+    "default": 10
+  },
+  "tape": {
+    "least": 1,
+    "most": 120,
+    "back": 15,
+    "forward": 30
+  },
+  "stored": [
+    [
+      null,
+      null
+    ],
+    [
+      "",
+      null
+    ],
+    [
+      "   ",
+      null
+    ],
+    [
+      "10",
+      10
+    ],
+    [
+      " 15 ",
+      15
+    ],
+    [
+      "0",
+      null
+    ],
+    [
+      "1",
+      1
+    ],
+    [
+      "60",
+      60
+    ],
+    [
+      "61",
+      61
+    ],
+    [
+      "1.5",
+      null
+    ],
+    [
+      "10.0",
+      10
+    ],
+    [
+      "1e1",
+      10
+    ],
+    [
+      "0x10",
+      16
+    ],
+    [
+      "0b11",
+      3
+    ],
+    [
+      "0o7",
+      7
+    ],
+    [
+      "+5",
+      5
+    ],
+    [
+      "-5",
+      null
+    ],
+    [
+      "abc",
+      null
+    ],
+    [
+      "5s",
+      null
+    ],
+    [
+      "Infinity",
+      null
+    ],
+    [
+      "NaN",
+      null
+    ],
+    [
+      "30",
+      30
+    ],
+    [
+      "7.",
+      7
+    ],
+    [
+      ".5e1",
+      5
+    ],
+    [
+      "1_0",
+      null
+    ],
+    [
+      "90",
+      90
+    ],
+    [
+      "120",
+      120
+    ],
+    [
+      "121",
+      null
+    ]
+  ],
+  "own": [
+    [
+      null,
+      {
+        "back": 15,
+        "forward": 30,
+        "ownBack": false,
+        "ownForward": false
+      }
+    ],
+    [
+      "",
+      {
+        "back": 15,
+        "forward": 30,
+        "ownBack": false,
+        "ownForward": false
+      }
+    ],
+    [
+      "not json",
+      {
+        "back": 15,
+        "forward": 30,
+        "ownBack": false,
+        "ownForward": false
+      }
+    ],
+    [
+      "[]",
+      {
+        "back": 15,
+        "forward": 30,
+        "ownBack": false,
+        "ownForward": false
+      }
+    ],
+    [
+      "5",
+      {
+        "back": 15,
+        "forward": 30,
+        "ownBack": false,
+        "ownForward": false
+      }
+    ],
+    [
+      "null",
+      {
+        "back": 15,
+        "forward": 30,
+        "ownBack": false,
+        "ownForward": false
+      }
+    ],
+    [
+      "{}",
+      {
+        "back": 15,
+        "forward": 30,
+        "ownBack": false,
+        "ownForward": false
+      }
+    ],
+    [
+      "{\"Tapes/Book\":{\"back\":20}}",
+      {
+        "back": 20,
+        "forward": 30,
+        "ownBack": true,
+        "ownForward": false
+      }
+    ],
+    [
+      "{\"Tapes/Book\":{\"forward\":45}}",
+      {
+        "back": 15,
+        "forward": 45,
+        "ownBack": false,
+        "ownForward": true
+      }
+    ],
+    [
+      "{\"Tapes/Book\":{\"back\":5,\"forward\":90}}",
+      {
+        "back": 5,
+        "forward": 90,
+        "ownBack": true,
+        "ownForward": true
+      }
+    ],
+    [
+      "{\"Tapes/Book\":{\"back\":0,\"forward\":121}}",
+      {
+        "back": 15,
+        "forward": 30,
+        "ownBack": false,
+        "ownForward": false
+      }
+    ],
+    [
+      "{\"Tapes/Book\":{\"back\":\"25\",\"forward\":\" 40 \"}}",
+      {
+        "back": 25,
+        "forward": 40,
+        "ownBack": true,
+        "ownForward": true
+      }
+    ],
+    [
+      "{\"Tapes/Book\":{\"back\":7.5,\"forward\":1e1}}",
+      {
+        "back": 15,
+        "forward": 10,
+        "ownBack": false,
+        "ownForward": true
+      }
+    ],
+    [
+      "{\"Tapes/Book\":5}",
+      {
+        "back": 15,
+        "forward": 30,
+        "ownBack": false,
+        "ownForward": false
+      }
+    ],
+    [
+      "{\"Tapes/Book\":null}",
+      {
+        "back": 15,
+        "forward": 30,
+        "ownBack": false,
+        "ownForward": false
+      }
+    ],
+    [
+      "{\"Other\":{\"back\":3}}",
+      {
+        "back": 15,
+        "forward": 30,
+        "ownBack": false,
+        "ownForward": false
+      }
+    ],
+    [
+      "{\"Tapes/Book\":{\"back\":120,\"forward\":1}}",
+      {
+        "back": 120,
+        "forward": 1,
+        "ownBack": true,
+        "ownForward": true
+      }
+    ],
+    [
+      "{\"Tapes/Book\":{\"back\":\"0x10\",\"forward\":\"\"}}",
+      {
+        "back": 16,
+        "forward": 30,
+        "ownBack": true,
+        "ownForward": false
+      }
+    ]
+  ]
+}

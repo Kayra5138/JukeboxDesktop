@@ -1,0 +1,762 @@
+// Discover, the Search tab's other half (the phone's DiscoverPanel, DiscoverBar, DiscoverHeader,
+// DiscoverRow, ListEdges and SlideToRefresh): songs the library does not have, chosen from what
+// is listened to. On the bar along the top, the way to a new list (a knob slid along a track
+// while there is a list a slip would lose, a button while there is none), what Discover is and
+// its settings; over the list, one line for whatever the list is doing; each song a row of the
+// Library's measures with a mark at its end for what it is doing and the two things there are to
+// say about it; at the foot of a short list, the way to fill it. Everything shown is worked out
+// in src/discover/page.rs (show.rs: the phone's show.ts).
+
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { Sizes } from "../sizes.slint";
+import { Motion } from "../look.slint";
+import { Page, PageNote } from "../page.slint";
+import { ScrollView } from "../scrolls.slint";
+import { Busy, Button, ButtonKind, ControlFace, ControlLook, Icon, Marks, Pressable, TextButton } from "../controls.slint";
+import { LineTone, MediaRowFrame, RowAction, RowMark } from "../media-row.slint";
+import { Ringed } from "../strokes.slint";
+import { Row, RowCard, Rule, Section, SegmentedRow, SwitchRow } from "../rows.slint";
+import { NumberStepper } from "../stepper.slint";
+
+// A song or an artist turned away, as Discover's settings list them, and what pressing it
+// back says.
+export struct DiscoverAway {
+    title: string,
+    subtitle: string,
+    said: string,
+}
+
+// The words of Discover's settings (discover.settings and discover.taste), and of how long a song
+// listened to stays.
+export struct DiscoverSettingsWords {
+    heading: string,
+    count: string,
+    count-note: string,
+    refresh: string,
+    refresh-note: string,
+    ready: string,
+    ready-note: string,
+    wifi: string,
+    wifi-note: string,
+    preview: string,
+    preview-note: string,
+    popularity: string,
+    popularity-note: string,
+    next-list: string,
+    known: string,
+    any: string,
+    deep: string,
+    excluded: string,
+    none-excluded: string,
+    allow-again: string,
+    blocked: string,
+    none-blocked: string,
+    blocked-note: string,
+    unblock: string,
+    listen: string,
+    listen-note: string,
+}
+
+export struct DiscoverRowData {
+    title: string,
+    line: string,
+    tone: LineTone,
+    mark: RowMark,
+    progress: float,
+    caption: string,
+    chosen: bool,
+    playing: bool,
+    gone: bool,
+    cover: image,
+    // Everything the row shows, as words (rowLabel), and what its mark says.
+    said: string,
+    mark-said: string,
+    actions: [RowAction],
+}
+
+export struct DiscoverWords {
+    refresh: string,
+    slide: string,
+    release: string,
+    about: string,
+    settings: string,
+    find-more: string,
+    finding-more: string,
+    dismiss: string,
+    retry: string,
+    building: string,
+    none: string,
+}
+
+export global Discover {
+    in property <DiscoverWords> words;
+    in property <[DiscoverRowData]> rows;
+    // When the list on show was made, and whether there is one to lose.
+    in property <string> updated;
+    in property <bool> has-list;
+    // A list being made: the way to a new one is shown and cannot be used; once some of a new one
+    // is ready, the track is the way to it at a touch, saying so (`ready-said`).
+    in property <bool> building;
+    in property <bool> refresh-off;
+    in property <string> ready-said;
+    // The one line over the list (statusLine): 0 nothing, 1 a problem, 2 something being done,
+    // 3 a new list being got ready, 4 something waited for; how far along (below nought: not
+    // known), and what a press does about a problem (0 nothing, 1 try again, 2 find more).
+    in property <int> status-kind;
+    in property <string> status-text;
+    in property <float> status-fraction: -1;
+    in property <int> status-action;
+    // Where the list would be when it has no songs (emptyShows): 0 how to come by one, 1 rows
+    // not there yet, 2 what went wrong; and what a press does.
+    in property <int> empty-kind;
+    in property <string> empty-text;
+    in property <int> empty-action;
+    // At the foot of a short list (listFoot): 0 nothing, 1 being filled, 2 the way to fill it;
+    // how many places are empty.
+    in property <int> foot;
+    in property <string> foot-said;
+    // Discover's settings as they stand, each number as it is said beside its stepper; what has
+    // been turned away, shown when its fold is opened.
+    in property <DiscoverSettingsWords> settings-words;
+    in property <int> count: 20;
+    in property <string> count-said;
+    in property <int> refresh-days;
+    in property <string> refresh-said;
+    in property <int> ready: 3;
+    in property <string> ready-said-number;
+    in property <bool> wifi-only: true;
+    in property <bool> previews: true;
+    in property <int> popularity: 1;
+    in property <int> listen-days: 7;
+    in property <string> listen-said;
+    in property <bool> excluded-open;
+    in property <[DiscoverAway]> excluded;
+    in property <bool> blocked-open;
+    in property <[DiscoverAway]> blocked;
+    // A setting changed, by its place: count, refresh days, ready, Wi-Fi only, previews,
+    // popularity, how long a song listened to stays (src/discover/page.rs `SETTINGS`); a fold
+    // opened or shut, the songs excluded (0) or the artists blocked (1).
+    callback set(int, int);
+    callback fold(int);
+    callback allow(int);
+    callback unblock(int);
+    callback shown();
+    callback play(int);
+    callback action(int, int);
+    callback ask-menu(int, length, length);
+    callback refresh();
+    callback find-more();
+    callback dismiss();
+    callback about();
+    callback settings();
+}
+
+// A knob slid along a track for a new list (the phone's SlideToRefresh): while there is a list,
+// a click that was a slip would have lost it. The knob follows the pointer along, the track
+// filling behind it, and once it has gone far enough the track says that letting go makes a new
+// list; let go short of that, it goes back. Pressed and let go where it was, it starts along and
+// back, to show which way it goes. With some of a new list ready it is that instead, at a press.
+export component SlideToRefresh inherits ControlFace {
+    in property <bool> off;
+    in property <string> ready;
+    accessible-role: button;
+    accessible-label: Discover.words.refresh;
+    accessible-action-default => {
+        Discover.refresh();
+    }
+    property <length> inset: Measures.control-inset;
+    property <length> knob: root.height - 2 * root.inset;
+    property <length> run: max(Sizes.hairline, root.width - root.knob - 2 * root.inset);
+    property <length> along;
+    property <bool> holding;
+    // How much of the way the knob has to go before letting go makes a new list (FAR_ENOUGH).
+    property <bool> far: root.along >= root.run * 0.85;
+    animate along { duration: root.holding || Motion.still ? 0ms : Sizes.slide-back; easing: ease-out; }
+    opacity: root.off ? Measures.disabled : 1;
+    if root.ready != "": Pressable {
+        border-radius: ControlLook.radius;
+        clicked => {
+            Discover.refresh();
+        }
+        Text {
+            text: root.ready;
+            color: Theme.accent;
+            font-size: Measures.type-small;
+            font-weight: 600;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+    }
+    if root.ready == "": Rectangle {
+        // The track filling behind the knob.
+        Rectangle {
+            x: root.inset;
+            y: root.inset;
+            width: root.along + root.knob;
+            height: root.knob;
+            border-radius: ControlLook.inner-radius;
+            background: Theme.accent-fill;
+        }
+        Text {
+            x: root.inset + root.knob + Measures.space-s;
+            width: max(0px, root.width - self.x - Measures.space-s);
+            height: root.height;
+            text: root.far ? Discover.words.release : Discover.words.slide;
+            color: root.far ? Theme.accent : Theme.text-muted;
+            font-size: Measures.type-small;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+        Rectangle {
+            x: root.inset + root.along;
+            y: root.inset;
+            width: root.knob;
+            height: root.knob;
+            border-radius: ControlLook.inner-radius;
+            background: Theme.accent;
+            Path {
+                width: Measures.icon-small;
+                height: Measures.icon-small;
+                viewbox-width: 24;
+                viewbox-height: 24;
+                fill: Theme.on-accent;
+                commands: Marks.onwards;
+            }
+        }
+        Pressable {
+            // No ripple: the knob slid along.
+            ripples: false;
+            enabled: !root.off;
+            drags: true;
+            border-radius: ControlLook.radius;
+            cursor: MouseCursor.grab;
+            pointer-event(event) => {
+                if event.button != PointerEventButton.left {
+                    return;
+                }
+                if event.kind == PointerEventKind.down {
+                    root.holding = true;
+                } else if event.kind == PointerEventKind.up || event.kind == PointerEventKind.cancel {
+                    root.holding = false;
+                    if root.far {
+                        Discover.refresh();
+                    }
+                    root.along = 0;
+                }
+            }
+            moved => {
+                if root.holding {
+                    root.along = clamp(self.pointer-x - self.pressed-x, 0px, root.run);
+                }
+            }
+            clicked => {
+                // Pressed and let go where it was: along a little and back, to show the way.
+                if root.along == 0 && !Motion.still {
+                    root.along = min(root.run, root.knob);
+                    nudge.running = true;
+                }
+            }
+        }
+        nudge := Timer {
+            interval: Sizes.slide-back;
+            running: false;
+            triggered => {
+                self.running = false;
+                root.along = 0;
+            }
+        }
+    }
+}
+
+// The button there is while there is no list to lose (DiscoverBar's refresh).
+export component RefreshButton inherits ControlFace {
+    in property <bool> busy;
+    accessible-role: button;
+    accessible-label: Discover.words.refresh;
+    Pressable {
+        enabled: !root.busy;
+        border-radius: ControlLook.radius;
+        clicked => {
+            Discover.refresh();
+        }
+        HorizontalLayout {
+            alignment: center;
+            spacing: Measures.space-s;
+            padding-left: Measures.space-m;
+            padding-right: Measures.space-m;
+            VerticalLayout {
+                alignment: center;
+                if root.busy: Busy {
+                    width: Measures.icon-small;
+                    height: Measures.icon-small;
+                    ink: Theme.text-muted;
+                }
+                if !root.busy: Icon {
+                    width: Measures.icon-small;
+                    height: Measures.icon-small;
+                    source: @image-url("../icons/refresh.svg");
+                    ink: Theme.text;
+                }
+            }
+            Text {
+                text: Discover.words.refresh;
+                color: Theme.text;
+                font-size: Measures.type-small;
+                font-weight: 600;
+                vertical-alignment: center;
+            }
+        }
+    }
+}
+
+// The one line of status over the list (DiscoverHeader's Status): what is wrong, with what a
+// press can do about it and the way to put it away; or what is being done, how far along where
+// that is known; or what is being waited for.
+component StatusLine inherits VerticalLayout {
+    spacing: Measures.space-xs;
+    padding-bottom: Measures.space-s;
+    HorizontalLayout {
+        spacing: Measures.space-s;
+        if Discover.status-kind == 1: VerticalLayout {
+            alignment: center;
+            Ringed {
+                alert: true;
+                size: Measures.icon-small;
+                ink: Theme.danger;
+            }
+        }
+        if Discover.status-kind == 2 && Discover.status-fraction < 0: VerticalLayout {
+            alignment: center;
+            Busy {
+                width: Measures.icon-small;
+                height: Measures.icon-small;
+                ink: Theme.text-muted;
+            }
+        }
+        Text {
+            horizontal-stretch: 1;
+            text: Discover.status-text;
+            color: Discover.status-kind == 1 ? Theme.danger : Theme.text-muted;
+            font-size: Measures.type-small;
+            wrap: word-wrap;
+            vertical-alignment: center;
+            accessible-role: text;
+        }
+        if Discover.status-kind == 1 && Discover.status-action != 0: VerticalLayout {
+            alignment: center;
+            Button {
+                label: Discover.status-action == 2 ? Discover.words.find-more : Discover.words.retry;
+                kind: ButtonKind.secondary;
+                clicked => {
+                    if Discover.status-action == 2 {
+                        Discover.find-more();
+                    } else {
+                        Discover.refresh();
+                    }
+                }
+            }
+        }
+        if Discover.status-kind == 1: Pressable {
+            width: Measures.touch-small;
+            height: Measures.touch-small;
+            border-radius: Measures.round;
+            accessible-label: Discover.words.dismiss;
+            clicked => {
+                Discover.dismiss();
+            }
+            Path {
+                width: Measures.icon-small;
+                height: Measures.icon-small;
+                viewbox-width: 24;
+                viewbox-height: 24;
+                fill: Theme.text-muted;
+                commands: Marks.cross;
+            }
+        }
+    }
+    if Discover.status-kind != 1 && Discover.status-fraction >= 0: Rectangle {
+        height: Sizes.mini-progress;
+        border-radius: self.height / 2;
+        background: Theme.border;
+        Rectangle {
+            x: 0;
+            width: parent.width * clamp(Discover.status-fraction, 0, 1);
+            border-radius: parent.border-radius;
+            background: Theme.accent;
+        }
+    }
+}
+
+// Rows that are not there yet while a list is being made (ListEdges' skeleton): a list's shape,
+// faint, the height of the Library's rows.
+component Skeleton inherits VerticalLayout {
+    for i in 6: HorizontalLayout {
+        height: Sizes.media-row;
+        padding-left: Measures.row-horizontal;
+        padding-right: Measures.row-horizontal;
+        spacing: Measures.space-m;
+        Rectangle {
+            width: Measures.row-cover;
+            height: Measures.row-cover;
+            y: (parent.height - self.height) / 2;
+            border-radius: Theme.radius-cover;
+            background: Theme.surface-raised;
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: Measures.space-s;
+            HorizontalLayout {
+                Rectangle {
+                    horizontal-stretch: 6 - mod(i, 3);
+                    height: Measures.type-small;
+                    border-radius: Theme.radius-check;
+                    background: Theme.surface-raised;
+                }
+                Rectangle {
+                    horizontal-stretch: 4 + mod(i, 3);
+                }
+            }
+            HorizontalLayout {
+                Rectangle {
+                    horizontal-stretch: 3 + mod(i, 2);
+                    height: Measures.type-label;
+                    border-radius: Theme.radius-check;
+                    background: Theme.surface-raised;
+                }
+                Rectangle {
+                    horizontal-stretch: 7 - mod(i, 2);
+                }
+            }
+        }
+    }
+}
+
+export component DiscoverPage inherits ScrollView {
+    in property <length> room-bottom;
+    hides-bar: true;
+    init => {
+        Discover.shown();
+    }
+    VerticalLayout {
+        padding-top: Page.top + Measures.space-s;
+        padding-bottom: root.room-bottom;
+        alignment: start;
+        if Discover.status-kind != 0: VerticalLayout {
+            padding-left: Measures.page-side;
+            padding-right: Measures.page-side;
+            StatusLine { }
+        }
+        if Discover.rows.length == 0 && Discover.empty-kind == 1: Skeleton { }
+        if Discover.rows.length == 0 && Discover.empty-kind != 1: VerticalLayout {
+            padding-left: Measures.page-side;
+            padding-right: Measures.page-side;
+            padding-top: Measures.space-l;
+            spacing: Measures.space-m;
+            alignment: start;
+            PageNote {
+                text: Discover.empty-kind == 2 ? Discover.empty-text : Discover.words.none;
+                color: Discover.empty-kind == 2 ? Theme.danger : Theme.text-muted;
+                horizontal-alignment: center;
+            }
+            if Discover.empty-kind == 2 && Discover.empty-action != 0: HorizontalLayout {
+                alignment: center;
+                Button {
+                    label: Discover.empty-action == 2 ? Discover.words.find-more : Discover.words.retry;
+                    kind: ButtonKind.secondary;
+                    clicked => {
+                        if Discover.empty-action == 2 {
+                            Discover.find-more();
+                        } else {
+                            Discover.refresh();
+                        }
+                    }
+                }
+            }
+        }
+        for song[i] in Discover.rows: MediaRowFrame {
+            title: song.title;
+            title-wraps: true;
+            subtitle: song.line;
+            subtitle-tone: song.tone;
+            playing: song.playing;
+            still: song.gone;
+            menu: !song.gone;
+            mark: song.mark;
+            mark-progress: song.progress;
+            mark-caption: song.caption;
+            mark-chosen: song.chosen;
+            mark-said: song.mark-said;
+            actions: song.actions;
+            opacity: song.gone ? Measures.disabled : 1;
+            play => {
+                Discover.play(i);
+            }
+            action(n) => {
+                Discover.action(i, n);
+            }
+            ask-menu(x, y) => {
+                Discover.ask-menu(i, x, y);
+            }
+            Rectangle {
+                width: Measures.row-cover;
+                height: Measures.row-cover;
+                y: (Sizes.media-row-tall - self.height) / 2;
+                border-radius: Theme.radius-cover;
+                background: Theme.surface-raised;
+                clip: true;
+                Image {
+                    width: parent.width;
+                    height: parent.height;
+                    source: song.cover;
+                    image-fit: cover;
+                }
+            }
+        }
+        if Discover.foot != 0: VerticalLayout {
+            padding: Measures.space-m;
+            padding-left: Measures.page-side;
+            padding-right: Measures.page-side;
+            spacing: Measures.space-s;
+            if Discover.foot == 1: HorizontalLayout {
+                alignment: center;
+                spacing: Measures.space-s;
+                VerticalLayout {
+                    alignment: center;
+                    Busy {
+                        width: Measures.icon-small;
+                        height: Measures.icon-small;
+                        ink: Theme.text-muted;
+                    }
+                }
+                Text {
+                    text: Discover.words.finding-more;
+                    color: Theme.text-muted;
+                    font-size: Measures.type-small;
+                    vertical-alignment: center;
+                }
+            }
+            if Discover.foot == 2: Text {
+                text: Discover.foot-said;
+                color: Theme.text-faint;
+                font-size: Measures.type-small;
+                horizontal-alignment: center;
+            }
+            if Discover.foot == 2: HorizontalLayout {
+                alignment: center;
+                TextButton {
+                    label: Discover.words.find-more;
+                    strong: true;
+                    clicked => {
+                        Discover.find-more();
+                    }
+                }
+            }
+        }
+    }
+}
+
+// A list folded under its name, opened to show what is in it (DiscoverSettings' Folded): a song
+// or an artist turned away, each with the way back.
+component Folded inherits VerticalLayout {
+    in property <string> title;
+    in property <bool> open;
+    in property <string> empty;
+    in property <[DiscoverAway]> rows;
+    in property <string> back;
+    callback toggled;
+    callback back-pressed(int);
+    Row {
+        title: root.title;
+        Pressable {
+            width: Measures.touch-row;
+            height: Measures.touch-row;
+            border-radius: Measures.round;
+            accessible-label: root.title;
+            accessible-expanded: root.open;
+            clicked => {
+                root.toggled();
+            }
+            Path {
+                width: Measures.icon-small;
+                height: Measures.icon-small;
+                viewbox-width: 24;
+                viewbox-height: 24;
+                fill: Theme.text-secondary;
+                commands: root.open ? Marks.up : Marks.down;
+            }
+        }
+    }
+    if root.open && root.rows.length == 0: HorizontalLayout {
+        padding-left: Measures.row-horizontal;
+        padding-right: Measures.row-horizontal;
+        padding-bottom: Measures.space-s;
+        Text {
+            text: root.empty;
+            color: Theme.text-muted;
+            font-size: Measures.type-small;
+        }
+    }
+    for away[i] in (root.open ? root.rows : []): HorizontalLayout {
+        padding-left: Measures.row-horizontal;
+        padding-right: Measures.row-horizontal;
+        padding-bottom: Measures.space-s;
+        spacing: Measures.space-m;
+        VerticalLayout {
+            horizontal-stretch: 1;
+            Text {
+                text: away.title;
+                color: Theme.text;
+                font-size: Measures.type-body;
+                overflow: elide;
+            }
+            if away.subtitle != "": Text {
+                text: away.subtitle;
+                color: Theme.text-muted;
+                font-size: Measures.type-small;
+                overflow: elide;
+            }
+        }
+        TextButton {
+            label: root.back;
+            accessible-label: away.said;
+            strong: true;
+            clicked => {
+                root.back-pressed(i);
+            }
+        }
+    }
+}
+
+// Discover's settings (the phone's DiscoverSettings): how long the list is and how often it is
+// made anew, how many songs are fetched ahead and over what, previews, which end of an artist's
+// songs to lean to, and who and what has been turned away; with them how long a song listened to
+// and not kept stays (settings.downloads.listen). Every choice takes at once.
+export component DiscoverSettings inherits Section {
+    label: Discover.settings-words.heading;
+    RowCard {
+        Row {
+            title: Discover.settings-words.count;
+            hint: Discover.settings-words.count-note;
+            NumberStepper {
+                name: Discover.settings-words.count;
+                value: Discover.count;
+                minimum: 10;
+                maximum: 50;
+                said: Discover.count-said;
+                chose(value) => {
+                    Discover.set(0, value);
+                }
+            }
+        }
+        Rule { }
+        Row {
+            title: Discover.settings-words.refresh;
+            hint: Discover.settings-words.refresh-note;
+            NumberStepper {
+                name: Discover.settings-words.refresh;
+                value: Discover.refresh-days;
+                minimum: 0;
+                maximum: 30;
+                said: Discover.refresh-said;
+                chose(value) => {
+                    Discover.set(1, value);
+                }
+            }
+        }
+        Rule { }
+        Row {
+            title: Discover.settings-words.ready;
+            hint: Discover.settings-words.ready-note;
+            NumberStepper {
+                name: Discover.settings-words.ready;
+                value: Discover.ready;
+                minimum: 0;
+                maximum: 10;
+                said: Discover.ready-said-number;
+                chose(value) => {
+                    Discover.set(2, value);
+                }
+            }
+        }
+        Rule { }
+        // About the songs kept ready and nothing else: with none kept, shown and not live.
+        SwitchRow {
+            title: Discover.settings-words.wifi;
+            hint: Discover.settings-words.wifi-note;
+            checked: Discover.wifi-only;
+            enabled: Discover.ready > 0;
+            toggled(on) => {
+                Discover.set(3, on ? 1 : 0);
+            }
+        }
+        Rule { }
+        SwitchRow {
+            title: Discover.settings-words.preview;
+            hint: Discover.settings-words.preview-note;
+            checked: Discover.previews;
+            toggled(on) => {
+                Discover.set(4, on ? 1 : 0);
+            }
+        }
+        Rule { }
+        SegmentedRow {
+            title: Discover.settings-words.popularity;
+            hint: Discover.settings-words.popularity-note;
+            options: [Discover.settings-words.known, Discover.settings-words.any, Discover.settings-words.deep];
+            chosen: Discover.popularity;
+            picked(i) => {
+                Discover.set(5, i);
+            }
+        }
+        Rule { }
+        Folded {
+            title: Discover.settings-words.excluded;
+            open: Discover.excluded-open;
+            empty: Discover.settings-words.none-excluded;
+            rows: Discover.excluded;
+            back: Discover.settings-words.allow-again;
+            toggled => {
+                Discover.fold(0);
+            }
+            back-pressed(i) => {
+                Discover.allow(i);
+            }
+        }
+        Rule { }
+        Folded {
+            title: Discover.settings-words.blocked;
+            open: Discover.blocked-open;
+            empty: Discover.settings-words.none-blocked;
+            rows: Discover.blocked;
+            back: Discover.settings-words.unblock;
+            toggled => {
+                Discover.fold(1);
+            }
+            back-pressed(i) => {
+                Discover.unblock(i);
+            }
+        }
+    }
+}
+
+// How long a song listened to and not kept stays (settings.downloads.listen), a card of its own
+// under Discover's, a card's distance from it.
+export component ListenDays inherits RowCard {
+    Row {
+        title: Discover.settings-words.listen;
+        hint: Discover.settings-words.listen-note;
+        NumberStepper {
+            name: Discover.settings-words.listen;
+            value: Discover.listen-days;
+            minimum: 1;
+            maximum: 60;
+            said: Discover.listen-said;
+            chose(value) => {
+                Discover.set(6, value);
+            }
+        }
+    }
+}

@@ -1,0 +1,273 @@
+# The workspace: the app's logic here (src/, the jukebox-logic library), the window as Slint
+# makes it from ui/ in crates/ui, and the program, the window's side of everything, in crates/app
+# (the code Slint writes for the window, some 60 MB of Rust, was built again for
+# every change and with the tests). Build, test and package from here; the binary is still
+# target/<profile>/jukebox-desktop.
+[workspace]
+members = [".", "crates/ui", "crates/app"]
+default-members = [".", "crates/ui", "crates/app"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+# As the Android app's: copyleft, so that whoever gets the app gets its source (README, Licence).
+license = "GPL-3.0-or-later"
+
+[package]
+name = "jukebox-logic"
+description = "Jukebox Desktop's logic: everything but the window"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lib]
+name = "jukebox_logic"
+path = "src/lib.rs"
+# The doc comments are prose, as they were when this was a program, which has none run.
+doctest = false
+
+[dependencies]
+image.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+slint.workspace = true
+i-slint-core.workspace = true
+rusqlite.workspace = true
+directories.workspace = true
+lofty.workspace = true
+walkdir.workspace = true
+rayon.workspace = true
+unicode-normalization.workspace = true
+tiny-skia.workspace = true
+symphonia.workspace = true
+cpal.workspace = true
+rubato.workspace = true
+ringbuf.workspace = true
+realfft.workspace = true
+opus.workspace = true
+regex.workspace = true
+zip.workspace = true
+url.workspace = true
+ureq.workspace = true
+ring.workspace = true
+open.workspace = true
+fastrand.workspace = true
+chrono.workspace = true
+ebur128.workspace = true
+skia-safe.workspace = true
+parley.workspace = true
+trash.workspace = true
+mp3lame-encoder.workspace = true
+ogg.workspace = true
+rquickjs.workspace = true
+base64.workspace = true
+arboard.workspace = true
+fxtranslate.workspace = true
+percent-encoding.workspace = true
+mdns-sd.workspace = true
+if-addrs.workspace = true
+quick-xml.workspace = true
+material-colors.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+dbus.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+chrono-tz.workspace = true
+
+[features]
+# What the window's own tests (crates/app) need of the logic as its tests have it: a test's
+# settings kept apart (settings::keep_in), a made-up library, the language held per thread, the
+# made-up music read from no cover. Never part of a build of the app.
+testing = []
+
+[workspace.dependencies]
+# The tonal ramps Android makes from a seed colour (material-color-utilities' HCT and
+# TonalPalette), for System colours from the desktop's accent (look::worked).
+material-colors = { version = "0.5", default-features = false, features = ["std"] }
+# WebP besides: the video's picture yt-dlp names first is one, which a song downloaded on the
+# phone wears there (covers::downloaded).
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+# winit's own window reached (unstable-winit-030) to bring a window shown again from the tray to
+# the front and out of the taskbar (crates/app/src/tray).
+slint = { version = "1.19.1", features = ["renderer-skia", "renderer-femtovg-wgpu", "unstable-winit-030"] }
+
+# Slint's own core, for the gradient brushes its public API does not carry (gradient.rs).
+# Held to the exact version, as the lens patch already holds Slint (patches/README.md).
+i-slint-core = { version = "=1.19.1", default-features = false }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+directories = "6.0.0"
+lofty = "0.25.5"
+walkdir = "2.5.1"
+rayon = "1.12.0"
+unicode-normalization = "0.1.26"
+tiny-skia = "0.12"
+symphonia = { version = "0.6", features = ["all"] }
+cpal = "0.18"
+rubato = "5"
+ringbuf = "0.6"
+# What is heard, by pitch, for what moves with the music (src/audio/spectrum.rs): rubato's own FFT.
+realfft = "3.5"
+opus = "0.4"
+souvlaki = "0.9.3"
+regex = "1.13.2"
+# A podcast's feed read as it streams, as the phone's SAX reader reads it (src/podcasts/feed.rs);
+# already in the build for Wayland.
+quick-xml = "0.41"
+# The phone's backup (src/backup): its zip, written deflated by Java's ZipOutputStream; the
+# file chosen in the system's own dialog (the XDG portal on Linux), the music folder too; the artwork folder's URL.
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+rfd = "0.18"
+url = "2.5.9"
+# LRCLIB, asked for the words of the song playing (src/lyrics/lrclib.rs): blocking, on the
+# thread that looks them up, its TLS rustls.
+ureq = "2.12"
+# A cover a lookup found, kept under the SHA-256 of its address as the phone names it
+# (AlbumArtwork.fileFor): ureq's TLS brings ring already.
+ring = "0.17.14"
+# Settings: a credit's page opened in the system's browser, and the third-party notices read
+# from their Markdown.
+open = "5"
+pulldown-cmark = { version = "0.13", default-features = false }
+fastrand = "2.5.0"
+# Stats' calendar: the days, weeks and months the listening is read in, in the system's own zone
+# (src/stats/clock.rs).
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
+# Evening out loudness (src/audio/loudness): each song measured as EBU R 128 has it, integrated
+# loudness and sample peak, in the background; the port of libebur128 the phone's own meter
+# matches (LoudnessMeter.kt).
+ebur128 = "0.1.11"
+# The Recap's cards (src/recap/draw): drawn by Skia, as the phone's are by Android's Canvas, which
+# is Skia, and their writing laid out by parley; both in the tree already under Slint's renderer,
+# at its versions and with its features.
+skia-safe = "0.157.0"
+parley = "0.12.0"
+# A song deleted from its menu or the library's upkeep goes to the system's own trash, where it
+# can be put back from, never deleted outright (src/upkeep/remove.rs): freedesktop's trash,
+# the Recycle Bin, the Finder's.
+trash = "5.2"
+# A video's sound saved as the phone's yt-dlp saves it (src/youtube/convert.rs): an MP3 made as
+# its FFmpeg makes one (LAME at its best variable quality, `--audio-quality 0`), LAME built from
+# its own source with the crate; Opus taken out of YouTube's WebM into Ogg as it is, untouched.
+mp3lame-encoder = "0.3"
+ogg = "0.9.2"
+# YouTube's player script run as the phone's yt-dlp runs it, in QuickJS (built from its own
+# source by the crate, MIT), with yt-dlp's own challenge solver (src/youtube/solver, Unlicense).
+rquickjs = "0.15"
+# A song shared as a link (src/share.rs): the song rides after the link's `#` as base64 that can
+# stand in an address, as the phone writes it; the link copied to the system's clipboard. Both
+# in the tree already, under Slint and its window's backend.
+base64 = "0.22"
+arboard = { version = "3.7", default-features = false }
+# The words of a song put into another language as the phone's are (src/lyrics/translate):
+# Mozilla's Firefox Translations models, found and kept as Firefox finds them (Remote Settings,
+# its CDN), run by a Rust port of the Bergamot engine the phone's Foxlet wraps (MPL-2.0); the
+# models are fetched through src/web.rs (`download`, without the crate's own HTTP client).
+fxtranslate = { version = "0.5.0", features = ["download"] }
+# The file of a song shared, shown chosen in the file manager (freedesktop's FileManager1, over
+# the session's bus); in the tree already under the media keys (souvlaki).
+dbus = "0.9"
+# The tray's icon as a StatusNotifierItem over the session's bus (crates/app/src/tray/sni.rs), pure Rust:
+# in the tree already, with these features, under Slint's own SystemTrayIcon, which names no
+# icon from the theme, hears no middle click or wheel and calls every app's item `slint-tray`.
+ksni = { version = "0.3.8", default-features = false, features = ["async-io", "blocking"] }
+tempfile = "3.27.0"
+# Slint's own headless window, for tests that press, drag and step the app's controls as a
+# pointer and a screen reader would (crates/app/src/sound/tests.rs). Held to Slint's version.
+i-slint-backend-testing = "=1.19.1"
+# A zone with summer time for Stats' tests, the one the phone's outputs were worked out in.
+chrono-tz = "0.10"
+# A Windows window's handle, for its media controls (crates/app, playing.rs).
+raw-window-handle = "0.6"
+slint-build = "1.19.1"
+
+# Phone <-> desktop sync (src/sync, docs/sync-protocol.md): the QR's name read back as
+# encodeURIComponent wrote it (in the tree already under url); the desktop announced on the
+# home network as `_jukebox._tcp` (mDNS, pure Rust, its own thread, no async runtime) with the
+# addresses it is reached at (if-addrs, which mdns-sd reads them with); the pairing QR drawn
+# (qrcode, without its own image backend: drawn into the app's). HKDF, SHA-256 and
+# ChaCha20-Poly1305 are ring's, in the tree already.
+percent-encoding = "2.3"
+mdns-sd = "0.22"
+if-addrs = "0.15"
+qrcode = { version = "0.15", default-features = false }
+
+jukebox-logic = { path = "." }
+jukebox-ui = { path = "crates/ui" }
+
+[profile.release]
+debug = "line-tables-only"
+
+# The window as Slint writes it, optimised a step less than the rest and cut into more pieces
+# (measured on one machine, one build each). Its build at opt-level 3, 2, 1
+# and "s": 162, 121, 122 and 106 s, rustc at 9.9, 9.8, 9.8 and 8.4 GB; the rack's frame on the
+# window's thread 0.33, 0.33, 0.35 and 0.36 ms, the app's memory the same but 1's, 5 MB more:
+# 2 is the lightest that is not slower. In 64 codegen units rather than 16 it builds a little
+# quicker (113-116 s against 121) and held 9.0 and 9.7 GB against 9.8, frames and memory the same.
+# Most of that peak is the compiler's own reading of the code, whatever the optimisation.
+# It has since grown past 10 GiB at 2: on a machine that allows a build no more than that, the
+# compiler was reclaimed and swapped for a quarter of an hour and more with nothing to show, a
+# build that looked hung. At "s", the lightest by a gigabyte and a half then, 0.03 ms a frame
+# slower on the rack, which nobody sees.
+[profile.release.package.jukebox-ui]
+opt-level = "s"
+codegen-units = 64
+
+# `cargo test`: the app's own code a little optimised, quick to build, its dependencies (the
+# decoders, the resampler, Skia, the translation engine) at their best as in release, and the
+# window's generated code not at all, which only the window's tests run (crates/app). Overflow is
+# not checked, as in release, so that a test sees the arithmetic the app runs. Every test that is
+# run by default takes a few seconds here (2.5 s the logic's, 1.3 s the window's); those
+# that time sound, frames or a whole library are #[ignore]d, say so, and are run with
+# `cargo test --release -- --ignored <name>`.
+[profile.test]
+opt-level = 1
+debug = "line-tables-only"
+overflow-checks = false
+
+[profile.test.package."*"]
+opt-level = 3
+
+[profile.test.package.jukebox-ui]
+opt-level = 0
+
+# The quick build to look at a change through, with the hot reload (scripts/hot.sh): the .slint
+# files read as the app opens, so a change to how something looks needs no build at all, the
+# dependencies as in release, and the app's own code a little optimised and built incrementally,
+# so that a change to it is built again in seconds. Never what is measured for frames or memory
+# at the end, never shipped.
+[profile.hot]
+inherits = "release"
+incremental = true
+
+[profile.hot.package.jukebox-logic]
+opt-level = 1
+
+[profile.hot.package.jukebox-desktop]
+opt-level = 1
+
+# Slint with the glass's lens (backdrop-lens-*), see patches/README.md. Made by
+# scripts/vendor-slint.sh; vendor/ is not kept in git.
+[patch.crates-io]
+i-slint-compiler = { path = "vendor/i-slint-compiler" }
+i-slint-core = { path = "vendor/i-slint-core" }
+i-slint-renderer-skia = { path = "vendor/i-slint-renderer-skia" }
+# The media controls publishing the app's desktop entry over MPRIS, which Plasma's media
+# applet takes the player's icon from (patches/souvlaki-desktop-entry.patch), and its shuffle
+# and repeat, which the applet's buttons read and set (patches/souvlaki-shuffle-loop.patch).
+souvlaki = { path = "vendor/souvlaki" }
+
+# What goes into the packages: the release build without what only a debugger reads, 49 MB
+# rather than 250.
+[profile.dist]
+inherits = "release"
+debug = false
+strip = true

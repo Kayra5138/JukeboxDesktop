@@ -1,0 +1,608 @@
+// The page of cards to go through and settle, one at a time or several at once (the phone's
+// CardList.tsx): copies of a song, what could go to make room. Each page differs only in what
+// is on its cards, which Rust fills (src/upkeep). A box to
+// tick at the left of a card; how something went said at the foot (`notice::tell`), where it is
+// seen wherever the page has been scrolled to; a small card asking before anything done to many
+// that cannot be taken back (ConfirmSheet).
+
+import { ListView } from "scrolls.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Card, Pane } from "glass.slint";
+import { Page, PageNote } from "page.slint";
+import { Busy, Button, ButtonKind, Pressable, TextButton } from "controls.slint";
+import { Check, CheckShape } from "check.slint";
+import { Chevron, Note, NoteTone, Turned } from "rows.slint";
+
+// A row of a card (CardRow): a small heading over it (`caption`: KEEP, DELETE), what it is, a
+// line or two of less weight under it (`subtitle`, then `hint`), and one more (`extra`, in the
+// accent where `extra-accent`, in red where it is bad news: `extra-bad`); at its end, a link
+// pressed on its own (`link`: a track not found, Search by hand). Where it is one of the card's choices (`choice`), a mark at its
+// left, round (`radio`: one among them) or a box (`box`: ticked together), and tinted while on.
+export struct CardRowData {
+    caption: string,
+    title: string,
+    subtitle: string,
+    hint: string,
+    extra: string,
+    extra-accent: bool,
+    extra-bad: bool,
+    link: string,
+    choice: bool,
+    on: bool,
+    shape: CheckShape,
+    // Pressed as a whole: a choice made, or a row ticked.
+    pressable: bool,
+    said: string,
+}
+
+// One thing to do, on a card, at the head of a page or in the bar along its foot (Action).
+export struct CardAction {
+    label: string,
+    kind: ButtonKind,
+    disabled: bool,
+    busy: bool,
+}
+
+// One card of the page (ListCard): its rows ruled off from each other, a line under them saying
+// why the card is as it is (`note`), and what can be done to it alone; ticked as a whole where it
+// has a box of its own (`check`), tinted while it is.
+export struct ListCardData {
+    rows: [CardRowData],
+    note: string,
+    actions: [CardAction],
+    check: bool,
+    on: bool,
+    said: string,
+}
+
+// A group of a page whose cards open (CardGroup): its heading, under it how many and how much,
+// a box ticking all its rows (mixed where only some are), and its rows while it is open.
+export struct CardGroupData {
+    title: string,
+    subtitle: string,
+    open: bool,
+    check: bool,
+    on: bool,
+    mixed: bool,
+    check-said: string,
+    rows: [CardRowData],
+}
+
+// What the bar along the page's foot says and what can be done from it (FootActions): `note`,
+// what is wrong with doing it, under what it says.
+export struct FootBarData {
+    text: string,
+    note: string,
+    actions: [CardAction],
+}
+
+export component CardRow inherits Pressable {
+    in property <CardRowData> data;
+    // Room kept at its end for the link drawn over it (CardLinkedRow).
+    in property <length> link-room;
+    enabled: root.data.pressable;
+    dims: false;
+    accessible-label: root.data.said != "" ? root.data.said : root.data.title;
+    accessible-checked: root.data.on;
+    accessible-checkable: root.data.choice;
+    background: root.data.choice && root.data.on ? Theme.accent-soft : transparent;
+    height: line.preferred-height;
+    line := HorizontalLayout {
+        padding-left: Measures.row-horizontal;
+        padding-right: Measures.row-horizontal;
+        padding-top: Measures.row-vertical;
+        padding-bottom: Measures.row-vertical;
+        spacing: Measures.space-m;
+        // The mark at the top, beside the caption, however many lines are under it.
+        if root.data.choice: VerticalLayout {
+            alignment: start;
+            padding-top: Measures.space-xxs;
+            Check {
+                on: root.data.on;
+                shape: root.data.shape;
+            }
+        }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            spacing: Measures.space-xxs;
+            if root.data.caption != "": Text {
+                text: root.data.caption;
+                color: root.data.on && root.data.shape != CheckShape.box ? Theme.accent : Theme.text-muted;
+                font-size: Measures.type-label;
+                font-weight: 600;
+                letter-spacing: Sizes.label-tracking;
+            }
+            Text {
+                text: root.data.title;
+                color: Theme.text;
+                font-size: Measures.type-body;
+                wrap: word-wrap;
+                max-lines: 2;
+                overflow: elide;
+            }
+            if root.data.subtitle != "": Text {
+                text: root.data.subtitle;
+                color: Theme.text-secondary;
+                font-size: Measures.type-small;
+                overflow: elide;
+            }
+            if root.data.hint != "": Text {
+                text: root.data.hint;
+                color: Theme.text-muted;
+                font-size: Measures.type-hint;
+                wrap: word-wrap;
+                max-lines: 2;
+                overflow: elide;
+            }
+            if root.data.extra != "": Text {
+                text: root.data.extra;
+                color: root.data.extra-bad ? Theme.danger : root.data.extra-accent ? Theme.accent : Theme.text-secondary;
+                font-size: Measures.type-hint;
+                wrap: word-wrap;
+                max-lines: 2;
+                overflow: elide;
+            }
+        }
+        if root.link-room > 0: Rectangle {
+            width: root.link-room;
+        }
+    }
+}
+
+// A row with its link at the end, the link over the row rather than in it: what is drawn over a
+// Pressable takes its presses first, and one inside it never had any (Search by
+// hand ticked the row).
+component CardLinkedRow inherits Rectangle {
+    in property <CardRowData> data;
+    callback clicked();
+    callback link-pressed();
+    height: row.height;
+    row := CardRow {
+        width: root.width;
+        data: root.data;
+        link-room: root.data.link != "" ? link.preferred-width : 0;
+        clicked => {
+            root.clicked();
+        }
+    }
+    link := TextButton {
+        visible: root.data.link != "";
+        x: root.width - Measures.row-horizontal - self.width;
+        y: (root.height - self.height) / 2;
+        width: self.preferred-width;
+        label: root.data.link;
+        strong: true;
+        clicked => {
+            root.link-pressed();
+        }
+    }
+}
+
+// The line between two rows of a card, in from the left as far as the rows' words are.
+component CardRule inherits Rectangle {
+    height: Sizes.hairline;
+    Rectangle {
+        x: Measures.row-horizontal;
+        width: parent.width - self.x;
+        background: Theme.border;
+    }
+}
+
+// Buttons side by side, sharing the width (a card's actions, the foot bar's).
+component Actions inherits HorizontalLayout {
+    in property <[CardAction]> actions;
+    callback pressed(int);
+    spacing: Measures.space-s;
+    for action[i] in root.actions: Button {
+        horizontal-stretch: 1;
+        label: action.label;
+        kind: action.kind;
+        enabled: !action.disabled;
+        busy: action.busy;
+        clicked => {
+            root.pressed(i);
+        }
+    }
+}
+
+export component ListCard inherits Card {
+    in property <ListCardData> card;
+    callback row-pressed(int);
+    callback row-link(int);
+    callback action(int);
+    callback check-pressed();
+    background: root.card.on ? Theme.accent-soft : Theme.surface;
+    VerticalLayout {
+        HorizontalLayout {
+            // A box at the left of the whole card, beside all its rows.
+            if root.card.check: VerticalLayout {
+                alignment: start;
+                padding-left: Measures.row-horizontal;
+                padding-top: Measures.row-vertical + Measures.space-xs;
+                Pressable {
+                    width: Measures.check;
+                    height: Measures.check;
+                    border-radius: Theme.radius-check;
+                    accessible-role: checkbox;
+                    accessible-label: root.card.said;
+                    accessible-checked: root.card.on;
+                    accessible-checkable: true;
+                    clicked => {
+                        root.check-pressed();
+                    }
+                    Check {
+                        on: root.card.on;
+                    }
+                }
+            }
+            VerticalLayout {
+                horizontal-stretch: 1;
+                for row[i] in root.card.rows: VerticalLayout {
+                    if i > 0: CardRule { }
+                    CardLinkedRow {
+                        data: row;
+                        clicked => {
+                            root.row-pressed(i);
+                        }
+                        link-pressed => {
+                            root.row-link(i);
+                        }
+                    }
+                }
+            }
+        }
+        if root.card.note != "": CardRule { }
+        if root.card.note != "": HorizontalLayout {
+            padding-left: Measures.row-horizontal;
+            padding-right: Measures.row-horizontal;
+            padding-top: Measures.row-vertical;
+            Text {
+                text: root.card.note;
+                color: Theme.text-muted;
+                font-size: Measures.type-hint;
+                wrap: word-wrap;
+            }
+        }
+        if root.card.actions.length > 0: Actions {
+            padding-left: Measures.row-horizontal;
+            padding-right: Measures.row-horizontal;
+            padding-top: root.card.note != "" ? Measures.row-vertical : 0;
+            padding-bottom: Measures.row-vertical;
+            actions: root.card.actions;
+            pressed(i) => {
+                root.action(i);
+            }
+        }
+    }
+}
+
+// The top of either page: its note, quiet links under it (`links`: the rest of a record's other
+// list, Undo), a button that does the page's work to every card at once (`head`), and Select all.
+component Head inherits VerticalLayout {
+    in property <string> note;
+    in property <[CardAction]> links;
+    in property <CardAction> head;
+    in property <string> all;
+    callback head-pressed();
+    callback all-pressed();
+    callback link-pressed(int);
+    spacing: Measures.space-xs;
+    if root.note != "": PageNote {
+        text: root.note;
+    }
+    if root.links.length > 0: FlexboxLayout {
+        spacing: Measures.space-xs;
+        for link[i] in root.links: TextButton {
+            label: link.label;
+            strong: true;
+            enabled: !link.disabled;
+            clicked => {
+                root.link-pressed(i);
+            }
+        }
+    }
+    if root.head.label != "": HorizontalLayout {
+        alignment: start;
+        padding-top: Measures.space-s;
+        Button {
+            label: root.head.label;
+            kind: root.head.kind;
+            enabled: !root.head.disabled;
+            busy: root.head.busy;
+            clicked => {
+                root.head-pressed();
+            }
+        }
+    }
+    if root.all != "": HorizontalLayout {
+        alignment: end;
+        TextButton {
+            label: root.all;
+            strong: true;
+            clicked => {
+                root.all-pressed();
+            }
+        }
+    }
+}
+
+// Where the cards would be while there are none: still being read, or none.
+component States inherits VerticalLayout {
+    in property <bool> loading;
+    in property <string> empty;
+    padding-top: Measures.space-xl;
+    alignment: start;
+    if root.loading: HorizontalLayout {
+        alignment: center;
+        Busy { }
+    }
+    if !root.loading: PageNote {
+        text: root.empty;
+        horizontal-alignment: center;
+    }
+}
+
+// The bar along the foot of the page while anything is ticked (FootBar): what is ticked and what
+// can be done to it, on a pane over the foot of the list, a card's distance above the bar of what
+// is playing.
+export component FootBar inherits Pane {
+    in property <FootBarData> bar;
+    callback pressed(int);
+    height: words.preferred-height;
+    words := VerticalLayout {
+        padding: Measures.space-m;
+        spacing: Measures.space-s;
+        if root.bar.text != "": Text {
+            text: root.bar.text;
+            color: Theme.text;
+            font-size: Measures.type-small;
+            wrap: word-wrap;
+        }
+        Note {
+            text: root.bar.note;
+            tone: NoteTone.bad;
+        }
+        Actions {
+            actions: root.bar.actions;
+            pressed(i) => {
+                root.pressed(i);
+            }
+        }
+    }
+}
+
+// What every page of cards is laid on: the list, its head and its states, and the bar along its
+// foot while it is `footed`; the list's foot clear of both.
+component CardFrame inherits Rectangle {
+    in property <length> room-bottom;
+    in property <FootBarData> foot;
+    in property <bool> footed;
+    callback foot-pressed(int);
+    // How far the last card stands from the foot: the bar of what is playing, and this bar too.
+    out property <length> clear: root.room-bottom + (root.footed ? bar.height + Measures.card-gap : 0);
+    @children
+    bar := FootBar {
+        visible: root.footed;
+        x: 0;
+        width: root.width;
+        y: root.height - root.room-bottom + Measures.space-m - Measures.card-gap - self.height;
+        bar: root.foot;
+        pressed(i) => {
+            root.foot-pressed(i);
+        }
+    }
+}
+
+// The page itself (CardListPage): the skeleton every page has, a note on what it is for, a
+// button for all of it where it has one, Select all over the cards where there is more than one
+// to tick, and the cards, a card's distance apart.
+export component CardListPage inherits CardFrame {
+    in property <string> note;
+    in property <[CardAction]> links;
+    in property <CardAction> head;
+    in property <[ListCardData]> cards;
+    in property <bool> loading;
+    in property <string> empty;
+    // Select all, or Clear where every card is ticked; nothing where nothing is ticked on it.
+    in property <string> all;
+    callback head-pressed();
+    callback all-pressed();
+    callback row-pressed(int, int);
+    callback row-link(int, int);
+    callback link-pressed(int);
+    callback action(int, int);
+    callback check-pressed(int);
+    if root.cards.length == 0: VerticalLayout {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        padding-left: Measures.page-side;
+        padding-right: Measures.page-side;
+        padding-top: Page.top + Measures.space-s;
+        alignment: start;
+        Head {
+            note: root.note;
+            links: root.links;
+            head: root.head;
+            head-pressed => {
+                root.head-pressed();
+            }
+            link-pressed(i) => {
+                root.link-pressed(i);
+            }
+        }
+        States {
+            loading: root.loading;
+            empty: root.empty;
+        }
+    }
+    if root.cards.length > 0: ListView {
+        hides-bar: true;
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        for card[i] in root.cards: VerticalLayout {
+            padding-left: Measures.page-side;
+            padding-right: Measures.page-side;
+            padding-top: i == 0 ? Page.top + Measures.space-s : 0;
+            padding-bottom: i == root.cards.length - 1 ? root.clear : Measures.card-gap;
+            spacing: Measures.card-gap;
+            if i == 0: Head {
+                note: root.note;
+                links: root.links;
+                head: root.head;
+                all: root.all;
+                link-pressed(at) => {
+                    root.link-pressed(at);
+                }
+                head-pressed => {
+                    root.head-pressed();
+                }
+                all-pressed => {
+                    root.all-pressed();
+                }
+            }
+            ListCard {
+                card: card;
+                row-pressed(row) => {
+                    root.row-pressed(i, row);
+                }
+                row-link(row) => {
+                    root.row-link(i, row);
+                }
+                action(at) => {
+                    root.action(i, at);
+                }
+                check-pressed => {
+                    root.check-pressed(i);
+                }
+            }
+        }
+    }
+}
+
+// The same page, its cards groups that open to show their rows (GroupedCardListPage): a group is
+// a card whose heading is its top and whose rows, while it is open, are the rest; all shut at
+// first, so that the foot of the page is in reach. On the phone each row is drawn as it is
+// scrolled to; here a group is drawn whole once it is open, a few hundred rows at the most.
+export component GroupedCardListPage inherits CardFrame {
+    in property <string> note;
+    in property <[CardGroupData]> groups;
+    in property <bool> loading;
+    in property <string> empty;
+    // What opening a group does, for a screen reader.
+    in property <string> open-hint;
+    callback group-pressed(int);
+    callback group-check(int);
+    callback row-pressed(int, int);
+    if root.groups.length == 0: VerticalLayout {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        padding-left: Measures.page-side;
+        padding-right: Measures.page-side;
+        padding-top: Page.top + Measures.space-s;
+        alignment: start;
+        Head {
+            note: root.note;
+        }
+        States {
+            loading: root.loading;
+            empty: root.empty;
+        }
+    }
+    if root.groups.length > 0: ListView {
+        hides-bar: true;
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        for group[g] in root.groups: VerticalLayout {
+            padding-left: Measures.page-side;
+            padding-right: Measures.page-side;
+            padding-top: g == 0 ? Page.top + Measures.space-s : 0;
+            padding-bottom: g == root.groups.length - 1 ? root.clear : Measures.card-gap;
+            spacing: Measures.card-gap;
+            if g == 0 && root.note != "": Head {
+                note: root.note;
+            }
+            Card {
+                VerticalLayout {
+                    Pressable {
+                        height: heading.preferred-height;
+                        accessible-label: group.subtitle != "" ? group.title + ", " + group.subtitle : group.title;
+                        accessible-description: root.open-hint;
+                        accessible-expandable: true;
+                        accessible-expanded: group.open;
+                        clicked => {
+                            root.group-pressed(g);
+                        }
+                        heading := HorizontalLayout {
+                            padding-left: Measures.row-horizontal;
+                            padding-right: Measures.row-horizontal;
+                            padding-top: Measures.row-vertical;
+                            padding-bottom: Measures.row-vertical;
+                            spacing: Measures.space-m;
+                            if group.check: VerticalLayout {
+                                alignment: center;
+                                Pressable {
+                                    width: Measures.check;
+                                    height: Measures.check;
+                                    border-radius: Theme.radius-check;
+                                    accessible-role: checkbox;
+                                    accessible-label: group.check-said;
+                                    accessible-checked: group.on;
+                                    accessible-checkable: true;
+                                    clicked => {
+                                        root.group-check(g);
+                                    }
+                                    Check {
+                                        on: group.on;
+                                        mixed: group.mixed;
+                                    }
+                                }
+                            }
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                alignment: center;
+                                spacing: Measures.space-xxs;
+                                Text {
+                                    text: group.title;
+                                    color: Theme.text;
+                                    font-size: Measures.type-body;
+                                    font-weight: 600;
+                                    wrap: word-wrap;
+                                }
+                                if group.subtitle != "": Text {
+                                    text: group.subtitle;
+                                    color: Theme.text-muted;
+                                    font-size: Measures.type-hint;
+                                }
+                            }
+                            // The same mark as a row that opens something, turned down while open.
+                            Chevron {
+                                turned: group.open ? Turned.down : Turned.none;
+                            }
+                        }
+                    }
+                    if group.open: VerticalLayout {
+                        for row[r] in group.rows: VerticalLayout {
+                            CardRule { }
+                            CardRow {
+                                data: row;
+                                clicked => {
+                                    root.row-pressed(g, r);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

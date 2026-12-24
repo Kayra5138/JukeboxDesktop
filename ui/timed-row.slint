@@ -1,0 +1,101 @@
+// A point in something long, to go to (the phone's TimedRow): a mark in a tape, for now. Its
+// time down a column of its own, the text beside it a few lines at most, and under that a line
+// more (when a mark was made); faint where the text only stands for none ("No note"). A click
+// goes to it; held, or pressed with the other button, what holding does (a mark's note written
+// again); a cross at its end takes it away. The marks' card in the player and their page draw
+// their rows with it.
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Pressable } from "controls.slint";
+
+// The press lies under the words, and the cross over it: a Pressable's own catch is on top of
+// whatever is inside it, so a cross inside the row's press would never be reached.
+export component TimedRow inherits Rectangle {
+    in property <string> at;
+    in property <string> text;
+    in property <string> detail;
+    in property <bool> empty;
+    // What a screen reader is told of the cross; none, no cross.
+    in property <string> remove-said;
+    // What holding it does, as a screen reader is told (holdLabel).
+    in property <string> hold-said;
+    callback clicked;
+    callback hold;
+    callback removed;
+    height: row.preferred-height;
+    Pressable {
+        x: 0;
+        y: 0;
+        width: parent.width;
+        height: parent.height;
+        ripples: true;
+        holds: true;
+        accessible-label: root.at + ", " + root.text;
+        accessible-description: root.hold-said;
+        clicked => {
+            root.clicked();
+        }
+        held => {
+            root.hold();
+        }
+        asked(x, y) => {
+            root.hold();
+        }
+    }
+    row := HorizontalLayout {
+        x: 0;
+        y: 0;
+        width: parent.width;
+        padding-left: Measures.space-l;
+        padding-right: root.remove-said != "" ? Measures.space-xs : Measures.space-l;
+        padding-top: Measures.space-s + Measures.space-xxs;
+        padding-bottom: Measures.space-s + Measures.space-xxs;
+        spacing: Measures.space-m;
+        Text {
+            text: root.at;
+            color: Theme.text-muted;
+            font-size: Measures.type-small;
+            min-width: Measures.time-column;
+            height: Measures.leading-body;
+            vertical-alignment: center;
+            horizontal-stretch: 0;
+        }
+        VerticalLayout {
+            spacing: Measures.space-xxs;
+            horizontal-stretch: 1;
+            alignment: start;
+            Text {
+                text: root.text;
+                color: root.empty ? Theme.text-faint : Theme.text;
+                font-size: Measures.type-body;
+                wrap: word-wrap;
+                overflow: elide;
+                max-height: 4 * Measures.leading-body;
+            }
+            if root.detail != "": Text {
+                text: root.detail;
+                color: Theme.text-faint;
+                font-size: Measures.type-hint;
+            }
+        }
+        if root.remove-said != "": Pressable {
+            width: Measures.touch-row;
+            height: Measures.touch-small;
+            border-radius: Measures.round;
+            accessible-label: root.remove-said;
+            horizontal-stretch: 0;
+            clicked => {
+                root.removed();
+            }
+            Text {
+                text: "×";
+                color: Theme.text-muted;
+                font-size: Sizes.type-grip;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+    }
+}

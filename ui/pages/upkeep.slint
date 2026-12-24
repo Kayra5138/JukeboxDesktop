@@ -1,0 +1,112 @@
+// What the upkeep of the library shows (src/upkeep/pages.rs fills it as a page is opened and as
+// anything on it is done), and the rows on Library › Library that lead to it; its pages are in
+// upkeep-pages.slint.
+
+import { LinkRow, RowCard, Rule, Section } from "../rows.slint";
+import { CardAction, CardGroupData, FootBarData, ListCardData } from "../card-list.slint";
+import { Lookup } from "lookup.slint";
+
+export { CardAction, CardGroupData, CardRowData, FootBarData, ListCardData } from "../card-list.slint";
+
+// The words of these pages and of the rows leading to them, the phone's own (src/words).
+export struct UpkeepWords {
+    tidy: string,
+    aside-title: string,
+    aside-note: string,
+    aside-empty: string,
+    add-tag: string,
+    copies-title: string,
+    copies-note: string,
+    copies-empty: string,
+    space-title: string,
+    space-row-note: string,
+    space-note: string,
+    space-empty: string,
+    space-open-hint: string,
+}
+
+// One row of what is set aside: its name, how many songs it keeps out, and its button's words.
+export struct AsideRow {
+    name: string,
+    detail: string,
+    back: string,
+    back-said: string,
+}
+
+// The rows of one kind set aside (Albums, Songs…), under its name.
+export struct AsideKind {
+    label: string,
+    rows: [AsideRow],
+}
+
+export global Upkeep {
+    in property <UpkeepWords> words;
+    // The rows on Library › Library: how many songs are set aside, and how many the library holds
+    // twice, the row there only while there are any.
+    in property <string> aside-hint;
+    in property <int> copies;
+    in property <string> copies-hint;
+    // Set aside.
+    in property <[AsideKind]> aside;
+    callback bring-back(int, int);
+    callback add-tag();
+    // Copies of the same song: each song's copies a card, and the button that cleans up all.
+    in property <[ListCardData]> copy-cards;
+    in property <CardAction> clean-all;
+    in property <bool> copies-loading;
+    callback copy-row(int, int);
+    callback copy-action(int, int);
+    callback clean-all-pressed();
+    // Free up space: its groups, the bar of what is ticked.
+    in property <[CardGroupData]> space-groups;
+    in property <bool> space-loading;
+    in property <FootBarData> space-foot;
+    in property <bool> space-footed;
+    callback space-group(int);
+    callback space-group-check(int);
+    callback space-row(int, int);
+    callback space-foot-pressed(int);
+    // Back folded what was ticked away before leaving (Settings.unfolded): nothing is ticked.
+    callback space-unticked();
+    // A page opened, read again as the phone reads its pages each time they are come back to.
+    callback opened(string);
+}
+
+// Library › Library's tools for putting it in order, under its settings and
+// apart from them: tags and covers and the songs set aside always, the copies only while there
+// are any.
+export component TidyRows inherits Section {
+    callback open-tags();
+    callback open-aside();
+    callback open-copies();
+    label: Upkeep.words.tidy;
+    init => {
+        Upkeep.opened("settings-library");
+    }
+    RowCard {
+        LinkRow {
+            title: Lookup.words.tags;
+            hint: Lookup.words.tags-note;
+            clicked => {
+                root.open-tags();
+            }
+        }
+        Rule { }
+        LinkRow {
+            title: Upkeep.words.aside-title;
+            hint: Upkeep.aside-hint;
+            clicked => {
+                root.open-aside();
+            }
+        }
+        if Upkeep.copies > 0: Rule { }
+        if Upkeep.copies > 0: LinkRow {
+            title: Upkeep.words.copies-title;
+            hint: Upkeep.copies-hint;
+            clicked => {
+                root.open-copies();
+            }
+        }
+    }
+}
+

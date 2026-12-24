@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Name=Jukebox
+Comment=The desktop companion of Jukebox, the Android music player
+Exec={{exec}} %u
+Icon=jukebox-desktop
+Categories=AudioVideo;Audio;Player;
+StartupWMClass=jukebox-desktop
+Terminal=false
+Actions=Quit;
+
+[Desktop Action Quit]
+Name=Quit
+Name[tr]=Çık
+Name[de]=Beenden
+Name[es]=Salir
+Name[fr]=Quitter
+Name[it]=Esci
+Name[pt_BR]=Sair
+Name[ru]=Выход
+Name[ja]=終了
+Name[zh_CN]=退出
+Exec={{exec}} --quit
+Icon=application-exit

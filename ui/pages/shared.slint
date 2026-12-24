@@ -1,0 +1,113 @@
+// The page a song's link opens on (the phone's SharedSongPage): a link of the app's own, or a
+// song's on YouTube Music or Spotify, pasted onto the window or given to the app as it starts.
+// The song at its head; where the library has it, played from there or put in the queue, and
+// whether it is another cut of it said under; where it has not, that said. Nothing plays by
+// itself: a link is from anyone, and the likeness may be wrong. It is the page of the tab it was
+// opened in, as a song's details are, until it is left (Escape, or the way back on its bar).
+// Filled by src/share/page.rs.
+
+import { Words } from "../words.slint";
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { Page, PageBar, PageNote } from "../page.slint";
+import { Busy, ControlIcon, HaloText, Marks, TextButton } from "../controls.slint";
+import { MediaHead, Opened } from "../media-page.slint";
+
+export global Shared {
+    // Whether the page is shown, and in which tab of the window.
+    in-out property <bool> shown;
+    in-out property <int> tab;
+    // What the bar over it says it is (Shared song).
+    in property <string> kind;
+    // The song, where the link says one; whether the library has it, and the line under its head.
+    in property <Opened> head;
+    in property <bool> found;
+    in property <string> note;
+    in property <string> queue-said;
+    // Asking YouTube or Spotify which song it is.
+    in property <bool> reading;
+    // Why there is no song to show (a link that says none, one to a record, a service not
+    // reached), and the way to ask again where asking again may help ("" for none).
+    in property <string> problem;
+    in property <string> retry;
+    callback back();
+    callback play();
+    callback queue();
+    callback retried();
+    // A song the library has not got: its way to the Search tab, to be fetched from there.
+    in property <string> link;
+    in property <bool> link-enabled;
+    callback download();
+}
+
+export component SharedSongPage inherits Rectangle {
+    in property <length> room-bottom;
+    VerticalLayout {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        padding-top: Page.top;
+        padding-bottom: root.room-bottom;
+        alignment: start;
+        if Shared.head.open: MediaHead {
+            opened: Shared.head;
+            plays: Shared.found;
+            queues: Shared.found;
+            queue-said: Shared.queue-said;
+            note: Shared.note;
+            link: Shared.link;
+            link-enabled: Shared.link-enabled;
+            link-pressed => {
+                Shared.download();
+            }
+            play-all => {
+                Shared.play();
+            }
+            queue-all => {
+                Shared.queue();
+            }
+        }
+        if Shared.reading: HorizontalLayout {
+            padding: Measures.space-l;
+            alignment: center;
+            Busy { }
+        }
+        if Shared.problem != "": VerticalLayout {
+            padding-left: Measures.page-side;
+            padding-right: Measures.page-side;
+            padding-top: Measures.space-s;
+            spacing: Measures.space-m;
+            alignment: start;
+            PageNote {
+                text: Shared.problem;
+            }
+            if Shared.retry != "": HorizontalLayout {
+                alignment: start;
+                TextButton {
+                    label: Shared.retry;
+                    strong: true;
+                    clicked => {
+                        Shared.retried();
+                    }
+                }
+            }
+        }
+    }
+    PageBar {
+        ControlIcon {
+            mark: Marks.back;
+            label: Words.say.back;
+            clicked => {
+                Shared.back();
+            }
+        }
+        HaloText {
+            text: Shared.kind;
+            color: Theme.text-secondary;
+            font-size: Measures.type-body;
+            font-weight: 600;
+            horizontal-stretch: 1;
+        }
+    }
+}

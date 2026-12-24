@@ -1,0 +1,148 @@
+// The upkeep of the library, as the phone's Settings › Library and Storage open it: what is set
+// aside (set-aside.tsx), the songs held twice (duplicates.tsx) and what could go to make room
+// (free-space.tsx), the last two on the page of cards (card-list.slint), and Storage, the way
+// to the last. What each shows is the `Upkeep` global's (upkeep.slint).
+
+import { Measures } from "../generated/measures.slint";
+import { PageNote, PageScroll } from "../page.slint";
+import { Button, ButtonKind } from "../controls.slint";
+import { LinkRow, RowCard, RowHint, RowTitle, Rule, Section } from "../rows.slint";
+import { CardListPage, GroupedCardListPage } from "../card-list.slint";
+import { Settings } from "settings-pages.slint";
+import { Upkeep } from "upkeep.slint";
+
+// Library › Storage (settings-storage): the page that finds what could go. The phone's other
+// rows here are for songs it downloads and fetches itself, which the desktop does not.
+export component StorageSettings inherits PageScroll {
+    RowCard {
+        LinkRow {
+            title: Upkeep.words.space-title;
+            hint: Upkeep.words.space-row-note;
+            clicked => {
+                Settings.open("free-space");
+            }
+        }
+    }
+}
+
+// Everything set aside, by kind, each with how many songs it keeps out and a button that brings
+// it back; and a tag to set aside, which nothing else offers (set-aside.tsx).
+export component SetAsideSettings inherits PageScroll {
+    init => {
+        Upkeep.opened("set-aside");
+    }
+    PageNote {
+        text: Upkeep.words.aside-note;
+    }
+    if Upkeep.aside.length == 0: PageNote {
+        text: Upkeep.words.aside-empty;
+        horizontal-alignment: center;
+    }
+    for kind[k] in Upkeep.aside: Section {
+        label: kind.label;
+        RowCard {
+            for row[r] in kind.rows: VerticalLayout {
+                if r > 0: Rule { }
+                HorizontalLayout {
+                    padding-left: Measures.row-horizontal;
+                    padding-right: Measures.row-horizontal;
+                    padding-top: Measures.row-vertical;
+                    padding-bottom: Measures.row-vertical;
+                    spacing: Measures.space-m;
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        alignment: center;
+                        spacing: Measures.space-xxs;
+                        RowTitle {
+                            text: row.name;
+                            max-lines: 2;
+                            overflow: elide;
+                        }
+                        if row.detail != "": RowHint {
+                            text: row.detail;
+                            wrap: no-wrap;
+                            overflow: elide;
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        Button {
+                            label: row.back;
+                            kind: ButtonKind.secondary;
+                            accessible-label: row.back-said;
+                            clicked => {
+                                Upkeep.bring-back(k, r);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    HorizontalLayout {
+        alignment: start;
+        Button {
+            label: Upkeep.words.add-tag;
+            kind: ButtonKind.secondary;
+            large: true;
+            clicked => {
+                Upkeep.add-tag();
+            }
+        }
+    }
+}
+
+// The songs the library holds more than once, for choosing which copy of each to keep and
+// deleting the rest (duplicates.tsx): each song a card, its copies one choice among themselves.
+export component CopiesSettings inherits CardListPage {
+    note: Upkeep.words.copies-note;
+    empty: Upkeep.words.copies-empty;
+    cards: Upkeep.copy-cards;
+    head: Upkeep.clean-all;
+    loading: Upkeep.copies-loading;
+    init => {
+        Upkeep.opened("duplicates");
+    }
+    row-pressed(card, row) => {
+        Upkeep.copy-row(card, row);
+    }
+    action(card, at) => {
+        Upkeep.copy-action(card, at);
+    }
+    head-pressed => {
+        Upkeep.clean-all-pressed();
+    }
+}
+
+// The songs that could go to make room, in groups, for ticking and deleting (free-space.tsx).
+export component FreeSpaceSettings inherits GroupedCardListPage {
+    note: Upkeep.words.space-note;
+    empty: Upkeep.words.space-empty;
+    open-hint: Upkeep.words.space-open-hint;
+    groups: Upkeep.space-groups;
+    loading: Upkeep.space-loading;
+    foot: Upkeep.space-foot;
+    footed: Upkeep.space-footed;
+    // Back unticks everything before it leaves the page (useChoosing's useBack).
+    property <bool> unfolded: Settings.unfolded;
+    changed unfolded => {
+        if !self.unfolded && Upkeep.space-footed {
+            Upkeep.space-unticked();
+        }
+    }
+    init => {
+        Upkeep.opened("free-space");
+    }
+    group-pressed(g) => {
+        Upkeep.space-group(g);
+    }
+    group-check(g) => {
+        Upkeep.space-group-check(g);
+    }
+    row-pressed(g, r) => {
+        Upkeep.space-row(g, r);
+    }
+    foot-pressed(at) => {
+        Upkeep.space-foot-pressed(at);
+    }
+}

@@ -1,0 +1,120 @@
+# The program: the window's side of the app, on the logic (jukebox-logic, the repository's src/)
+# and the window Slint makes (jukebox-ui). Its tests are the ones that press and drag in Slint's
+# own headless window.
+[package]
+name = "jukebox-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "jukebox-desktop"
+path = "src/main.rs"
+
+[dependencies]
+jukebox-logic.workspace = true
+jukebox-ui.workspace = true
+slint.workspace = true
+i-slint-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+qrcode.workspace = true
+image.workspace = true
+rusqlite.workspace = true
+souvlaki.workspace = true
+url.workspace = true
+ring.workspace = true
+skia-safe.workspace = true
+chrono.workspace = true
+fastrand.workspace = true
+rfd.workspace = true
+open.workspace = true
+pulldown-cmark.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ksni.workspace = true
+# The session's bus: the notices of new songs and the downloads on the task bar (src/notify.rs),
+# and in the tests the media controls' Shuffle and LoopStatus read and written as Plasma's applet
+# does (playing/mpris_tests.rs). The same libdbus the media keys already link.
+dbus.workspace = true
+
+# Windows gives its media controls to a window, by its handle (playing.rs, media_keys); Slint
+# hands the handle out only with this feature, and the handle's traits are raw-window-handle's.
+[target.'cfg(windows)'.dependencies]
+slint = { workspace = true, features = ["raw-window-handle-06"] }
+raw-window-handle.workspace = true
+
+[dev-dependencies]
+jukebox-logic = { workspace = true, features = ["testing"] }
+tempfile.workspace = true
+# Slint's own headless window, for tests that press, drag and step the app's controls as a
+# pointer and a screen reader would (crates/app/src/sound/tests.rs). Held to Slint's version.
+i-slint-backend-testing.workspace = true
+
+[features]
+# Hot reload of the .slint files while the app runs (crates/ui). Build with SLINT_LIVE_PREVIEW=1
+# as well, see docs/BUILDING.md; never part of a release build.
+hot = ["jukebox-ui/hot"]
+
+# The packages made by cargo-packager (`cargo packager --profile dist`, see docs/BUILDING.md): on
+# each system its own, an AppImage and a .deb on Linux, an NSIS installer on Windows, the .app
+# and a .dmg on macOS. The version is the workspace's; the icons are the phone's, made by
+# scripts/make-icons.sh. cargo-packager reads every path here from this crate's folder, and runs
+# its build there.
+[package.metadata.packager]
+product-name = "Jukebox"
+identifier = "Kayra5138.JukeboxDesktop"
+description = "The desktop companion of Jukebox, the Android music player"
+long-description = """
+Jukebox on the computer: the music in a folder of its own, shown and played in the phone app's themes and measures, its database the one the phone keeps."""
+authors = ["Kayra5138"]
+publisher = "Kayra5138"
+category = "Music"
+before-packaging-command = "cargo build --profile dist"
+# What a package has to say of whose work is in it, beside the program.
+license-file = "../../LICENSE"
+resources = ["../../LICENSE", "../../THIRD_PARTY_NOTICES.md", "../../THIRD_PARTY_LICENSES.txt"]
+icons = [
+  "../../packaging/icons/32x32.png",
+  "../../packaging/icons/48x48.png",
+  "../../packaging/icons/64x64.png",
+  "../../packaging/icons/128x128.png",
+  "../../packaging/icons/256x256.png",
+  "../../packaging/icons/512x512.png",
+  "../../packaging/icons/icon.ico",
+  "../../packaging/icons/icon.icns",
+]
+out-dir = "../../target/packages"
+
+[package.metadata.packager.deb]
+# Named as the program is: "jukebox" alone says too little among a distribution's packages.
+package-name = "jukebox-desktop"
+# What the program links (readelf -d): the media keys' libdbus, the text's fontconfig and
+# freetype, ALSA for the sound. The window's own libraries (X11 or Wayland, xkbcommon, the GPU)
+# are opened at run time, so no tool finds them in the program: the second line. ALSA by its newer
+# name first: from Ubuntu 24.04 the old one is also another package's, which lacks what is called.
+depends = [
+    "libdbus-1-3", "libfontconfig1", "libfreetype6", "libasound2t64 | libasound2", "libstdc++6",
+    "libx11-6", "libx11-xcb1", "libxcursor1", "libxi6", "libxkbcommon0", "libxkbcommon-x11-0", "libwayland-client0", "libwayland-cursor0", "libwayland-egl1", "libegl1", "libgl1",
+]
+# The white icon beside the full one the packager puts in, under its own name, for a panel or a
+# launcher to be given instead (scripts/make-icons.sh).
+files = { "../../packaging/icons/hicolor" = "usr/share/icons/hicolor" }
+# The menu entry, the packager's own with a Quit action beside it (Plasma's task manager offers a
+# media player's MPRIS Quit only while it has no window; an entry's actions always): one file for
+# the .deb, the AppImage (made from the same data) and scripts/install-icon.sh, which writes it
+# for a build of one's own. {{exec}} is the program.
+desktop-template = "../../packaging/jukebox-desktop.desktop"
+
+[package.metadata.packager.appimage]
+# Gives the AppImage's AppRun the mode everyone can run it with (see the file); and the white
+# icon beside the full one, under its own name (scripts/make-icons.sh).
+files = { "../../packaging/appimage/AppRun" = "AppRun", "../../packaging/icons/hicolor" = "usr/share/icons/hicolor" }
+
+[package.metadata.packager.nsis]
+installer-icon = "../../packaging/icons/icon.ico"
+
+[package.metadata.packager.macos]
+minimum-system-version = "11.0"

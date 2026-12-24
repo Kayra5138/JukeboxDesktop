@@ -1,0 +1,878 @@
+// Jukebox's window in three columns: the tabs as a tree down the left, the page of
+// the open one in the middle, the player down the right (columns.slint), one whole window with a
+// hairline between them; behind a glass theme its sky. The whole player opens over all of it.
+// Edit with hot reload on (see the README) and the running window follows.
+
+import { Words } from "words.slint";
+import { Theme, SkyLayer, GlassLight, GlassInset, RimLight, Rain, RainTile } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Song } from "media-row.slint";
+import { Layers, TopFade, FootFade } from "glass.slint";
+import { Page } from "page.slint";
+import { BesidePlayer, BesideButton, Beside } from "mini-player.slint";
+import { ShuffleAll } from "shuffle-all.slint";
+import { Heard, PreviewBar } from "heard.slint";
+import { Player } from "player.slint";
+import { Panel } from "player-panel.slint";
+import { Lyrics, LyricsShape } from "lyrics.slint";
+import { LibraryPage, Library, Entry, Selecting } from "pages/library.slint";
+import { SharedSongPage, Shared } from "pages/shared.slint";
+import { CoverLine, Opened } from "media-page.slint";
+import { Flow, Sleeve } from "rack.slint";
+import { ListsPage, Lists, ListEntry } from "pages/lists.slint";
+import { ListArtData } from "list-art.slint";
+import { StatsPage, Stats, StatFigure, StatFigureRow, StatRow, StatList, ChartColumn } from "pages/stats.slint";
+import { Recap } from "pages/recap.slint";
+import { SettingsPage, Settings, Look, SettingsWords, SettingsHit, Credit, NoticeBlock, NoticeLine } from "pages/settings.slint";
+import { NoteTone } from "rows.slint";
+import { Tape, TapeMarks, MarkRow, MarkedTape } from "tape.slint";
+import { Podcasts } from "podcasts.slint";
+import { AlbumRest } from "album-rest.slint";
+import { Marks } from "controls.slint";
+import { Jumps } from "transport.slint";
+import { Bars, Motion, ScrollBars } from "look.slint";
+import { OutsideEdge } from "outside.slint";
+import { SystemLook, Autoscroll, AutoscrollMark } from "scrolls.slint";
+import { Shortcuts, ShortcutLine, ShortcutGroup } from "keys.slint";
+import { DownloadsFloat, DownloadCount } from "downloads-button.slint";
+import { CoverFlight, CoverFlightLayer } from "cover-flight.slint";
+import { FrameBehind, FrameOver } from "frame.slint";
+import { Floats, SongMenu, MenuItem, Asking, Telling, Prompting, ListMenu, AddToList, PickRow, Heart, PlainMenu } from "menus.slint";
+import { RowLook } from "media-row.slint";
+import { DetailsPage, Details, DetailsWords, DetailsField, DetailsFact, DetailsTag, DetailsManyField } from "pages/details.slint";
+import { NoticeLayer, Notice } from "notice.slint";
+import { Handoff, HandoffStrip } from "handoff.slint";
+import { SearchPage, Search } from "pages/search.slint";
+import { Tabs } from "tabs.slint";
+import { Columns, ColumnEdge, NavColumn, PlayerColumn } from "columns.slint";
+
+export { Echo } from "echo.slint";
+export { Fun, HeartFlight } from "fun.slint";
+import { FunSky } from "fun.slint";
+export { Theme, SkyLayer, GlassLight, GlassInset, RimLight, Rain, RainTile, Song, Library, Entry, CoverLine, Opened }
+export { Look, LookWords, ThemeKind, ThemeShelf, ThemeTile, ColourRow, Swatch, PreviewColours } from "pages/settings.slint";
+export { Sound, SoundWords } from "pages/sound-pages.slint";
+export { SyncPage, SyncWords, SyncPeer } from "pages/sync-pages.slint";
+export { Shaping, ShapingWords, BandLine, CurveRule, CurveDot, CurveName, EffectChip } from "pages/shaping-pages.slint";
+export { Settings, SettingsWords, SettingsHit, Credit, NoticeBlock, NoticeLine, NoteTone }
+export { SongMenu, MenuItem, Asking, Telling, RowLook }
+export { Prompting, ListMenu, AddToList, PickRow, Heart }
+export { Lyrics, LyricsShape }
+export { Shortcuts, ShortcutLine, ShortcutGroup }
+export { DownloadsFloat, DownloadCount }
+export { CoverFlight }
+export { Jumps }
+export { Tabs }
+export { Columns, ArtistNow, Quick, QuickItem } from "columns.slint";
+export { Lists, ListEntry, ListArtData }
+export { ListPages, ListPagesWords, RuleRow, TagRow } from "pages/list-pages.slint";
+export { HeadLink } from "media-page.slint";
+export { Stats, StatFigure, StatFigureRow, StatRow, StatList, ChartColumn }
+export { Recap }
+export { RecapChoices, RecapChoiceWords, RecapChoiceRow, RecapHideRow, RecapTray, RecapSwitch } from "pages/recap-settings.slint";
+export { Tape, TapeMarks, MarkRow, MarkedTape }
+export { Podcasts, PodcastsWords, FoundShow, ShowLine } from "podcasts.slint";
+export { AlbumRest } from "album-rest.slint";
+export { ArtistMap, MapDot, MapBubble } from "artist-map.slint";
+export { Bookcase, BookcaseChip, ShelfLine, ShelfThing } from "bookcase.slint";
+export { TapeChip } from "pages/library.slint";
+export { TapeSettings, TapeSettingsWords } from "pages/tape-pages.slint";
+export { Bars, InSight, Motion, ScrollBars, ScrollBarShown } from "look.slint";
+export { Flow, Sleeve }
+export { RackAlbum } from "rack-details.slint";
+export { Shelves, ShelfData } from "shelves.slint";
+export { Going, Sleep, Choosing, OptionRow } from "next.slint";
+export { Panel } from "player-panel.slint";
+export { Face, FacePaint } from "face.slint";
+export { Spectrum, SpectrumArea, SpectrumBar, SpectrumCloud, SpectrumDot, SpectrumPicture, SpectrumPlace, SpectrumRing } from "spectrum.slint";
+export { Pacing, Stretch } from "moments.slint";
+import { Pacing } from "moments.slint";
+import { Spectrum } from "spectrum.slint";
+export { Queue } from "queue.slint";
+export { MiniLook, MiniSwipe } from "mini-player.slint";
+export { ShuffleAll }
+export { Next, NextWords } from "pages/next-pages.slint";
+export { Details, DetailsWords, DetailsField, DetailsFact, DetailsTag, DetailsManyField }
+export { Notice, Handoff }
+export { Translate } from "translate.slint";
+export { Place } from "cards.slint";
+export { Panning } from "presses.slint";
+export { SystemLook, Autoscroll, TabTop } from "scrolls.slint";
+export { Carry } from "carry.slint";
+export { PlayerSide } from "player-side.slint";
+export { QueueChoice } from "queue.slint";
+import { QueueChoice } from "queue.slint";
+import { CarryGhost } from "carry.slint";
+export { Words, WindowWords } from "words.slint";
+export { Tray, TrayLine, JukeboxTray } from "tray.slint";
+export { LyricsFolders, LyricsFolder, LyricsFoldersWords } from "pages/lyrics-pages.slint";
+export { Upkeep, UpkeepWords, AsideKind, AsideRow, CardAction, CardGroupData, CardRowData, FootBarData, ListCardData } from "pages/upkeep.slint";
+export { ButtonKind } from "controls.slint";
+export { Lookup, LookupWords } from "pages/lookup.slint";
+export { CheckShape } from "check.slint";
+export { Search, SearchWords, VideoEntry, JobEntry } from "pages/search.slint";
+export { Heard } from "heard.slint";
+export { Discover, DiscoverAway, DiscoverRowData, DiscoverSettingsWords, DiscoverWords } from "pages/discover.slint";
+export { LineTone, RowMark, SongSaid } from "media-row.slint";
+export { RowAction, ActionSign } from "media-row.slint";
+export { Selecting, Shared, PlainMenu }
+export { FolderTree, TreeRow } from "folder-tree.slint";
+
+// The page of a glass theme: its photograph where it has one, cut as the phone cuts it
+// (Pages.tsx), and over it its layers as the theme writes them.
+component Sky inherits Rectangle {
+    // The photograph, until the rain's pane is laid over the whole of it: from then the pane is
+    // the street, and the photograph is not held to be drawn under it (src/rain). Cut to the
+    // window by the app (src/backdrop), drawn one pixel for one; while a new size of window is
+    // being cut, the last cut is stretched to cover it as the page cuts it.
+    if Theme.picture != "" && Theme.picture-cut.width > 0 && !(Theme.rain && Rain.tiles.length > 0): Image {
+        property <image> picture: Theme.picture-cut;
+        // Its pixels are the window's: one of them is a pixel of the screen.
+        property <length> pixel: Sizes.hairline;
+        // Covering the window, the least it can and keep its shape.
+        property <float> scale: max(root.width / (self.picture.width * self.pixel), root.height / (self.picture.height * self.pixel));
+        property <bool> sideways: root.width > root.height;
+        source: self.picture;
+        width: self.picture.width * self.pixel * self.scale;
+        height: self.picture.height * self.pixel * self.scale;
+        // Wide, it is cut at its horizon, 72% of the way down it (SIDEWAYS_AT); upright, by
+        // its top and across where the theme says, else the middle (uprightAt).
+        x: (root.width - self.width) * (!self.sideways && Theme.picture-across >= 0 ? Theme.picture-across : 0.5);
+        y: (root.height - self.height) * (self.sideways ? 0.72 : 0);
+    }
+    // Rain on the pane in front of it, where the theme has rain: its tiles as last drawn, the
+    // street through misted glass and the drops on it (Rain, src/rain).
+    if Theme.rain && Theme.picture != "": Rectangle {
+        for tile in Rain.tiles: Image {
+            x: tile.x;
+            y: tile.y;
+            width: tile.width;
+            height: tile.height;
+            source: tile.image;
+        }
+    }
+    Layers {
+        layers: Theme.sky;
+    }
+    // Cover glass's beams and ribbons over its sky (SkyPatternView), and the sky of the record
+    // before fading away over the new one (ChangingSky, 1.5 s, eased in and out).
+    Image {
+        width: root.width;
+        height: root.height;
+        source: Theme.sky-pattern;
+    }
+    going := Rectangle {
+        opacity: 0;
+        if Theme.going-sky.length > 0: Layers {
+            layers: Theme.going-sky;
+        }
+        Image {
+            width: root.width;
+            height: root.height;
+            source: Theme.going-pattern;
+        }
+        states [
+            shown when Theme.sky-going: {
+                opacity: 1;
+                out {
+                    animate opacity { duration: Motion.still ? 0ms : 1500ms; easing: ease-in-out-quad; }
+                }
+            }
+        ]
+    }
+}
+
+export component AppWindow inherits Window {
+    // The one clock what moves on and on moves by (Pacing), stepped here while the music plays or
+    // moves with what is heard; held still, never.
+    property <bool> pacing: !Motion.still && (root.is-playing || Spectrum.going);
+    changed pacing => {
+        Pacing.on = root.pacing;
+    }
+    Timer {
+        interval: Pacing.step;
+        running: root.pacing;
+        triggered => {
+            Pacing.now = Pacing.clock();
+            // What moves with the music stepped with the records, the window drawn once for both.
+            if Spectrum.going {
+                Spectrum.frame(Pacing.now / 1ms);
+            }
+        }
+    }
+    title: "Jukebox";
+    // The phone's icon (scripts/make-icons.sh), for the taskbar and the window switcher where the
+    // system takes it from the window (X11, Windows). On Wayland the desktop finds it by the
+    // window's app id, jukebox-desktop, in the installed jukebox-desktop.desktop.
+    icon: @image-url("../packaging/icons/256x256.png");
+    preferred-width: Sizes.window-width;
+    preferred-height: Sizes.window-height;
+    // The mini mode (crates/app/src/mini_window.rs): the window the player down
+    // the right alone, over every other window, as small as a pill.
+    in-out property <bool> mini-mode;
+    callback mini-asked();
+    always-on-top: root.mini-mode;
+    min-width: root.mini-mode ? Sizes.mini-least-width : Sizes.window-least-width;
+    min-height: root.mini-mode ? Sizes.mini-least-height : Sizes.window-least-height;
+    background: Theme.bg;
+
+    in property <[Song]> songs;
+    in property <string> stats;
+    // The row of the song the mini player shows, and whether it is playing.
+    in-out property <int> playing: 0;
+    in-out property <bool> is-playing;
+    // The song the mini player and the player show, its large cover, and the songs to come.
+    in property <Song> now;
+    in property <image> now-cover;
+    in-out property <bool> player-open;
+    // Where the song playing is and how long it is, in seconds.
+    in-out property <float> position;
+    in-out property <float> duration;
+    in-out property <int> tab: 0;
+    in-out property <int> roundness: 2;
+    in-out property <length> list-y <=> library.list-y;
+    // What the library's box searches for (a tab pressed again empties it: src/tabs.rs).
+    in-out property <string> library-query <=> library.query;
+    callback choose-roundness(int);
+    callback search(string);
+    // The library's order pressed: the next one (name, added, played).
+    callback next-order();
+    // A row chosen to be played; the mini player's buttons.
+    callback play(int);
+    callback toggle();
+    callback next();
+    callback previous();
+    callback seek(float);
+    callback jump(bool);
+    // Settings › Your data: everything taken out into a backup, a backup chosen and brought in,
+    // and a short line saying what came of it, red where it failed (src/backup).
+    callback export-backup();
+    callback import-backup();
+    // Ctrl+V on the window, outside a box being typed in: a song's link pasted (src/share/page.rs).
+    callback pasted();
+    in-out property <string> notice;
+    in-out property <bool> notice-bad;
+
+    // One pixel of the screen, for Sizes.hairline: a global cannot know it, the window can.
+    property <length> screen-pixel: 1phx;
+    init => {
+        Sizes.hairline = self.screen-pixel;
+        Bars.two-rows = false;
+        Tabs.strip-width = 0;
+        Tabs.open = root.tab;
+        Page.bleed-left = root.page-x;
+        Page.bleed-right = root.page-right;
+        Page.window-height = root.height;
+        root.tell-tabs();
+    }
+    changed screen-pixel => {
+        Sizes.hairline = self.screen-pixel;
+    }
+
+    property <length> mini-height: Sizes.mini-height;
+    // Nothing floats: the columns are the window's frame (Bars.floats is kept off, look::bars).
+    property <bool> floats: Bars.floats;
+    property <length> edge: 0px;
+    // How wide each side is: as dragged (Columns), within its least and most; where the window
+    // leaves the page less than its least, the tree first goes down to its icons, then the player
+    // to its least.
+    property <length> nav-chosen: clamp(Columns.nav-width, Sizes.nav-least, Sizes.nav-most);
+    property <length> player-chosen: clamp(Columns.player-width, Sizes.player-column-least, Sizes.player-column-most);
+    property <length> nav-fits: root.width - root.nav-chosen - root.player-chosen >= Sizes.middle-least ? root.nav-chosen : Sizes.nav-least;
+    property <length> player-fits: max(Sizes.player-column-least, min(root.player-chosen, root.width - root.nav-w - Sizes.middle-least));
+    // Where the frame's parts meet, on a whole pixel of the screen: met within one, each part's
+    // softened edge let what is under them show through between them, a line down the bar over
+    // the page.
+    property <length> nav-w: root.mini-mode ? 0px : round(root.nav-fits / Sizes.hairline) * Sizes.hairline;
+    property <length> player-w: root.mini-mode ? root.width : root.width - round((root.width - root.player-fits) / Sizes.hairline) * Sizes.hairline;
+    // Where the pages start and end: between the two columns.
+    property <length> page-x: root.nav-w;
+    property <length> page-right: root.player-w;
+    property <length> page-width: root.width - root.page-x - root.page-right;
+    changed page-x => {
+        Page.bleed-left = self.page-x;
+    }
+    changed page-right => {
+        Page.bleed-right = self.page-right;
+    }
+    changed height => {
+        Page.window-height = self.height;
+    }
+    // Along the page's foot only a preview's bar (Heard), the player being down the right.
+    property <length> foot-room: Heard.shown ? root.mini-height : 0px;
+    // What a phone plays, over the bar of what is playing while it plays there (HandoffStrip;
+    // not over the player, whose foot is its own): as far above the bar as the bar is above the
+    // window's foot, as the phone's strip stands over its own bar. Where the foot's bars end: the
+    // pages' last rows, what is said and the menus stand clear of it.
+    // What the phone plays: floating over the page's foot, not over the player.
+    property <bool> handoff: Handoff.shown && !root.player-open;
+    property <length> handoff-room: root.handoff ? Handoff.height + Measures.page-side : 0px;
+    property <length> foot-top: self.foot-room + self.handoff-room;
+    property <length> room-bottom: self.foot-top + Measures.space-m;
+    // Each side's width as a drag on the line beside it began.
+    property <length> nav-from;
+    property <length> player-from;
+    // What the tab open puts over the bar of what is playing (BesidePlayer): the library's
+    // Shuffle all, on every view of the music, the records, the artists and the folders as well
+    // as the songs, with something to shuffle, and not while songs are chosen, when a press there
+    // would not mean this (the phone's metaActions); the tapes' marks and settings, which the
+    // phone puts there on the Tapes view, are not the desktop's yet. Over a page opened in the
+    // tab as well, as the phone keeps it while the tab is open. The library's last rows, and
+    // what is said above the bar, stand clear of it.
+    // Beside the mini player: Shuffle all; on the Tapes view, its marks and its settings.
+    // Shuffle all is at the right end of the library's bar; the tapes' marks
+    // and settings stay here.
+    property <bool> beside: root.tab == 0 && !root.player-open && !Selecting.on
+        && Library.view == 3 && !TapeMarks.page;
+    property <length> beside-room: root.beside ? Beside.height + Measures.space-m : 0px;
+    // The bar along the top all there again, wherever the page changes (bringBarBack).
+    changed tab => {
+        Bars.bring-back();
+        Tabs.open = self.tab;
+        // What was chosen in one tab is not carried into another.
+        Selecting.escape();
+    }
+    // The tabs (the tree down the left, columns.slint) told the tab open and each tab's views as they stand,
+    // whoever changed them; what they are told back goes to the tab as its own tray's did.
+    property <int> tabs-open: Tabs.open;
+    changed tabs-open => {
+        root.tab = self.tabs-open;
+    }
+    property <[string]> library-views: Library.views;
+    changed library-views => {
+        root.tell-tabs();
+    }
+    property <int> lists-view: Lists.view;
+    changed lists-view => {
+        root.tell-tabs();
+    }
+    property <[string]> lists-views: [Words.say.your-lists, Words.say.from-listening];
+    changed lists-views => {
+        root.tell-tabs();
+    }
+    property <int> search-mode: Search.mode == 0 ? 0 : 1;
+    changed search-mode => {
+        root.tell-tabs();
+    }
+    property <[string]> search-modes: [Search.words.discover, Search.words.download];
+    changed search-modes => {
+        root.tell-tabs();
+    }
+    // Not the tab open, which goes its own way both ways (`tab`, `tabs-open`): told here as well, a
+    // view of another tab pressed in the tree had the tab it opened put back by the view's own
+    // change, which came before the tab's.
+    function tell-tabs() {
+        Tabs.library = Library.views;
+        Tabs.library-at = Library.view;
+        Tabs.lists = root.lists-views;
+        Tabs.lists-at = Lists.view;
+        Tabs.search = root.search-modes;
+        Tabs.search-at = root.search-mode;
+    }
+    property <string> settings-page: Settings.page;
+    changed settings-page => {
+        Bars.bring-back();
+    }
+    property <bool> library-opened: Library.opened.open;
+    changed library-opened => {
+        Bars.bring-back();
+    }
+    property <int> library-view: Library.view;
+    changed library-view => {
+        Bars.bring-back();
+        root.tell-tabs();
+    }
+    // The system turned light or dark: the theme following it follows (src/look).
+    property <bool> system-dark: SystemLook.dark;
+    changed system-dark => {
+        Look.system-changed(self.system-dark);
+    }
+    // The bar beside a list, where it shows only while lists move, gone a moment after the last
+    // of them stops (ScrollBars).
+    property <int> stirred: ScrollBars.stirred;
+    changed stirred => {
+        scroll-bars-rest.restart();
+    }
+    scroll-bars-rest := Timer {
+        interval: Sizes.scroll-bar-stays;
+        running: false;
+        triggered => {
+            self.running = false;
+            ScrollBars.moving = false;
+        }
+    }
+
+    Sky { }
+    // What lies behind the frame round the pages, behind each of its parts (frame.slint): under
+    // the pages and their bars and the columns, whose glass sees it, over the sky.
+    FrameBehind {
+        left: root.nav-w;
+        right: root.player-w;
+        top: Bars.room;
+        player-shown: !root.player-open;
+    }
+
+    // The window's own keys, where nothing else takes them: the space bar plays and pauses
+    // (typed into the search field it is a space, as there it is taken first). Everything is
+    // inside it, so that a key a focused control lets go of (a slider's, a field's Escape) comes
+    // on to it: a key only goes up to the scopes it is inside.
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(event) => {
+            // Escape while the middle button's autoscroll runs ends it, and nothing else.
+            if event.text == Key.Escape && Autoscroll.on {
+                Autoscroll.stop();
+                return accept;
+            }
+            // Escape with the player open is the player's, wherever the keys were: its card of
+            // settings first (Panel.escape), then the player itself.
+            if event.text == Key.Escape && root.player-open {
+                if !Panel.escape() {
+                    root.player-open = false;
+                }
+                return accept;
+            }
+            if event.text == " " {
+                root.toggle();
+                return accept;
+            }
+            // A song's link pasted onto the window opens its page (SharedSongPage); a box being
+            // typed in takes its own Ctrl+V first.
+            if event.modifiers.control && (event.text == "v" || event.text == "V") {
+                root.pasted();
+                return accept;
+            }
+            // The rack's keys while it is shown: a record either way, the ends, Enter opens the one
+            // in front (the phone's rack has a finger; the desktop its keys as well).
+            if root.tab == 0 && Library.view == 1 && Library.rack && !Selecting.on && !Library.opened.open && !root.player-open
+                && !event.modifiers.control && !event.modifiers.shift {
+                if event.text == Key.LeftArrow || event.text == Key.RightArrow {
+                    Flow.step(event.text == Key.LeftArrow ? -1 : 1);
+                    return accept;
+                }
+                if event.text == Key.Home || event.text == Key.End {
+                    Flow.to-end(event.text == Key.End);
+                    return accept;
+                }
+                if event.text == Key.Return {
+                    Flow.open-front();
+                    return accept;
+                }
+            }
+            // Ctrl+A while songs are chosen: all of them shown.
+            if event.modifiers.control && (event.text == "a" || event.text == "A") && root.tab == 0 && Selecting.on {
+                Selecting.all();
+                return accept;
+            }
+            // Escape leaves the page a link opened.
+            if event.text == Key.Escape && Shared.shown && Shared.tab == root.tab {
+                Shared.back();
+                return accept;
+            }
+            // Escape leaves a song's details, asking first where something is not saved.
+            if event.text == Key.Escape && Details.shown && Details.tab == root.tab {
+                if !Asking.open {
+                    Details.back();
+                }
+                return accept;
+            }
+            // Escape leaves the queue's page, or a playlist's videos for the results they were
+            // opened from (the phone's back key on the Search tab).
+            if event.text == Key.Escape && root.tab == 4 && Search.queue-open {
+                Search.queue-open = false;
+                return accept;
+            }
+            if event.text == Key.Escape && root.tab == 4 && Search.opened-from {
+                Search.back();
+                return accept;
+            }
+            // Escape lets go of the songs of the queue chosen.
+            if event.text == Key.Escape && QueueChoice.stop() {
+                return accept;
+            }
+            // Escape gives the keyboard back to the page from the queue.
+            if event.text == Key.Escape && QueueChoice.leave-keys() {
+                return accept;
+            }
+            // Escape ends choosing before it leaves the page it is on, as the phone's Back does
+            // (useBackInFront(selecting)): in the Library, on a page over it and in a list.
+            if event.text == Key.Escape && (root.tab == 0 || root.tab == 1) {
+                if Selecting.escape() {
+                    return accept;
+                }
+            }
+            // Escape leaves the rest of a record for where it was opened from.
+            if event.text == Key.Escape && root.tab == 0 && AlbumRest.page {
+                AlbumRest.page = false;
+                return accept;
+            }
+            // Escape leaves a show's page for where it was opened from, and the page of the
+            // podcasts for the Tapes view.
+            if event.text == Key.Escape && root.tab == 0 && Podcasts.show-open && !Library.opened.open {
+                Podcasts.close-show();
+                return accept;
+            }
+            if event.text == Key.Escape && root.tab == 0 && Podcasts.page && !Library.opened.open {
+                Podcasts.page = false;
+                return accept;
+            }
+            // Escape leaves the page of every mark for the Tapes view.
+            if event.text == Key.Escape && root.tab == 0 && TapeMarks.page && !Library.opened.open {
+                TapeMarks.page = false;
+                return accept;
+            }
+            // Escape goes back from a page of the library to where it was opened from.
+            if event.text == Key.Escape && root.tab == 0 && Library.opened.open {
+                Library.back();
+                return accept;
+            }
+            // Escape ends choosing, as the phone's Back does (useBackInFront(selecting)).
+            if event.text == Key.Escape && root.tab == 0 {
+                if Selecting.escape() {
+                    return accept;
+                }
+            }
+            // The recap's cards are paged by the arrows, the first and the last by Home and End;
+            // Escape goes back to the statistics.
+            if root.tab == 2 && Recap.open {
+                // The choices put away first, as the phone's back does.
+                if event.text == Key.Escape && Recap.editing {
+                    Recap.customize();
+                    return accept;
+                }
+                if Recap.editing {
+                    return reject;
+                }
+                if event.text == Key.Escape {
+                    Recap.close();
+                    return accept;
+                }
+                if event.text == Key.LeftArrow || event.text == Key.RightArrow || event.text == Key.Home || event.text == Key.End {
+                    Recap.go(event.text == Key.LeftArrow ? Recap.at - 1 : event.text == Key.RightArrow ? Recap.at + 1 : event.text == Key.Home ? 0 : Recap.count - 1);
+                    return accept;
+                }
+            }
+            // Escape goes back from a page of the Lists tab, or from lists being chosen.
+            if event.text == Key.Escape && root.tab == 1 {
+                if Lists.escape() {
+                    return accept;
+                }
+            }
+            // Escape on a page Settings opened goes back to the page it was opened from.
+            if event.text == Key.Escape && root.tab == 3 {
+                if Settings.back() {
+                    return accept;
+                }
+            }
+            // What no page took: the window's own keys (src/keys.rs; their card, keys.slint).
+            if Shortcuts.pressed(event.text, event.modifiers.control, event.modifiers.shift, event.modifiers.alt) {
+                return accept;
+            }
+            reject
+        }
+
+        Rectangle {
+            x: root.page-x;
+            width: root.width - root.page-x - root.page-right;
+            // Under a song's details opened in this tab, the tab's page waits as it was; none in
+            // the mini mode.
+            visible: !root.mini-mode && !(Details.shown && Details.tab == root.tab) && !(Shared.shown && Shared.tab == root.tab);
+            library := LibraryPage {
+                visible: root.tab == 0;
+                playing: root.playing;
+                room-bottom: root.room-bottom + root.beside-room;
+                play(i) => {
+                    root.play(i);
+                }
+                search(text) => {
+                    root.search(text);
+                }
+                next-order => {
+                    root.next-order();
+                }
+            }
+            if root.tab == 1: ListsPage {
+                room-bottom: root.room-bottom;
+            }
+            if root.tab == 2: StatsPage {
+                room-bottom: root.room-bottom;
+            }
+            if root.tab == 4: SearchPage {
+                room-bottom: root.room-bottom;
+            }
+            if root.tab == 3: SettingsPage {
+                room-bottom: root.room-bottom;
+                roundness <=> root.roundness;
+                notice: root.notice;
+                notice-bad: root.notice-bad;
+                export-backup => {
+                    root.export-backup();
+                }
+                import-backup => {
+                    root.import-backup();
+                }
+                choose-roundness(i) => {
+                    root.choose-roundness(i);
+                }
+            }
+        }
+
+        if !root.mini-mode && Details.shown && Details.tab == root.tab && !(Shared.shown && Shared.tab == root.tab): DetailsPage {
+            x: root.page-x;
+            width: root.width - root.page-x - root.page-right;
+            room-bottom: root.room-bottom;
+        }
+        if !root.mini-mode && Shared.shown && Shared.tab == root.tab: SharedSongPage {
+            x: root.page-x;
+            width: root.width - root.page-x - root.page-right;
+            room-bottom: root.room-bottom;
+        }
+
+        // Over the pages and under the panes: the top and the foot of the window fading out, a
+        // step past the panes (the phone's fades reach SPACE.l past the bars).
+        // Only where the bars float over the pages: a frame is the pages' edge.
+        if root.floats: TopFade {
+            y: -Bars.top-out;
+            height: Measures.page-top + Page.bar-height + Measures.space-l;
+            animate y { duration: Bars.gliding && !Motion.still ? Sizes.bar-glide : 0ms; }
+        }
+        if root.floats: FootFade {
+            y: root.height - self.height;
+            height: root.foot-top + Measures.space-l;
+        }
+
+        // A preview's bar along the page's foot while it is heard (PreviewBar), and the strip of
+        // what the phone plays over it.
+        if !root.mini-mode && Heard.shown: PreviewBar {
+            x: root.page-x;
+            y: root.height - root.foot-room;
+            width: root.page-width;
+            height: root.mini-height;
+        }
+
+        // What the phone plays, floating over the page's foot, a page's side in from its edges.
+        if !root.mini-mode && root.handoff: HandoffStrip {
+            docks: false;
+            x: root.page-x + Measures.page-side;
+            y: root.height - root.foot-room - Measures.page-side - self.height;
+            width: root.page-width - 2 * Measures.page-side;
+        }
+
+        // The tabs as a tree down the left, the player down the right; neither under the whole
+        // player once it is up, which covers them (nor its songs to come found twice).
+        NavColumn {
+            visible: !root.mini-mode && (!root.player-open || player.y > 0);
+            under-player: root.player-open;
+            x: 0;
+            y: 0;
+            width: root.nav-w;
+            height: root.height;
+        }
+        // The player column's edge, set apart from the page as the other columns' are: drawn
+        // here, outside the column, which clips what moves with the music in it.
+        if !root.mini-mode: Rectangle {
+            x: player-column.x;
+            y: player-column.y;
+            width: player-column.width;
+            height: player-column.height;
+            visible: player-column.visible;
+            OutsideEdge {
+                width: parent.width;
+                height: parent.height;
+                radius: player-column.border-radius;
+                side: player-column.docked ? 3 : 0;
+                start: player-column.docked ? Bars.room - Bars.top-out : 0px;
+            }
+        }
+        player-column := PlayerColumn {
+            visible: !root.player-open || player.y > 0;
+            shown: !root.player-open;
+            x: root.width - root.player-w;
+            y: 0;
+            width: root.player-w;
+            height: root.height;
+            song: root.now;
+            cover: root.now-cover;
+            playing: root.is-playing;
+            position: root.position;
+            duration: root.duration;
+            alone: root.mini-mode;
+            mini-asked => {
+                root.mini-asked();
+            }
+            open => {
+                root.player-open = true;
+            }
+            toggle => {
+                root.toggle();
+            }
+            next => {
+                root.next();
+            }
+            previous => {
+                root.previous();
+            }
+            jump(forward) => {
+                root.jump(forward);
+            }
+            seek(at) => {
+                root.seek(at);
+            }
+        }
+        // The player's sparks over the frame, on each of its parts and never out over the page
+        // (frame.slint).
+        FrameOver {
+            left: root.nav-w;
+            right: root.player-w;
+            top: Bars.room;
+            player-shown: !root.player-open;
+        }
+        // The lines between them, dragged to make a side wider or narrower, kept once let go.
+        if !root.mini-mode: ColumnEdge {
+            x: root.nav-w - Sizes.column-grip;
+            y: 0;
+            height: root.height;
+            taken => {
+                root.nav-from = root.nav-w;
+            }
+            dragged(by) => {
+                Columns.nav-width = clamp(root.nav-from + by, Sizes.nav-least, Sizes.nav-most);
+            }
+            let-go-edge => {
+                Columns.kept();
+            }
+        }
+        if !root.mini-mode: ColumnEdge {
+            x: root.width - root.player-w - Sizes.column-grip;
+            y: 0;
+            height: root.height;
+            taken => {
+                root.player-from = root.player-w;
+            }
+            dragged(by) => {
+                Columns.player-width = clamp(root.player-from - by, Sizes.player-column-least, Sizes.player-column-most);
+            }
+            let-go-edge => {
+                Columns.kept();
+            }
+        }
+
+        if root.beside: BesidePlayer {
+            width: self.wide;
+            x: root.width - root.page-right - Measures.space-m - self.width;
+            y: root.height - root.foot-top - Measures.space-m - self.height;
+            // Every place marked in a tape, once there is one; and the tapes' settings.
+            if Library.view == 3 && TapeMarks.any: BesideButton {
+                icon: @image-url("icons/marks.svg");
+                label: TapeMarks.screen;
+                clicked => {
+                    TapeMarks.show-all();
+                }
+            }
+            // More tapes: the podcasts, followed and found (the phone's Add tapes).
+            if Library.view == 3: BesideButton {
+                mark: Marks.plus;
+                words: Podcasts.words.title;
+                label: Podcasts.words.title;
+                clicked => {
+                    Podcasts.page = true;
+                }
+            }
+            if Library.view == 3: BesideButton {
+                icon: @image-url("icons/settings.svg");
+                label: Tape.settings-said;
+                clicked => {
+                    Tape.open-settings();
+                }
+            }
+        }
+
+        player := Player {
+            open: root.player-open;
+            // Where the player down the right has its cover, in the column, whose own stage draws
+            // round it there.
+            column-place: player-column.music-place;
+            song: root.now;
+            cover: root.now-cover;
+            playing: root.is-playing;
+            position: root.position;
+            duration: root.duration;
+            close => {
+                root.player-open = false;
+                keys.focus();
+            }
+            toggle => {
+                root.toggle();
+            }
+            next => {
+                root.next();
+            }
+            previous => {
+                root.previous();
+            }
+            jump(forward) => {
+                root.jump(forward);
+            }
+            seek(at) => {
+                root.seek(at);
+            }
+        }
+    }
+
+    // What was just done, said for a moment above the bar of what is playing, never over it; over the player at its foot (notice.slint). Under the menus, whose press beside
+    // them puts them away before anything under them is pressed.
+    NoticeLayer {
+        x: root.player-open ? Measures.page-side : root.page-x + Measures.page-side;
+        y: 0;
+        width: root.width - self.x - (root.player-open ? Measures.page-side : root.page-right + Measures.page-side);
+        height: root.player-open ? root.height - Measures.page-side
+            : root.height - root.foot-top - Measures.card-gap - root.beside-room;
+    }
+
+    // A record's sleeve on its way from the rack to its page (cover-flight.slint), over the pages.
+    CoverFlightLayer {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+    }
+    // A song carried by Ctrl and a drag, its pill under the pointer (ui/carry.slint).
+    CarryGhost {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+    }
+
+    // The menus and questions, over the pages and short of the bar of what is
+    // playing; over everything with the player, which covers those itself (menus.slint). From
+    // the window's top: left unplaced it stood in the middle of its height, and a menu opened low
+    // reached over the bar of what is playing by as much as the room was short of the window.
+    Floats {
+        x: root.player-open ? 0px : root.edge;
+        y: 0;
+        width: root.width - self.x;
+        height: root.player-open ? root.height : root.height - root.foot-top;
+        tab: root.tab;
+        player-open: root.player-open;
+        done => {
+            if root.player-open {
+                player.focus();
+            } else {
+                keys.focus();
+            }
+        }
+    }
+
+    // What the player's buttons let go when pressed again and again, over everything (fun.slint).
+    FunSky {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+    }
+
+    // The anchor of the middle button's autoscroll, over everything, the player too (scrolls.slint).
+    AutoscrollMark { }
+}

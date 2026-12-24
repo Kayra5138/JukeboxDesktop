@@ -1,0 +1,792 @@
+{
+  "anotherTake": [
+    [
+      "Numb (Live in Texas)",
+      "live"
+    ],
+    [
+      "Alive - Live",
+      "live"
+    ],
+    [
+      "Creep [Demo]",
+      "demo"
+    ],
+    [
+      "Paranoid Android (acoustic)",
+      "acoustic"
+    ],
+    [
+      "Glory Box (Alex C Adventure) (Alex C remix)",
+      "remix"
+    ],
+    [
+      "Hallelujah (Leonard Cohen cover)",
+      "cover"
+    ],
+    [
+      "復讐 -Instrumental-",
+      "instrumental"
+    ],
+    [
+      "色彩 (Instrumental)",
+      "instrumental"
+    ],
+    [
+      "Xtreme Vibes off vocal",
+      "off vocal"
+    ],
+    [
+      "Tsumibito Karaoke",
+      "karaoke"
+    ],
+    [
+      "メルト (カラオケ)",
+      "カラオケ"
+    ],
+    [
+      "Danger Danger (anime size)",
+      "anime size"
+    ],
+    [
+      "ヒメムラサキ (TVサイズ)",
+      "tvサイス"
+    ],
+    [
+      "Hikaru Nara - TV Size",
+      "tv size"
+    ],
+    [
+      "Bad Habits (Sped Up)",
+      "sped up"
+    ],
+    [
+      "Bad Habits - Nightcore",
+      "nightcore"
+    ],
+    [
+      "2+2=5 (2003‐07‐03 Belfort)",
+      "live"
+    ],
+    [
+      "1979",
+      null
+    ],
+    [
+      "Live and Let Die",
+      null
+    ],
+    [
+      "Demons",
+      null
+    ],
+    [
+      "(I Can’t Get No) Satisfaction",
+      null
+    ],
+    [
+      "ライフ",
+      null
+    ],
+    [
+      "Numb (feat. Jay-Z)",
+      null
+    ],
+    [
+      "Numb (2011 Remaster)",
+      null
+    ],
+    [
+      "Q? (Music Video)",
+      null
+    ],
+    [
+      "Heroes - 2017 Remaster",
+      null
+    ],
+    [
+      "Ribs (Let's Have a Sleepover version)",
+      "version"
+    ],
+    [
+      "Kiss It Better (Kaytranada edition)",
+      "version"
+    ],
+    [
+      "Running with the Wolves (WolfWalkers Version)",
+      "version"
+    ],
+    [
+      "Twenty‐Four (Tyler Joseph From Twenty One Pilots version)",
+      "version"
+    ],
+    [
+      "Numb (Album Version)",
+      null
+    ],
+    [
+      "I Want It All (Single Version)",
+      null
+    ],
+    [
+      "Numb (2011 Remastered Version)",
+      null
+    ],
+    [
+      "Numb (feat. Jay-Z) (Album Version)",
+      null
+    ],
+    [
+      "Love Story (Taylor’s Version)",
+      null
+    ],
+    [
+      "Version of Me",
+      null
+    ],
+    [
+      "Deluxe Edition",
+      null
+    ],
+    [
+      "Hunting Shadows (Assassin’s Creed)",
+      null
+    ],
+    [
+      "Lilith (Diablo IV anthem)",
+      null
+    ],
+    [
+      "The Love (interlude)",
+      "interlude"
+    ],
+    [
+      "Know the Way (outro)",
+      "outro"
+    ],
+    [
+      "Intro",
+      "intro"
+    ],
+    [
+      "Interlude",
+      "interlude"
+    ],
+    [
+      "Intro to Love",
+      null
+    ],
+    [
+      "Song (ライブ)",
+      "ライフ"
+    ],
+    [
+      "Song 〜インスト〜",
+      "インスト"
+    ],
+    [
+      "Song - Speed Up",
+      "speed up"
+    ],
+    [
+      "Song (A Cappella)",
+      "a cappella"
+    ],
+    [
+      "Song ~tv edit~",
+      "tv edit"
+    ],
+    [
+      "Song 「game size」",
+      "game size"
+    ],
+    [
+      "Song【Short Ver.】",
+      "short ver"
+    ],
+    [
+      "Song (Live 1999.12.31)",
+      "live"
+    ],
+    [
+      "Song -2003/07/03-",
+      "live"
+    ],
+    [
+      "Song -Remix",
+      "remix"
+    ],
+    [
+      "Song - Dub Mix",
+      "dub"
+    ],
+    [
+      "Song (ver. 2)",
+      null
+    ],
+    [
+      "Song (Ver.)",
+      null
+    ],
+    [
+      "Song (2 version)",
+      null
+    ],
+    [
+      "Song (Original Mix)",
+      "mix"
+    ],
+    [
+      "Song (Rehearsal)",
+      "rehearsal"
+    ],
+    [
+      "Song (Mono)",
+      null
+    ],
+    [
+      "Untitled",
+      "untitled"
+    ],
+    [
+      "Prelude",
+      "prelude"
+    ],
+    [
+      "Song (Vocal Only)",
+      "vocal only"
+    ],
+    [
+      "Song（オフボーカル）",
+      "オフホカル"
+    ],
+    [
+      "Song（アニメ サイズ）",
+      "アニメ サイス"
+    ],
+    [
+      "Song — Outtake",
+      "outtake"
+    ],
+    [
+      "",
+      null
+    ],
+    [
+      "   ",
+      null
+    ],
+    [
+      "Song (Taylor Swift version)",
+      "version"
+    ],
+    [
+      "Song (from the film)",
+      null
+    ],
+    [
+      "Song – Slowed + Reverb",
+      "slowed"
+    ],
+    [
+      "Medley",
+      null
+    ],
+    [
+      "Song (MTV Unplugged)",
+      "unplugged"
+    ],
+    [
+      "A-ha",
+      null
+    ],
+    [
+      "Song -Medley",
+      "medley"
+    ],
+    [
+      "Remixed Heart",
+      "remixed"
+    ]
+  ],
+  "records": [
+    [
+      "Roseland NYC Live",
+      true,
+      "takes"
+    ],
+    [
+      "Live at Leeds",
+      true,
+      "takes"
+    ],
+    [
+      "MTV Unplugged in New York",
+      true,
+      "takes"
+    ],
+    [
+      "Today Is A Beautiful Day 〜カラオケ集〜",
+      true,
+      "takes"
+    ],
+    [
+      "Portishead Remixed: Dumb",
+      true,
+      "takes"
+    ],
+    [
+      "Live Through This",
+      false,
+      null
+    ],
+    [
+      "Alive 2007 Deluxe",
+      false,
+      null
+    ],
+    [
+      "OK Computer",
+      false,
+      null
+    ],
+    [
+      null,
+      false,
+      "no record"
+    ],
+    [
+      "",
+      false,
+      "no record"
+    ],
+    [
+      "   ",
+      false,
+      "no record"
+    ],
+    [
+      "2022-06-10: Primavera Sound Festival, Barcelona, Spain",
+      false,
+      "dated"
+    ],
+    [
+      "Across the Universe (triple j Like A Version)",
+      false,
+      "like a version"
+    ],
+    [
+      "Demo & Unreleased",
+      false,
+      "demo"
+    ],
+    [
+      "Spaced Out (Demos and Outtakes)",
+      false,
+      "demos"
+    ],
+    [
+      "American Idiot: The Original Broadway Cast Recording",
+      false,
+      "cast recording"
+    ],
+    [
+      "Happy Hippie Presents: Backyard Sessions",
+      false,
+      "sessions"
+    ],
+    [
+      "Melodrama",
+      false,
+      null
+    ],
+    [
+      "Celeste (Original Soundtrack)",
+      false,
+      null
+    ],
+    [
+      "Demon Days",
+      false,
+      null
+    ],
+    [
+      "The Gods We Can Touch",
+      false,
+      null
+    ],
+    [
+      "1989",
+      false,
+      null
+    ],
+    [
+      "Session Man Blues",
+      false,
+      "session"
+    ],
+    [
+      "In Concert",
+      true,
+      "takes"
+    ],
+    [
+      "Songs Live",
+      true,
+      "takes"
+    ],
+    [
+      "Live in Tokyo",
+      true,
+      "takes"
+    ],
+    [
+      "Off Vocal Collection",
+      true,
+      "takes"
+    ],
+    [
+      "The Instrumentals",
+      true,
+      "takes"
+    ],
+    [
+      "B-Sides & Rarities",
+      false,
+      "b sides"
+    ],
+    [
+      "Radio Broadcast 1971",
+      false,
+      "radio broadcast"
+    ],
+    [
+      "A Tribute to Queen",
+      false,
+      "tribute"
+    ],
+    [
+      "1999.12.31 New Year",
+      false,
+      "dated"
+    ],
+    [
+      "Live From the Moon",
+      true,
+      "takes"
+    ],
+    [
+      "Liveforever",
+      false,
+      null
+    ]
+  ],
+  "talk": [
+    [
+      [
+        "pop",
+        "Interview"
+      ],
+      true
+    ],
+    [
+      [
+        "spoken word"
+      ],
+      true
+    ],
+    [
+      [
+        "pop",
+        "art pop"
+      ],
+      false
+    ],
+    [
+      [],
+      false
+    ],
+    [
+      [
+        "COMEDY"
+      ],
+      true
+    ],
+    [
+      [
+        "Stand-Up"
+      ],
+      true
+    ],
+    [
+      [
+        "radio play",
+        "x"
+      ],
+      true
+    ]
+  ],
+  "nobody": [
+    [
+      "[unknown]",
+      true
+    ],
+    [
+      "<information not found>",
+      true
+    ],
+    [
+      "!!!",
+      false
+    ],
+    [
+      "Mew",
+      false
+    ],
+    [
+      "  [no artist]",
+      true
+    ],
+    [
+      "",
+      false
+    ],
+    [
+      "a [b]",
+      false
+    ]
+  ],
+  "lead": [
+    [
+      "supercell feat. 初音ミク",
+      "supercell"
+    ],
+    [
+      null,
+      ""
+    ],
+    [
+      "",
+      ""
+    ],
+    [
+      "  ",
+      ""
+    ],
+    [
+      "Halsey & SUGA",
+      "Halsey"
+    ],
+    [
+      "Simon & Garfunkel",
+      "Simon & Garfunkel"
+    ],
+    [
+      "A, B",
+      "A"
+    ],
+    [
+      "Linkin Park feat. Jay-Z",
+      "Linkin Park"
+    ]
+  ],
+  "looseKeys": [
+    [
+      "Numb",
+      "Linkin Park",
+      "linkin park|numb"
+    ],
+    [
+      "Numb [2011 Remaster]",
+      "Linkin Park",
+      "linkin park|numb"
+    ],
+    [
+      "Numb (feat. Jay-Z)",
+      "Linkin Park feat. Jay-Z",
+      "linkin park|numb"
+    ],
+    [
+      "Linkin Park - Numb (Official Video)",
+      "LINKIN PARK",
+      "linkin park|numb"
+    ],
+    [
+      "Numb (Live)",
+      "Linkin Park",
+      "linkin park|numb live"
+    ],
+    [
+      "RUNAWAY (2016 Remaster)",
+      "Aurora",
+      "aurora|runaway"
+    ],
+    [
+      "Song",
+      null,
+      "|song"
+    ],
+    [
+      "Song",
+      "",
+      "|song"
+    ],
+    [
+      "Şımarık",
+      "Tarkan",
+      "tarkan|simarik"
+    ]
+  ],
+  "folded": [
+    [
+      "linkin park|numb 2011 remaster",
+      "linkin park|numb",
+      "linkin park|numb"
+    ],
+    [
+      "linkin park|numb remastered 2011",
+      "linkin park|numb",
+      "linkin park|numb"
+    ],
+    [
+      "linkin park|numb feat jay z",
+      "linkin park|numb",
+      "linkin park|numb"
+    ],
+    [
+      "somebody|version",
+      "somebody|version",
+      "somebody|version"
+    ],
+    [
+      "a-recording-id",
+      "a-recording-id",
+      "a-recording-id"
+    ],
+    [
+      "halsey feat suga of bts|lilith diablo iv anthem official audio",
+      "halsey feat suga of bts|lilith diablo iv anthem",
+      "halsey|lilith diablo iv anthem"
+    ],
+    [
+      "halsey|lilith",
+      "halsey|lilith",
+      "halsey|lilith"
+    ],
+    [
+      "miley cyrus with joan jett|bad karma",
+      "miley cyrus with joan jett|bad karma",
+      "miley cyrus|bad karma"
+    ],
+    [
+      "not a key",
+      "not a key",
+      "not a key"
+    ],
+    [
+      "florence and the machine|shake it out",
+      "florence and the machine|shake it out",
+      "florence|shake it out"
+    ],
+    [
+      "florence and the machine|shake it out 2011 remaster",
+      "florence and the machine|shake it out",
+      "florence|shake it out"
+    ],
+    [
+      "x|",
+      "x|",
+      "x|"
+    ],
+    [
+      "|numb",
+      "|numb",
+      "|numb"
+    ],
+    [
+      "and|song",
+      "and|song",
+      "and|song"
+    ],
+    [
+      "a x b|song official video hd",
+      "a x b|song",
+      "a|song"
+    ],
+    [
+      "artist:sigur ros",
+      "artist:sigur ros",
+      "artist:sigur ros"
+    ]
+  ],
+  "lengths": [
+    [
+      41,
+      false
+    ],
+    [
+      74.9,
+      false
+    ],
+    [
+      75,
+      true
+    ],
+    [
+      226,
+      true
+    ],
+    [
+      600,
+      true
+    ],
+    [
+      600.5,
+      false
+    ],
+    [
+      1300,
+      false
+    ],
+    [
+      null,
+      true
+    ],
+    [
+      0,
+      false
+    ]
+  ],
+  "plain": [
+    [
+      "Numb (2011 Remaster)",
+      "Linkin Park",
+      "Numb"
+    ],
+    [
+      "Q? (Music Video)",
+      "Reol",
+      "Q?"
+    ],
+    [
+      "Heroes - 2017 Remaster",
+      "David Bowie",
+      "Heroes"
+    ],
+    [
+      "Numb (feat. Jay-Z)",
+      "Linkin Park",
+      "Numb (feat. Jay-Z)"
+    ],
+    [
+      "Reol - No title",
+      "Reol",
+      "No title"
+    ],
+    [
+      "(Official Video)",
+      null,
+      "(Official Video)"
+    ]
+  ]
+}

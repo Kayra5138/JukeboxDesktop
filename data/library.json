@@ -1,0 +1,1748 @@
+{
+  "root": "Music/Jukebox",
+  "tracks": [
+    {
+      "id": "s0",
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen",
+      "album": "Greatest Hits",
+      "albumArtist": "Queen",
+      "trackNumber": 1,
+      "discNumber": 2,
+      "year": 1981,
+      "folder": "Music/Jukebox/Queen/",
+      "filename": "01 Bohemian.mp3",
+      "addedAt": 1000050,
+      "durationSec": 60
+    },
+    {
+      "id": "s1",
+      "title": "Another One Bites the Dust",
+      "artist": "Queen",
+      "album": "Greatest Hits",
+      "albumArtist": "Queen",
+      "trackNumber": 2,
+      "discNumber": 1,
+      "year": 1980,
+      "folder": "Music/Jukebox/Queen/",
+      "filename": "02 Another.mp3",
+      "addedAt": 1000051,
+      "durationSec": 61
+    },
+    {
+      "id": "s2",
+      "title": "Dancing Queen",
+      "artist": "ABBA",
+      "album": "Greatest Hits",
+      "albumArtist": "ABBA",
+      "trackNumber": 1,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/ABBA/",
+      "filename": "Dancing.mp3",
+      "addedAt": 1000010,
+      "durationSec": 62
+    },
+    {
+      "id": "s3",
+      "title": "Waterloo",
+      "artist": "ABBA",
+      "album": "Greatest Hits",
+      "albumArtist": null,
+      "trackNumber": null,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/ABBA/",
+      "filename": "Waterloo.mp3",
+      "addedAt": 1000011,
+      "durationSec": 63
+    },
+    {
+      "id": "s4",
+      "title": "Fix You",
+      "artist": "Coldplay",
+      "album": "Ghost Stories",
+      "albumArtist": null,
+      "trackNumber": 3,
+      "discNumber": null,
+      "year": 2014,
+      "folder": "Music/Jukebox/Coldplay/",
+      "filename": "b.mp3",
+      "addedAt": 1000020,
+      "durationSec": 64
+    },
+    {
+      "id": "s5",
+      "title": "Magic",
+      "artist": "Coldplay",
+      "album": "ghost stories ",
+      "albumArtist": null,
+      "trackNumber": 1,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Coldplay/",
+      "filename": "a.mp3",
+      "addedAt": 1000021,
+      "durationSec": 65
+    },
+    {
+      "id": "s6",
+      "title": "Ink",
+      "artist": "Coldplay",
+      "album": "Ghost Stories",
+      "albumArtist": null,
+      "trackNumber": null,
+      "discNumber": null,
+      "year": 2015,
+      "folder": "Music/Jukebox/Coldplay/",
+      "filename": "z.mp3",
+      "addedAt": 1000022,
+      "durationSec": 66
+    },
+    {
+      "id": "s7",
+      "title": "Midnight City",
+      "artist": "M83",
+      "album": "Now 2012",
+      "albumArtist": "Various Artists",
+      "trackNumber": 4,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Now/",
+      "filename": "m83.mp3",
+      "addedAt": 1000030,
+      "durationSec": 67
+    },
+    {
+      "id": "s8",
+      "title": "Somebody That I Used to Know",
+      "artist": "Gotye feat. Kimbra",
+      "album": "Now 2012",
+      "albumArtist": "Various Artists",
+      "trackNumber": 2,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Now/",
+      "filename": "gotye.mp3",
+      "addedAt": 1000031,
+      "durationSec": 68
+    },
+    {
+      "id": "s9",
+      "title": "Pumped Up Kicks",
+      "artist": "Foster the People",
+      "album": "Now 2012",
+      "albumArtist": null,
+      "trackNumber": 9,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Now/",
+      "filename": "foster.mp3",
+      "addedAt": 1000032,
+      "durationSec": 69
+    },
+    {
+      "id": "s10",
+      "title": "One",
+      "artist": "Ayla",
+      "album": "Kuşlar",
+      "albumArtist": "Ayla",
+      "trackNumber": 1,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Kuslar/",
+      "filename": "1.mp3",
+      "addedAt": 1000040,
+      "durationSec": 70
+    },
+    {
+      "id": "s11",
+      "title": "Two",
+      "artist": "Barış",
+      "album": "Kuşlar",
+      "albumArtist": "Barış",
+      "trackNumber": 2,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Kuslar/",
+      "filename": "2.mp3",
+      "addedAt": 1000041,
+      "durationSec": 71
+    },
+    {
+      "id": "s12",
+      "title": "Three",
+      "artist": "Cem",
+      "album": "Kuşlar",
+      "albumArtist": "Cem",
+      "trackNumber": 3,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Kuslar/",
+      "filename": "3.mp3",
+      "addedAt": 1000042,
+      "durationSec": 72
+    },
+    {
+      "id": "s13",
+      "title": "Love The Way You Lie ft. Rihanna - Live",
+      "artist": "Eminem",
+      "album": "Recovery",
+      "albumArtist": "Eminem",
+      "trackNumber": 15,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Eminem/",
+      "filename": "love.mp3",
+      "addedAt": 1000060,
+      "durationSec": 73
+    },
+    {
+      "id": "s14",
+      "title": "Not Afraid",
+      "artist": "Eminem",
+      "album": "Recovery",
+      "albumArtist": "Eminem",
+      "trackNumber": 4,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Eminem/",
+      "filename": "afraid.mp3",
+      "addedAt": 1000061,
+      "durationSec": 74
+    },
+    {
+      "id": "s15",
+      "title": "Monster",
+      "artist": "Eminem, Rihanna",
+      "album": "The Marshall Mathers LP2",
+      "albumArtist": null,
+      "trackNumber": 12,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Eminem/",
+      "filename": "monster.mp3",
+      "addedAt": 1000062,
+      "durationSec": 75
+    },
+    {
+      "id": "s16",
+      "title": "September",
+      "artist": "Earth, Wind & Fire",
+      "album": "The Best of",
+      "albumArtist": "Earth, Wind & Fire",
+      "trackNumber": 1,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/EWF/",
+      "filename": "sept.mp3",
+      "addedAt": 1000070,
+      "durationSec": 76
+    },
+    {
+      "id": "s17",
+      "title": "Thunderstruck",
+      "artist": "AC/DC",
+      "album": "The Razors Edge",
+      "albumArtist": "AC/DC",
+      "trackNumber": 1,
+      "discNumber": 1,
+      "year": 1990,
+      "folder": "Music/Jukebox/Rock/",
+      "filename": "thunder.mp3",
+      "addedAt": 1000080,
+      "durationSec": 77
+    },
+    {
+      "id": "s18",
+      "title": "Back in Black (Live)",
+      "artist": "AC/DC",
+      "album": null,
+      "albumArtist": null,
+      "trackNumber": null,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Rock/Live/",
+      "filename": "back.mp3",
+      "addedAt": 1000081,
+      "durationSec": 78
+    },
+    {
+      "id": "s19",
+      "title": "November Rain",
+      "artist": "Guns N' Roses",
+      "album": null,
+      "albumArtist": null,
+      "trackNumber": null,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Rock Ballads/",
+      "filename": "nov.mp3",
+      "addedAt": 1000082,
+      "durationSec": 79
+    },
+    {
+      "id": "s20",
+      "title": "Dog Days Are Over",
+      "artist": "Florence & the Machine",
+      "album": "Lungs",
+      "albumArtist": null,
+      "trackNumber": 1,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Florence/",
+      "filename": "dog.mp3",
+      "addedAt": 1000090,
+      "durationSec": 80
+    },
+    {
+      "id": "s21",
+      "title": "Pigstep",
+      "artist": "Lena Raine & Minecraft",
+      "album": "Nether Update",
+      "albumArtist": null,
+      "trackNumber": null,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Minecraft/",
+      "filename": "pig.mp3",
+      "addedAt": 1000091,
+      "durationSec": 81
+    },
+    {
+      "id": "s22",
+      "title": "Halo (feat. Dido)",
+      "artist": "Logan Mader/Jamie Christopherson",
+      "album": null,
+      "albumArtist": null,
+      "trackNumber": null,
+      "discNumber": null,
+      "year": 2001,
+      "folder": "Music/Jukebox/",
+      "filename": "halo.mp3",
+      "addedAt": 1000092,
+      "durationSec": 82
+    },
+    {
+      "id": "s23",
+      "title": "Untitled",
+      "artist": null,
+      "album": null,
+      "albumArtist": null,
+      "trackNumber": null,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/",
+      "filename": "untitled.mp3",
+      "addedAt": null,
+      "durationSec": 83
+    },
+    {
+      "id": "s24",
+      "title": "Şımarık",
+      "artist": "Tarkan",
+      "album": "Ölürüm Sana",
+      "albumArtist": "Tarkan",
+      "trackNumber": 3,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Şarkılar/",
+      "filename": "simarik.mp3",
+      "addedAt": 1000093,
+      "durationSec": 84
+    },
+    {
+      "id": "s25",
+      "title": "Kuzu Kuzu",
+      "artist": "TARKAN",
+      "album": "Karma",
+      "albumArtist": null,
+      "trackNumber": 1,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Şarkılar/",
+      "filename": "kuzu.mp3",
+      "addedAt": 1000094,
+      "durationSec": 85
+    },
+    {
+      "id": "s26",
+      "title": "Mustafa",
+      "artist": "Simon & Garfunkel",
+      "album": null,
+      "albumArtist": null,
+      "trackNumber": null,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Şarkılar/",
+      "filename": "mustafa.mp3",
+      "addedAt": 1000095,
+      "durationSec": 86
+    },
+    {
+      "id": "s27",
+      "title": "Intro",
+      "artist": "Sun Tzu",
+      "album": "The Art of War",
+      "albumArtist": "Sun Tzu",
+      "trackNumber": 1,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Tapes/The Art of War/",
+      "filename": "01 - Intro.mp3",
+      "addedAt": 1000100,
+      "durationSec": 87
+    },
+    {
+      "id": "s28",
+      "title": "Laying Plans",
+      "artist": "Sun Tzu",
+      "album": "The Art of War",
+      "albumArtist": "Sun Tzu",
+      "trackNumber": 2,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Tapes/The Art of War/",
+      "filename": "02 - Laying Plans.mp3",
+      "addedAt": 1000101,
+      "durationSec": 88
+    },
+    {
+      "id": "s29",
+      "title": "Terrain",
+      "artist": "Sun Tzu",
+      "album": "The Art of War",
+      "albumArtist": "Sun Tzu",
+      "trackNumber": 10,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Tapes/The Art of War/",
+      "filename": "10 - Terrain.mp3",
+      "addedAt": 1000102,
+      "durationSec": 89
+    },
+    {
+      "id": "s30",
+      "title": "Video Two",
+      "artist": "Channel",
+      "album": null,
+      "albumArtist": null,
+      "trackNumber": null,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Tapes/Channel/",
+      "filename": "2024-05-02 Video Two.mp3",
+      "addedAt": 1000110,
+      "durationSec": 90
+    },
+    {
+      "id": "s31",
+      "title": "Video One",
+      "artist": "Channel",
+      "album": null,
+      "albumArtist": null,
+      "trackNumber": null,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Tapes/Channel/",
+      "filename": "2024-05-01 Video One.mp3",
+      "addedAt": 1000111,
+      "durationSec": 91
+    },
+    {
+      "id": "s32",
+      "title": "Bir Tat Bir Doku 3 C",
+      "artist": "Cem Yılmaz - Topic",
+      "album": null,
+      "albumArtist": null,
+      "trackNumber": null,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Tapes/",
+      "filename": "Bir Tat.m4a",
+      "addedAt": 1000120,
+      "durationSec": 92
+    },
+    {
+      "id": "s33",
+      "title": "Lone Chapter",
+      "artist": "Someone",
+      "album": null,
+      "albumArtist": null,
+      "trackNumber": null,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Tapes/Lone/",
+      "filename": "lone.mp3",
+      "addedAt": 1000121,
+      "durationSec": 93
+    },
+    {
+      "id": "s34",
+      "title": "Second Talk",
+      "artist": "Hosts",
+      "album": "Talk Show",
+      "albumArtist": null,
+      "trackNumber": null,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Tapes/Talk Show/",
+      "filename": "2024-02-01 Second Talk.mp3",
+      "addedAt": 1000130,
+      "durationSec": 94
+    },
+    {
+      "id": "s35",
+      "title": "First Talk",
+      "artist": "Hosts",
+      "album": "Talk Show",
+      "albumArtist": null,
+      "trackNumber": null,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Tapes/Talk Show/",
+      "filename": "2024-01-01 First Talk.mp3",
+      "addedAt": 1000131,
+      "durationSec": 95
+    },
+    {
+      "id": "s36",
+      "title": "Third Talk",
+      "artist": "Hosts",
+      "album": "Talk Show",
+      "albumArtist": null,
+      "trackNumber": null,
+      "discNumber": null,
+      "year": null,
+      "folder": "Music/Jukebox/Tapes/Talk Show/",
+      "filename": "2024-03-01 Third Talk.mp3",
+      "addedAt": 1000132,
+      "durationSec": 96
+    }
+  ],
+  "credits": [
+    [
+      "Eminem feat. Rihanna",
+      [
+        "Eminem",
+        "Rihanna"
+      ]
+    ],
+    [
+      "Eminem, Rihanna",
+      [
+        "Eminem",
+        "Rihanna"
+      ]
+    ],
+    [
+      "Earth, Wind & Fire",
+      [
+        "Earth, Wind & Fire"
+      ]
+    ],
+    [
+      "Tyler, The Creator",
+      [
+        "Tyler, The Creator"
+      ]
+    ],
+    [
+      "AC/DC",
+      [
+        "AC/DC"
+      ]
+    ],
+    [
+      "Logan Mader/Jamie Christopherson",
+      [
+        "Logan Mader",
+        "Jamie Christopherson"
+      ]
+    ],
+    [
+      "Lena Raine & Minecraft",
+      [
+        "Lena Raine",
+        "Minecraft"
+      ]
+    ],
+    [
+      "Florence & the Machine",
+      [
+        "Florence & the Machine"
+      ]
+    ],
+    [
+      "Bob Marley and The Wailers",
+      [
+        "Bob Marley and The Wailers"
+      ]
+    ],
+    [
+      "Taku Iwasaki, LotusJuice, Taku Iwasaki",
+      [
+        "Taku Iwasaki",
+        "LotusJuice"
+      ]
+    ],
+    [
+      "Skrillex x Diplo",
+      [
+        "Skrillex",
+        "Diplo"
+      ]
+    ],
+    [
+      "Armin vs. Tiësto",
+      [
+        "Armin",
+        "Tiësto"
+      ]
+    ],
+    [
+      "A (feat. B)",
+      [
+        "A",
+        "B"
+      ]
+    ],
+    [
+      "[ft. Dido] Someone",
+      [
+        "Dido] Someone"
+      ]
+    ],
+    [
+      "Kanye West; Jay-Z / Frank Ocean",
+      [
+        "Kanye West",
+        "Jay-Z",
+        "Frank Ocean"
+      ]
+    ],
+    [
+      "Simon & Garfunkel",
+      [
+        "Simon & Garfunkel"
+      ]
+    ],
+    [
+      "  ",
+      []
+    ],
+    [
+      "Daft Punk ft. Pharrell Williams & Nile Rodgers",
+      [
+        "Daft Punk",
+        "Pharrell Williams",
+        "Nile Rodgers"
+      ]
+    ]
+  ],
+  "guests": [
+    [
+      "Love The Way You Lie ft. Rihanna - Live",
+      [
+        "Rihanna"
+      ]
+    ],
+    [
+      "Halo (feat. Dido)",
+      [
+        "Dido"
+      ]
+    ],
+    [
+      "Stan [ft. Dido]",
+      [
+        "Dido"
+      ]
+    ],
+    [
+      "Song (with Halsey)",
+      []
+    ],
+    [
+      "Get Lucky feat. Pharrell Williams (Radio Edit)",
+      [
+        "Pharrell Williams"
+      ]
+    ],
+    [
+      "Plain",
+      []
+    ],
+    [
+      "Lose Yourself Ft. Eminem & Rihanna",
+      [
+        "Eminem",
+        "Rihanna"
+      ]
+    ],
+    [
+      "X featuring Y, Z",
+      [
+        "Y",
+        "Z"
+      ]
+    ]
+  ],
+  "albums": [
+    {
+      "key": "kuşlar",
+      "name": "Kuşlar",
+      "artist": null,
+      "albumArtist": null,
+      "compilation": true,
+      "year": null,
+      "tracks": [
+        "s10",
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "key": "greatest hits\u001fabba",
+      "name": "Greatest Hits",
+      "artist": "ABBA",
+      "albumArtist": "ABBA",
+      "compilation": false,
+      "year": null,
+      "tracks": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "key": "the razors edge\u001fac dc",
+      "name": "The Razors Edge",
+      "artist": "AC/DC",
+      "albumArtist": "AC/DC",
+      "compilation": false,
+      "year": 1990,
+      "tracks": [
+        "s17"
+      ]
+    },
+    {
+      "key": "ghost stories",
+      "name": "ghost stories",
+      "artist": "Coldplay",
+      "albumArtist": null,
+      "compilation": false,
+      "year": 2014,
+      "tracks": [
+        "s5",
+        "s4",
+        "s6"
+      ]
+    },
+    {
+      "key": "the best of\u001fearth wind fire",
+      "name": "The Best of",
+      "artist": "Earth, Wind & Fire",
+      "albumArtist": "Earth, Wind & Fire",
+      "compilation": false,
+      "year": null,
+      "tracks": [
+        "s16"
+      ]
+    },
+    {
+      "key": "recovery\u001feminem",
+      "name": "Recovery",
+      "artist": "Eminem",
+      "albumArtist": "Eminem",
+      "compilation": false,
+      "year": null,
+      "tracks": [
+        "s14",
+        "s13"
+      ]
+    },
+    {
+      "key": "the marshall mathers lp2",
+      "name": "The Marshall Mathers LP2",
+      "artist": "Eminem, Rihanna",
+      "albumArtist": null,
+      "compilation": false,
+      "year": null,
+      "tracks": [
+        "s15"
+      ]
+    },
+    {
+      "key": "lungs",
+      "name": "Lungs",
+      "artist": "Florence & the Machine",
+      "albumArtist": null,
+      "compilation": false,
+      "year": null,
+      "tracks": [
+        "s20"
+      ]
+    },
+    {
+      "key": "nether update",
+      "name": "Nether Update",
+      "artist": "Lena Raine & Minecraft",
+      "albumArtist": null,
+      "compilation": false,
+      "year": null,
+      "tracks": [
+        "s21"
+      ]
+    },
+    {
+      "key": "greatest hits\u001fqueen",
+      "name": "Greatest Hits",
+      "artist": "Queen",
+      "albumArtist": "Queen",
+      "compilation": false,
+      "year": 1980,
+      "tracks": [
+        "s1",
+        "s0"
+      ]
+    },
+    {
+      "key": "karma",
+      "name": "Karma",
+      "artist": "TARKAN",
+      "albumArtist": null,
+      "compilation": false,
+      "year": null,
+      "tracks": [
+        "s25"
+      ]
+    },
+    {
+      "key": "ölürüm sana\u001ftarkan",
+      "name": "Ölürüm Sana",
+      "artist": "Tarkan",
+      "albumArtist": "Tarkan",
+      "compilation": false,
+      "year": null,
+      "tracks": [
+        "s24"
+      ]
+    },
+    {
+      "key": "now 2012",
+      "name": "Now 2012",
+      "artist": "Various Artists",
+      "albumArtist": "Various Artists",
+      "compilation": true,
+      "year": null,
+      "tracks": [
+        "s8",
+        "s7",
+        "s9"
+      ]
+    }
+  ],
+  "albumsByName": [
+    "ghost stories",
+    "greatest hits\u001fabba",
+    "greatest hits\u001fqueen",
+    "karma",
+    "kuşlar",
+    "lungs",
+    "nether update",
+    "now 2012",
+    "ölürüm sana\u001ftarkan",
+    "recovery\u001feminem",
+    "the best of\u001fearth wind fire",
+    "the marshall mathers lp2",
+    "the razors edge\u001fac dc"
+  ],
+  "albumsByAdded": [
+    "karma",
+    "ölürüm sana\u001ftarkan",
+    "nether update",
+    "lungs",
+    "the razors edge\u001fac dc",
+    "the best of\u001fearth wind fire",
+    "the marshall mathers lp2",
+    "recovery\u001feminem",
+    "greatest hits\u001fqueen",
+    "kuşlar",
+    "now 2012",
+    "ghost stories",
+    "greatest hits\u001fabba"
+  ],
+  "artists": [
+    {
+      "key": "abba",
+      "name": "ABBA",
+      "tracks": [
+        "s2",
+        "s3"
+      ],
+      "albums": [
+        {
+          "key": "greatest hits\u001fabba",
+          "tracks": [
+            "s2",
+            "s3"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ac dc",
+      "name": "AC/DC",
+      "tracks": [
+        "s18",
+        "s17"
+      ],
+      "albums": [
+        {
+          "key": "the razors edge\u001fac dc",
+          "tracks": [
+            "s17"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ayla",
+      "name": "Ayla",
+      "tracks": [
+        "s10"
+      ],
+      "albums": [
+        {
+          "key": "kuşlar",
+          "tracks": [
+            "s10"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "baris",
+      "name": "Barış",
+      "tracks": [
+        "s11"
+      ],
+      "albums": [
+        {
+          "key": "kuşlar",
+          "tracks": [
+            "s11"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cem",
+      "name": "Cem",
+      "tracks": [
+        "s12"
+      ],
+      "albums": [
+        {
+          "key": "kuşlar",
+          "tracks": [
+            "s12"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "coldplay",
+      "name": "Coldplay",
+      "tracks": [
+        "s4",
+        "s6",
+        "s5"
+      ],
+      "albums": [
+        {
+          "key": "ghost stories",
+          "tracks": [
+            "s5",
+            "s4",
+            "s6"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dido",
+      "name": "Dido",
+      "tracks": [
+        "s22"
+      ],
+      "albums": []
+    },
+    {
+      "key": "earth wind fire",
+      "name": "Earth, Wind & Fire",
+      "tracks": [
+        "s16"
+      ],
+      "albums": [
+        {
+          "key": "the best of\u001fearth wind fire",
+          "tracks": [
+            "s16"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "eminem",
+      "name": "Eminem",
+      "tracks": [
+        "s13",
+        "s15",
+        "s14"
+      ],
+      "albums": [
+        {
+          "key": "recovery\u001feminem",
+          "tracks": [
+            "s14",
+            "s13"
+          ]
+        },
+        {
+          "key": "the marshall mathers lp2",
+          "tracks": [
+            "s15"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "florence the machine",
+      "name": "Florence & the Machine",
+      "tracks": [
+        "s20"
+      ],
+      "albums": [
+        {
+          "key": "lungs",
+          "tracks": [
+            "s20"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "foster the people",
+      "name": "Foster the People",
+      "tracks": [
+        "s9"
+      ],
+      "albums": [
+        {
+          "key": "now 2012",
+          "tracks": [
+            "s9"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "gotye",
+      "name": "Gotye",
+      "tracks": [
+        "s8"
+      ],
+      "albums": [
+        {
+          "key": "now 2012",
+          "tracks": [
+            "s8"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "guns n roses",
+      "name": "Guns N' Roses",
+      "tracks": [
+        "s19"
+      ],
+      "albums": []
+    },
+    {
+      "key": "jamie christopherson",
+      "name": "Jamie Christopherson",
+      "tracks": [
+        "s22"
+      ],
+      "albums": []
+    },
+    {
+      "key": "kimbra",
+      "name": "Kimbra",
+      "tracks": [
+        "s8"
+      ],
+      "albums": [
+        {
+          "key": "now 2012",
+          "tracks": [
+            "s8"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lena raine",
+      "name": "Lena Raine",
+      "tracks": [
+        "s21"
+      ],
+      "albums": [
+        {
+          "key": "nether update",
+          "tracks": [
+            "s21"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logan mader",
+      "name": "Logan Mader",
+      "tracks": [
+        "s22"
+      ],
+      "albums": []
+    },
+    {
+      "key": "m83",
+      "name": "M83",
+      "tracks": [
+        "s7"
+      ],
+      "albums": [
+        {
+          "key": "now 2012",
+          "tracks": [
+            "s7"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "minecraft",
+      "name": "Minecraft",
+      "tracks": [
+        "s21"
+      ],
+      "albums": [
+        {
+          "key": "nether update",
+          "tracks": [
+            "s21"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "queen",
+      "name": "Queen",
+      "tracks": [
+        "s1",
+        "s0"
+      ],
+      "albums": [
+        {
+          "key": "greatest hits\u001fqueen",
+          "tracks": [
+            "s1",
+            "s0"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "rihanna",
+      "name": "Rihanna",
+      "tracks": [
+        "s13",
+        "s15"
+      ],
+      "albums": [
+        {
+          "key": "recovery\u001feminem",
+          "tracks": [
+            "s13"
+          ]
+        },
+        {
+          "key": "the marshall mathers lp2",
+          "tracks": [
+            "s15"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "simon garfunkel",
+      "name": "Simon & Garfunkel",
+      "tracks": [
+        "s26"
+      ],
+      "albums": []
+    },
+    {
+      "key": "tarkan",
+      "name": "Tarkan",
+      "tracks": [
+        "s25",
+        "s24"
+      ],
+      "albums": [
+        {
+          "key": "karma",
+          "tracks": [
+            "s25"
+          ]
+        },
+        {
+          "key": "ölürüm sana\u001ftarkan",
+          "tracks": [
+            "s24"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "?",
+      "name": "Unknown artist",
+      "tracks": [
+        "s23"
+      ],
+      "albums": []
+    }
+  ],
+  "plays": [
+    [
+      "s0",
+      0
+    ],
+    [
+      "s1",
+      2
+    ],
+    [
+      "s2",
+      4
+    ],
+    [
+      "s3",
+      1
+    ],
+    [
+      "s4",
+      3
+    ],
+    [
+      "s5",
+      0
+    ],
+    [
+      "s6",
+      2
+    ],
+    [
+      "s7",
+      4
+    ],
+    [
+      "s8",
+      1
+    ],
+    [
+      "s9",
+      3
+    ],
+    [
+      "s10",
+      0
+    ],
+    [
+      "s11",
+      2
+    ],
+    [
+      "s12",
+      4
+    ],
+    [
+      "s13",
+      1
+    ],
+    [
+      "s14",
+      3
+    ],
+    [
+      "s15",
+      0
+    ],
+    [
+      "s16",
+      2
+    ],
+    [
+      "s17",
+      4
+    ],
+    [
+      "s18",
+      1
+    ],
+    [
+      "s19",
+      3
+    ],
+    [
+      "s20",
+      0
+    ],
+    [
+      "s21",
+      2
+    ],
+    [
+      "s22",
+      4
+    ],
+    [
+      "s23",
+      1
+    ],
+    [
+      "s24",
+      3
+    ],
+    [
+      "s25",
+      0
+    ],
+    [
+      "s26",
+      2
+    ]
+  ],
+  "artistsByTracks": [
+    "coldplay",
+    "eminem",
+    "abba",
+    "ac dc",
+    "queen",
+    "rihanna",
+    "tarkan",
+    "ayla",
+    "baris",
+    "cem",
+    "dido",
+    "earth wind fire",
+    "florence the machine",
+    "foster the people",
+    "gotye",
+    "guns n roses",
+    "jamie christopherson",
+    "kimbra",
+    "lena raine",
+    "logan mader",
+    "m83",
+    "minecraft",
+    "simon garfunkel",
+    "?"
+  ],
+  "artistsByPlayed": [
+    "abba",
+    "ac dc",
+    "coldplay",
+    "cem",
+    "dido",
+    "eminem",
+    "jamie christopherson",
+    "logan mader",
+    "m83",
+    "foster the people",
+    "guns n roses",
+    "tarkan",
+    "baris",
+    "earth wind fire",
+    "lena raine",
+    "minecraft",
+    "queen",
+    "simon garfunkel",
+    "gotye",
+    "kimbra",
+    "rihanna",
+    "ayla",
+    "florence the machine",
+    "?"
+  ],
+  "artistsByAdded": [
+    "simon garfunkel",
+    "tarkan",
+    "dido",
+    "jamie christopherson",
+    "logan mader",
+    "lena raine",
+    "minecraft",
+    "florence the machine",
+    "guns n roses",
+    "ac dc",
+    "earth wind fire",
+    "eminem",
+    "rihanna",
+    "queen",
+    "cem",
+    "baris",
+    "ayla",
+    "foster the people",
+    "gotye",
+    "kimbra",
+    "m83",
+    "coldplay",
+    "abba",
+    "?"
+  ],
+  "folders": [
+    {
+      "key": "Music/Jukebox",
+      "path": "",
+      "name": "Jukebox",
+      "tracks": [
+        "s22",
+        "s23"
+      ]
+    },
+    {
+      "key": "Music/Jukebox/ABBA",
+      "path": "ABBA",
+      "name": "ABBA",
+      "tracks": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "key": "Music/Jukebox/Coldplay",
+      "path": "Coldplay",
+      "name": "Coldplay",
+      "tracks": [
+        "s5",
+        "s4",
+        "s6"
+      ]
+    },
+    {
+      "key": "Music/Jukebox/Eminem",
+      "path": "Eminem",
+      "name": "Eminem",
+      "tracks": [
+        "s14",
+        "s13",
+        "s15"
+      ]
+    },
+    {
+      "key": "Music/Jukebox/EWF",
+      "path": "EWF",
+      "name": "EWF",
+      "tracks": [
+        "s16"
+      ]
+    },
+    {
+      "key": "Music/Jukebox/Florence",
+      "path": "Florence",
+      "name": "Florence",
+      "tracks": [
+        "s20"
+      ]
+    },
+    {
+      "key": "Music/Jukebox/Kuslar",
+      "path": "Kuslar",
+      "name": "Kuslar",
+      "tracks": [
+        "s10",
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "key": "Music/Jukebox/Minecraft",
+      "path": "Minecraft",
+      "name": "Minecraft",
+      "tracks": [
+        "s21"
+      ]
+    },
+    {
+      "key": "Music/Jukebox/Now",
+      "path": "Now",
+      "name": "Now",
+      "tracks": [
+        "s9",
+        "s8",
+        "s7"
+      ]
+    },
+    {
+      "key": "Music/Jukebox/Queen",
+      "path": "Queen",
+      "name": "Queen",
+      "tracks": [
+        "s0",
+        "s1"
+      ]
+    },
+    {
+      "key": "Music/Jukebox/Rock",
+      "path": "Rock",
+      "name": "Rock",
+      "tracks": [
+        "s17"
+      ]
+    },
+    {
+      "key": "Music/Jukebox/Rock/Live",
+      "path": "Rock/Live",
+      "name": "Live",
+      "tracks": [
+        "s18"
+      ]
+    },
+    {
+      "key": "Music/Jukebox/Rock Ballads",
+      "path": "Rock Ballads",
+      "name": "Rock Ballads",
+      "tracks": [
+        "s19"
+      ]
+    },
+    {
+      "key": "Music/Jukebox/Şarkılar",
+      "path": "Şarkılar",
+      "name": "Şarkılar",
+      "tracks": [
+        "s25",
+        "s26",
+        "s24"
+      ]
+    }
+  ],
+  "foldersByTracks": [
+    "Music/Jukebox/Coldplay",
+    "Music/Jukebox/Eminem",
+    "Music/Jukebox/Kuslar",
+    "Music/Jukebox/Now",
+    "Music/Jukebox/Şarkılar",
+    "Music/Jukebox",
+    "Music/Jukebox/ABBA",
+    "Music/Jukebox/Queen",
+    "Music/Jukebox/EWF",
+    "Music/Jukebox/Florence",
+    "Music/Jukebox/Minecraft",
+    "Music/Jukebox/Rock",
+    "Music/Jukebox/Rock/Live",
+    "Music/Jukebox/Rock Ballads"
+  ],
+  "foldersByAdded": [
+    "Music/Jukebox/Şarkılar",
+    "Music/Jukebox",
+    "Music/Jukebox/Minecraft",
+    "Music/Jukebox/Florence",
+    "Music/Jukebox/Rock Ballads",
+    "Music/Jukebox/Rock/Live",
+    "Music/Jukebox/Rock",
+    "Music/Jukebox/EWF",
+    "Music/Jukebox/Eminem",
+    "Music/Jukebox/Queen",
+    "Music/Jukebox/Kuslar",
+    "Music/Jukebox/Now",
+    "Music/Jukebox/Coldplay",
+    "Music/Jukebox/ABBA"
+  ],
+  "foldersFound": [
+    [
+      "rock/live",
+      [
+        "Music/Jukebox/Rock/Live"
+      ]
+    ],
+    [
+      "sarki",
+      [
+        "Music/Jukebox/Şarkılar"
+      ]
+    ],
+    [
+      "jukebox",
+      [
+        "Music/Jukebox"
+      ]
+    ],
+    [
+      "zzz",
+      []
+    ]
+  ],
+  "tapeGroups": [
+    {
+      "kind": "book",
+      "name": "The Art of War",
+      "by": "Sun Tzu",
+      "parts": [
+        "s27",
+        "s28",
+        "s29"
+      ],
+      "folder": "Music/Jukebox/Tapes/The Art of War"
+    },
+    {
+      "kind": "folder",
+      "name": "Channel",
+      "by": "Channel",
+      "parts": [
+        "s31",
+        "s30"
+      ],
+      "folder": "Music/Jukebox/Tapes/Channel"
+    },
+    {
+      "kind": "single",
+      "name": "Bir Tat Bir Doku 3 C",
+      "by": "Cem Yılmaz - Topic",
+      "parts": [
+        "s32"
+      ],
+      "folder": null
+    },
+    {
+      "kind": "single",
+      "name": "Lone Chapter",
+      "by": "Someone",
+      "parts": [
+        "s33"
+      ],
+      "folder": null
+    },
+    {
+      "kind": "folder",
+      "name": "Talk Show",
+      "by": "Hosts",
+      "parts": [
+        "s35",
+        "s34",
+        "s36"
+      ],
+      "folder": "Music/Jukebox/Tapes/Talk Show"
+    }
+  ],
+  "tapeParts": [
+    [
+      "s27",
+      [
+        "s27",
+        "s28",
+        "s29"
+      ],
+      0
+    ],
+    [
+      "s28",
+      [
+        "s27",
+        "s28",
+        "s29"
+      ],
+      1
+    ],
+    [
+      "s29",
+      [
+        "s27",
+        "s28",
+        "s29"
+      ],
+      2
+    ],
+    [
+      "s30",
+      [
+        "s30"
+      ],
+      0
+    ],
+    [
+      "s31",
+      [
+        "s31"
+      ],
+      0
+    ],
+    [
+      "s32",
+      [
+        "s32"
+      ],
+      0
+    ],
+    [
+      "s33",
+      [
+        "s33"
+      ],
+      0
+    ],
+    [
+      "s34",
+      [
+        "s35",
+        "s34",
+        "s36"
+      ],
+      1
+    ],
+    [
+      "s35",
+      [
+        "s35",
+        "s34",
+        "s36"
+      ],
+      0
+    ],
+    [
+      "s36",
+      [
+        "s35",
+        "s34",
+        "s36"
+      ],
+      2
+    ]
+  ],
+  "series": [
+    "01 - One.mp3",
+    "2 - Two.mp3",
+    "10 - Ten.mp3",
+    "2024-04-30 B",
+    "2024-05-01 A",
+    "alpha",
+    "elan",
+    "Élan",
+    "Part 1",
+    "Part 9",
+    "part 10",
+    "Zeta"
+  ]
+}

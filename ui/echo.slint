@@ -1,0 +1,36 @@
+// The answer a press gets where it took you, never a wait before it (of five tried,
+// "B and D"; nothing is held back for an effect to be seen): a song something was done to glows
+// once in every row that shows it (the library's, a page's, the queue's), and a page opened
+// glows once along its heading. The glow is the accent, faint, gone in 600 ms; held still
+// (Motion.still), none.
+
+import { Theme } from "theme.slint";
+import { Moment } from "moments.slint";
+
+// The song echoed now: its key (Song.key, the track's id), and how many echoes there have been,
+// for the same song echoed again to glow again. Rung from Rust (menu.rs `echo`), let go of there.
+export global Echo {
+    in-out property <string> key;
+    in-out property <int> rung;
+    // Lit for a moment as it is rung, then let go of: the rows light at once and fade.
+    in-out property <bool> lit;
+}
+
+// A glow over what it stands in, fading from when it is made and again each time [ring] changes
+// (what it answers for: a page's name, the echo's count). Its corners are given (`border-radius`),
+// as the thing it lights.
+export component EchoGlow inherits Rectangle {
+    in property <string> ring;
+    property <float> left: glow.going ? 1 - glow.at : 0;
+    background: Theme.accent.with-alpha(0.22 * root.left);
+    visible: root.left > 0;
+    glow := Moment {
+        length: 600ms;
+    }
+    init => {
+        glow.start();
+    }
+    changed ring => {
+        glow.start();
+    }
+}

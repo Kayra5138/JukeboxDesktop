@@ -1,0 +1,185 @@
+{
+  "folders": [
+    [
+      "Music/Jukebox",
+      "Quiet: A Show?",
+      "Music/Jukebox/Tapes/Quiet A Show"
+    ],
+    [
+      "Music/Jukebox",
+      "  ..Dots.. ",
+      "Music/Jukebox/Tapes/Dots"
+    ],
+    [
+      "Music/Jukebox",
+      "",
+      "Music/Jukebox/Tapes/Tape"
+    ],
+    [
+      "",
+      "a/b\\c|d",
+      "Tapes/a b c d"
+    ],
+    [
+      "/Music/Jukebox/",
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "Music/Jukebox/Tapes/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ],
+    [
+      "Music/Jukebox",
+      "Çok   uzun\tbir ad",
+      "Music/Jukebox/Tapes/Çok uzun bir ad"
+    ],
+    [
+      "Music/Jukebox",
+      "...",
+      "Music/Jukebox/Tapes/Tape"
+    ],
+    [
+      "Music/Jukebox",
+      "🎙️ Pod",
+      "Music/Jukebox/Tapes/🎙️ Pod"
+    ]
+  ],
+  "shows": [
+    {
+      "feedUrl": "https://talk.example/feed",
+      "title": "Talk Show",
+      "author": "Hosts",
+      "image": null,
+      "folder": "Talk Show",
+      "subscribedAt": 5
+    },
+    {
+      "feedUrl": "https://quiet.example/feed",
+      "title": "Quiet: A Show?",
+      "author": null,
+      "image": null,
+      "folder": "Quiet: A Show?",
+      "subscribedAt": 7
+    }
+  ],
+  "places": {
+    "s27": {
+      "positionSec": 61,
+      "durationSec": 61,
+      "at": 100,
+      "finished": true
+    },
+    "s28": {
+      "positionSec": 30,
+      "durationSec": 62,
+      "at": 300,
+      "finished": false
+    },
+    "s30": {
+      "positionSec": 5,
+      "durationSec": 64,
+      "at": 400,
+      "finished": false
+    },
+    "s32": {
+      "positionSec": 66,
+      "durationSec": 66,
+      "at": 200,
+      "finished": true
+    },
+    "s33": {
+      "positionSec": 12.5,
+      "durationSec": 67,
+      "at": 250,
+      "finished": false
+    },
+    "s35": {
+      "positionSec": 40,
+      "durationSec": 69,
+      "at": 500,
+      "finished": false
+    },
+    "s36": {
+      "positionSec": 70,
+      "durationSec": 70,
+      "at": 50,
+      "finished": true
+    }
+  },
+  "ordered": [
+    "s35",
+    "s28",
+    "s33",
+    "s29",
+    "s30",
+    "s31",
+    "s34",
+    "s32",
+    "s27",
+    "s36"
+  ],
+  "groups": [
+    {
+      "kind": "show",
+      "name": "Talk Show",
+      "by": "Hosts",
+      "parts": [
+        "s35",
+        "s34",
+        "s36"
+      ],
+      "feed": "https://talk.example/feed",
+      "folder": null,
+      "next": "s35",
+      "first": "s35"
+    },
+    {
+      "kind": "book",
+      "name": "The Art of War",
+      "by": "Sun Tzu",
+      "parts": [
+        "s27",
+        "s28",
+        "s29"
+      ],
+      "feed": null,
+      "folder": "Music/Jukebox/Tapes/The Art of War",
+      "next": "s28",
+      "first": "s28"
+    },
+    {
+      "kind": "single",
+      "name": "Lone Chapter",
+      "by": "Someone",
+      "parts": [
+        "s33"
+      ],
+      "feed": null,
+      "folder": null,
+      "next": "s33",
+      "first": "s33"
+    },
+    {
+      "kind": "folder",
+      "name": "Channel",
+      "by": "Channel",
+      "parts": [
+        "s31",
+        "s30"
+      ],
+      "feed": null,
+      "folder": "Music/Jukebox/Tapes/Channel",
+      "next": "s30",
+      "first": "s31"
+    },
+    {
+      "kind": "single",
+      "name": "Bir Tat Bir Doku 3 C",
+      "by": "Cem Yılmaz - Topic",
+      "parts": [
+        "s32"
+      ],
+      "feed": null,
+      "folder": null,
+      "next": null,
+      "first": null
+    }
+  ]
+}

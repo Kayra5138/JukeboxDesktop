@@ -1,0 +1,686 @@
+// The one kind of card that floats over a page, and what each is made of (the phone's
+// MenuSheet.tsx, Dialog.tsx, CardAnswers.tsx, Floating.tsx), of two kinds: a
+// menu (MenuCard: MenuHeader, MenuQuick, MenuEntry) and a small question (Dialog, ConfirmSheet),
+// both in the one frame (CardFrame). Neither covers the rail or the bar of what is playing, as
+// the phone's never cover its bars: they are drawn in the room the pages have (Floats).
+
+import { Words } from "words.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Finish } from "glass.slint";
+import { OutsideEdge } from "outside.slint";
+import { Panning } from "presses.slint";
+import { Motion } from "look.slint";
+import { Absorb, Button, ButtonKind, Icon, MarkButton, Marks, Pressable, Segmented, TextButton, TextTone } from "controls.slint";
+import { ListArt, ListArtData } from "list-art.slint";
+
+// The frame of every card floating over a page, a menu's and a question's alike (CardFrame): its
+// corners those of everything that floats (paneRadius), and its back. In glass, what is under it
+// out of focus under the frosted wash, with the grain and the light of a surface of the theme
+// (CardGlass, finishOf); otherwise the card's colour as it looks laid over the page's, since
+// nothing tints the page round it (scrimOf: transparent). The theme's rim where it draws one
+// (outlinedClip). A press on it is nobody's: never the page's under it, never a "never mind".
+// Held still (Motion), a card to be read rather than a bar: its own flat colour in glass too
+// (CardGlass, Snack).
+//
+// A card that is a place to work in rather than a question (TabbedCard: `ground`) stands on the
+// page's own ground where there is no glass, so that the cards in it stand off it as on a page.
+//
+// Set apart from the page outside its edge as a floating pane is, the theme's way (OutsideEdge;
+// `apart` off for one that is a page rather than over one): outside the face, which is cut to its
+// corners and so could draw nothing round itself.
+export component CardFrame inherits Rectangle {
+    in property <bool> ground;
+    in property <bool> apart: true;
+    property <bool> frosted: Theme.glass && !Motion.still;
+    border-radius: Theme.radius-pane;
+    if root.apart: OutsideEdge {
+        width: root.width;
+        height: root.height;
+        radius: root.border-radius;
+    }
+    face := Rectangle {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        border-radius: root.border-radius;
+        clip: true;
+        background: root.frosted ? Theme.card-wash : Theme.bg;
+        backdrop-blur: root.frosted ? Theme.card-blur : 0px;
+        border-width: Theme.outline.alpha > 0 ? Sizes.hairline : 0px;
+        border-color: Theme.outline;
+        Absorb { }
+        if !root.frosted && !root.ground: Rectangle {
+            background: Theme.surface;
+        }
+        if root.frosted: Finish {
+            radius: root.border-radius;
+            grain: Theme.grain;
+            lights: Theme.card-lights;
+            insets: Theme.card-insets;
+        }
+        @children
+    }
+}
+
+// The cross at the top right of a card that puts it away (CardCross): a small round button on a
+// control's face, the same mark in the same place on every card.
+export component CardCross inherits MarkButton {
+    in property <string> said: Words.say.close;
+    label: root.said;
+    mark: Marks.cross;
+    filled: true;
+    width: Measures.touch-small;
+    height: Measures.touch-small;
+}
+
+// A card holding a few things to change at once, a tab for each (TabbedCard: the player's
+// settings, laid over the player): the tabs along its top (`tabs`, the one showing `tab`), the
+// cross that closes it beside them, since the card may leave nothing round it to press for never
+// mind; under them what the tab shows, given to it as its children, which scroll themselves
+// (PageScroll `in-card`). A card that is read, as every card over a page is (CardFrame; the
+// phone's barGlass.test keeps TabbedCard with CardGlass and Snack): in glass what is under it far
+// out of focus under the card's wash, a bar's thin frost left the queue under it legible through
+// the words; otherwise the page's own ground (`ground`).
+//
+// A place of its own: a page opened from it is a page in it (PageInCard), its name (`page-title`)
+// and a way back (`back`) where the tabs were, and its body in the tab's place, which its user
+// puts there; nothing opened from it goes anywhere else. Where it stands is its user's to say.
+export component TabbedCard inherits CardFrame {
+    in property <[string]> tabs;
+    in property <int> tab;
+    in property <string> page-title;
+    in property <string> back-said: Words.say.back;
+    in property <string> close-said: Words.say.close;
+    callback picked(int);
+    callback back();
+    callback close();
+    ground: true;
+    head := HorizontalLayout {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: self.preferred-height;
+        padding: Measures.space-m;
+        padding-bottom: Measures.space-s;
+        spacing: Measures.space-s;
+        if root.page-title == "": Segmented {
+            horizontal-stretch: 1;
+            options: root.tabs;
+            chosen: root.tab;
+            scrolls: true;
+            accessible-role: tab-list;
+            picked(at) => {
+                root.picked(at);
+            }
+        }
+        if root.page-title != "": Button {
+            kind: ButtonKind.secondary;
+            label: root.back-said;
+            mark: Marks.back;
+            clicked => {
+                root.back();
+            }
+        }
+        if root.page-title != "": Text {
+            horizontal-stretch: 1;
+            text: root.page-title;
+            color: Theme.text;
+            font-size: Measures.type-heading;
+            font-weight: 600;
+            vertical-alignment: center;
+            overflow: elide;
+            accessible-role: text;
+        }
+        VerticalLayout {
+            alignment: center;
+            CardCross {
+                said: root.close-said;
+                clicked => {
+                    root.close();
+                }
+            }
+        }
+    }
+    Rectangle {
+        x: 0;
+        y: head.height;
+        width: root.width;
+        height: root.height - head.height;
+        @children
+    }
+}
+
+// One of the answers along the foot of a card that asks (Answer): the one it asks for filled, a
+// yes that cannot be taken back in red, the way out words alone (`quiet`); one that cannot be
+// given yet faint (`off`: a name asked for with nothing typed).
+export struct Answer {
+    label: string,
+    kind: ButtonKind,
+    quiet: bool,
+    off: bool,
+}
+
+// The answers along the foot of a card, at its right, the way out first and what it asks for
+// last (CardAnswers). Says which was pressed by its place.
+export component CardAnswers inherits HorizontalLayout {
+    in property <[Answer]> answers;
+    callback answered(int);
+    alignment: end;
+    spacing: Measures.space-s;
+    for answer[i] in root.answers: HorizontalLayout {
+        // Words with room round them as the buttons beside them have, so that the two stand
+        // apart evenly (CardAnswers' `quiet`).
+        if answer.quiet: HorizontalLayout {
+            padding-left: Measures.space-m - Measures.space-s;
+            padding-right: Measures.space-m - Measures.space-s;
+            TextButton {
+                label: answer.label;
+                tone: TextTone.plain;
+                body: true;
+                clicked => {
+                    root.answered(i);
+                }
+            }
+        }
+        if !answer.quiet: Button {
+            label: answer.label;
+            kind: answer.kind;
+            enabled: !answer.off;
+            clicked => {
+                root.answered(i);
+            }
+        }
+    }
+}
+
+// Where a card asked for at the pointer goes along one side of the room (Floating): the point of
+// the card that is to come under the pointer (`line`, from the card's start) put there, and where
+// the card would then reach past either edge, less a margin, moved in by as little as keeps it
+// whole; one too big for the room from its start. Pure, so that it is tested as arithmetic
+// (src/presses_tests.rs).
+export global Place {
+    public pure function along(at: length, size: length, line: length, room: length, margin: length) -> length {
+        if size > room - 2 * margin {
+            return margin;
+        }
+        return clamp(at - line, margin, room - size - margin);
+    }
+}
+
+// A card over the page, while it is shown, in the room it is given (Floating + CardFrame): where
+// it was asked for (`placed`), round the pointer (`at-x`, `at-y`, in the window): its middle at the
+// pointer's x, and at its y the line under a menu's quick row (`at-line`, MenuQuick), or the card's
+// middle where it has none, so that the pointer opens it in the middle of what it can do;
+// kept a step inside the room, moved in as little as that takes (Place.along); in the
+// middle of the room where it was asked for nowhere (a question). A press beside it, or Escape, is never mind; a
+// `firm` card goes only by its cross or Escape, for what has to be read before it goes. As tall
+// as what is in it, up to most of the room, the rest scrolling (CardScroll).
+export component Floating inherits Rectangle {
+    in property <bool> firm;
+    in property <bool> placed;
+    in property <length> at-x;
+    in property <length> at-y;
+    // The line of the card that opens at the pointer, from its top; nought for its middle.
+    in property <length> at-line;
+    // Opened over what asked for it, its foot at the point rather than its middle (the downloads'
+    // button: its card stands above it, as the phone's bubble does).
+    in property <bool> rises;
+    // How wide the card is, where the room allows: a menu's or a question's.
+    in property <length> card-width: Measures.card-widest;
+    callback close;
+
+    property <length> margin: Measures.space-l;
+    property <length> here-x: root.at-x - root.absolute-position.x;
+    property <length> here-y: root.at-y - root.absolute-position.y;
+
+    Absorb {
+        touched => {
+            if !root.firm {
+                root.close();
+            }
+        }
+    }
+    // Escape puts it away, and every other key stays with it while it is up.
+    keys := FocusScope {
+        init => {
+            self.focus();
+        }
+        key-pressed(event) => {
+            if event.text == Key.Escape {
+                root.close();
+            }
+            accept
+        }
+    }
+    card := CardFrame {
+        width: min(root.card-width, root.width - 2 * root.margin);
+        height: min(inside.preferred-height, (root.height - 2 * root.margin) * 0.85);
+        x: !root.placed ? (root.width - self.width) / 2
+            : Place.along(root.here-x, self.width, self.width / 2, root.width, root.margin);
+        y: !root.placed ? (root.height - self.height) / 2
+            : Place.along(root.here-y, self.height, root.at-line > 0 ? root.at-line : root.rises ? self.height : self.height / 2, root.height, root.margin);
+        Flickable {
+            x: 0;
+            y: 0;
+            width: parent.width;
+            height: parent.height;
+            content-width: self.width;
+            content-height: inside.preferred-height;
+            interactive: inside.preferred-height > self.height;
+            mouse-drag-pan-enabled: Panning.allowed;
+            inside := VerticalLayout {
+                @children
+            }
+        }
+    }
+}
+
+// A small card that asks or says something (Dialog): its title, the cross beside it where it is
+// read and put away (`crossed`), what it says under that, whatever else it needs, and its answers
+// along the foot. What it holds runs to its sides where it has rows of its own (`edge`: a tape's
+// marks), the title, the words and the answers kept in from them.
+export component Dialog inherits Floating {
+    in property <string> title;
+    in property <bool> crossed;
+    in property <string> body;
+    in property <[Answer]> answers;
+    in property <string> close-said: Words.say.close;
+    in property <bool> edge;
+    callback answered(int);
+    property <length> inset: root.edge ? Measures.space-l : 0;
+    VerticalLayout {
+        padding: Measures.space-l;
+        padding-left: root.edge ? 0 : Measures.space-l;
+        padding-right: root.edge ? 0 : Measures.space-l;
+        spacing: Measures.space-m;
+        if root.title != "": HorizontalLayout {
+            padding-left: root.inset;
+            padding-right: root.inset;
+            spacing: Measures.space-m;
+            Text {
+                text: root.title;
+                color: Theme.text;
+                font-size: Measures.type-heading;
+                font-weight: 600;
+                wrap: word-wrap;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+            }
+            if root.crossed: CardCross {
+                said: root.close-said;
+                clicked => {
+                    root.close();
+                }
+            }
+        }
+        if root.body != "": HorizontalLayout {
+            padding-left: root.inset;
+            padding-right: root.inset;
+            Text {
+                text: root.body;
+                color: Theme.text-muted;
+                font-size: Measures.type-small;
+                wrap: word-wrap;
+            }
+        }
+        @children
+        if root.answers.length > 0: HorizontalLayout {
+            padding-left: root.inset;
+            padding-right: root.inset;
+            CardAnswers {
+                answers: root.answers;
+                answered(i) => {
+                    root.answered(i);
+                }
+            }
+        }
+    }
+}
+
+// A question before something that cannot simply be taken back (ConfirmSheet): the way out and
+// the thing itself, in red where it cannot be undone. The thing done first, then the card put
+// away, so that whoever is told of the one can tell from the other that it was no way out.
+export component ConfirmSheet inherits Dialog {
+    in property <string> yes;
+    in property <string> no: Words.say.cancel;
+    in property <bool> danger;
+    callback confirmed;
+    answers: [
+        { label: root.no, quiet: true },
+        { label: root.yes, kind: root.danger ? ButtonKind.danger : ButtonKind.primary },
+    ];
+    answered(i) => {
+        if i == 1 {
+            root.confirmed();
+        }
+        root.close();
+    }
+}
+
+// The box a line of text is typed in (the phone's Field), for the card that asks for one
+// (TextPrompt) and the page that does (PromptPage): the surface's colour, a control's corner, a
+// hair of a line round it, as tall as its line and its room (a FocusScope in its place gave the
+// card nothing of the box's height, and the heading, the box and the answer ran into each other),
+// what is in it to begin with (`initial`) chosen as it is shown, for renaming
+// something rather than naming it. Return is `accepted`, Escape `escaped`: the keys of the box go
+// no further than it.
+export component TextBox inherits Rectangle {
+    in property <string> placeholder;
+    in property <string> initial;
+    in property <string> said;
+    out property <string> text: field.text;
+    callback accepted();
+    callback escaped();
+    height: field.preferred-height + 2 * Measures.row-vertical;
+    background: Theme.surface;
+    border-radius: Theme.radius-control;
+    border-width: Sizes.hairline;
+    border-color: Theme.border;
+    FocusScope {
+        height: parent.height;
+        key-pressed(event) => {
+            if event.text == Key.Escape {
+                root.escaped();
+                return accept;
+            }
+            reject
+        }
+        field := TextInput {
+            x: Measures.row-horizontal;
+            width: parent.width - 2 * Measures.row-horizontal;
+            text: root.initial;
+            color: Theme.text;
+            font-size: Measures.type-body;
+            single-line: true;
+            vertical-alignment: center;
+            accessible-label: root.said;
+            accepted => {
+                root.accepted();
+            }
+        }
+        if field.text == "": Text {
+            x: Measures.row-horizontal;
+            text: root.placeholder;
+            color: Theme.text-faint;
+            font-size: Measures.type-body;
+            vertical-alignment: center;
+        }
+    }
+    // Into the box a moment after it is there, what it holds chosen: a card takes the keys as it
+    // is made (Floating), and the box has to have them after that.
+    Timer {
+        interval: 1ms;
+        running: true;
+        triggered => {
+            self.running = false;
+            field.focus();
+            field.select-all();
+        }
+    }
+}
+
+// A line of text asked for (TextPrompt, as a card over the page): its heading and the cross
+// beside it, a line under it for what the answer has to be (`hint`), the box (TextBox) and the
+// one answer that does it, live once something is typed. Return is that answer, Escape never
+// mind. What is typed is given as it is (`submitted`), for whoever asked to trim and to take or
+// leave: a line of spaces is no name. Where nothing is an answer too (`optional`: a mark's note,
+// which may be left empty), the answer is live from the start.
+export component TextPrompt inherits Dialog {
+    in property <string> hint;
+    in property <string> placeholder;
+    in property <string> initial;
+    in property <string> confirm: Words.say.save;
+    in property <bool> optional;
+    callback submitted(string);
+    property <bool> empty: box.text == "" && !root.optional;
+    crossed: true;
+    body: root.hint;
+    answers: [{ label: root.confirm, kind: ButtonKind.primary, off: root.empty }];
+    answered(i) => {
+        root.submit();
+    }
+    function submit() {
+        if !root.empty {
+            root.submitted(box.text);
+        }
+    }
+    box := TextBox {
+        placeholder: root.placeholder;
+        initial: root.initial;
+        said: root.title;
+        accepted => {
+            root.submit();
+        }
+        escaped => {
+            root.close();
+        }
+    }
+}
+
+// A menu (MenuCard): a card at the pointer as wide as a menu is, its rows running to its sides
+// and room under the last. What it holds is a MenuHeader, a MenuQuick and MenuEntry rows.
+export component MenuCard inherits Floating {
+    card-width: Sizes.menu-width;
+    VerticalLayout {
+        padding-bottom: Measures.space-m;
+        @children
+    }
+}
+
+// The top of a menu (MenuHeader): what it is about with its picture, its name in two lines at
+// most, under it a line of what it is by (`detail`, or what is put in it: names that lead
+// somewhere), and the cross that puts the menu away. A cover that is not one picture is drawn as
+// a list's art (`art`, MENU_ART); a song's heart stands between the words and the cross, full
+// where it is one of the favorites, and fills or empties there (`heart`, the phone's accessory).
+export component MenuHeader inherits HorizontalLayout {
+    in property <image> picture;
+    in property <bool> pictured: true;
+    in property <ListArtData> art;
+    in property <bool> drawn-art;
+    in property <bool> heart;
+    in property <bool> hearted;
+    in property <string> heart-said;
+    callback heart-pressed;
+    in property <string> title;
+    in property <string> detail;
+    in property <string> close-said: Words.say.close;
+    callback close;
+    padding-left: Sizes.menu-side;
+    padding-right: Sizes.menu-side;
+    padding-top: Measures.space-l;
+    padding-bottom: Measures.space-m;
+    spacing: Measures.space-m;
+    if root.pictured && root.drawn-art: VerticalLayout {
+        alignment: center;
+        ListArt {
+            art: root.art;
+            size: Sizes.menu-art;
+        }
+    }
+    if root.pictured && !root.drawn-art: VerticalLayout {
+        alignment: center;
+        Rectangle {
+            width: Sizes.menu-art;
+            height: Sizes.menu-art;
+            border-radius: Theme.radius-cover;
+            clip: true;
+            background: Theme.surface-raised;
+            Image {
+                width: parent.width;
+                height: parent.height;
+                source: root.picture;
+                image-fit: cover;
+            }
+        }
+    }
+    VerticalLayout {
+        alignment: center;
+        spacing: Measures.space-xxs;
+        horizontal-stretch: 1;
+        Text {
+            text: root.title;
+            color: Theme.text;
+            font-size: Measures.type-heading;
+            font-weight: 600;
+            wrap: word-wrap;
+            overflow: elide;
+            max-height: 2 * Measures.line-heading;
+        }
+        if root.detail != "": Text {
+            text: root.detail;
+            color: Theme.text-muted;
+            font-size: Measures.type-small;
+            overflow: elide;
+        }
+        @children
+    }
+    if root.heart: VerticalLayout {
+        alignment: center;
+        Pressable {
+            width: Measures.touch-small;
+            height: Measures.touch-small;
+            border-radius: Measures.round;
+            accessible-label: root.heart-said;
+            accessible-checkable: true;
+            accessible-checked: root.hearted;
+            clicked => {
+                root.heart-pressed();
+            }
+            Icon {
+                source: root.hearted ? @image-url("icons/heart-full.svg") : @image-url("icons/heart.svg");
+                ink: Theme.accent;
+            }
+        }
+    }
+    VerticalLayout {
+        alignment: center;
+        CardCross {
+            said: root.close-said;
+            clicked => {
+                root.close();
+            }
+        }
+    }
+}
+
+// The most used of what can be done, across the top under the heading (MenuQuick), each a
+// QuickEntry sharing the width; a line under them. The line is where the menu opens at the
+// pointer (`line-y`, from its top, for the menu's `at-line`). A menu with nothing across the top
+// draws none of it (`shown`), always there so that the menu can read where the line is.
+export component MenuQuick inherits VerticalLayout {
+    in property <bool> shown: true;
+    out property <length> line-y: row.height + Sizes.hairline / 2;
+    visible: root.shown;
+    row := HorizontalLayout {
+        padding-left: Measures.space-s;
+        padding-right: Measures.space-s;
+        padding-bottom: root.shown ? Measures.space-xs : 0;
+        @children
+    }
+    Rectangle {
+        height: root.shown ? Sizes.hairline : 0;
+        background: Theme.border;
+    }
+    Rectangle {
+        height: root.shown ? Measures.space-xs : 0;
+    }
+}
+
+// One of those across the top: its mark in the accent over a short name.
+export component QuickEntry inherits Pressable {
+    in property <image> icon;
+    // A drawn mark in place of the icon where the app draws one (PlayIcon).
+    in property <string> mark;
+    in property <string> short;
+    in property <string> label;
+    horizontal-stretch: 1;
+    border-radius: Theme.radius-control;
+    accessible-label: root.label;
+    VerticalLayout {
+        padding-top: Measures.space-s;
+        padding-bottom: Measures.space-s;
+        padding-left: Measures.space-xxs;
+        padding-right: Measures.space-xxs;
+        spacing: Measures.space-xs;
+        HorizontalLayout {
+            alignment: center;
+            if root.mark == "": Icon {
+                source: root.icon;
+                ink: Theme.accent;
+                width: Sizes.menu-quick-icon;
+                height: Sizes.menu-quick-icon;
+            }
+            if root.mark != "": Path {
+                width: Sizes.menu-quick-icon;
+                height: Sizes.menu-quick-icon;
+                fill: Theme.accent;
+                viewbox-width: 24;
+                viewbox-height: 24;
+                commands: root.mark;
+            }
+        }
+        Text {
+            text: root.short;
+            color: Theme.text;
+            font-size: Measures.type-hint;
+            horizontal-alignment: center;
+            wrap: word-wrap;
+        }
+    }
+}
+
+// One of the list under them (MenuEntry): its mark, one of the app's icons or a drawn `mark`, and
+// its name, a line under it where it says more (`detail`, two lines at most); what destroys
+// something in red.
+export component MenuEntry inherits Pressable {
+    in property <image> icon;
+    in property <string> mark;
+    in property <string> label;
+    in property <string> detail;
+    in property <bool> danger;
+    ripples: true;
+    accessible-label: root.label;
+    HorizontalLayout {
+        padding-left: Measures.space-l;
+        padding-right: Measures.space-l;
+        padding-top: Measures.space-m;
+        padding-bottom: Measures.space-m;
+        spacing: Measures.space-l;
+        if root.mark == "": Icon {
+            source: root.icon;
+            ink: root.danger ? Theme.danger : Theme.accent;
+            width: Sizes.menu-entry-icon;
+            height: Sizes.menu-entry-icon;
+        }
+        if root.mark != "": Path {
+            width: Sizes.menu-entry-icon;
+            height: Sizes.menu-entry-icon;
+            fill: root.danger ? Theme.danger : Theme.accent;
+            viewbox-width: 24;
+            viewbox-height: 24;
+            commands: root.mark;
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: Measures.space-xxs;
+            horizontal-stretch: 1;
+            Text {
+                text: root.label;
+                color: root.danger ? Theme.danger : Theme.text;
+                font-size: Measures.type-body;
+                overflow: elide;
+            }
+            if root.detail != "": Text {
+                text: root.detail;
+                color: Theme.text-muted;
+                font-size: Measures.type-small;
+                wrap: word-wrap;
+                overflow: elide;
+                max-height: 2 * Measures.line-small;
+            }
+        }
+    }
+}

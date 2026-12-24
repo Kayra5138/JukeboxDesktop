@@ -1,0 +1,878 @@
+{
+  "steps": [
+    {
+      "op": "sql",
+      "args": [
+        "INSERT OR REPLACE INTO lyric_translations (track_id, target, source, lines, translated_at) VALUES ('a', 'tr', NULL, '[]', 1)"
+      ],
+      "answer": null,
+      "lyrics": [],
+      "translations": [
+        {
+          "track_id": "a",
+          "target": "tr"
+        }
+      ]
+    },
+    {
+      "op": "lookup",
+      "args": [
+        "a",
+        {
+          "plain": "p",
+          "synced": "[00:01.00]s"
+        },
+        10
+      ],
+      "answer": null,
+      "lyrics": [
+        {
+          "track_id": "a",
+          "plain": "p",
+          "synced": "[00:01.00]s",
+          "fetched_at": 10,
+          "unreachable_at": null,
+          "source": null,
+          "offset_ms": 0
+        }
+      ],
+      "translations": [
+        {
+          "track_id": "a",
+          "target": "tr"
+        }
+      ]
+    },
+    {
+      "op": "offset",
+      "args": [
+        "a",
+        250.4
+      ],
+      "answer": null,
+      "lyrics": [
+        {
+          "track_id": "a",
+          "plain": "p",
+          "synced": "[00:01.00]s",
+          "fetched_at": 10,
+          "unreachable_at": null,
+          "source": null,
+          "offset_ms": 250
+        }
+      ],
+      "translations": [
+        {
+          "track_id": "a",
+          "target": "tr"
+        }
+      ]
+    },
+    {
+      "op": "manual",
+      "args": [
+        "a",
+        {
+          "plain": "mine",
+          "synced": null
+        },
+        20
+      ],
+      "answer": null,
+      "lyrics": [
+        {
+          "track_id": "a",
+          "plain": "mine",
+          "synced": null,
+          "fetched_at": 20,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": 250
+        }
+      ],
+      "translations": []
+    },
+    {
+      "op": "isManual",
+      "args": [
+        "a"
+      ],
+      "answer": true,
+      "lyrics": [
+        {
+          "track_id": "a",
+          "plain": "mine",
+          "synced": null,
+          "fetched_at": 20,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": 250
+        }
+      ],
+      "translations": []
+    },
+    {
+      "op": "lookup",
+      "args": [
+        "a",
+        {
+          "plain": "theirs",
+          "synced": null
+        },
+        30
+      ],
+      "answer": null,
+      "lyrics": [
+        {
+          "track_id": "a",
+          "plain": "mine",
+          "synced": null,
+          "fetched_at": 20,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": 250
+        }
+      ],
+      "translations": []
+    },
+    {
+      "op": "offset",
+      "args": [
+        "a",
+        -1500
+      ],
+      "answer": null,
+      "lyrics": [
+        {
+          "track_id": "a",
+          "plain": "mine",
+          "synced": null,
+          "fetched_at": 20,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": -1500
+        }
+      ],
+      "translations": []
+    },
+    {
+      "op": "read",
+      "args": [
+        "a"
+      ],
+      "answer": {
+        "plain": "mine",
+        "synced": null,
+        "fetchedAt": 20,
+        "source": "manual",
+        "offsetMs": -1500
+      },
+      "lyrics": [
+        {
+          "track_id": "a",
+          "plain": "mine",
+          "synced": null,
+          "fetched_at": 20,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": -1500
+        }
+      ],
+      "translations": []
+    },
+    {
+      "op": "sql",
+      "args": [
+        "INSERT OR REPLACE INTO lyric_translations (track_id, target, source, lines, translated_at) VALUES ('b', 'tr', NULL, '[]', 1)"
+      ],
+      "answer": null,
+      "lyrics": [
+        {
+          "track_id": "a",
+          "plain": "mine",
+          "synced": null,
+          "fetched_at": 20,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": -1500
+        }
+      ],
+      "translations": [
+        {
+          "track_id": "b",
+          "target": "tr"
+        }
+      ]
+    },
+    {
+      "op": "manual",
+      "args": [
+        "b",
+        {
+          "plain": null,
+          "synced": null
+        },
+        40.6
+      ],
+      "answer": null,
+      "lyrics": [
+        {
+          "track_id": "a",
+          "plain": "mine",
+          "synced": null,
+          "fetched_at": 20,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": -1500
+        },
+        {
+          "track_id": "b",
+          "plain": null,
+          "synced": null,
+          "fetched_at": 41,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": 0
+        }
+      ],
+      "translations": []
+    },
+    {
+      "op": "read",
+      "args": [
+        "b"
+      ],
+      "answer": null,
+      "lyrics": [
+        {
+          "track_id": "a",
+          "plain": "mine",
+          "synced": null,
+          "fetched_at": 20,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": -1500
+        },
+        {
+          "track_id": "b",
+          "plain": null,
+          "synced": null,
+          "fetched_at": 41,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": 0
+        }
+      ],
+      "translations": []
+    },
+    {
+      "op": "isManual",
+      "args": [
+        "b"
+      ],
+      "answer": true,
+      "lyrics": [
+        {
+          "track_id": "a",
+          "plain": "mine",
+          "synced": null,
+          "fetched_at": 20,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": -1500
+        },
+        {
+          "track_id": "b",
+          "plain": null,
+          "synced": null,
+          "fetched_at": 41,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": 0
+        }
+      ],
+      "translations": []
+    },
+    {
+      "op": "manual",
+      "args": [
+        "b",
+        {
+          "plain": null,
+          "synced": "[00:02.00]typed"
+        },
+        50
+      ],
+      "answer": null,
+      "lyrics": [
+        {
+          "track_id": "a",
+          "plain": "mine",
+          "synced": null,
+          "fetched_at": 20,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": -1500
+        },
+        {
+          "track_id": "b",
+          "plain": null,
+          "synced": "[00:02.00]typed",
+          "fetched_at": 50,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": 0
+        }
+      ],
+      "translations": []
+    },
+    {
+      "op": "offset",
+      "args": [
+        "c",
+        100
+      ],
+      "answer": null,
+      "lyrics": [
+        {
+          "track_id": "a",
+          "plain": "mine",
+          "synced": null,
+          "fetched_at": 20,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": -1500
+        },
+        {
+          "track_id": "b",
+          "plain": null,
+          "synced": "[00:02.00]typed",
+          "fetched_at": 50,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": 0
+        }
+      ],
+      "translations": []
+    },
+    {
+      "op": "clear",
+      "args": [
+        "a"
+      ],
+      "answer": null,
+      "lyrics": [
+        {
+          "track_id": "b",
+          "plain": null,
+          "synced": "[00:02.00]typed",
+          "fetched_at": 50,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": 0
+        }
+      ],
+      "translations": []
+    },
+    {
+      "op": "isManual",
+      "args": [
+        "a"
+      ],
+      "answer": false,
+      "lyrics": [
+        {
+          "track_id": "b",
+          "plain": null,
+          "synced": "[00:02.00]typed",
+          "fetched_at": 50,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": 0
+        }
+      ],
+      "translations": []
+    },
+    {
+      "op": "read",
+      "args": [
+        "a"
+      ],
+      "answer": null,
+      "lyrics": [
+        {
+          "track_id": "b",
+          "plain": null,
+          "synced": "[00:02.00]typed",
+          "fetched_at": 50,
+          "unreachable_at": null,
+          "source": "manual",
+          "offset_ms": 0
+        }
+      ],
+      "translations": []
+    }
+  ],
+  "shifts": {
+    "en": [
+      [
+        0,
+        "no shift"
+      ],
+      [
+        250,
+        "+0.25s"
+      ],
+      [
+        -250,
+        "−0.25s"
+      ],
+      [
+        1000,
+        "+1s"
+      ],
+      [
+        -1500,
+        "−1.5s"
+      ],
+      [
+        1230,
+        "+1.23s"
+      ],
+      [
+        -60000,
+        "−60s"
+      ],
+      [
+        10,
+        "+0.01s"
+      ],
+      [
+        5,
+        "+0.01s"
+      ],
+      [
+        2005,
+        "+2s"
+      ],
+      [
+        59990,
+        "+59.99s"
+      ]
+    ],
+    "tr": [
+      [
+        0,
+        "kaydırma yok"
+      ],
+      [
+        250,
+        "+0,25 sn"
+      ],
+      [
+        -250,
+        "−0,25 sn"
+      ],
+      [
+        1000,
+        "+1 sn"
+      ],
+      [
+        -1500,
+        "−1,5 sn"
+      ],
+      [
+        1230,
+        "+1,23 sn"
+      ],
+      [
+        -60000,
+        "−60 sn"
+      ],
+      [
+        10,
+        "+0,01 sn"
+      ],
+      [
+        5,
+        "+0,01 sn"
+      ],
+      [
+        2005,
+        "+2 sn"
+      ],
+      [
+        59990,
+        "+59,99 sn"
+      ]
+    ],
+    "de": [
+      [
+        0,
+        "keine Verschiebung"
+      ],
+      [
+        250,
+        "+0,25 s"
+      ],
+      [
+        -250,
+        "−0,25 s"
+      ],
+      [
+        1000,
+        "+1 s"
+      ],
+      [
+        -1500,
+        "−1,5 s"
+      ],
+      [
+        1230,
+        "+1,23 s"
+      ],
+      [
+        -60000,
+        "−60 s"
+      ],
+      [
+        10,
+        "+0,01 s"
+      ],
+      [
+        5,
+        "+0,01 s"
+      ],
+      [
+        2005,
+        "+2 s"
+      ],
+      [
+        59990,
+        "+59,99 s"
+      ]
+    ],
+    "es": [
+      [
+        0,
+        "sin desplazar"
+      ],
+      [
+        250,
+        "+0,25s"
+      ],
+      [
+        -250,
+        "−0,25s"
+      ],
+      [
+        1000,
+        "+1s"
+      ],
+      [
+        -1500,
+        "−1,5s"
+      ],
+      [
+        1230,
+        "+1,23s"
+      ],
+      [
+        -60000,
+        "−60s"
+      ],
+      [
+        10,
+        "+0,01s"
+      ],
+      [
+        5,
+        "+0,01s"
+      ],
+      [
+        2005,
+        "+2s"
+      ],
+      [
+        59990,
+        "+59,99s"
+      ]
+    ],
+    "fr": [
+      [
+        0,
+        "aucun décalage"
+      ],
+      [
+        250,
+        "+0,25 s"
+      ],
+      [
+        -250,
+        "−0,25 s"
+      ],
+      [
+        1000,
+        "+1 s"
+      ],
+      [
+        -1500,
+        "−1,5 s"
+      ],
+      [
+        1230,
+        "+1,23 s"
+      ],
+      [
+        -60000,
+        "−60 s"
+      ],
+      [
+        10,
+        "+0,01 s"
+      ],
+      [
+        5,
+        "+0,01 s"
+      ],
+      [
+        2005,
+        "+2 s"
+      ],
+      [
+        59990,
+        "+59,99 s"
+      ]
+    ],
+    "it": [
+      [
+        0,
+        "nessuno spostamento"
+      ],
+      [
+        250,
+        "+0,25 s"
+      ],
+      [
+        -250,
+        "−0,25 s"
+      ],
+      [
+        1000,
+        "+1 s"
+      ],
+      [
+        -1500,
+        "−1,5 s"
+      ],
+      [
+        1230,
+        "+1,23 s"
+      ],
+      [
+        -60000,
+        "−60 s"
+      ],
+      [
+        10,
+        "+0,01 s"
+      ],
+      [
+        5,
+        "+0,01 s"
+      ],
+      [
+        2005,
+        "+2 s"
+      ],
+      [
+        59990,
+        "+59,99 s"
+      ]
+    ],
+    "pt-BR": [
+      [
+        0,
+        "sem deslocamento"
+      ],
+      [
+        250,
+        "+0,25s"
+      ],
+      [
+        -250,
+        "−0,25s"
+      ],
+      [
+        1000,
+        "+1s"
+      ],
+      [
+        -1500,
+        "−1,5s"
+      ],
+      [
+        1230,
+        "+1,23s"
+      ],
+      [
+        -60000,
+        "−60s"
+      ],
+      [
+        10,
+        "+0,01s"
+      ],
+      [
+        5,
+        "+0,01s"
+      ],
+      [
+        2005,
+        "+2s"
+      ],
+      [
+        59990,
+        "+59,99s"
+      ]
+    ],
+    "ru": [
+      [
+        0,
+        "без сдвига"
+      ],
+      [
+        250,
+        "+0,25 с"
+      ],
+      [
+        -250,
+        "−0,25 с"
+      ],
+      [
+        1000,
+        "+1 с"
+      ],
+      [
+        -1500,
+        "−1,5 с"
+      ],
+      [
+        1230,
+        "+1,23 с"
+      ],
+      [
+        -60000,
+        "−60 с"
+      ],
+      [
+        10,
+        "+0,01 с"
+      ],
+      [
+        5,
+        "+0,01 с"
+      ],
+      [
+        2005,
+        "+2 с"
+      ],
+      [
+        59990,
+        "+59,99 с"
+      ]
+    ],
+    "ja": [
+      [
+        0,
+        "ずれなし"
+      ],
+      [
+        250,
+        "+0.25秒"
+      ],
+      [
+        -250,
+        "−0.25秒"
+      ],
+      [
+        1000,
+        "+1秒"
+      ],
+      [
+        -1500,
+        "−1.5秒"
+      ],
+      [
+        1230,
+        "+1.23秒"
+      ],
+      [
+        -60000,
+        "−60秒"
+      ],
+      [
+        10,
+        "+0.01秒"
+      ],
+      [
+        5,
+        "+0.01秒"
+      ],
+      [
+        2005,
+        "+2秒"
+      ],
+      [
+        59990,
+        "+59.99秒"
+      ]
+    ],
+    "zh-Hans": [
+      [
+        0,
+        "无偏移"
+      ],
+      [
+        250,
+        "+0.25 秒"
+      ],
+      [
+        -250,
+        "−0.25 秒"
+      ],
+      [
+        1000,
+        "+1 秒"
+      ],
+      [
+        -1500,
+        "−1.5 秒"
+      ],
+      [
+        1230,
+        "+1.23 秒"
+      ],
+      [
+        -60000,
+        "−60 秒"
+      ],
+      [
+        10,
+        "+0.01 秒"
+      ],
+      [
+        5,
+        "+0.01 秒"
+      ],
+      [
+        2005,
+        "+2 秒"
+      ],
+      [
+        59990,
+        "+59.99 秒"
+      ]
+    ]
+  }
+}

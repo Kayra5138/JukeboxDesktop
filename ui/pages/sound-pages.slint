@@ -1,0 +1,349 @@
+// The pages of Settings › Listening as far as the desktop's player goes (src/sound.rs): Sound,
+// with the row to Crossfade; Crossfade itself, the phone's TransitionsPage.tsx; and Player, the
+// length of the jump buttons. What the phone's pages have that the desktop's player does not do
+// yet (speed and pitch, the player's look, lyrics) is left off them rather than drawn as
+// settings that do nothing; the equalizer and the effects are shaping-pages.slint.
+
+import { Words } from "../words.slint";
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { PageScroll } from "../page.slint";
+import { TextButton } from "../controls.slint";
+import { CheckRow, LinkRow, Row, RowCard, RowHint, Rule, Section, Switch, SwitchRow } from "../rows.slint";
+import { Shaping } from "shaping-pages.slint";
+import { Slider } from "../slider.slint";
+import { NumberStepper } from "../stepper.slint";
+import { Settings } from "settings-pages.slint";
+import { CoverLookCard, Face } from "../face.slint";
+import { Tray } from "../tray.slint";
+import { LyricsFolderRow } from "lyrics-pages.slint";
+
+// The words these pages say, the phone's own in the language in use (src/words).
+export struct SoundWords {
+    crossfade: string,
+    crossfade-note: string,
+    title: string,
+    about: string,
+    between-tracks: string,
+    overlap: string,
+    overlap-note: string,
+    albums: string,
+    albums-note: string,
+    skipping: string,
+    skipping-note: string,
+    pausing: string,
+    pausing-note: string,
+    seeking: string,
+    seeking-note: string,
+    equal-power: string,
+    equal-power-note: string,
+    more: string,
+    fewer: string,
+    reset: string,
+    jump: string,
+    jump-note: string,
+}
+
+// How one song gives way to the next as the player has it (the phone's TransitionSettings),
+// the ceilings it holds the lengths to, and the jump. A change is put here first and then told:
+// `push` reaches the player and nothing else, while a slider is moved; `commit` keeps it as
+// well, and the settings come back as they were kept. Lengths in milliseconds.
+export global Sound {
+    in property <SoundWords> words;
+    in-out property <bool> enabled;
+    in-out property <float> auto-ms;
+    in-out property <float> manual-ms;
+    in-out property <float> pause-ms;
+    in-out property <float> seek-ms;
+    in-out property <bool> skip-same-album;
+    in-out property <bool> equal-power;
+    in property <float> max-auto-ms;
+    in property <float> max-manual-ms;
+    in property <float> max-pause-ms;
+    in property <float> max-seek-ms;
+    // How far the player's buttons jump, in seconds, and the most and least it may be.
+    in-out property <int> jump;
+    in property <int> jump-least;
+    in property <int> jump-most;
+    // A length snapped to a step that suits its ceiling (roundTransition), the next step along
+    // from one, and a length as it is written (transitionSeconds).
+    pure callback round(float, float) -> float;
+    pure callback nudge(float, int, float) -> float;
+    pure callback seconds(float, string) -> string;
+    callback read();
+    callback push();
+    callback commit();
+    callback reset();
+    callback choose-jump(int);
+}
+
+// Listening › Sound (settings-sound), as the phone's: the rows to the Equalizer and the
+// Effects, evening out loudness, and the row to Crossfade.
+export component SoundSettings inherits PageScroll {
+    init => {
+        Shaping.read();
+    }
+    RowCard {
+        LinkRow {
+            title: Shaping.words.equalizer;
+            hint: Shaping.words.equalizer-note;
+            clicked => {
+                Settings.open("equalizer");
+            }
+        }
+        Rule { }
+        LinkRow {
+            title: Shaping.words.effects;
+            hint: Shaping.words.effects-note;
+            clicked => {
+                Settings.open("effects");
+            }
+        }
+        Rule { }
+        SwitchRow {
+            title: Shaping.words.loudness;
+            hint: Shaping.words.loudness-note;
+            checked <=> Shaping.even;
+            toggled(on) => {
+                Shaping.switch-even(on);
+            }
+        }
+        Rule { }
+        LinkRow {
+            title: Sound.words.crossfade;
+            hint: Sound.words.crossfade-note;
+            clicked => {
+                Settings.open("transitions");
+            }
+        }
+    }
+}
+
+// One of the crossfade's lengths on its slider, nothing up to its ceiling, snapped to its steps
+// and written as seconds or "Off", with what it does under it.
+export component LengthSlider inherits VerticalLayout {
+    in property <string> label;
+    in property <string> hint;
+    in-out property <float> value;
+    in property <float> ceiling;
+    in property <bool> enabled;
+    spacing: Measures.space-s;
+    Slider {
+        label: root.label;
+        value: root.value;
+        maximum: root.ceiling;
+        enabled: root.enabled;
+        dims: false;
+        snap(ms) => {
+            return Sound.round(ms, root.ceiling);
+        }
+        nudged(ms, by) => {
+            return Sound.nudge(ms, by, root.ceiling);
+        }
+        format(ms, language) => {
+            return Sound.seconds(ms, language);
+        }
+        dragged(ms) => {
+            root.value = ms;
+            Sound.push();
+        }
+        settled(ms) => {
+            root.value = ms;
+            Sound.commit();
+        }
+    }
+    if root.hint != "": RowHint {
+        text: root.hint;
+        color: Theme.text-faint;
+        font-size: Measures.type-hint;
+    }
+}
+
+// Sound › Crossfade (transitions): the switch, and under it, faded and out of reach while it is
+// off but still there to come back to, the overlap between songs and keeping an album's songs
+// apart; the other three lengths and the curve open under them; and, outside what is faded,
+// the way to them and the way back to how it all came.
+export component CrossfadeSettings inherits PageScroll {
+    property <bool> off: !Sound.enabled;
+    init => {
+        Sound.read();
+    }
+    HorizontalLayout {
+        spacing: Measures.space-l;
+        VerticalLayout {
+            spacing: Measures.space-xxs;
+            horizontal-stretch: 1;
+            alignment: center;
+            Text {
+                text: Sound.words.title;
+                color: Theme.text;
+                font-size: Measures.type-heading;
+                font-weight: 600;
+            }
+            RowHint {
+                text: Sound.words.about;
+                color: Theme.text-faint;
+                font-size: Measures.type-hint;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            Switch {
+                checked <=> Sound.enabled;
+                label: Sound.words.title;
+                toggled => {
+                    Sound.commit();
+                }
+            }
+        }
+    }
+    Rectangle {
+        opacity: root.off ? Measures.disabled : 1;
+        Section {
+            label: Sound.words.between-tracks;
+            LengthSlider {
+                label: Sound.words.overlap;
+                hint: Sound.words.overlap-note;
+                value <=> Sound.auto-ms;
+                ceiling: Sound.max-auto-ms;
+                enabled: !root.off;
+            }
+            RowCard {
+                CheckRow {
+                    title: Sound.words.albums;
+                    hint: Sound.words.albums-note;
+                    checked <=> Sound.skip-same-album;
+                    enabled: !root.off;
+                    dims: false;
+                    toggled => {
+                        Sound.commit();
+                    }
+                }
+            }
+            if Settings.unfolded: VerticalLayout {
+                padding-top: Measures.space-l;
+                spacing: Measures.space-xl;
+                LengthSlider {
+                    label: Sound.words.skipping;
+                    hint: Sound.words.skipping-note;
+                    value <=> Sound.manual-ms;
+                    ceiling: Sound.max-manual-ms;
+                    enabled: !root.off;
+                }
+                LengthSlider {
+                    label: Sound.words.pausing;
+                    hint: Sound.words.pausing-note;
+                    value <=> Sound.pause-ms;
+                    ceiling: Sound.max-pause-ms;
+                    enabled: !root.off;
+                }
+                LengthSlider {
+                    label: Sound.words.seeking;
+                    hint: Sound.words.seeking-note;
+                    value <=> Sound.seek-ms;
+                    ceiling: Sound.max-seek-ms;
+                    enabled: !root.off;
+                }
+                RowCard {
+                    CheckRow {
+                        title: Sound.words.equal-power;
+                        hint: Sound.words.equal-power-note;
+                        checked <=> Sound.equal-power;
+                        enabled: !root.off;
+                        dims: false;
+                        toggled => {
+                            Sound.commit();
+                        }
+                    }
+                }
+            }
+        }
+    }
+    // Not settings, and so never faded with them: one opens the rest of them and the other puts
+    // them all back, which a crossfade turned off could otherwise not be.
+    VerticalLayout {
+        alignment: start;
+        spacing: Measures.card-gap;
+        HorizontalLayout {
+            alignment: center;
+            TextButton {
+                label: Settings.unfolded ? Sound.words.fewer : Sound.words.more;
+                accessible-expandable: true;
+                accessible-expanded: Settings.unfolded;
+                clicked => {
+                    Settings.unfolded = !Settings.unfolded;
+                }
+            }
+        }
+        HorizontalLayout {
+            alignment: center;
+            TextButton {
+                label: Sound.words.reset;
+                body: true;
+                clicked => {
+                    Sound.reset();
+                }
+            }
+        }
+    }
+}
+
+// Listening › Player (settings-player): the way to how the player looks, named by what stands
+// where the cover is for a song, and how far the jump buttons go, any whole number of seconds up
+// to a minute; the lyrics' `.lrc` files beside the songs.
+export component PlayerSettings inherits PageScroll {
+    RowCard {
+        LinkRow {
+            title: Settings.title-of("player-look", Words.tag);
+            value: Face.song-look == 1 ? Face.record : Face.cover;
+            clicked => {
+                Settings.open("player-look");
+            }
+        }
+        Rule { }
+        Row {
+            title: Sound.words.jump;
+            hint: Sound.words.jump-note;
+            NumberStepper {
+                value: Sound.jump;
+                minimum: Sound.jump-least;
+                maximum: Sound.jump-most;
+                name: Sound.words.jump;
+                chose(seconds) => {
+                    Sound.choose-jump(seconds);
+                }
+            }
+        }
+    }
+    // The lyrics: `.lrc` files read beside the songs, and from which folders, as the phone has
+    // them on its own card here.
+    RowCard {
+        LyricsFolderRow { }
+    }
+    // The desktop's own: whether closing the window leaves the music playing in the tray
+    // (src/tray), chosen on a card; and whether each new song is said in a notice.
+    RowCard {
+        LinkRow {
+            title: Tray.closing-title;
+            value: Tray.closing-value;
+            clicked => {
+                Tray.choose-closing();
+            }
+        }
+        Rule { }
+        SwitchRow {
+            title: Tray.notices-title;
+            hint: Tray.notices-note;
+            checked <=> Tray.notices-on;
+            toggled(on) => {
+                Tray.notices-turned(on);
+            }
+        }
+    }
+}
+
+// Listening › Player › Player look (player-look): what stands where the cover is, as the player's
+// card has it in its Look tab.
+export component PlayerLookSettings inherits PageScroll {
+    CoverLookCard { }
+}

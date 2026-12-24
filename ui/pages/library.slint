@@ -1,0 +1,1146 @@
+// The Library tab: the music by its songs, its records, its artists, its tapes or its folders,
+// chosen on a tray in the page's bar (LibraryScreen's views), each in its own order and searched
+// from the bar; a record, an artist, a folder or a book of tapes opened to its page, and back.
+
+import { Words } from "../words.slint";
+import { Motion } from "../look.slint";
+import { EdgePull, ListView, ScrollView } from "../scrolls.slint";
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { Page, PageBar, PageNote, SectionLabel } from "../page.slint";
+import { Sizes } from "../sizes.slint";
+import { Pinches } from "../presses.slint";
+import { Chip, ControlIcon, HaloText, LabelButton, Marks, Pressable, SearchField } from "../controls.slint";
+import { Tabs } from "../tabs.slint";
+import { TapeMarks } from "../tape.slint";
+import { ShuffleAll } from "../shuffle-all.slint";
+import { TimedRow } from "../timed-row.slint";
+import { Chosen, MediaRow, Song, SwipeTone, TableHead, TableLayout } from "../media-row.slint";
+import { Check } from "../check.slint";
+import { CoverLine, HeadLink, MediaHead, Opened, WallLine, WallMeasure } from "../media-page.slint";
+import { Shelves, ShelvesHead } from "../shelves.slint";
+import { SongMenu } from "../menus.slint";
+import { Lookup } from "lookup.slint";
+import { FootBar, FootBarData } from "../card-list.slint";
+import { FolderTree, FolderTreeList } from "../folder-tree.slint";
+import { Echo } from "../echo.slint";
+import { Flow, RackView } from "../rack.slint";
+import { RackDetails } from "../rack-details.slint";
+import { CoverFlight } from "../cover-flight.slint";
+import { BookcaseView, Bookcase } from "../bookcase.slint";
+import { Podcasts, PodcastsPage, ShowPage } from "../podcasts.slint";
+import { AlbumRest, AlbumRestPage } from "../album-rest.slint";
+import { Pane } from "../glass.slint";
+import { ArtistMapView } from "../artist-map.slint";
+
+// A row of the lists of artists, folders and tapes: a song's row, or a heading over a part of
+// the list (the tapes' books and other tapes) where [heading] says something.
+export struct Entry {
+    heading: string,
+    song: Song,
+    // Opened to its page at a press (an artist, a folder, a book), or played (a tape).
+    opens: bool,
+    // Under a followed show's or a group of tapes' row, the one it carries on with, and what its
+    // button says (Continue, Start); nothing for none (the phone's SeriesRow).
+    next: Song,
+    next-label: string,
+}
+
+// One of the parts of the Tapes view to choose between, over its list (the phone's tape
+// filter): its name, how many it holds as the search leaves them, and whether it is the one shown.
+export struct TapeChip {
+    label: string,
+    count: string,
+    on: bool,
+}
+
+// What the Library tab shows beyond its songs, from src/sections.rs: the tray of views, the
+// wall of records, the lists of artists, tapes and folders, the page opened, and what is done
+// with them.
+export global Library {
+    // The views on the tray, in the phone's order, and the one shown: 0 the songs, 1 the
+    // records, 2 the artists, 3 the tapes, 4 the folders.
+    in property <[string]> views;
+    in-out property <int> view;
+    // The entry the keyboard is on (↑ ↓ ← →, Enter: crates/app/src/sections.rs), -1 for none.
+    in property <int> cursor: -1;
+    in property <[CoverLine]> wall;
+    in property <[Entry]> entries;
+    // The page opened over the view, its songs and the row of the one playing.
+    in property <Opened> opened;
+    in property <[Song]> page-songs;
+    in property <int> page-playing: -1;
+    // What the search box says; the order the view is in, as OrderIcon's word and in words.
+    in property <string> search-hint;
+    in property <string> order;
+    in property <string> order-said;
+    // How the view shown is drawn, on the button beside the order (the phone's look button): its
+    // look's word for the picture (`list`, `tree`), said whole, and whether the view has another
+    // look to go to; the folders as a tree (FolderTree, library:look:folders).
+    in property <string> look;
+    in property <string> look-said;
+    in property <string> look-hint;
+    in property <bool> look-enabled;
+    in property <bool> tree;
+    // The records as a rack of sleeves (CoverFlow, library:coverFlow:landscape).
+    in property <bool> rack;
+    // The artists as a map (ArtistMap, library:artistLook).
+    in property <bool> map;
+    // The tapes on a bookcase rather than their list (TapeShelves, library:look:tapes).
+    in property <bool> bookcase;
+    callback step-look();
+    callback choose-view(int);
+    // A record, an artist or a folder pressed on its wall or in its list: its page opened.
+    callback open-wall(int);
+    // A record held on its wall or in its list (Albums): its menu, where in the window.
+    callback album-menu(int, length, length);
+    // The links under the page's head besides looking a record up (HeadLink): a record's Find
+    // the rest and Set aside, an artist's or a folder's Set aside; one pressed. And its songs put
+    // at the end of the queue, the button's words.
+    in property <[HeadLink]> page-links;
+    callback page-link(int);
+    in property <string> queue-said;
+    callback queue-all();
+    callback open-entry(int);
+    callback play-entry(int);
+    // A song's row of Tracks pulled sideways (LibraryScreen's SwipeRow): into the queue next,
+    // or at its end.
+    callback pull-into-queue(int, bool);
+    // The one a show or a group of tapes carries on with, under its row.
+    callback play-entry-next(int);
+    // The parts of the Tapes view to choose between (none where it has one part), and one chosen.
+    in property <[TapeChip]> tape-filters;
+    callback choose-tape-filter(int);
+    callback back();
+    callback play-page(int);
+    callback play-all();
+    callback shuffle-all();
+    // The wall of the view shown, pinched out from its list (src/wall.rs, the phone's ZoomStack;
+    // the songs, the records, the artists and the folders, each its own): its level (0 the
+    // list, then 3, 5, 8, 13 and 21 covers to a line; under nought the list made larger, -1 the
+    // first) and its measure for it; where it is scrolled to, kept while a page is open, and
+    // moved by a change of level to keep the entry under the pointer (the middle, from the
+    // wheel) where it was.
+    in property <int> zoom;
+    // How many covers stand across a line of it (WALL_COLUMNS at its level).
+    in property <int> columns;
+    in property <WallMeasure> wall-measure;
+    in-out property <length> wall-y;
+    // How much larger than the phone's the list's rows are at its level (LIST_GROWN, MediaRow's
+    // `grown`).
+    in property <float> list-grown: 1;
+    // What src/wall.rs measures by: where the first line begins (under the Tracks view's shelves
+    // where it has them, `wall-head` tall: the heading the phone's ZoomPage scrolls over its rows),
+    // a line of the list, and its cover (for the pixels the cover is made at).
+    in-out property <length> wall-head;
+    out property <length> wall-top: Page.top + self.wall-head;
+    // The shelves over the rows grown, shrunk, come or gone: the lines laid out under them again.
+    callback wall-headed();
+    out property <length> list-row: (self.tabled ? Sizes.table-row : Sizes.media-row) * self.list-grown;
+    // Tracks as the song table (crates/app/src/table.rs): its columns, drawn
+    // where its list is a list and the page wide enough for them (`table-fits`, else the rows of
+    // two lines); a head pressed, and the other button on the heads (which columns, where).
+    in property <TableLayout> table;
+    in-out property <bool> table-fits: true;
+    out property <bool> tabled: self.view == 0 && self.zoom <= 0 && self.table.columns.length > 0 && self.table-fits;
+    callback table-sort(string);
+    callback table-columns(length, length);
+    // The records each with its songs beside it: in Albums' list where the page
+    // is wide enough; how a record is measured (crates/app/src/sections_wall.rs Grouped); its
+    // songs' columns (the number, the name, the length); a song of it pressed, played with the
+    // rest of its record.
+    out property <bool> grouped: self.view == 1 && self.zoom <= 0 && self.table-fits && !self.rack;
+    out property <length> group-row: Sizes.group-row;
+    out property <length> group-least: Sizes.group-least;
+    out property <length> group-room: Measures.space-l;
+    in property <TableLayout> group-table;
+    // The page open over the view as its kind of page's table (a record's, an artist's, a
+    // folder's), each its columns and sort kept; none for a book of tapes.
+    in property <TableLayout> page-table;
+    out property <bool> page-tabled: self.page-table.columns.length > 0 && self.table-fits;
+    callback page-table-sort(string);
+    callback page-table-columns(length, length);
+    // The keyboard's row on the page open (↑ ↓ Home End, Enter: crates/app/src/sections.rs), -1
+    // for none.
+    in property <int> page-cursor: -1;
+    callback play-group(int, int);
+    out property <length> list-cover: Measures.row-cover * self.list-grown;
+    // How tall the whole wall is, and the wall scrolled: the lines in sight drawn.
+    in property <length> wall-height;
+    callback wall-scrolled();
+    // The wall's width and height, and the room under its last line.
+    callback wall-sized(length, length, length);
+    pure callback wall-cell-at(length) -> int;
+    // A pinch on a touch screen: begun about a point, come to a scale.
+    callback pinch-started(length, length);
+    callback pinched(float, length, length);
+}
+
+// Songs chosen in the library to be done something to together (src/selection): whether they are
+// being chosen (`on`, the box on the bar: Select tracks, Stop selecting), and the bar along the
+// foot that says how many and does it. What is chosen is songs whichever view it is chosen in:
+// a song's row ticks it, a record's, an artist's or a folder's all its songs. `pick`: a row
+// clicked while choosing, or with Ctrl or Shift (which list, which row, which keys); `hold`: the
+// other button on a record, an artist or a folder, which begins choosing with its songs (the
+// phone's long press); `drag-from`/`drag-to`: down the boxes of the songs.
+export global Selecting {
+    in property <bool> on;
+    in property <string> said;
+    in property <FootBarData> foot;
+    callback select();
+    callback pick(string, int, bool, bool);
+    callback hold(string, int);
+    callback drag-from(int);
+    callback drag-to(int);
+    callback foot-pressed(int, length, length);
+    // Escape, as the phone's Back: choosing over; whether it was on.
+    callback escape() -> bool;
+    // Ctrl+A while choosing: everything shown chosen.
+    callback all();
+    // In Shuffle all's place while choosing, the songs chosen shuffled and played:
+    // its words, and whether enough are chosen for it, two or more.
+    in property <string> shuffle-said;
+    in property <bool> shuffles;
+    callback shuffle();
+}
+
+// A record with its songs beside it (Albums as each record and its songs, the
+// foobar way): its cover and its name down the left, pressed to open its page, the other button
+// on them its menu; its songs down the right as rows of the table, each played with the rest of
+// the record, with a song's menu; a line under it.
+component RecordBlock inherits Rectangle {
+    in property <CoverLine> line;
+    in property <bool> cursor;
+    property <length> room: Library.group-room;
+    property <length> side: Sizes.group-cover;
+    property <Song> record: root.line.cells.length > 0 ? root.line.cells[0] : { };
+    if root.cursor: Rectangle {
+        x: Measures.space-xs;
+        y: Measures.space-xs;
+        width: parent.width - 2 * Measures.space-xs;
+        height: parent.height - 2 * Measures.space-xs;
+        border-radius: Theme.radius-card;
+        border-width: Sizes.ring;
+        border-color: Theme.accent;
+    }
+    Pressable {
+        x: Measures.row-horizontal;
+        y: root.room;
+        width: root.side;
+        height: root.side + names.preferred-height + Measures.space-s;
+        dims: false;
+        ripples: true;
+        border-radius: Theme.radius-cover;
+        accessible-role: button;
+        accessible-label: root.record.title;
+        // While choosing, or with Ctrl, all its songs chosen or let go; held, choosing begun with
+        // them (the Albums list chose nothing).
+        holds: true;
+        property <bool> control;
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.down {
+                self.control = event.modifiers.control;
+            }
+        }
+        clicked => {
+            if Selecting.on || self.control {
+                Selecting.pick("wall", root.line.first, self.control, false);
+            } else {
+                Library.open-wall(root.line.first);
+            }
+        }
+        held => {
+            Selecting.hold("wall", root.line.first);
+        }
+        asked(x, y) => {
+            Library.album-menu(root.line.first, x, y);
+        }
+        VerticalLayout {
+            spacing: Measures.space-s;
+            alignment: start;
+            Rectangle {
+                width: root.side;
+                height: root.side;
+                border-radius: Theme.radius-cover;
+                clip: true;
+                Image {
+                    width: parent.width;
+                    height: parent.height;
+                    source: root.record.cover;
+                    image-fit: cover;
+                }
+                // While choosing, whether its songs are chosen: all, some or none.
+                if Selecting.on: Check {
+                    x: parent.width - self.width - Measures.space-s;
+                    y: parent.height - self.height - Measures.space-s;
+                    on: root.record.checked;
+                    mixed: root.record.mixed;
+                }
+            }
+            names := VerticalLayout {
+                spacing: Measures.space-xxs;
+                Text {
+                    text: root.record.title;
+                    color: Theme.text;
+                    font-size: Measures.type-small;
+                    font-weight: 600;
+                    wrap: word-wrap;
+                    max-lines: 2;
+                    overflow: elide;
+                }
+                Text {
+                    text: root.record.artist;
+                    color: Theme.text-muted;
+                    font-size: Measures.type-hint;
+                    overflow: elide;
+                }
+            }
+        }
+    }
+    for song[i] in root.line.cells: Rectangle {
+        x: Measures.row-horizontal + root.side + Measures.space-l;
+        y: root.room + max(0, i - 1) * Library.group-row;
+        width: root.width - self.x;
+        height: Library.group-row;
+        border-radius: Theme.radius-control;
+        // What the song menu did to it answered here too, as in a song's row (Echo): its ground,
+        // no element of its own.
+        background: i > 0 && song.key != "" && song.key == Echo.key && Echo.lit && !Motion.still ? Theme.accent.with-alpha(0.22) : transparent;
+        animate background { duration: Motion.still ? 0ms : Echo.lit ? 90ms : 600ms; }
+        // A light row of its own rather than the song table's: a record's block drawn inside a
+        // line of the list made the table's row twice over, and the generated code too large to
+        // build. Pressed as every song's row is (a ripple, held a wash).
+        if i > 0: Pressable {
+            width: parent.width;
+            height: parent.height;
+            border-radius: Theme.radius-control;
+            ripples: true;
+            accessible-role: list-item;
+            accessible-label: song.title;
+            accessible-checkable: Selecting.on;
+            accessible-checked: song.checked;
+            background: Selecting.on ? Chosen.ground(song.checked, false, self.width) : transparent;
+            // While choosing, or with Ctrl or Shift, ticked or let go (Shift: a run within the
+            // record); else played with the rest of the record.
+            property <KeyboardModifiers> keys;
+            pointer-event(event) => {
+                if event.kind == PointerEventKind.down {
+                    self.keys = event.modifiers;
+                }
+            }
+            clicked => {
+                if Selecting.on || self.keys.control || self.keys.shift {
+                    Selecting.pick("group:" + root.line.first, i - 1, self.keys.control, self.keys.shift);
+                } else {
+                    Library.play-group(root.line.first, i - 1);
+                }
+            }
+            asked(x, y) => {
+                SongMenu.ask("group:" + root.line.first, i - 1, x, y);
+            }
+            middled(keys) => {
+                if keys.control {
+                    SongMenu.queue("group:" + root.line.first, i - 1);
+                }
+            }
+            HorizontalLayout {
+                padding-left: Measures.space-s;
+                padding-right: Measures.row-horizontal;
+                spacing: Measures.space-m;
+                if Selecting.on: VerticalLayout {
+                    alignment: center;
+                    Check {
+                        on: song.checked;
+                    }
+                }
+                Text {
+                    width: Sizes.group-number;
+                    text: song.number;
+                    color: Theme.text-faint;
+                    font-size: Measures.type-small;
+                    horizontal-alignment: right;
+                    vertical-alignment: center;
+                }
+                // The song playing in the accent and bolder, as in every list of songs.
+                Text {
+                    horizontal-stretch: 1;
+                    text: song.title;
+                    color: song.key != "" && song.key == FolderTree.playing ? Theme.accent : Theme.text;
+                    font-size: Measures.type-small;
+                    font-weight: song.key != "" && song.key == FolderTree.playing ? 600 : 400;
+                    vertical-alignment: center;
+                    overflow: elide;
+                }
+                Text {
+                    text: song.length;
+                    color: Theme.text-faint;
+                    font-size: Measures.type-small;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+    Rectangle {
+        x: Measures.row-horizontal;
+        y: parent.height - Sizes.hairline;
+        width: parent.width - 2 * Measures.row-horizontal;
+        height: Sizes.hairline;
+        background: Theme.border;
+    }
+}
+
+export component LibraryPage inherits Rectangle {
+    in property <int> playing;
+    // Room under the last row for the mini player over it.
+    in property <length> room-bottom;
+    in-out property <length> list-y <=> Library.wall-y;
+    // What is searched for, kept while a page is open; where the other lists were, kept while
+    // they are not shown.
+    in-out property <string> query;
+    in-out property <length> entries-y;
+    in-out property <length> tree-y;
+    callback play(int);
+    callback search(string);
+    callback next-order();
+
+    // Every mark of every tape, on a page of its own over the Tapes view (MarksPage).
+    property <bool> marked: TapeMarks.page && !Library.opened.open && !root.resting;
+    // One show's page, and the page of the podcasts it is opened from (Add tapes), over the
+    // Tapes view.
+    property <bool> showing: Podcasts.show-open && !Library.opened.open && !root.resting;
+    property <bool> adding: Podcasts.page && !root.showing && !Library.opened.open && !root.resting;
+    // The rest of a record (Find the rest of this album), over whatever else is open.
+    property <bool> resting: AlbumRest.page;
+    property <bool> paged: Library.opened.open || root.marked || root.showing || root.adding || root.resting;
+    // The wall in sight or not (another tab, a page over it): told, for its sharp covers to be
+    // let go of out of sight (src/sections_wall.rs).
+    // The records drawn with their songs or as their list (Library.grouped, by the page's width
+    // as first measured): laid out again as that changes (the first look at Albums
+    // was the list laid out as blocks, right only after going to another look and back).
+    property <bool> grouped: Library.grouped;
+    changed grouped => {
+        Library.wall-headed();
+    }
+    property <bool> wall-seen: root.visible && !root.paged;
+    changed wall-seen => {
+        Library.wall-scrolled();
+    }
+    // The folders as a tree; not while songs are chosen, which the tree has no boxes for (the
+    // phone's `folderTreeLook && !selecting`): the list of folders then.
+    property <bool> treed: Library.view == 4 && Library.tree && !Selecting.on;
+    // The records as a rack of sleeves (CoverFlow); not while songs are chosen, which a sleeve
+    // seen edge-on has no box for (the phone's `racked`): their list or wall then.
+    property <bool> racked: Library.view == 1 && Library.rack && !Selecting.on;
+    // The artists as a map; not while songs are chosen, which a circle has no box for (the
+    // phone's `artistMap && !selecting`): their list or wall then.
+    property <bool> mapped: Library.view == 2 && Library.map && !Selecting.on;
+    // Which list the songs a row stands for are chosen from (src/selection): a song's own, or a
+    // record's, an artist's or a folder's on its wall.
+    property <string> wall-list: Library.view == 0 ? "tracks" : "wall";
+    // The button's other look, which nothing has while songs are chosen (canLook).
+    property <bool> can-look: Library.look-enabled && !Selecting.on;
+    // The Tracks view's shelves over its rows (Shelves.tsx): not while songs are chosen, nor over
+    // another view (the phone's `trackLook === 'shelves' && !asked && !selecting`).
+    property <bool> shelved: Shelves.shown && Library.view == 0 && !Selecting.on;
+    // Room under the last row for the bar along the foot while songs are chosen.
+    // Songs are chosen in the view and on a page of songs over it (a record's, an artist's, a
+    // folder's), not on the tapes' pages.
+    property <bool> chooses: !root.paged || (Library.opened.open && !root.resting);
+    property <length> foot-room: Selecting.on && root.chooses ? foot.height + Measures.card-gap : 0;
+    // The song a drag down the boxes began at and how far down its row, held here: its row may
+    // be gone for another while the list is pulled under it (EdgePull).
+    property <int> box-from;
+    // No columns: the rows of two lines.
+    property <TableLayout> no-table;
+    property <length> box-pressed;
+
+    // The songs, the records, the artists and the folders: each its list and the walls it is
+    // pinched out into, one wall drawing them all (src/sections_wall.rs). Not the tapes, nor the
+    // folders' tree, nor the records' rack.
+    if !root.paged && Library.view != 3 && !root.treed && !root.racked && !root.mapped: Pinches {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        started(x, y) => {
+            Library.pinch-started(x, y);
+        }
+        pinched(scale, x, y) => {
+            Library.pinched(scale, x, y);
+        }
+        // Out under the columns either side (Page.bleed-*), for the shelves to run on there; the
+        // rows and the wall at the page's own width, from its own edge.
+        wall-list := ScrollView {
+            x: -Page.bleed-left;
+            y: 0;
+            width: parent.width + Page.bleed-left + Page.bleed-right;
+            height: parent.height;
+            hides-bar: true;
+            // The library's, there under every other tab (TabTop).
+            tab: 0;
+            property <length> below: root.room-bottom + root.foot-room;
+            // The page's own width, between the columns.
+            property <length> own-width: self.visible-width - Page.bleed-left - Page.bleed-right;
+            content-height: Library.wall-height;
+            content-width: self.visible-width;
+            content-y <=> Library.wall-y;
+            moved => {
+                Library.wall-scrolled();
+            }
+            init => {
+                Library.table-fits = self.own-width >= Sizes.table-least;
+                Library.wall-sized(self.own-width, self.visible-height, self.below);
+            }
+            changed own-width => {
+                Library.table-fits = self.own-width >= Sizes.table-least;
+                Library.wall-sized(self.own-width, self.visible-height, self.below);
+            }
+            // Over the rows, under the shelves: the shelves and the table's heads, the rows
+            // beginning under both.
+            property <length> headed: shelves-head.height + (Library.tabled ? Sizes.table-head * Library.list-grown : 0);
+            changed headed => {
+                Library.wall-head = self.headed;
+                Library.wall-headed();
+            }
+            changed visible-height => {
+                Library.wall-sized(self.own-width, self.visible-height, self.below);
+            }
+            changed below => {
+                Library.wall-sized(self.own-width, self.visible-height, self.below);
+            }
+            // The screen's pixels to the window's unit changed (another screen): the covers made
+            // at as many pixels as they are drawn on it.
+            property <length> pixel: Sizes.hairline;
+            changed pixel => {
+                Library.wall-sized(self.own-width, self.visible-height, self.below);
+            }
+            // The shelves, at the top of the page, scrolling away with the rows under them and left
+            // alone while those change level (the phone's ZoomPage): the rows begin under them.
+            shelves-head := ShelvesHead {
+                x: 0;
+                y: Page.top;
+                seen-from: -Library.wall-y - Page.top;
+                seen-to: -Library.wall-y - Page.top + wall-list.visible-height;
+                width: wall-list.visible-width;
+                side-left: Page.bleed-left;
+                side-right: Page.bleed-right;
+                visible: root.shelved;
+                height: root.shelved ? self.preferred-height : 0;
+                init => {
+                    Library.wall-head = wall-list.headed;
+                    Library.wall-headed();
+                }
+            }
+            // Only the lines in sight, each where it is down the wall (src/sections_wall.rs).
+            // The list the wall is pinched out of: the view's own rows (a song's, BrowseRow),
+            // made larger under nought.
+            for line in Library.wall: Rectangle {
+                x: Page.bleed-left;
+                y: line.top;
+                width: wall-list.own-width;
+                height: Library.zoom <= 0 ? (line.tall > 0 ? line.tall : Library.list-row) : line.head != "" ? Library.wall-measure.head : Library.wall-measure.row;
+                if Library.zoom <= 0 && line.tall > 0: RecordBlock {
+                    width: parent.width;
+                    height: parent.height;
+                    line: line;
+                    cursor: line.first == Library.cursor;
+                }
+                if Library.zoom <= 0 && line.cells.length > 0 && line.tall == 0: MediaRow {
+                    x: 0;
+                    y: 0;
+                    width: parent.width;
+                    grown: Library.list-grown;
+                    song: line.cells[0];
+                    table: Library.tabled ? Library.table : root.no-table;
+                    cursor: line.first == Library.cursor;
+                    playing: Library.view == 0 && line.first == root.playing;
+                    opens: Library.view != 0;
+                    // A song's menu in Tracks, a record's in Albums.
+                    menu: Library.view == 0 || Library.view == 1;
+                    pickable: true;
+                    checking: Selecting.on;
+                    hand-down(y, on-row) => {
+                        root.box-pressed = on-row;
+                        wall-pull.take(y);
+                    }
+                    hand-at(y) => {
+                        wall-pull.hold(y);
+                    }
+                    hand-up => {
+                        wall-pull.let-go();
+                    }
+                    // A song pulled to the right goes next, to the left at the end of the queue.
+                    pull-right: { label: Library.view == 0 ? Words.say.swipe-play-next : "", tone: SwipeTone.accent };
+                    pull-left: { label: Library.view == 0 ? Words.say.swipe-queue : "", tone: SwipeTone.success };
+                    swiped(right) => {
+                        Library.pull-into-queue(line.first, right);
+                    }
+                    play => {
+                        root.play(line.first);
+                    }
+                    open => {
+                        if Selecting.on {
+                            Selecting.pick(root.wall-list, line.first, false, false);
+                        } else {
+                            Library.open-wall(line.first);
+                        }
+                    }
+                    // While choosing, holding a song is a slower tap (onLongPress: toggleSelected).
+                    ask-menu(x, y) => {
+                        if Selecting.on {
+                            Selecting.pick(root.wall-list, line.first, false, false);
+                        } else if Library.view == 0 {
+                            SongMenu.ask("tracks", line.first, x, y);
+                        } else {
+                            Library.album-menu(line.first, x, y);
+                        }
+                    }
+                    queue-asked => {
+                        if Library.view == 0 {
+                            SongMenu.queue("tracks", line.first);
+                        }
+                    }
+                    carry-asked => {
+                        if Library.view == 0 {
+                            SongMenu.carry("tracks", line.first);
+                        }
+                    }
+                    pick(control, shift) => {
+                        Selecting.pick(root.wall-list, line.first, control, shift);
+                    }
+                    hold => {
+                        Selecting.hold("wall", line.first);
+                    }
+                    box-down => {
+                        root.box-from = line.first;
+                        if Library.view == 0 {
+                            Selecting.drag-from(line.first);
+                        } else {
+                            Selecting.pick("wall", line.first, false, false);
+                        }
+                    }
+                }
+                // A cover pressed does what its row does: a song plays (as Settings › What plays
+                // next says a click plays there), anything else opens; held, a song's menu, the
+                // others chosen (the phone's long press).
+                if Library.zoom > 0: WallLine {
+                    x: 0;
+                    y: 0;
+                    width: parent.width;
+                    line: line;
+                    measure: Library.wall-measure;
+                    columns: Library.columns;
+                    cursor: Library.cursor;
+                    checking: Selecting.on;
+                    cell-at(x) => {
+                        return Library.wall-cell-at(x);
+                    }
+                    open(at) => {
+                        if Selecting.on {
+                            Selecting.pick(root.wall-list, at, false, false);
+                        } else if Library.view == 0 {
+                            root.play(at);
+                        } else {
+                            Library.open-wall(at);
+                        }
+                    }
+                    held(at, x, y) => {
+                        if Library.view == 0 && !Selecting.on {
+                            SongMenu.ask("tracks", at, x, y);
+                        } else if Library.view == 1 && !Selecting.on {
+                            // A record's menu (AlbumMenu), its first entry choosing its songs.
+                            Library.album-menu(at, x, y);
+                        } else {
+                            Selecting.hold(root.wall-list, at);
+                        }
+                    }
+                }
+            }
+        }
+        // The heads of the table's columns over its rows, held under the page's bar once the
+        // rows have gone up under it: there on a pane of the bars' glass, which
+        // the rows pass under; a line under them always.
+        if Library.tabled: held-head := Rectangle {
+            property <length> natural: Page.top + shelves-head.height + Library.wall-y;
+            property <length> held: Page.top - Measures.space-s;
+            property <bool> stuck: self.natural < self.held;
+            x: 0;
+            y: max(self.natural, self.held);
+            width: wall-list.own-width;
+            height: Sizes.table-head * Library.list-grown;
+            if held-head.stuck: Pane {
+                width: parent.width;
+                height: parent.height;
+            }
+            TableHead {
+                width: parent.width;
+                height: parent.height;
+                layout: Library.table;
+                grown: Library.list-grown;
+                checking: Selecting.on;
+                sort(key) => {
+                    Library.table-sort(key);
+                }
+                asked(x, y) => {
+                    Library.table-columns(x, y);
+                }
+            }
+            Rectangle {
+                x: Measures.row-horizontal;
+                y: parent.height - Sizes.hairline;
+                width: parent.width - 2 * Measures.row-horizontal;
+                height: Sizes.hairline;
+                background: Theme.border;
+            }
+        }
+        // Pulled past its top or its foot while boxes are ticked down their column, the rows
+        // counted from the one the drag began on (useDragSelect).
+        wall-pull := EdgePull {
+            x: 0;
+            y: 0;
+            width: parent.width;
+            height: parent.height;
+            content-y <=> wall-list.content-y;
+            content-height: wall-list.content-height;
+            visible-height: wall-list.visible-height;
+            top: wall-list.absolute-position.y;
+            went(by) => {
+                if Library.view == 0 && Selecting.on {
+                    Selecting.drag-to(root.box-from + floor((root.box-pressed + by) / Library.list-row));
+                }
+            }
+        }
+    }
+    // The records as a rack of sleeves (CoverFlow), between the bar and the mini player.
+    // Out under the columns as far either side as the wider of them (Page.bleed-*), so that its
+    // middle stays the page's: the sleeves run on under the glass. The top half of the page under
+    // its bar, the record in front told under it; seen from near enough, the
+    // whole page, named under it as before (Flow.full).
+    // Three fifths of the page under its bar the rack's, two the record's.
+    property <length> rack-half: Page.top + (root.height - Page.top - root.room-bottom) * 0.6;
+    if !root.paged && root.mapped: ArtistMapView {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        room-bottom: root.room-bottom;
+    }
+    if !root.paged && root.racked: RackView {
+        property <length> out: max(Page.bleed-left, Page.bleed-right);
+        x: -self.out;
+        y: 0;
+        width: root.width + 2 * self.out;
+        height: Flow.full ? root.height : root.rack-half;
+        animate height { duration: Motion.still ? 0ms : Sizes.rack-unfold; easing: ease-in-out; }
+        room-top: Page.top;
+        room-bottom: Flow.full ? root.room-bottom : 0px;
+        captioned: Flow.full;
+        shown: root.visible;
+    }
+    if !root.paged && root.racked: RackDetails {
+        x: 0;
+        y: Flow.full ? root.height : root.rack-half;
+        width: root.width;
+        height: root.height - root.rack-half;
+        room-bottom: root.room-bottom;
+        // Gone with the other records as the one in front is flown to its page.
+        opacity: Flow.full || CoverFlight.flying ? 0 : 1;
+        animate y, opacity { duration: Motion.still ? 0ms : Sizes.rack-unfold; easing: ease-in-out; }
+    }
+    if !root.paged && root.treed: FolderTreeList {
+        room-bottom: root.room-bottom;
+        content-y <=> root.tree-y;
+    }
+    if root.adding: PodcastsPage {
+        room-bottom: root.room-bottom;
+    }
+    if root.showing: ShowPage {
+        room-bottom: root.room-bottom;
+    }
+    if !root.paged && Library.view == 3 && Library.bookcase: BookcaseView {
+        room-bottom: root.room-bottom;
+    }
+    if !root.paged && Library.view == 3 && !Library.bookcase: ListView {
+        hides-bar: true;
+        // The library's, there under every other tab (TabTop).
+        tab: 0;
+        content-y <=> root.entries-y;
+        for entry[i] in Library.entries: VerticalLayout {
+            padding-top: i == 0 ? Page.top : 0;
+            padding-bottom: i == Library.entries.length - 1 ? root.room-bottom + root.foot-room : 0;
+            // Over the list, the parts to choose between, each with how many it holds.
+            if i == 0 && Library.tape-filters.length > 0: HorizontalLayout {
+                padding-left: Measures.space-l;
+                padding-right: Measures.space-l;
+                padding-top: Measures.space-xs;
+                padding-bottom: Measures.space-xs + Measures.space-xs;
+                spacing: Measures.space-s;
+                alignment: start;
+                for chip[c] in Library.tape-filters: Chip {
+                    label: chip.label;
+                    count: chip.count;
+                    on: chip.on;
+                    clicked => {
+                        Library.choose-tape-filter(c);
+                    }
+                }
+            }
+            if entry.heading != "": VerticalLayout {
+                padding-left: Measures.row-horizontal;
+                padding-top: Measures.space-l;
+                padding-bottom: Measures.space-xs;
+                SectionLabel {
+                    text: entry.heading;
+                }
+            }
+            if entry.heading == "": MediaRow {
+                song: entry.song;
+                opens: entry.opens;
+                // A tape on its own has a song's menu, a tape's (TAPE_MENU); what opens a page has its own.
+                menu: !entry.opens;
+                // An artist's or a folder's songs chosen together; a tape's view chooses nothing.
+                pickable: entry.opens && Library.view != 3;
+                checking: Selecting.on && entry.opens && Library.view != 3;
+                open => {
+                    Library.open-entry(i);
+                }
+                pick(control, shift) => {
+                    Selecting.pick("entries", i, control, shift);
+                }
+                hold => {
+                    Selecting.hold("entries", i);
+                }
+                box-down => {
+                    Selecting.pick("entries", i, false, false);
+                }
+                ask-menu(x, y) => {
+                    SongMenu.ask("entries", i, x, y);
+                }
+                queue-asked => {
+                    SongMenu.queue("entries", i);
+                }
+                carry-asked => {
+                    SongMenu.carry("entries", i);
+                }
+                play => {
+                    Library.play-entry(i);
+                }
+            }
+            // Closer set under it, the one it carries on with, and a button that plays it from
+            // where it was left without opening anything.
+            if entry.heading == "" && entry.next-label != "": MediaRow {
+                song: entry.next;
+                compact: true;
+                trailing: @image-url("../icons/play-outline.svg");
+                trailing-label: entry.next-label;
+                play => {
+                    Library.play-entry-next(i);
+                }
+                trailing-clicked => {
+                    Library.play-entry-next(i);
+                }
+            }
+        }
+    }
+    // Every place marked in every tape, a tape at a time, the one marked last first: a mark
+    // clicked plays its tape from there, held its note written again, its cross takes it away.
+    if root.marked && TapeMarks.tapes.length == 0: PageNote {
+        x: Measures.space-l;
+        y: Page.top + Measures.space-l;
+        width: root.width - 2 * Measures.space-l;
+        text: TapeMarks.none-anywhere;
+    }
+    if root.marked && TapeMarks.tapes.length > 0: ListView {
+        hides-bar: true;
+        // The library's, there under every other tab (TabTop).
+        tab: 0;
+        for tape[t] in TapeMarks.tapes: VerticalLayout {
+            padding-top: t == 0 ? Page.top : 0;
+            padding-bottom: t == TapeMarks.tapes.length - 1 ? root.room-bottom : 0;
+            HorizontalLayout {
+                padding-left: Measures.space-l;
+                padding-right: Measures.space-l;
+                padding-top: Measures.space-l;
+                padding-bottom: Measures.space-xs;
+                spacing: Measures.space-m;
+                Rectangle {
+                    width: Sizes.marked-cover;
+                    height: Sizes.marked-cover;
+                    border-radius: Theme.radius-cover;
+                    background: Theme.surface;
+                    clip: true;
+                    horizontal-stretch: 0;
+                    Image {
+                        width: parent.width;
+                        height: parent.height;
+                        source: tape.cover;
+                        image-fit: cover;
+                    }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    spacing: Measures.space-xxs;
+                    Text {
+                        text: tape.title;
+                        color: Theme.text;
+                        font-size: Measures.type-body;
+                        font-weight: 600;
+                        wrap: word-wrap;
+                        overflow: elide;
+                        max-height: 2 * Measures.leading-body;
+                    }
+                    Text {
+                        text: tape.line;
+                        color: Theme.text-muted;
+                        font-size: Measures.type-hint;
+                        overflow: elide;
+                    }
+                }
+            }
+            for mark[m] in tape.marks: HorizontalLayout {
+                padding-left: Sizes.marked-indent;
+                TimedRow {
+                    at: mark.at;
+                    text: mark.text;
+                    empty: mark.empty;
+                    detail: mark.detail;
+                    remove-said: mark.remove-said;
+                    hold-said: TapeMarks.edit-said;
+                    clicked => {
+                        TapeMarks.play-at(t, m);
+                    }
+                    hold => {
+                        TapeMarks.edit-at(t, m);
+                    }
+                    removed => {
+                        TapeMarks.remove-at(t, m);
+                    }
+                }
+            }
+            if t == TapeMarks.tapes.length - 1: Text {
+                x: Measures.space-l;
+                width: parent.width - 2 * Measures.space-l;
+                text: TapeMarks.how-to;
+                color: Theme.text-faint;
+                font-size: Measures.type-hint;
+                wrap: word-wrap;
+            }
+        }
+    }
+    if Library.opened.open && !root.resting: page-list := ListView {
+        hides-bar: true;
+        // The keyboard's row kept in sight, the page moved the least for it: each row as tall
+        // as the next, the head over them whatever it measures.
+        property <length> step: Library.page-tabled ? Sizes.table-row : Sizes.media-row;
+        property <int> cursor: Library.page-cursor;
+        changed cursor => {
+            if self.cursor < 0 {
+                return;
+            }
+            let rows-end = self.content-height - root.room-bottom - root.foot-room;
+            let top = rows-end - (Library.page-songs.length - self.cursor) * self.step;
+            if top - Page.top < -self.content-y {
+                self.content-y = -(top - Page.top);
+            } else if top + self.step > -self.content-y + self.visible-height - root.room-bottom {
+                self.content-y = -(top + self.step - self.visible-height + root.room-bottom);
+            }
+        }
+        // The library's, there under every other tab (TabTop).
+        tab: 0;
+        for song[i] in Library.page-songs: VerticalLayout {
+            padding-top: i == 0 ? Page.top : 0;
+            if i == 0: MediaHead {
+                opened: Library.opened;
+                queues: true;
+                queue-said: Library.queue-said;
+                links: Library.page-links;
+                link-among: 1;
+                link: Lookup.album-link;
+                link-enabled: Lookup.album-link-enabled;
+                link-hint: Lookup.words.album-look-up-hint;
+                note: Lookup.album-note;
+                note-bad: Lookup.album-note-bad;
+                link-pressed => {
+                    Lookup.album-pressed();
+                }
+                play-all => {
+                    Library.play-all();
+                }
+                shuffle-all => {
+                    Library.shuffle-all();
+                }
+                queue-all => {
+                    Library.queue-all();
+                }
+                link-at(at) => {
+                    Library.page-link(at);
+                }
+            }
+            if i == 0 && Library.page-tabled: VerticalLayout {
+                TableHead {
+                    layout: Library.page-table;
+                    checking: Selecting.on;
+                    sort(key) => {
+                        Library.page-table-sort(key);
+                    }
+                    asked(x, y) => {
+                        Library.page-table-columns(x, y);
+                    }
+                }
+                Rectangle {
+                    height: Sizes.hairline;
+                    background: Theme.border;
+                }
+            }
+            MediaRow {
+                song: song;
+                table: Library.page-tabled ? Library.page-table : root.no-table;
+                cursor: i == Library.page-cursor;
+                playing: i == Library.page-playing;
+                below: i == Library.page-songs.length - 1 ? root.room-bottom + root.foot-room : 0;
+                menu: true;
+                // Chosen among with Ctrl or Shift, or by a click while choosing
+                // (choosing everywhere).
+                pickable: true;
+                checking: Selecting.on;
+                pick(control, shift) => {
+                    Selecting.pick("page", i, control, shift);
+                }
+                hold => {
+                    Selecting.hold("page", i);
+                }
+                play => {
+                    Library.play-page(i);
+                }
+                ask-menu(x, y) => {
+                    SongMenu.ask("page", i, x, y);
+                }
+                queue-asked => {
+                    SongMenu.queue("page", i);
+                }
+                carry-asked => {
+                    SongMenu.carry("page", i);
+                }
+            }
+        }
+    }
+    if root.resting: AlbumRestPage {
+        room-bottom: root.room-bottom;
+    }
+    // What is done to the songs chosen, along the foot (LibraryScreen's bar, SelectionActions).
+    foot := FootBar {
+        visible: Selecting.on && root.chooses;
+        x: 0;
+        width: root.width;
+        y: root.height - root.room-bottom + Measures.space-m - Measures.card-gap - self.height;
+        bar: Selecting.foot;
+        pressed(i) => {
+            Selecting.foot-pressed(i, self.absolute-position.x + self.width / 2, self.absolute-position.y);
+        }
+    }
+    PageBar {
+        // On a page: the way back, and what kind of page it is (the phone's bar over a page).
+        if root.paged: ControlIcon {
+            mark: Marks.back;
+            label: Words.say.back;
+            clicked => {
+                if root.resting {
+                    AlbumRest.page = false;
+                } else if root.showing {
+                    Podcasts.close-show();
+                } else if root.adding {
+                    Podcasts.page = false;
+                } else if root.marked {
+                    TapeMarks.page = false;
+                } else {
+                    Library.back();
+                }
+            }
+        }
+        if root.paged: HaloText {
+            text: root.resting ? AlbumRest.title : root.showing ? Podcasts.words.show-title : root.adding ? Podcasts.words.title : root.marked ? TapeMarks.screen : Library.opened.kind;
+            color: Theme.text-secondary;
+            font-size: Measures.type-body;
+            font-weight: 600;
+            horizontal-stretch: 1;
+        }
+        if !root.paged: SearchField {
+            hint: Library.search-hint;
+            text <=> root.query;
+            focus-asked: Tabs.box-asked;
+            focus-here: Tabs.box-tab == 0;
+            focus-chooses: !Tabs.box-typed;
+            horizontal-stretch: 1;
+            // What is found is shown from its start: a search typed far down the list kept the
+            // place, past the end of what was found, and showed nothing.
+            edited(text) => {
+                Library.wall-y = 0;
+                root.tree-y = 0;
+                root.search(text);
+            }
+        }
+        if !root.paged: LabelButton {
+            mark: @image-url("../icons/sort.svg");
+            order: Library.order;
+            label: Library.order-said;
+            clicked => {
+                root.next-order();
+            }
+        }
+        // Songs chosen to be done something to together, and back from that (the phone's
+        // SelectIcon on the bar); not among the tapes, which the desktop does not choose yet.
+        if !root.paged: ControlIcon {
+            mark: Marks.select;
+            label: Selecting.said;
+            on: Selecting.on;
+            enabled: Library.view != 3;
+            clicked => {
+                Selecting.select();
+            }
+        }
+        if !root.paged: ControlIcon {
+            icon: root.can-look && Library.look == "tree" ? @image-url("../icons/look-tree.svg")
+                : root.can-look && Library.look == "shelves" ? @image-url("../icons/look-shelves.svg")
+                : root.can-look && Library.look == "bookcase" ? @image-url("../icons/look-bookcase.svg")
+                : root.can-look && Library.look == "rack" ? @image-url("../icons/look-rack.svg")
+                : root.can-look && Library.look == "map" ? @image-url("../icons/look-map.svg")
+                : @image-url("../icons/look-list.svg");
+            label: root.can-look ? Library.look-said : Words.say.view;
+            accessible-description: root.can-look ? Library.look-hint : "";
+            enabled: root.can-look;
+            clicked => {
+                Library.step-look();
+            }
+        }
+        // The library's Shuffle all, at the bar's right end (top right, where the
+        // phone has it beside the bar of what is playing): on every view of the music with
+        // something to shuffle, not on the tapes (the phone's metaActions). Held, or the other
+        // button, its menu. While songs are chosen it shuffles them instead, in the same place
+        // (it was gone while choosing): Shuffle selected, live once two are chosen.
+        if !root.paged && root.visible && Library.view != 3 && Selecting.on: ControlIcon {
+            icon: @image-url("../icons/shuffle.svg");
+            text: Selecting.shuffle-said;
+            label: Selecting.shuffle-said;
+            enabled: Selecting.shuffles;
+            opacity: Selecting.shuffles ? 1 : Measures.disabled;
+            clicked => {
+                Selecting.shuffle();
+            }
+        }
+        if !root.paged && root.visible && Library.view != 3 && ShuffleAll.ready && !Selecting.on: ControlIcon {
+            icon: @image-url("../icons/shuffle.svg");
+            text: ShuffleAll.said;
+            label: ShuffleAll.spoken;
+            holds: true;
+            clicked => {
+                ShuffleAll.pressed();
+            }
+            held => {
+                ShuffleAll.asked(self.absolute-position.x + self.pointer-x, self.absolute-position.y + self.pointer-y);
+            }
+            asked(x, y) => {
+                ShuffleAll.asked(x, y);
+            }
+        }
+    }
+}

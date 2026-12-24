@@ -1,0 +1,721 @@
+// The menus and questions of the window, drawn over the room the pages have (Floats): a song's
+// menu (TrackMenu on the phone), filled and answered by src/menu.rs, and a question before
+// something that cannot be taken back (ConfirmSheet), asked by whatever needs one.
+
+import { Words } from "words.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Marks, Pressable } from "controls.slint";
+import { CardAnswers, ConfirmSheet, Dialog, MenuCard, MenuEntry, MenuHeader, MenuQuick, QuickEntry, TextBox, TextPrompt } from "cards.slint";
+import { PageScroll } from "page.slint";
+import { Song } from "media-row.slint";
+import { Shortcuts, ShortcutsCard } from "keys.slint";
+import { DownloadsCard, DownloadsFloat } from "downloads-button.slint";
+import { Sizes } from "sizes.slint";
+import { Check } from "check.slint";
+import { ListArtData } from "list-art.slint";
+import { Choosing, OptionCard } from "next.slint";
+import { TapeMarks } from "tape.slint";
+import { TimedRow } from "timed-row.slint";
+import { ButtonKind } from "controls.slint";
+
+// One of a menu's entries as src/menu.rs says it: the phone's word for it (`key`, handed back
+// when it is pressed), its name, the shorter one it goes by across the top, its mark by name
+// (MenuIcons), and whether it destroys something.
+export struct MenuItem {
+    key: string,
+    label: string,
+    short: string,
+    icon: string,
+    danger: bool,
+    // A line under its name where it says more (MenuEntry's `detail`).
+    detail: string,
+}
+
+// The marks of a menu's entries, by the names src/menu.rs gives them (TrackMenu's ICONS).
+global MenuIcons {
+    public pure function of(name: string) -> image {
+        return name == "play-next" ? @image-url("icons/play-next.svg")
+            : name == "queue" ? @image-url("icons/queue.svg")
+            : name == "play-outline" ? @image-url("icons/play-outline.svg")
+            : name == "disc" ? @image-url("icons/disc.svg")
+            : name == "pencil" ? @image-url("icons/pencil.svg")
+            : name == "library" ? @image-url("icons/library.svg")
+            : name == "list-add" ? @image-url("icons/list-add.svg")
+            : name == "shuffle" ? @image-url("icons/shuffle.svg")
+            : name == "pin" ? @image-url("icons/pin.svg")
+            : name == "pencil" ? @image-url("icons/pencil.svg")
+            : name == "copy" ? @image-url("icons/copy.svg")
+            : name == "trash" ? @image-url("icons/trash.svg")
+            : name == "lists" ? @image-url("icons/lists.svg")
+            : name == "sparkle" ? @image-url("icons/sparkle.svg")
+            : name == "smart" ? @image-url("icons/smart.svg")
+            : name == "tag" ? @image-url("icons/tag.svg")
+            : name == "picture" ? @image-url("icons/picture.svg")
+            : name == "share" ? @image-url("icons/share.svg")
+            : name == "link" ? @image-url("icons/link.svg")
+            : name == "file" ? @image-url("icons/file.svg")
+            : name == "search" ? @image-url("icons/search.svg")
+            : name == "refresh" ? @image-url("icons/refresh.svg")
+            : name == "settings" ? @image-url("icons/settings.svg")
+            : name == "phone" ? @image-url("icons/phone.svg")
+            : name == "both-devices" ? @image-url("icons/both-devices.svg")
+            : @image-url("icons/more.svg");
+    }
+    // The ones drawn rather than one of the app's icons (MinusIcon).
+    public pure function mark(name: string) -> string {
+        return name == "minus" ? Marks.minus : name == "play" ? Marks.play : name == "plus" ? Marks.plus
+            : name == "aside" ? Marks.aside : name == "brought-back" ? Marks.brought-back
+            : name == "select" ? Marks.select : name == "tick" ? Marks.tick : "";
+    }
+}
+
+// A song's menu (useTrackMenu, TrackMenu): asked for by a row (`ask`: which list, which row and
+// where the pointer was), filled by src/menu.rs, an entry pressed handed back by its word.
+export global SongMenu {
+    in-out property <bool> open;
+    in property <Song> song;
+    // Who it is by, each name leading to their page (ArtistLinks); none where it names nobody,
+    // and then `plain` says so, as it says a tape's artist, which leads nowhere.
+    in property <[string]> artists;
+    in property <string> plain;
+    in property <[MenuItem]> quick;
+    in property <[MenuItem]> entries;
+    // Where it was asked for, in the window.
+    in property <length> x;
+    in property <length> y;
+    in property <string> close-said: Words.say.close;
+    // Its heart, where Favorites is on and it is a song (not a tape): full where it is in it.
+    in property <bool> heart;
+    in-out property <bool> hearted;
+    in property <string> heart-said;
+    callback ask(string, int, length, length);
+    // The song of row [int] of list [string], as `ask` names it, to the end of the queue at once
+    // (Ctrl and the middle button on its row).
+    callback queue(string, int);
+    // The same song carried by Ctrl and a drag from its row (ui/carry.slint).
+    callback carry(string, int);
+    callback chose(string);
+    callback artist(int);
+    callback heart-pressed();
+}
+
+// The question asked (ConfirmSheet), and `confirmed` when the answer is the thing itself.
+export global Asking {
+    in-out property <bool> open;
+    in property <string> title;
+    in property <string> body;
+    in property <string> yes;
+    in property <string> no: Words.say.cancel;
+    in property <bool> danger;
+    callback confirmed;
+}
+
+// A card that says something to be read and goes only by its cross (the phone's Dialog
+// `crossed` and `firm`, with no answers): a theme of glass chosen while the decoration is held
+// still. `closed` once it has been put away.
+export global Telling {
+    in-out property <bool> open;
+    in property <string> title;
+    in property <string> body;
+    callback closed;
+}
+
+// A line of text asked for (TextPrompt): a list's name, made or changed; `submitted` with what
+// was typed, answering whether it was taken (a line of spaces is not, and the card stays, unless
+// nothing is an answer too: `optional`, a mark's note).
+export global Prompting {
+    in-out property <bool> open;
+    in property <string> heading;
+    in property <string> hint;
+    in property <string> placeholder;
+    in property <string> initial;
+    in property <string> confirm;
+    in property <bool> optional;
+    // Asked from inside a card that is a place of its own (the player's card of settings): shown
+    // there as a page of it (PromptPage), not as a card of its own floating over it.
+    in-out property <bool> paged;
+    callback submitted(string) -> bool;
+}
+
+// The same asked for as a page of a card that is a place of its own (the phone's TextPrompt
+// `page`, in a TabbedCard: PageInCard; the sleep timer's minutes): its heading over it as
+// the card's page title, the way back the card's; under it what the answer has to be, the box,
+// and the answer. Taken, it goes back (`done`); Escape in the box goes back too.
+export component PromptPage inherits PageScroll {
+    callback done();
+    property <bool> empty: box.text == "" && !Prompting.optional;
+    in-card: true;
+    function submit() {
+        if !root.empty && Prompting.submitted(box.text) {
+            root.done();
+        }
+    }
+    if Prompting.hint != "": Text {
+        text: Prompting.hint;
+        color: Theme.text-muted;
+        font-size: Measures.type-small;
+        wrap: word-wrap;
+    }
+    box := TextBox {
+        placeholder: Prompting.placeholder;
+        initial: Prompting.initial;
+        said: Prompting.heading;
+        accepted => {
+            root.submit();
+        }
+        escaped => {
+            root.done();
+        }
+    }
+    CardAnswers {
+        answers: [{ label: Prompting.confirm, kind: ButtonKind.primary, off: root.empty }];
+        answered(i) => {
+            root.submit();
+        }
+    }
+}
+
+// A list's menu (ListMenu: held or ⋮ on a list's row, ⋮ on its page), and the same card for the
+// ways a list is made (the tab's New): its art or none, what it is, the four across the top and
+// the rest under them, filled by src/lists/edit.rs, an entry handed back by its word.
+export global ListMenu {
+    in-out property <bool> open;
+    in property <string> title;
+    in property <string> detail;
+    in property <bool> pictured;
+    in property <ListArtData> art;
+    in property <[MenuItem]> quick;
+    in property <[MenuItem]> entries;
+    in property <length> x;
+    in property <length> y;
+    in property <string> close-said: Words.say.close;
+    callback chose(string);
+}
+
+// A menu with no one thing at its head, only what it is for (the phone's SelectionActions sheet:
+// `3 tracks selected`, and a line under it where something waits): the most used across the top,
+// the rest under them, an entry handed back by its word. Filled by whoever opens it (menu::plain).
+export global PlainMenu {
+    in-out property <bool> open;
+    in property <string> title;
+    in property <string> detail;
+    in property <[MenuItem]> quick;
+    in property <[MenuItem]> entries;
+    // What there is to say about it at length, under the entries: a heading and its lines.
+    in property <string> about-heading;
+    in property <string> about;
+    in property <length> x;
+    in property <length> y;
+    in property <string> close-said: Words.say.close;
+    callback chose(string);
+}
+
+// A list the songs can be put in, as the picker shows it (PlaylistPicker): its name, how many it
+// holds, whether it has them all already (`state` 2: ticked, its name bolder), some (1: half
+// ticked, and how many of them beside it, `share`) or none (0); what a screen reader is told.
+export struct PickRow {
+    name: string,
+    count: string,
+    state: int,
+    share: string,
+    said: string,
+}
+
+// Songs put in a list (PlaylistPicker): what is being added over the lists, the one last put into
+// first, a tick against those that hold them already (pressed again, they come out), and a new
+// list named there. Filled and answered by src/lists/edit.rs.
+export global AddToList {
+    in-out property <bool> open;
+    in property <string> heading;
+    in property <[PickRow]> rows;
+    in property <string> none-said;
+    in property <string> new-said;
+    in property <length> x;
+    in property <length> y;
+    in property <string> close-said: Words.say.close;
+    callback chose(int);
+    callback new-list();
+}
+
+// What the player has for the lists (the phone's options): the song playing put in a list in two
+// presses, and its heart; neither for a tape, which is in no list and nobody's favourite.
+export global Heart {
+    in property <bool> shown;
+    in property <bool> on;
+    in property <string> said;
+    in property <bool> list-shown;
+    in property <string> list-said;
+    callback toggle();
+    callback to-list(length, length);
+}
+
+// The names under a song's name in its menu, each pressed to go to that artist, commas between.
+component ArtistLinks inherits HorizontalLayout {
+    in property <[string]> names;
+    callback chose(int);
+    for name[i] in root.names: HorizontalLayout {
+        if i > 0: Text {
+            text: ", ";
+            color: Theme.text-muted;
+            font-size: Measures.type-small;
+        }
+        Pressable {
+            border-radius: Theme.radius-check;
+            accessible-label: name;
+            clicked => {
+                root.chose(i);
+            }
+            Text {
+                text: name;
+                color: Theme.text-muted;
+                font-size: Measures.type-small;
+                overflow: elide;
+            }
+        }
+    }
+}
+
+// A song's menu as the phone draws it (TrackMenu): the song at the top, who it is by leading to
+// them; the most used across under it; the rest in a list. An entry put away first, then done:
+// what it does may open a page, which is where the keys go.
+component TrackMenu inherits MenuCard {
+    placed: true;
+    at-x: SongMenu.x;
+    at-y: SongMenu.y;
+    at-line: quick.shown ? quick.y + quick.line-y : 0;
+    MenuHeader {
+        picture: SongMenu.song.cover;
+        title: SongMenu.song.title;
+        detail: SongMenu.plain;
+        close-said: SongMenu.close-said;
+        heart: SongMenu.heart;
+        hearted: SongMenu.hearted;
+        heart-said: SongMenu.heart-said;
+        heart-pressed => {
+            SongMenu.heart-pressed();
+        }
+        close => {
+            root.close();
+        }
+        if SongMenu.artists.length > 0: HorizontalLayout {
+            alignment: start;
+            ArtistLinks {
+                names: SongMenu.artists;
+                chose(i) => {
+                    root.close();
+                    SongMenu.artist(i);
+                }
+            }
+        }
+    }
+    quick := MenuQuick {
+        shown: SongMenu.quick.length > 0;
+        for item in SongMenu.quick: QuickEntry {
+            icon: MenuIcons.of(item.icon);
+            mark: MenuIcons.mark(item.icon);
+            short: item.short;
+            label: item.label;
+            clicked => {
+                root.close();
+                SongMenu.chose(item.key);
+            }
+        }
+    }
+    for item in SongMenu.entries: MenuEntry {
+        icon: MenuIcons.of(item.icon);
+        mark: MenuIcons.mark(item.icon);
+        label: item.label;
+        danger: item.danger;
+        clicked => {
+            root.close();
+            SongMenu.chose(item.key);
+        }
+    }
+}
+
+// A list's menu as the phone draws it (ListMenu): the list with its art, the four across the top,
+// the rest under them; or with no art, the ways a list is made.
+component ListMenuCard inherits MenuCard {
+    placed: true;
+    at-x: ListMenu.x;
+    at-y: ListMenu.y;
+    at-line: quick.shown ? quick.y + quick.line-y : 0;
+    MenuHeader {
+        pictured: ListMenu.pictured;
+        drawn-art: true;
+        art: ListMenu.art;
+        title: ListMenu.title;
+        detail: ListMenu.detail;
+        close-said: ListMenu.close-said;
+        close => {
+            root.close();
+        }
+    }
+    quick := MenuQuick {
+        shown: ListMenu.quick.length > 0;
+        for item in ListMenu.quick: QuickEntry {
+            icon: MenuIcons.of(item.icon);
+            mark: MenuIcons.mark(item.icon);
+            short: item.short;
+            label: item.label;
+            clicked => {
+                root.close();
+                ListMenu.chose(item.key);
+            }
+        }
+    }
+    for item in ListMenu.entries: MenuEntry {
+        icon: MenuIcons.of(item.icon);
+        mark: MenuIcons.mark(item.icon);
+        label: item.label;
+        detail: item.detail;
+        danger: item.danger;
+        clicked => {
+            root.close();
+            ListMenu.chose(item.key);
+        }
+    }
+}
+
+component PlainMenuCard inherits MenuCard {
+    placed: true;
+    at-x: PlainMenu.x;
+    at-y: PlainMenu.y;
+    at-line: quick.shown ? quick.y + quick.line-y : 0;
+    MenuHeader {
+        pictured: false;
+        title: PlainMenu.title;
+        detail: PlainMenu.detail;
+        close-said: PlainMenu.close-said;
+        close => {
+            root.close();
+        }
+    }
+    quick := MenuQuick {
+        shown: PlainMenu.quick.length > 0;
+        for item in PlainMenu.quick: QuickEntry {
+            icon: MenuIcons.of(item.icon);
+            mark: MenuIcons.mark(item.icon);
+            short: item.short;
+            label: item.label;
+            clicked => {
+                root.close();
+                PlainMenu.chose(item.key);
+            }
+        }
+    }
+    for item in PlainMenu.entries: MenuEntry {
+        icon: MenuIcons.of(item.icon);
+        mark: MenuIcons.mark(item.icon);
+        label: item.label;
+        detail: item.detail;
+        danger: item.danger;
+        clicked => {
+            root.close();
+            PlainMenu.chose(item.key);
+        }
+    }
+    if PlainMenu.about-heading != "": Rectangle {
+        height: Sizes.hairline;
+        background: Theme.border;
+    }
+    if PlainMenu.about-heading != "": VerticalLayout {
+        padding: Measures.space-l;
+        padding-top: Measures.space-m;
+        spacing: Measures.space-xs;
+        Text {
+            text: PlainMenu.about-heading;
+            color: Theme.text-faint;
+            font-size: Measures.type-label;
+            font-weight: 600;
+            letter-spacing: Sizes.label-tracking;
+        }
+        Text {
+            text: PlainMenu.about;
+            color: Theme.text-secondary;
+            font-size: Measures.type-small;
+            wrap: word-wrap;
+        }
+    }
+}
+
+// The lists to put songs in (PlaylistPicker), as a menu is drawn: a box at the head of each row,
+// ticked for a list that holds all of them already and half ticked for one that holds some (a
+// tick is the same in every language; a screen reader is told in words), lines between the
+// rows, the new list last in the accent.
+component AddToListCard inherits MenuCard {
+    placed: true;
+    at-x: AddToList.x;
+    at-y: AddToList.y;
+    MenuHeader {
+        pictured: false;
+        title: AddToList.heading;
+        close-said: AddToList.close-said;
+        close => {
+            root.close();
+        }
+    }
+    for row[i] in AddToList.rows: VerticalLayout {
+        if i > 0: Rectangle {
+            height: Sizes.hairline;
+            background: Theme.border;
+        }
+        Pressable {
+            accessible-label: row.said;
+            clicked => {
+                root.close();
+                AddToList.chose(i);
+            }
+            HorizontalLayout {
+                padding-left: Measures.space-l;
+                padding-right: Measures.space-l;
+                padding-top: Measures.space-m;
+                padding-bottom: Measures.space-m;
+                spacing: Measures.space-m;
+                Check {
+                    on: row.state == 2;
+                    mixed: row.state == 1;
+                    y: (parent.height - self.height) / 2;
+                }
+                Text {
+                    text: row.name;
+                    color: Theme.text;
+                    font-size: Measures.type-body;
+                    font-weight: row.state > 0 ? 600 : 400;
+                    vertical-alignment: center;
+                    overflow: elide;
+                    horizontal-stretch: 1;
+                }
+                if row.share != "": Text {
+                    text: row.share;
+                    color: Theme.accent;
+                    font-size: Measures.type-hint;
+                    font-weight: 600;
+                    vertical-alignment: center;
+                }
+                Text {
+                    text: row.count;
+                    color: Theme.text-faint;
+                    font-size: Measures.type-hint;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+    if AddToList.rows.length == 0: HorizontalLayout {
+        padding-left: Measures.space-l;
+        padding-right: Measures.space-l;
+        padding-top: Measures.space-m;
+        padding-bottom: Measures.space-m;
+        Text {
+            text: AddToList.none-said;
+            color: Theme.text-faint;
+            font-size: Measures.type-small;
+        }
+    }
+    if AddToList.rows.length > 0: Rectangle {
+        height: Sizes.hairline;
+        background: Theme.border;
+    }
+    Pressable {
+        accessible-label: AddToList.new-said;
+        clicked => {
+            root.close();
+            AddToList.new-list();
+        }
+        HorizontalLayout {
+            padding-left: Measures.space-l;
+            padding-right: Measures.space-l;
+            padding-top: Measures.space-m;
+            padding-bottom: Measures.space-m;
+            Text {
+                text: AddToList.new-said;
+                color: Theme.accent;
+                font-size: Measures.type-body;
+            }
+        }
+    }
+}
+
+// Where the window's menus and questions are drawn, over the pages and short of the rail and
+// the bar of what is playing (the phone's FloatLayer, short of the tab bar); over the whole of
+// the player, which is over the bars itself. Put away when the tab changes or the player comes
+// or goes, as the phone's go with the tab they were asked in. `done`: one put away, for the
+// window to take the keys back.
+export component Floats inherits Rectangle {
+    in property <int> tab;
+    in property <bool> player-open;
+    callback done;
+    changed tab => {
+        root.close-all();
+    }
+    changed player-open => {
+        root.close-all();
+    }
+    function close-all() {
+        if Telling.open {
+            Telling.open = false;
+            Telling.closed();
+        }
+        if PlainMenu.open {
+            PlainMenu.open = false;
+            root.done();
+        }
+        if Shortcuts.open {
+            Shortcuts.open = false;
+            root.done();
+        }
+        if DownloadsFloat.open {
+            DownloadsFloat.open = false;
+            DownloadsFloat.closed();
+            root.done();
+        }
+        if SongMenu.open || Asking.open || Prompting.open || ListMenu.open || AddToList.open || Choosing.open || TapeMarks.open {
+            TapeMarks.open = false;
+            Choosing.open = false;
+            SongMenu.open = false;
+            Asking.open = false;
+            Prompting.open = false;
+            ListMenu.open = false;
+            AddToList.open = false;
+            root.done();
+        }
+    }
+    if SongMenu.open: TrackMenu {
+        close => {
+            SongMenu.open = false;
+            root.done();
+        }
+    }
+    if ListMenu.open: ListMenuCard {
+        close => {
+            ListMenu.open = false;
+            root.done();
+        }
+    }
+    if PlainMenu.open: PlainMenuCard {
+        close => {
+            PlainMenu.open = false;
+            root.done();
+        }
+    }
+    if AddToList.open: AddToListCard {
+        close => {
+            AddToList.open = false;
+            root.done();
+        }
+    }
+    if Choosing.open && !Choosing.paged: OptionCard {
+        close => {
+            Choosing.open = false;
+            root.done();
+        }
+    }
+    if Prompting.open && !Prompting.paged: TextPrompt {
+        title: Prompting.heading;
+        hint: Prompting.hint;
+        placeholder: Prompting.placeholder;
+        initial: Prompting.initial;
+        confirm: Prompting.confirm;
+        optional: Prompting.optional;
+        close-said: SongMenu.close-said;
+        submitted(text) => {
+            if Prompting.submitted(text) {
+                Prompting.open = false;
+                root.done();
+            }
+        }
+        close => {
+            Prompting.open = false;
+            root.done();
+        }
+    }
+    // The places marked in the tape playing, from the player (MarksSheet): a mark pressed is
+    // gone to, held its note written again, its cross takes it away; every mark of every tape a
+    // press further.
+    if TapeMarks.open: Dialog {
+        title: TapeMarks.heading;
+        crossed: true;
+        edge: true;
+        body: TapeMarks.rows.length == 0 ? TapeMarks.none : "";
+        answers: [{ label: TapeMarks.all, kind: ButtonKind.primary }];
+        answered(i) => {
+            TapeMarks.open = false;
+            TapeMarks.show-all();
+            root.done();
+        }
+        close => {
+            TapeMarks.open = false;
+            root.done();
+        }
+        VerticalLayout {
+            for mark[i] in TapeMarks.rows: TimedRow {
+                at: mark.at;
+                text: mark.text;
+                empty: mark.empty;
+                remove-said: mark.remove-said;
+                hold-said: TapeMarks.edit-said;
+                clicked => {
+                    TapeMarks.open = false;
+                    TapeMarks.go(i);
+                    root.done();
+                }
+                hold => {
+                    TapeMarks.edit(i);
+                }
+                removed => {
+                    TapeMarks.remove(i);
+                }
+            }
+        }
+        if TapeMarks.rows.length > 0: HorizontalLayout {
+            padding-left: Measures.space-l;
+            padding-right: Measures.space-l;
+            Text {
+                text: TapeMarks.how-to;
+                color: Theme.text-muted;
+                font-size: Measures.type-hint;
+                wrap: word-wrap;
+            }
+        }
+    }
+    if Telling.open: Dialog {
+        title: Telling.title;
+        body: Telling.body;
+        crossed: true;
+        firm: true;
+        close => {
+            Telling.open = false;
+            Telling.closed();
+            root.done();
+        }
+    }
+    if DownloadsFloat.open: DownloadsCard {
+        close => {
+            DownloadsFloat.open = false;
+            DownloadsFloat.closed();
+            root.done();
+        }
+    }
+    if Shortcuts.open: ShortcutsCard {
+        close => {
+            Shortcuts.open = false;
+            root.done();
+        }
+    }
+    if Asking.open: ConfirmSheet {
+        title: Asking.title;
+        body: Asking.body;
+        yes: Asking.yes;
+        no: Asking.no;
+        danger: Asking.danger;
+        confirmed => {
+            Asking.confirmed();
+        }
+        close => {
+            Asking.open = false;
+            root.done();
+        }
+    }
+}

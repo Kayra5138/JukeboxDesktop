@@ -1,0 +1,984 @@
+{
+  "identified": [
+    {
+      "text": "Yine de düşüyor kar\nKalbim senin için atıyor\nGece bitmeden dön bana\nSeni burada bekliyorum hâlâ",
+      "franc": "tur",
+      "language": "tr"
+    },
+    {
+      "text": "Der Himmel ist grau und die Straßen sind leer\nIch warte auf dich an der alten Brücke\nDie Lichter der Stadt gehen langsam aus",
+      "franc": "deu",
+      "language": "de"
+    },
+    {
+      "text": "La vida es un sueño que nunca termina\nCamino sin rumbo por calles vacías\nY el viento me habla de lo que perdí",
+      "franc": "spa",
+      "language": "es"
+    },
+    {
+      "text": "Le ciel est gris et la ville s'endort\nJe marche seul le long de la rivière\nEt je pense encore à ce que tu m'as dit",
+      "franc": "fra",
+      "language": "fr"
+    },
+    {
+      "text": "Я помню чудное мгновенье\nПередо мной явилась ты\nКак мимолётное виденье",
+      "franc": "rus",
+      "language": "ru"
+    },
+    {
+      "text": "君の名前を呼んでみる\n夜の街に響く声\n明日もきっと晴れるだろう",
+      "franc": "jpn",
+      "language": "ja"
+    },
+    {
+      "text": "오늘 밤 하늘을 바라보며\n너의 이름을 불러본다\n내일은 맑을 거야",
+      "franc": "kor",
+      "language": "ko"
+    },
+    {
+      "text": "Ο ουρανός είναι γκρίζος απόψε\nΠερπατάω μόνος στους δρόμους\nΚαι σκέφτομαι όσα μου είπες",
+      "franc": "ell",
+      "language": "el"
+    },
+    {
+      "text": "oh oh",
+      "franc": "und",
+      "language": null
+    },
+    {
+      "text": "La mondo estas bela kaj la vivo estas mallonga sed ni kantas",
+      "franc": "epo",
+      "language": null
+    },
+    {
+      "text": "今天天气很好我们去哪里都可以",
+      "franc": "cmn",
+      "language": "zh-Hans"
+    },
+    {
+      "text": "今天天氣很好我們去哪裡都可以",
+      "franc": "cmn",
+      "language": "zh-Hant"
+    },
+    {
+      "text": "I keep on running through the night\nNobody told me it would be this hard\nBut I will find my way back home to you",
+      "franc": "sco",
+      "language": null
+    },
+    {
+      "text": "Il cielo è grigio e la città dorme\nCammino da solo lungo il fiume\nE penso ancora a quello che mi hai detto",
+      "franc": "ita",
+      "language": "it"
+    },
+    {
+      "text": "O céu está cinzento e a cidade dorme\nCaminho sozinho ao longo do rio\nE penso ainda no que me disseste",
+      "franc": "por",
+      "language": "pt"
+    },
+    {
+      "text": "Niebo jest szare a miasto zasypia\nIdę sam wzdłuż rzeki\nI wciąż myślę o tym co mi powiedziałaś",
+      "franc": "pol",
+      "language": "pl"
+    },
+    {
+      "text": "Himlen er grå og byen sover\nJeg går alene langs floden\nOg jeg tænker stadig på det du sagde",
+      "franc": "nno",
+      "language": null
+    },
+    {
+      "text": "De lucht is grijs en de stad slaapt\nIk loop alleen langs de rivier\nEn ik denk nog steeds aan wat je zei",
+      "franc": "nld",
+      "language": "nl"
+    },
+    {
+      "text": "Небо сіре і місто засинає\nЯ йду сам уздовж річки\nІ досі думаю про те що ти сказала",
+      "franc": "ukr",
+      "language": "uk"
+    },
+    {
+      "text": "السماء رمادية والمدينة نائمة\nأمشي وحدي على طول النهر",
+      "franc": "arb",
+      "language": "ar"
+    },
+    {
+      "text": "השמיים אפורים והעיר ישנה\nאני הולך לבד לאורך הנהר",
+      "franc": "heb",
+      "language": "he"
+    },
+    {
+      "text": "ท้องฟ้าเป็นสีเทาและเมืองกำลังหลับ\nฉันเดินคนเดียวริมแม่น้ำ",
+      "franc": "tha",
+      "language": "th"
+    },
+    {
+      "text": "आसमान धूसर है और शहर सो रहा है\nमैं अकेला नदी के किनारे चलता हूँ",
+      "franc": "hin",
+      "language": "hi"
+    },
+    {
+      "text": "1234567890 !!! ???",
+      "franc": "und",
+      "language": null
+    },
+    {
+      "text": "",
+      "franc": "und",
+      "language": null
+    },
+    {
+      "text": "short",
+      "franc": "und",
+      "language": null
+    },
+    {
+      "text": "𠀀𠀁𠀂 漢字の歌 𠀃",
+      "franc": "cmn",
+      "language": "zh-Hans"
+    },
+    {
+      "text": "Ｆｕｌｌ ｗｉｄｔｈ ｌｅｔｔｅｒｓ ａｒｅ ｓｔｉｌｌ ｌｅｔｔｅｒｓ",
+      "franc": "spa",
+      "language": "es"
+    },
+    {
+      "text": "ŒUVRE ÉTÉ İSTANBUL ΣΊΣΥΦΟΣ",
+      "franc": "fra",
+      "language": "fr"
+    }
+  ],
+  "guesses": [
+    {
+      "guess": "cmn",
+      "text": "今天天氣",
+      "language": "zh-Hans"
+    },
+    {
+      "guess": "cmn",
+      "text": "今天天气",
+      "language": "zh-Hans"
+    },
+    {
+      "guess": "tur",
+      "text": "x",
+      "language": "tr"
+    },
+    {
+      "guess": "epo",
+      "text": "x",
+      "language": null
+    },
+    {
+      "guess": "eng",
+      "text": "x",
+      "language": "en"
+    }
+  ],
+  "segmented": [
+    {
+      "lines": [
+        "君の名前を呼んでみる",
+        "夜の街に響く声",
+        "明日もきっと晴れるだろう",
+        "遠く離れていても"
+      ],
+      "segments": [
+        {
+          "language": "ja",
+          "indexes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        "君の名前を呼んでみる",
+        "夜の街に響く声",
+        "I keep on running through the night",
+        "Nobody told me it would be this hard",
+        "But I will find my way back home to you",
+        "Hold on to every word you said to me",
+        "The city lights are fading out behind us now",
+        "明日もきっと晴れるだろう",
+        "遠く離れていても"
+      ],
+      "segments": [
+        {
+          "language": "en",
+          "indexes": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "language": "ja",
+          "indexes": [
+            0,
+            1,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        "I keep on running through the night",
+        "Nobody told me it would be this hard",
+        "But I will find my way back home to you",
+        "Hold on to every word you said to me",
+        "The city lights are fading out behind us now",
+        "I keep on running through the night",
+        "Nobody told me it would be this hard",
+        "But I will find my way back home to you",
+        "Hold on to every word you said to me",
+        "The city lights are fading out behind us now",
+        "I keep on running through the night",
+        "Nobody told me it would be this hard",
+        "But I will find my way back home to you",
+        "Hold on to every word you said to me",
+        "The city lights are fading out behind us now",
+        "君の名前を呼んでみる",
+        "夜の街に響く声",
+        "明日もきっと晴れるだろう",
+        "遠く離れていても"
+      ],
+      "segments": [
+        {
+          "language": "en",
+          "indexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "language": "ja",
+          "indexes": [
+            15,
+            16,
+            17,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        "君の名前を呼んでみる",
+        "夜の街に響く声",
+        "明日もきっと晴れるだろう",
+        "遠く離れていても",
+        "愛してる baby tonight"
+      ],
+      "segments": [
+        {
+          "language": "ja",
+          "indexes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        "君の名前を呼んでみる",
+        "夜の街に響く声",
+        "明日もきっと晴れるだろう",
+        "遠く離れていても",
+        "oh baby",
+        "la la la"
+      ],
+      "segments": [
+        {
+          "language": "ja",
+          "indexes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "language": null,
+          "indexes": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        "Kimi no namae wo yonde miru",
+        "Yoru no machi ni hibiku koe",
+        "Ashita mo kitto hareru darou",
+        "Tooku hanarete ite mo",
+        "Boku wa koko de matte iru yo",
+        "Kimi no namae wo yonde miru",
+        "Yoru no machi ni hibiku koe",
+        "Ashita mo kitto hareru darou",
+        "Tooku hanarete ite mo",
+        "Boku wa koko de matte iru yo"
+      ],
+      "segments": [
+        {
+          "language": "ja-Latn",
+          "indexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        "Kimi no namae wo yonde miru",
+        "Yoru no machi ni hibiku koe",
+        "Ashita mo kitto hareru darou",
+        "Tooku hanarete ite mo",
+        "Boku wa koko de matte iru yo",
+        "",
+        "I keep on running through the night",
+        "Kimi no namae wo yonde miru",
+        "Yoru no machi ni hibiku koe",
+        "Ashita mo kitto hareru darou",
+        "Tooku hanarete ite mo",
+        "Boku wa koko de matte iru yo"
+      ],
+      "segments": [
+        {
+          "language": "ja-Latn",
+          "indexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        "",
+        "♪",
+        "...",
+        "I keep on running through the night",
+        "Nobody told me it would be this hard",
+        "But I will find my way back home to you",
+        "Hold on to every word you said to me",
+        "The city lights are fading out behind us now",
+        "",
+        "♪"
+      ],
+      "segments": [
+        {
+          "language": "en",
+          "indexes": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        "오늘 밤 하늘을 바라보며",
+        "너의 이름을 불러본다",
+        "I keep on running through the night",
+        "Nobody told me it would be this hard",
+        "But I will find my way back home to you",
+        "Hold on to every word you said to me",
+        "The city lights are fading out behind us now"
+      ],
+      "segments": [
+        {
+          "language": "en",
+          "indexes": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "language": "ko",
+          "indexes": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        "Yine de düşüyor kar",
+        "Kalbim senin için atıyor",
+        "Gece bitmeden dön bana",
+        "Seni burada bekliyorum hâlâ",
+        "Oh baby baby"
+      ],
+      "segments": [
+        {
+          "language": "tr",
+          "indexes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        "Ο ουρανός είναι γκρίζος απόψε",
+        "Περπατάω μόνος στους δρόμους",
+        "I keep on running through the night",
+        "Nobody told me it would be this hard",
+        "But I will find my way back home to you",
+        "Hold on to every word you said to me",
+        "The city lights are fading out behind us now",
+        "אני הולך"
+      ],
+      "segments": [
+        {
+          "language": "en",
+          "indexes": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "language": "el",
+          "indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "language": null,
+          "indexes": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [],
+      "segments": []
+    },
+    {
+      "lines": [
+        "",
+        ""
+      ],
+      "segments": []
+    }
+  ],
+  "romaji": [
+    {
+      "text": "Kimi no namae wo yonde miru\nYoru no machi ni hibiku koe\nAshita mo kitto hareru darou\nTooku hanarete ite mo\nBoku wa koko de matte iru yo",
+      "romaji": true
+    },
+    {
+      "text": "I keep on running through the night\nNobody told me it would be this hard\nBut I will find my way back home to you\nHold on to every word you said to me\nThe city lights are fading out behind us now",
+      "romaji": false
+    },
+    {
+      "text": "Selamat pagi apa kabar saya baik terima kasih banyak sekali hari ini",
+      "romaji": false
+    },
+    {
+      "text": "la la la la la la la la la la la la",
+      "romaji": false
+    },
+    {
+      "text": "Aloha mai kakou e na hoa aloha mai kakou nui loa",
+      "romaji": false
+    },
+    {
+      "text": "Kimi no koe ga kikoeru\nboku wa matte iru\nsora no iro ga kawaru made zutto",
+      "romaji": true
+    },
+    {
+      "text": "Shitte iru kitto kimi wa tatta hitotsu no koto dake nani mo nai n'da yo ne",
+      "romaji": true
+    },
+    {
+      "text": "Ōkii sora no shita de kimi to boku wa kyō mo aruite iru dake",
+      "romaji": true
+    }
+  ],
+  "japanese": [
+    {
+      "text": "君の名前を呼んでみる",
+      "written": false
+    },
+    {
+      "text": "きみのなまえをよんでみる よるのまち",
+      "written": true
+    },
+    {
+      "text": "カタカナ",
+      "written": false
+    },
+    {
+      "text": "中文没有假名的句子很长很长",
+      "written": false
+    },
+    {
+      "text": "",
+      "written": false
+    }
+  ],
+  "byTime": [
+    {
+      "lines": [
+        "Kimi no namae wo yonde miru",
+        "Yoru no machi ni hibiku koe",
+        "",
+        "Ashita mo kitto hareru darou"
+      ],
+      "times": [
+        12.3,
+        15.6,
+        19,
+        22.4
+      ],
+      "other": [
+        {
+          "at": 12.1,
+          "text": "君の名前を呼んでみる"
+        },
+        {
+          "at": 15.9,
+          "text": "夜の街に響く声"
+        },
+        {
+          "at": 22,
+          "text": "明日もきっと晴れるだろう"
+        }
+      ],
+      "partners": [
+        "君の名前を呼んでみる",
+        "夜の街に響く声",
+        "",
+        "明日もきっと晴れるだろう"
+      ]
+    },
+    {
+      "lines": [
+        "Kimi no namae wo yonde miru",
+        "Yoru no machi ni hibiku koe",
+        "",
+        "Ashita mo kitto hareru darou",
+        "Tooku hanarete ite mo"
+      ],
+      "times": [
+        12.3,
+        15.6,
+        19,
+        22.4,
+        40
+      ],
+      "other": [
+        {
+          "at": 12.1,
+          "text": "君の名前を呼んでみる"
+        },
+        {
+          "at": 15.9,
+          "text": "夜の街に響く声"
+        },
+        {
+          "at": 22,
+          "text": "明日もきっと晴れるだろう"
+        }
+      ],
+      "partners": [
+        "君の名前を呼んでみる",
+        "夜の街に響く声",
+        "",
+        "明日もきっと晴れるだろう",
+        ""
+      ]
+    },
+    {
+      "lines": [
+        "Kimi no namae wo yonde miru",
+        "Yoru no machi ni hibiku koe",
+        "",
+        "Ashita mo kitto hareru darou"
+      ],
+      "times": [
+        12.3,
+        15.6,
+        19,
+        22.4
+      ],
+      "other": [
+        {
+          "at": 11.2,
+          "text": "遠い"
+        },
+        {
+          "at": 12.4,
+          "text": "近い"
+        },
+        {
+          "at": 15.9,
+          "text": "夜の街に響く声"
+        },
+        {
+          "at": 22,
+          "text": "明日もきっと晴れるだろう"
+        }
+      ],
+      "partners": [
+        "近い",
+        "夜の街に響く声",
+        "",
+        "明日もきっと晴れるだろう"
+      ]
+    },
+    {
+      "lines": [
+        "Kimi no namae wo yonde miru",
+        "Yoru no machi ni hibiku koe",
+        "",
+        "Ashita mo kitto hareru darou"
+      ],
+      "times": [
+        12.3,
+        15.6,
+        19,
+        22.4
+      ],
+      "other": [
+        {
+          "at": 50,
+          "text": "far"
+        },
+        {
+          "at": 60,
+          "text": "away"
+        }
+      ],
+      "partners": null
+    },
+    {
+      "lines": [
+        "Kimi no namae wo yonde miru",
+        "Yoru no machi ni hibiku koe",
+        "",
+        "Ashita mo kitto hareru darou"
+      ],
+      "times": [
+        1,
+        2
+      ],
+      "other": [
+        {
+          "at": 12.1,
+          "text": "君の名前を呼んでみる"
+        },
+        {
+          "at": 15.9,
+          "text": "夜の街に響く声"
+        },
+        {
+          "at": 22,
+          "text": "明日もきっと晴れるだろう"
+        }
+      ],
+      "partners": null
+    },
+    {
+      "lines": [
+        "",
+        ""
+      ],
+      "times": [
+        1,
+        2
+      ],
+      "other": [
+        {
+          "at": 12.1,
+          "text": "君の名前を呼んでみる"
+        },
+        {
+          "at": 15.9,
+          "text": "夜の街に響く声"
+        },
+        {
+          "at": 22,
+          "text": "明日もきっと晴れるだろう"
+        }
+      ],
+      "partners": null
+    },
+    {
+      "lines": [
+        "Kimi no namae wo yonde miru",
+        "Yoru no machi ni hibiku koe",
+        "",
+        "Ashita mo kitto hareru darou"
+      ],
+      "times": [
+        12.3,
+        15.6,
+        19,
+        22.4
+      ],
+      "other": [
+        {
+          "at": 12.3,
+          "text": "  "
+        },
+        {
+          "at": 12.1,
+          "text": "君の名前を呼んでみる"
+        },
+        {
+          "at": 15.9,
+          "text": "夜の街に響く声"
+        },
+        {
+          "at": 22,
+          "text": "明日もきっと晴れるだろう"
+        }
+      ],
+      "partners": [
+        "君の名前を呼んでみる",
+        "夜の街に響く声",
+        "",
+        "明日もきっと晴れるだろう"
+      ]
+    }
+  ],
+  "byOrder": [
+    {
+      "lines": [
+        "Kimi no namae wo yonde miru",
+        "Yoru no machi ni hibiku koe",
+        "",
+        "Ashita mo kitto hareru darou"
+      ],
+      "other": [
+        "一",
+        "",
+        "二",
+        "三"
+      ],
+      "partners": [
+        "一",
+        "二",
+        "",
+        "三"
+      ]
+    },
+    {
+      "lines": [
+        "Kimi no namae wo yonde miru",
+        "Yoru no machi ni hibiku koe",
+        "",
+        "Ashita mo kitto hareru darou"
+      ],
+      "other": [
+        "一",
+        "二"
+      ],
+      "partners": null
+    },
+    {
+      "lines": [
+        "",
+        ""
+      ],
+      "other": [],
+      "partners": null
+    },
+    {
+      "lines": [
+        "a",
+        "",
+        "b"
+      ],
+      "other": [
+        "  ",
+        "x",
+        "y"
+      ],
+      "partners": [
+        "x",
+        "",
+        "y"
+      ]
+    }
+  ],
+  "targetsFrom": [
+    {
+      "stored": null,
+      "target": "en"
+    },
+    {
+      "stored": "",
+      "target": "en"
+    },
+    {
+      "stored": "tr",
+      "target": "tr"
+    },
+    {
+      "stored": "zh-Hans",
+      "target": "zh-Hans"
+    },
+    {
+      "stored": "is",
+      "target": "en"
+    },
+    {
+      "stored": "tur",
+      "target": "en"
+    },
+    {
+      "stored": "en",
+      "target": "en"
+    },
+    {
+      "stored": "zh-Hant",
+      "target": "en"
+    },
+    {
+      "stored": "pt",
+      "target": "pt"
+    }
+  ],
+  "stamps": [
+    [
+      0,
+      "[00:00.00]"
+    ],
+    [
+      0.16,
+      "[00:00.16]"
+    ],
+    [
+      0.004,
+      "[00:00.00]"
+    ],
+    [
+      0.005,
+      "[00:00.01]"
+    ],
+    [
+      59.999,
+      "[01:00.00]"
+    ],
+    [
+      83.5,
+      "[01:23.50]"
+    ],
+    [
+      3725.04,
+      "[62:05.04]"
+    ],
+    [
+      -3,
+      "[00:00.00]"
+    ],
+    [
+      6000.123,
+      "[100:00.12]"
+    ]
+  ],
+  "captions": [
+    {
+      "lines": [
+        {
+          "startSec": 1,
+          "text": "Merhaba"
+        },
+        {
+          "startSec": 2,
+          "text": " "
+        },
+        {
+          "startSec": 3.25,
+          "text": "Nasılsın"
+        }
+      ],
+      "lyrics": {
+        "synced": "[00:01.00]Merhaba\n[00:03.25]Nasılsın",
+        "plain": "Merhaba\nNasılsın"
+      }
+    },
+    {
+      "lines": [],
+      "lyrics": null
+    },
+    {
+      "lines": [
+        {
+          "startSec": 0.5,
+          "text": "  spaced out  "
+        },
+        {
+          "startSec": 61.125,
+          "text": "a minute on"
+        }
+      ],
+      "lyrics": {
+        "synced": "[00:00.50]spaced out\n[01:01.13]a minute on",
+        "plain": "spaced out\na minute on"
+      }
+    }
+  ]
+}

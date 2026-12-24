@@ -1,0 +1,802 @@
+// A song's details, to read and to put right (the phone's details screen): opened in the tab
+// the song was in, over its page, with the way back in its bar and Escape. Its three tabs are
+// the three things a song has: what it is (General), what it is like (Tags) and its words
+// (Lyrics). General and Tags can each be looked up on their own and saved on their own
+// (LookUpBar); the words are searched for by hand, typed and shifted on theirs; nothing is kept
+// until Save, and leaving with something typed and not saved asks first. All three stay laid out while another is shown, so what is typed in one is still
+// there on coming back to it.
+
+import { Words } from "../words.slint";
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { Sizes } from "../sizes.slint";
+import { Page, PageBar, PageScroll, SectionLabel, PageNote } from "../page.slint";
+import { Button, ButtonKind, ControlIcon, HaloText, Marks, MarkButton, Pressable, SearchField, Segmented, TextButton } from "../controls.slint";
+import { Check } from "../check.slint";
+import { Answer, CardAnswers } from "../cards.slint";
+import { Section, RowCard, Row, RowValue, RowHint, Rule, Note, NoteTone } from "../rows.slint";
+import { Field, TextBox } from "../field.slint";
+import { CardRow, CardRowData } from "../card-list.slint";
+
+export struct DetailsWords {
+    bar: string,
+    tabs: [string],
+    look-up: string,
+    save: string,
+    keep-cover: string,
+    choose-picture: string,
+    remove-cover: string,
+    no-cover: string,
+    look-up-hint: string,
+    save-hint: string,
+    discard-edit: string,
+    in-file: string,
+    write-to-file: string,
+    save-first: string,
+    write-hint: string,
+    cannot-write: string,
+    listening: string,
+    file: string,
+    tags-look-up-hint: string,
+    tags-save-hint: string,
+    tags-label: string,
+    tag-add: string,
+    // The Lyrics tab's (LyricsTab.tsx).
+    lyrics-find: string,
+    lyrics-query-hint: string,
+    lyrics-search: string,
+    lyrics-close: string,
+    lyrics-words: string,
+    lyrics-words-hint: string,
+    lyrics-clear-box: string,
+    lyrics-undo: string,
+    lyrics-timed-hint: string,
+    lyrics-forget: string,
+    lyrics-timing: string,
+    lyrics-timing-hint: string,
+    lyrics-earlier: string,
+    lyrics-later: string,
+    lyrics-reset: string,
+    lyrics-type-shift: string,
+    // The edit of several songs at once (SelectionActions' EditForm).
+    edit-hint: string,
+    cancel: string,
+}
+
+// A box of the edit of several songs (EditForm): its name, what was typed, the faint words in it
+// (what every song says, Empty, Each keeps its own; what clearing it comes to while it is
+// cleared), the tick under it that clears the field on all of them, and what is wrong with a
+// year typed.
+export struct DetailsManyField {
+    label: string,
+    value: string,
+    hint: string,
+    cleared: bool,
+    clear-label: string,
+    complaint: string,
+}
+
+// A box of the General tab: its name, what is in it, and what is wrong with that.
+export struct DetailsField {
+    label: string,
+    value: string,
+    complaint: string,
+}
+
+// A line of what is known and cannot be changed here: its name and what it is.
+export struct DetailsFact {
+    label: string,
+    value: string,
+}
+
+// A tag as the list shows it, with what a screen reader calls its buttons.
+export struct DetailsTag {
+    tag: string,
+    up: string,
+    down: string,
+    remove: string,
+}
+
+export global Details {
+    // Whether a song's details are shown, and in which tab of the window (the tab they were
+    // opened from: they are that tab's page until left).
+    in-out property <bool> shown;
+    in-out property <int> tab;
+    // Which of the three is shown: General, Tags, Lyrics.
+    in-out property <int> pane;
+    in property <DetailsWords> words;
+    in property <string> title;
+    in property <string> artist;
+    in property <image> cover;
+    // A cover chosen (by hand, or one a lookup found) or taken off, not yet saved.
+    in property <bool> cover-chosen;
+    // There is a cover of the app's own to take off; there is no picture at all to show.
+    in property <bool> cover-removable;
+    in property <bool> cover-none;
+    in property <[DetailsField]> fields;
+    in property <bool> looking;
+    in property <bool> can-save;
+    // An edit of somebody's is saved, which they can give back (Discard my edit).
+    in property <bool> manual;
+    in property <string> note;
+    in property <NoteTone> tone;
+    // Something typed or chosen and not saved, on any tab.
+    in property <bool> unsaved;
+    // In the file: whether it can take the details, whether they are being written, and how
+    // that went.
+    in property <bool> writable;
+    in property <bool> writing;
+    in property <string> file-note;
+    in property <NoteTone> file-tone;
+    in property <[DetailsFact]> listening;
+    in property <[DetailsFact]> facts;
+    in property <[DetailsTag]> tags;
+    in property <bool> tags-looking;
+    in property <bool> tags-can-save;
+    in property <string> tags-note;
+    in property <NoteTone> tags-tone;
+    in-out property <string> draft;
+    // The Lyrics tab: what is typed to search for, whether it is being searched for, what came
+    // back to choose from (the words on the computer first) under its count, and how the last
+    // thing done went.
+    in-out property <string> lyrics-query;
+    in property <bool> lyrics-searching;
+    in property <[CardRowData]> lyrics-results;
+    in property <string> lyrics-found;
+    in property <string> lyrics-note;
+    // What is kept, and the box of the words as they are being put right: changed from what is
+    // kept, and the save button's word (Remove lyrics where the box is empty).
+    in property <string> lyrics-kept;
+    in-out property <string> lyrics-text;
+    in property <bool> lyrics-changed;
+    in property <string> lyrics-save;
+    // Words somebody chose or took away, which they can give back to the lookups.
+    in property <bool> lyrics-chosen;
+    // Timed words, which can be shifted, and how far they are.
+    in property <bool> lyrics-timed;
+    in property <string> lyrics-shift;
+    in property <bool> lyrics-shifted;
+    // The page is the edit of several songs at once, not one song's details: its heading, its
+    // boxes, and whether anything typed or ticked can be saved.
+    in property <bool> many;
+    in property <string> many-title;
+    in property <[DetailsManyField]> many-fields;
+    in property <bool> many-can-save;
+
+    // A song's details opened, by its id: the menus' way in.
+    callback open(string);
+    // Back to the page under them, asking first where something is not saved.
+    callback back();
+    callback look-up();
+    callback save();
+    callback discard-edit();
+    callback edit(int, string);
+    callback keep-cover();
+    callback choose-cover();
+    callback remove-cover();
+    callback write-file();
+    callback tags-look-up();
+    callback tags-save();
+    callback tag-add(string);
+    callback tag-move(int, int);
+    callback tag-remove(int);
+    callback draft-edited(string);
+    callback lyrics-look();
+    callback lyrics-close-results();
+    callback lyrics-choose(int);
+    callback lyrics-edited(string);
+    callback lyrics-clear-box();
+    callback lyrics-undo();
+    callback lyrics-keep();
+    callback lyrics-forget();
+    // A step of the shift earlier (−1) or later (1), nought for none.
+    callback lyrics-nudge(int);
+    callback lyrics-reset-shift();
+    callback lyrics-type-shift();
+    callback many-edit(int, string);
+    callback many-clear(int);
+    callback many-save();
+}
+
+// The top of a tab that can look a song up (LookUpBar): Look up and Save side by side, what
+// came of the last of them under the pair, and what each does under that; then anything more
+// to do beside saving, as children.
+component LookUpBar inherits VerticalLayout {
+    in property <bool> looking;
+    in property <bool> can-save: true;
+    in property <string> note;
+    in property <NoteTone> tone;
+    in property <[string]> hints;
+    callback look-up();
+    callback save();
+    spacing: Measures.space-m;
+    alignment: start;
+    HorizontalLayout {
+        spacing: Sizes.look-up-gap;
+        Button {
+            label: Details.words.look-up;
+            large: true;
+            busy: root.looking;
+            horizontal-stretch: 1;
+            clicked => {
+                root.look-up();
+            }
+        }
+        Button {
+            label: Details.words.save;
+            large: true;
+            enabled: root.can-save;
+            horizontal-stretch: 1;
+            clicked => {
+                root.save();
+            }
+        }
+    }
+    Note {
+        text: root.note;
+        tone: root.tone;
+    }
+    for hint in root.hints: RowHint {
+        text: hint;
+    }
+    @children
+}
+
+// A box's name over it, in small capitals, a shade louder than the faintest words.
+component FieldLabel inherits Text {
+    color: Theme.text-secondary;
+    font-size: Measures.type-label;
+    font-weight: 600;
+    letter-spacing: Sizes.label-tracking;
+}
+
+// Lines of what is known, one card of them under a heading.
+component Facts inherits Section {
+    in property <[DetailsFact]> facts;
+    RowCard {
+        for fact[i] in root.facts: VerticalLayout {
+            if i > 0: Rule { }
+            Row {
+                title: fact.label;
+                RowValue {
+                    text: fact.value;
+                    horizontal-alignment: right;
+                }
+            }
+        }
+    }
+}
+
+// What the song is: its cover and names, the boxes to put them right, what goes into the file,
+// how it has been listened to, and the file itself.
+component GeneralPane inherits PageScroll {
+    VerticalLayout {
+        max-width: 2 * Measures.card-widest;
+        spacing: Measures.card-gap;
+        HorizontalLayout {
+            spacing: Measures.space-l;
+            alignment: start;
+            // Pressed, a picture is chosen for it, as its first button does (GeneralTab's cover).
+            Rectangle {
+                width: Sizes.details-cover;
+                height: Sizes.details-cover;
+                border-radius: Theme.cover-at-step(Sizes.details-cover-corner);
+                clip: true;
+                background: Theme.surface-raised;
+                border-width: Details.cover-none ? Sizes.hairline : 0;
+                border-color: Theme.border;
+                if !Details.cover-none: Image {
+                    width: parent.width;
+                    height: parent.height;
+                    source: Details.cover;
+                    image-fit: cover;
+                }
+                if Details.cover-none: Text {
+                    text: Details.words.no-cover;
+                    color: Theme.text-muted;
+                    font-size: Measures.type-small;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+                Pressable {
+                    x: 0;
+                    y: 0;
+                    width: parent.width;
+                    height: parent.height;
+                    accessible-role: button;
+                    accessible-label: Details.words.choose-picture;
+                    clicked => {
+                        Details.choose-cover();
+                    }
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                spacing: Measures.space-xs;
+                Text {
+                    text: Details.title;
+                    color: Theme.text;
+                    font-size: Measures.type-heading;
+                    font-weight: 600;
+                    wrap: word-wrap;
+                    accessible-role: text;
+                }
+                Text {
+                    text: Details.artist;
+                    color: Theme.text-muted;
+                    font-size: Measures.type-small;
+                    wrap: word-wrap;
+                }
+                // A picture of somebody's own chosen, the app's own cover taken off (the file's
+                // own picture showing again), or the cover kept as it was.
+                HorizontalLayout {
+                    alignment: start;
+                    spacing: Measures.space-s;
+                    padding-top: Measures.space-xs;
+                    Button {
+                        label: Details.words.choose-picture;
+                        kind: ButtonKind.secondary;
+                        clicked => {
+                            Details.choose-cover();
+                        }
+                    }
+                    if Details.cover-removable: Button {
+                        label: Details.words.remove-cover;
+                        kind: ButtonKind.secondary;
+                        clicked => {
+                            Details.remove-cover();
+                        }
+                    }
+                }
+                if Details.cover-chosen: HorizontalLayout {
+                    alignment: start;
+                    TextButton {
+                        label: Details.words.keep-cover;
+                        clicked => {
+                            Details.keep-cover();
+                        }
+                    }
+                }
+            }
+        }
+        LookUpBar {
+            looking: Details.looking;
+            can-save: Details.can-save;
+            note: Details.note;
+            tone: Details.tone;
+            hints: [Details.words.look-up-hint, Details.words.save-hint];
+            look-up => {
+                Details.look-up();
+            }
+            save => {
+                Details.save();
+            }
+            if Details.manual: HorizontalLayout {
+                alignment: start;
+                Button {
+                    label: Details.words.discard-edit;
+                    kind: ButtonKind.secondary;
+                    large: true;
+                    clicked => {
+                        Details.discard-edit();
+                    }
+                }
+            }
+        }
+        VerticalLayout {
+            spacing: Measures.space-m;
+            for field[i] in Details.fields: VerticalLayout {
+                spacing: Sizes.field-gap;
+                FieldLabel {
+                    text: Words.upper(field.label, Words.tag);
+                }
+                Field {
+                    text: field.value;
+                    label: field.label;
+                    edited(text) => {
+                        Details.edit(i, text);
+                    }
+                }
+                Note {
+                    text: field.complaint;
+                    tone: NoteTone.warn;
+                }
+            }
+        }
+        Section {
+            label: Details.words.in-file;
+            if Details.writable: HorizontalLayout {
+                alignment: start;
+                Button {
+                    label: Details.words.write-to-file;
+                    kind: ButtonKind.secondary;
+                    large: true;
+                    busy: Details.writing;
+                    enabled: !Details.unsaved;
+                    clicked => {
+                        Details.write-file();
+                    }
+                }
+            }
+            RowHint {
+                text: !Details.writable ? Details.words.cannot-write : Details.unsaved ? Details.words.save-first : Details.words.write-hint;
+            }
+            Note {
+                text: Details.file-note;
+                tone: Details.file-tone;
+            }
+        }
+        if Details.listening.length > 0: Facts {
+            label: Details.words.listening;
+            facts: Details.listening;
+        }
+        Facts {
+            label: Details.words.file;
+            facts: Details.facts;
+        }
+    }
+}
+
+// What the song is like: its tags in their order, the first counted as its genre; moved with
+// the arrows, taken off with the cross, one typed in added on Enter.
+component TagsPane inherits PageScroll {
+    VerticalLayout {
+        max-width: 2 * Measures.card-widest;
+        spacing: Measures.card-gap;
+        LookUpBar {
+            looking: Details.tags-looking;
+            can-save: Details.tags-can-save;
+            note: Details.tags-note;
+            tone: Details.tags-tone;
+            hints: [Details.words.tags-look-up-hint, Details.words.tags-save-hint];
+            look-up => {
+                Details.tags-look-up();
+            }
+            save => {
+                Details.tags-save();
+            }
+        }
+        Section {
+            label: Details.words.tags-label;
+            if Details.tags.length > 0: RowCard {
+                for tag[i] in Details.tags: VerticalLayout {
+                    if i > 0: Rule { }
+                    Row {
+                        title: tag.tag;
+                        MarkButton {
+                            label: tag.up;
+                            mark: Marks.up;
+                            mark-size: Measures.icon-small;
+                            enabled: i > 0;
+                            clicked => {
+                                Details.tag-move(i, -1);
+                            }
+                        }
+                        MarkButton {
+                            label: tag.down;
+                            mark: Marks.down;
+                            mark-size: Measures.icon-small;
+                            enabled: i < Details.tags.length - 1;
+                            clicked => {
+                                Details.tag-move(i, 1);
+                            }
+                        }
+                        MarkButton {
+                            label: tag.remove;
+                            mark: Marks.cross;
+                            mark-size: Measures.icon-small;
+                            clicked => {
+                                Details.tag-remove(i);
+                            }
+                        }
+                    }
+                }
+            }
+            Field {
+                text <=> Details.draft;
+                label: Details.words.tag-add;
+                hint: Details.words.tag-add;
+                edited(text) => {
+                    Details.draft-edited(text);
+                }
+                accepted(text) => {
+                    Details.tag-add(text);
+                }
+            }
+        }
+    }
+}
+
+// The song's words, found and put right (the phone's LyricsTab), in the order they are wanted.
+// The search at the top looks everywhere at once, the song's file, a .lrc beside it and LRCLIB
+// with nothing ruled out, and offers what it found to be chosen with a press, the same length
+// as the song first. Under it one box for the words themselves: correcting a line and pasting a
+// whole song are the same thing done to the same words; the cross in its corner empties it for
+// a paste, and saving it empty takes the words away, until Forget gives them back to the
+// lookups. Timings that are right but early or late are shifted at the foot.
+component LyricsPane inherits PageScroll {
+    VerticalLayout {
+        max-width: 2 * Measures.card-widest;
+        spacing: Measures.space-s;
+        SearchField {
+            hint: Details.words.lyrics-query-hint;
+            said: Details.words.lyrics-find;
+            text <=> Details.lyrics-query;
+            go: Details.words.lyrics-search;
+            busy: Details.lyrics-searching;
+            accepted => {
+                Details.lyrics-look();
+            }
+        }
+        if Details.lyrics-results.length > 0: VerticalLayout {
+            spacing: Measures.space-s;
+            HorizontalLayout {
+                padding-top: Measures.space-xs;
+                FieldLabel {
+                    text: Words.upper(Details.lyrics-found, Words.tag);
+                    vertical-alignment: center;
+                    accessible-role: text;
+                }
+                TextButton {
+                    label: Details.words.lyrics-close;
+                    strong: true;
+                    clicked => {
+                        Details.lyrics-close-results();
+                    }
+                }
+            }
+            RowCard {
+                for result[i] in Details.lyrics-results: VerticalLayout {
+                    if i > 0: Rule { }
+                    CardRow {
+                        data: result;
+                        clicked => {
+                            Details.lyrics-choose(i);
+                        }
+                    }
+                }
+            }
+        }
+        Note {
+            text: Details.lyrics-note;
+        }
+        RowHint {
+            text: Details.lyrics-kept;
+        }
+        Rectangle {
+            height: Sizes.lyrics-box;
+            TextBox {
+                x: 0;
+                y: 0;
+                width: parent.width;
+                height: parent.height;
+                text <=> Details.lyrics-text;
+                label: Details.words.lyrics-words;
+                hint: Details.words.lyrics-words-hint;
+                room-right: Sizes.lyrics-box-room;
+                edited(text) => {
+                    Details.lyrics-edited(text);
+                }
+            }
+            if Details.lyrics-text != "": MarkButton {
+                x: parent.width - self.width - Sizes.lyrics-box-clear-in;
+                y: Sizes.lyrics-box-clear-in;
+                width: Sizes.lyrics-box-clear;
+                height: Sizes.lyrics-box-clear;
+                label: Details.words.lyrics-clear-box;
+                mark: Marks.cross;
+                mark-size: Measures.icon-small;
+                background: Theme.surface-raised;
+                clicked => {
+                    Details.lyrics-clear-box();
+                }
+            }
+        }
+        HorizontalLayout {
+            spacing: Measures.space-s;
+            if Details.lyrics-changed: Button {
+                label: Details.words.lyrics-undo;
+                kind: ButtonKind.secondary;
+                large: true;
+                clicked => {
+                    Details.lyrics-undo();
+                }
+            }
+            Button {
+                label: Details.lyrics-save;
+                large: true;
+                enabled: Details.lyrics-changed;
+                horizontal-stretch: 1;
+                clicked => {
+                    Details.lyrics-keep();
+                }
+            }
+        }
+        if Details.lyrics-timed: RowHint {
+            text: Details.words.lyrics-timed-hint;
+        }
+        if Details.lyrics-chosen: HorizontalLayout {
+            alignment: start;
+            TextButton {
+                label: Details.words.lyrics-forget;
+                strong: true;
+                clicked => {
+                    Details.lyrics-forget();
+                }
+            }
+        }
+        if Details.lyrics-timed: VerticalLayout {
+            padding-top: Measures.space-l;
+            spacing: Measures.space-s;
+            FieldLabel {
+                text: Words.upper(Details.words.lyrics-timing, Words.tag);
+                accessible-role: text;
+            }
+            RowHint {
+                text: Details.words.lyrics-timing-hint;
+            }
+            HorizontalLayout {
+                alignment: start;
+                spacing: Measures.space-s;
+                Button {
+                    label: Details.words.lyrics-earlier;
+                    kind: ButtonKind.secondary;
+                    pill: true;
+                    clicked => {
+                        Details.lyrics-nudge(-1);
+                    }
+                }
+                // Nudging is for finding it; typing is for when it is known: four seconds out is
+                // sixteen presses otherwise.
+                TextButton {
+                    label: Details.lyrics-shift;
+                    least: Sizes.lyrics-shift;
+                    accessible-description: Details.words.lyrics-type-shift;
+                    clicked => {
+                        Details.lyrics-type-shift();
+                    }
+                }
+                Button {
+                    label: Details.words.lyrics-later;
+                    kind: ButtonKind.secondary;
+                    pill: true;
+                    clicked => {
+                        Details.lyrics-nudge(1);
+                    }
+                }
+                if Details.lyrics-shifted: Button {
+                    label: Details.words.lyrics-reset;
+                    kind: ButtonKind.secondary;
+                    pill: true;
+                    clicked => {
+                        Details.lyrics-reset-shift();
+                    }
+                }
+            }
+        }
+    }
+}
+
+// The edit of several songs at once (SelectionActions' EditForm), opened from the songs chosen in
+// the library: what is to be the same on all of them, the artist, the album artist, the album
+// and the year; a box left empty leaves each song its own, and the tick under a box empties that
+// field on all of them. Cancel and Save at the foot; leaving with something typed asks first.
+component ManyPane inherits PageScroll {
+    VerticalLayout {
+        max-width: 2 * Measures.card-widest;
+        spacing: Measures.space-m;
+        RowHint {
+            text: Details.words.edit-hint;
+        }
+        RowCard {
+            VerticalLayout {
+                padding: Measures.space-l;
+                spacing: Measures.space-m;
+                for field[i] in Details.many-fields: VerticalLayout {
+                    spacing: Measures.space-xs;
+                    FieldLabel {
+                        text: Words.upper(field.label, Words.tag);
+                    }
+                    // What was typed stays behind a cleared box, and comes back if it is
+                    // unticked; it is not what the box says meanwhile.
+                    Field {
+                        text: field.cleared ? "" : field.value;
+                        label: field.label;
+                        hint: field.hint;
+                        enabled: !field.cleared;
+                        edited(text) => {
+                            Details.many-edit(i, text);
+                        }
+                    }
+                    Note {
+                        text: field.complaint;
+                        tone: NoteTone.warn;
+                    }
+                    HorizontalLayout {
+                        alignment: start;
+                        Pressable {
+                            accessible-role: checkbox;
+                            accessible-label: field.label + ": " + field.clear-label;
+                            accessible-checked: field.cleared;
+                            accessible-checkable: true;
+                            clicked => {
+                                Details.many-clear(i);
+                            }
+                            HorizontalLayout {
+                                spacing: Measures.space-s;
+                                padding-top: Measures.space-xs;
+                                padding-bottom: Measures.space-xs;
+                                VerticalLayout {
+                                    alignment: center;
+                                    Check {
+                                        on: field.cleared;
+                                    }
+                                }
+                                Text {
+                                    text: field.clear-label;
+                                    color: Theme.text-secondary;
+                                    font-size: Measures.type-small;
+                                    vertical-alignment: center;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        CardAnswers {
+            padding-top: Measures.space-s;
+            answers: [
+                { label: Details.words.cancel, kind: ButtonKind.secondary, quiet: true },
+                { label: Details.words.save, kind: ButtonKind.primary, off: !Details.many-can-save },
+            ];
+            answered(at) => {
+                if at == 0 {
+                    Details.back();
+                } else {
+                    Details.many-save();
+                }
+            }
+        }
+    }
+}
+
+export component DetailsPage inherits Rectangle {
+    in property <length> room-bottom;
+    if Details.many: ManyPane {
+        room-bottom: root.room-bottom;
+    }
+    GeneralPane {
+        visible: !Details.many && Details.pane == 0;
+        room-bottom: root.room-bottom;
+    }
+    TagsPane {
+        visible: !Details.many && Details.pane == 1;
+        room-bottom: root.room-bottom;
+    }
+    LyricsPane {
+        visible: !Details.many && Details.pane == 2;
+        room-bottom: root.room-bottom;
+    }
+    PageBar {
+        ControlIcon {
+            mark: Marks.back;
+            label: Words.say.back;
+            clicked => {
+                Details.back();
+            }
+        }
+        if !Details.many: Segmented {
+            options: Details.words.tabs;
+            chosen <=> Details.pane;
+            horizontal-stretch: 0;
+        }
+        HaloText {
+            text: Details.many ? Details.many-title : Details.words.bar;
+            color: Theme.text-secondary;
+            font-size: Measures.type-body;
+            font-weight: 600;
+            horizontal-stretch: 1;
+        }
+    }
+}

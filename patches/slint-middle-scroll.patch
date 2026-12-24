@@ -1,0 +1,473 @@
+--- a/i-slint-core/items/flickable/autoscroll.rs
++++ b/i-slint-core/items/flickable/autoscroll.rs
+@@ -0,0 +1,423 @@
++// Jukebox (patches/slint-middle-scroll.patch): a list scrolled by the middle button, as the
++// browsers do on Windows and Linux.
++
++//! Autoscroll: the middle button pressed and let go where it was, on anything that scrolls, puts
++//! an anchor there; the pointer moved away from it scrolls the content towards the pointer, the
++//! further the faster, along whichever ways the Flickable can move. Any press, the wheel, or
++//! [`stop`] ends it. Held down and moved instead, it scrolls only while held.
++//!
++//! The Flickable runs it (`Flickable::input_event`): it takes the middle press before its children
++//! where no Flickable inside it under the pointer can move (the innermost takes it, as a browser
++//! gives it to the innermost scroller), keeps the pointer while autoscroll lasts (so every move
++//! and every press in the window comes to it first), and moves its content on the animation
++//! clock, so that it moves at every frame and the content's own bindings follow it as they follow
++//! a flick. What shows the anchor is the app's: [`on_change`] tells it where.
++
++use super::{DISTANCE_THRESHOLD, Flickable, FlickableData};
++use crate::animations::simulations::Simulation;
++use crate::animations::Instant;
++use crate::input::{InputEventFilterResult, InputEventResult, MouseEvent};
++use crate::item_tree::{ItemRc, ItemWeak};
++use crate::items::{BuiltInMouseCursor as MouseCursor, MouseCursorInner, PointerEventButton};
++use crate::lengths::{LogicalLength, LogicalPoint, LogicalVector, RectLengths};
++use crate::{Coord, Property};
++use alloc::rc::Rc;
++use core::cell::RefCell;
++use core::pin::Pin;
++
++/// How far, in logical pixels along one way, the pointer may be from the anchor before anything
++/// moves (Firefox's 12, AutoScrollChild.sys.mjs `accelerate`).
++pub const REST: f32 = 12.;
++
++/// How fast the content moves, in logical pixels a second, for the pointer this far from the
++/// anchor along one way, signed as the distance: Firefox's `accelerate`, which moves
++/// (d / 12)^1.5 − 1 pixels every 20 ms past the rest, slow near the anchor and quickly faster.
++pub fn speed(distance: f32) -> f32 {
++    let v = distance / REST;
++    let per_step = if v > 1. {
++        v * v.sqrt() - 1.
++    } else if v < -1. {
++        v * (-v).sqrt() + 1.
++    } else {
++        0.
++    };
++    per_step * 50.
++}
++
++/// Where the anchor is, in the window's logical coordinates, and the ways the content can move:
++/// what the app draws there.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct Anchor {
++    pub x: f32,
++    pub y: f32,
++    /// It moves sideways.
++    pub across: bool,
++    /// It moves up and down.
++    pub along: bool,
++}
++
++struct Running {
++    flick: ItemWeak,
++    /// In the Flickable's own coordinates, as its events come.
++    anchor: LogicalPoint,
++    pointer: LogicalPoint,
++    /// Where the pointer is in the window, for the move sent when it is ended from outside.
++    window_offset: LogicalVector,
++    across: bool,
++    along: bool,
++    /// The middle button is still down from the press that began it.
++    held: bool,
++    /// Moved further than a tap while held: the button's release ends it (held mode).
++    strayed: bool,
++    x: Option<Rc<RefCell<Glide>>>,
++    y: Option<Rc<RefCell<Glide>>>,
++}
++
++crate::thread_local! {
++    static RUNNING: RefCell<Option<Running>> = RefCell::new(None);
++}
++crate::thread_local! {
++    static TOLD: RefCell<Option<Rc<dyn Fn(Option<Anchor>)>>> = RefCell::new(None);
++}
++crate::thread_local! {
++    /// The middle press left to what it falls on rather than beginning one (`hold_back`).
++    static HELD_BACK: core::cell::Cell<bool> = core::cell::Cell::new(false);
++}
++
++/// Whether a middle press begins one, or is left to what it falls on: the app holds it back while
++/// Ctrl is down, when a middle press on a row is the row's own.
++pub fn hold_back(held: bool) {
++    HELD_BACK.with(|h| h.set(held));
++}
++
++/// Tells `told` each time an autoscroll begins (where its anchor is) and ends (`None`).
++pub fn on_change(told: impl Fn(Option<Anchor>) + 'static) {
++    TOLD.with(|t| *t.borrow_mut() = Some(Rc::new(told)));
++}
++
++/// Whether an autoscroll is running.
++pub fn running() -> bool {
++    RUNNING.with(|r| r.borrow().is_some())
++}
++
++/// Ends the autoscroll running (Escape), and gives the pointer back to what is under it.
++pub fn stop() {
++    let Some(ended) = take() else { return };
++    let Some(flick_rc) = ended.flick.upgrade() else { return };
++    let at = ended.pointer + ended.window_offset;
++    if let Some(adapter) = flick_rc.window_adapter() {
++        // The Flickable still holds the pointer: a move, sent once this key is done with, comes
++        // to it, finds nothing running, and the pointer goes back to what is under it (its
++        // cursor too). Without it the next press would only end the hold.
++        let adapter = Rc::downgrade(&adapter);
++        crate::timers::Timer::single_shot(core::time::Duration::ZERO, move || {
++            if let Some(adapter) = adapter.upgrade() {
++                crate::window::WindowInner::from_pub(adapter.window()).process_mouse_input(
++                    MouseEvent::Moved {
++                        position: at,
++                        touch_finger_id: 0,
++                        event_time: None,
++                        history: Default::default(),
++                    },
++                );
++            }
++        });
++    }
++}
++
++/// Takes the running autoscroll away, its content left where it is, and says so.
++fn take() -> Option<Running> {
++    let ended = RUNNING.with(|r| r.borrow_mut().take())?;
++    if let Some(flick_rc) = ended.flick.upgrade()
++        && let Some(flick) = flick_rc.downcast::<Flickable>()
++    {
++        let flick = flick.as_pin_ref();
++        // Read once more first, so that the content stays where the glide has it now.
++        let _ = (flick.content_x(), flick.content_y());
++        if ended.x.is_some() {
++            Flickable::FIELD_OFFSETS.content_x().apply_pin(flick).remove_binding();
++        }
++        if ended.y.is_some() {
++            Flickable::FIELD_OFFSETS.content_y().apply_pin(flick).remove_binding();
++        }
++    }
++    tell(None);
++    Some(ended)
++}
++
++fn tell(anchor: Option<Anchor>) {
++    if let Some(told) = TOLD.with(|t| t.borrow().clone()) {
++        told(anchor);
++    }
++}
++
++fn is_running_in(flick_rc: &ItemRc) -> bool {
++    RUNNING.with(|r| r.borrow().as_ref().is_some_and(|running| running.flick == flick_rc.downgrade()))
++}
++
++/// Before the Flickable's children: the middle press it begins with, and everything while it runs.
++pub(super) fn filter(
++    flick: Pin<&Flickable>,
++    event: &MouseEvent,
++    flick_rc: &ItemRc,
++) -> Option<InputEventFilterResult> {
++    if is_running_in(flick_rc) {
++        return Some(InputEventFilterResult::Intercept);
++    }
++    // The list it ran in is gone (its page closed under it): its mark goes too.
++    if RUNNING.with(|r| r.borrow().as_ref().is_some_and(|running| running.flick.upgrade().is_none())) {
++        take();
++    }
++    match event {
++        MouseEvent::Pressed { position, button: PointerEventButton::Middle, .. }
++            if !event.is_from_touch() && !HELD_BACK.with(|h| h.get()) && begins_here(flick, flick_rc, *position) =>
++        {
++            Some(InputEventFilterResult::Intercept)
++        }
++        _ => None,
++    }
++}
++
++/// Whether a middle press here, in the Flickable's coordinates, is this Flickable's: it can move,
++/// the press is on it, and no Flickable inside it under the pointer can move.
++fn begins_here(flick: Pin<&Flickable>, flick_rc: &ItemRc, position: LogicalPoint) -> bool {
++    let geometry = Flickable::geometry_without_virtual_keyboard(flick_rc);
++    if !flick.interactive()
++        || !FlickableData::can_pan(flick, flick_rc)
++        || position.x < 0 as Coord
++        || position.y < 0 as Coord
++        || position.x > geometry.width()
++        || position.y > geometry.height()
++    {
++        return false;
++    }
++    let at = flick_rc.map_to_window(geometry.origin + position.to_vector());
++    !moves_inside(flick_rc, at)
++}
++
++/// Whether something inside `item` that can move is under `at` (window coordinates). Every child
++/// is looked through, placed or not, as Slint hands a press to children outside their parent.
++fn moves_inside(item: &ItemRc, at: LogicalPoint) -> bool {
++    let mut child = item.first_child();
++    while let Some(c) = child {
++        if let Some(inner) = c.downcast::<Flickable>() {
++            let inner = inner.as_pin_ref();
++            let geometry = Flickable::geometry_without_virtual_keyboard(&c);
++            let origin = c.map_to_window(geometry.origin);
++            let inside = at.x >= origin.x
++                && at.y >= origin.y
++                && at.x <= origin.x + geometry.width()
++                && at.y <= origin.y + geometry.height();
++            if inside && inner.interactive() && FlickableData::can_pan(inner, &c) && c.is_visible()
++            {
++                return true;
++            }
++        }
++        if moves_inside(&c, at) {
++            return true;
++        }
++        child = c.next_sibling();
++    }
++    false
++}
++
++/// The Flickable's own: begins it on the middle press `filter` took, and runs it.
++pub(super) fn event(
++    flick: Pin<&Flickable>,
++    event: &MouseEvent,
++    flick_rc: &ItemRc,
++    cursor: &mut MouseCursorInner,
++) -> Option<InputEventResult> {
++    if !is_running_in(flick_rc) {
++        let MouseEvent::Pressed { position, button: PointerEventButton::Middle, .. } = event else {
++            return None;
++        };
++        if event.is_from_touch() || !begins_here(flick, flick_rc, *position) {
++            return None;
++        }
++        begin(flick, flick_rc, *position);
++        *cursor = cursor_of(LogicalPoint::default(), LogicalPoint::default());
++        return Some(InputEventResult::GrabMouse);
++    }
++    let result = match event {
++        // A press ends it, and goes no further: what is under it is not pressed (as a browser's).
++        MouseEvent::Pressed { .. } | MouseEvent::Wheel { .. } => {
++            take();
++            return Some(InputEventResult::EventAccepted);
++        }
++        MouseEvent::Moved { position, .. } => {
++            RUNNING.with(|r| {
++                if let Some(running) = r.borrow_mut().as_mut() {
++                    running.pointer = *position;
++                    let gone = *position - running.anchor;
++                    if running.held
++                        && (gone.x.abs() > DISTANCE_THRESHOLD.get()
++                            || gone.y.abs() > DISTANCE_THRESHOLD.get())
++                    {
++                        running.strayed = true;
++                    }
++                }
++            });
++            steer(flick, flick_rc);
++            InputEventResult::GrabMouse
++        }
++        MouseEvent::Released { button: PointerEventButton::Middle, position, .. } => {
++            let held_mode = RUNNING.with(|r| {
++                r.borrow_mut().as_mut().is_some_and(|running| {
++                    running.held = false;
++                    running.pointer = *position;
++                    running.strayed
++                })
++            });
++            if held_mode {
++                take();
++                return Some(InputEventResult::EventAccepted);
++            }
++            steer(flick, flick_rc);
++            InputEventResult::GrabMouse
++        }
++        // The pointer leaving the window, or another button's release: it goes on.
++        _ => InputEventResult::GrabMouse,
++    };
++    let (anchor, pointer) = RUNNING
++        .with(|r| r.borrow().as_ref().map(|running| (running.anchor, running.pointer)))
++        .unwrap_or_default();
++    *cursor = cursor_of(anchor, pointer);
++    Some(result)
++}
++
++fn begin(flick: Pin<&Flickable>, flick_rc: &ItemRc, position: LogicalPoint) {
++    // One at a time: a press elsewhere ends one running in another window or list.
++    take();
++    let geometry = Flickable::geometry_without_virtual_keyboard(flick_rc);
++    let across = flick.content_width() > geometry.width_length()
++        || flick.content_x() != LogicalLength::new(0 as Coord);
++    let along = flick.content_height() > geometry.height_length()
++        || flick.content_y() != LogicalLength::new(0 as Coord);
++    let origin = flick_rc.map_to_window(geometry.origin);
++    // What else moved it (a flick, the wheel) stops where it is.
++    if let Ok(mut inner) = flick.data.inner.try_borrow_mut() {
++        inner.running_animation = None;
++        inner.pressed_mouse_state = None;
++        inner.capture_events = None;
++    }
++    Flickable::FIELD_OFFSETS.content_x().apply_pin(flick).remove_binding();
++    Flickable::FIELD_OFFSETS.content_y().apply_pin(flick).remove_binding();
++    RUNNING.with(|r| {
++        *r.borrow_mut() = Some(Running {
++            flick: flick_rc.downgrade(),
++            anchor: position,
++            pointer: position,
++            window_offset: origin.to_vector(),
++            across,
++            along,
++            held: true,
++            strayed: false,
++            x: None,
++            y: None,
++        })
++    });
++    // Taken by the hand, as a flick is (the lyrics stop following the song).
++    Flickable::FIELD_OFFSETS.flicked().apply_pin(flick).call(&());
++    let at = origin + position.to_vector();
++    tell(Some(Anchor { x: at.x as f32, y: at.y as f32, across, along }));
++}
++
++/// The pointer has moved: each way the content moves takes the speed for where it is now,
++/// beginning to glide again where it had stopped.
++fn steer(flick: Pin<&Flickable>, flick_rc: &ItemRc) {
++    let geometry = Flickable::geometry_without_virtual_keyboard(flick_rc);
++    RUNNING.with(|r| {
++        let mut r = r.borrow_mut();
++        let Some(running) = r.as_mut() else { return };
++        let gone = running.pointer - running.anchor;
++        if running.across {
++            let least = (geometry.width() - flick.content_width().get()).min(0 as Coord);
++            let content = Flickable::FIELD_OFFSETS.content_x().apply_pin(flick);
++            steer_one(&mut running.x, content, speed(gone.x as f32), least as f32);
++        }
++        if running.along {
++            let least = (geometry.height() - flick.content_height().get()).min(0 as Coord);
++            let content = Flickable::FIELD_OFFSETS.content_y().apply_pin(flick);
++            steer_one(&mut running.y, content, speed(gone.y as f32), least as f32);
++        }
++    });
++}
++
++fn steer_one(
++    glide: &mut Option<Rc<RefCell<Glide>>>,
++    content: Pin<&Property<LogicalLength>>,
++    speed: f32,
++    least: f32,
++) {
++    if let Some(going) = glide.as_ref().filter(|g| !g.borrow().done) {
++        let mut going = going.borrow_mut();
++        going.speed = speed;
++        going.least = least;
++        return;
++    }
++    let at = content.get().get() as f32;
++    let blocked = speed == 0. || (speed > 0. && at <= least) || (speed < 0. && at >= 0.);
++    if blocked {
++        *glide = None;
++        return;
++    }
++    let start = Glide { speed, least, last: crate::animations::current_tick(), done: false };
++    *glide = Some(Rc::new_cyclic(|weak: &alloc::rc::Weak<RefCell<Glide>>| {
++        content.set_physic_animation_value(weak.clone());
++        RefCell::new(start)
++    }));
++}
++
++/// The cursor while it runs: which way the content goes, or every way it can where it rests.
++fn cursor_of(anchor: LogicalPoint, pointer: LogicalPoint) -> MouseCursorInner {
++    let (across, along) = RUNNING
++        .with(|r| r.borrow().as_ref().map(|running| (running.across, running.along)))
++        .unwrap_or((false, true));
++    let gone = pointer - anchor;
++    let right = across && speed(gone.x as f32) > 0.;
++    let left = across && speed(gone.x as f32) < 0.;
++    let down = along && speed(gone.y as f32) > 0.;
++    let up = along && speed(gone.y as f32) < 0.;
++    let shape = match (up, down, left, right) {
++        (true, _, true, _) => MouseCursor::NwResize,
++        (true, _, _, true) => MouseCursor::NeResize,
++        (_, true, true, _) => MouseCursor::SwResize,
++        (_, true, _, true) => MouseCursor::SeResize,
++        (true, ..) => MouseCursor::NResize,
++        (_, true, ..) => MouseCursor::SResize,
++        (.., true, _) => MouseCursor::WResize,
++        (.., true) => MouseCursor::EResize,
++        _ if across && along => MouseCursor::Move,
++        _ if across => MouseCursor::EwResize,
++        _ => MouseCursor::NsResize,
++    };
++    MouseCursorInner::BuiltIn(shape)
++}
++
++/// One way of the content moving at a steady speed until the pointer changes it, stopping at
++/// the content's end (in the Flickable's terms, its content at most 0 and at least `least`).
++struct Glide {
++    /// Logical pixels a second the content is scrolled on, its offset going down for positive.
++    speed: f32,
++    least: f32,
++    last: Instant,
++    done: bool,
++}
++
++impl Simulation for Glide {
++    fn step(&mut self, current: &mut f32, new_tick: Instant) -> bool {
++        if self.done {
++            return true;
++        }
++        let seconds = new_tick.duration_since(self.last).as_secs_f32();
++        self.last = new_tick;
++        let next = (*current - self.speed * seconds).clamp(self.least, 0.);
++        *current = next;
++        // Nothing more to do until the pointer moves: no frames are drawn for it.
++        self.done = self.speed == 0.
++            || (self.speed > 0. && next <= self.least)
++            || (self.speed < 0. && next >= 0.);
++        self.done
++    }
++}
+--- a/i-slint-core/items/flickable.rs
++++ b/i-slint-core/items/flickable.rs
+@@ -60,6 +60,8 @@
+ #[allow(unused)]
+ use num_traits::Float;
+ mod animation;
++// Jukebox: the middle button's autoscroll (patches/slint-middle-scroll.patch).
++pub mod autoscroll;
+ mod velocity_tracker;
+ use animation::{FlickAnimation, FlickAnimationParameter};
+ 
+@@ -189,6 +191,10 @@
+         self_rc: &ItemRc,
+         _: &mut super::MouseCursorInner,
+     ) -> InputEventFilterResult {
++        // Jukebox: the middle press that begins an autoscroll, and everything while it runs.
++        if let Some(result) = autoscroll::filter(self, event, self_rc) {
++            return result;
++        }
+         if let Some(pos) = event.position() {
+             let geometry = Self::geometry_without_virtual_keyboard(self_rc);
+ 
+@@ -212,8 +218,12 @@
+         event: &MouseEvent,
+         window_adapter: &Rc<dyn WindowAdapter>,
+         self_rc: &ItemRc,
+-        _: &mut super::MouseCursorInner,
++        cursor: &mut super::MouseCursorInner,
+     ) -> InputEventResult {
++        // Jukebox: an autoscroll begun or running here (patches/slint-middle-scroll.patch).
++        if let Some(result) = autoscroll::event(self, event, self_rc, cursor) {
++            return result;
++        }
+         if !self.accepts_pan_event(event) {
+             return InputEventResult::EventIgnored;
+         }
+--- a/i-slint-core/items.rs
++++ b/i-slint-core/items.rs
+@@ -56,6 +56,8 @@
+ mod flickable;
+ pub(crate) use flickable::Dimension;
+ pub use flickable::{AutoBool, Flickable};
++// Jukebox: the middle button's autoscroll (patches/slint-middle-scroll.patch).
++pub use flickable::autoscroll;
+ mod text;
+ pub use text::*;
+ mod input_items;

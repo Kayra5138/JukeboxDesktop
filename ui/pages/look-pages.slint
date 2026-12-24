@@ -1,0 +1,1119 @@
+// Settings › Look's pages as the phone has them (its settings-look.tsx,
+// ThemeShelves.tsx and ThemePicker.tsx, theme.tsx with ColourEditor.tsx and ThemePreview.tsx,
+// settings-layout.tsx, settings-rows.tsx and settings-haptics.tsx): the themes on their shelves,
+// the Custom theme made from its few colours, the bar over the page and the corners, what a row
+// has on it, and holding the decoration still. What they show and what each press does is
+// the `Look` global's, which src/look fills and answers, each setting under the phone's key. The
+// rows of the phone's pages for what the desktop does not do (vibration, sliding along the
+// tabs, the crosses on the rows of a list, the bars floating, the tabs' order) are not drawn.
+
+import { Words } from "../words.slint";
+import { Theme, GlassLight, GlassInset, SkyLayer } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { Sizes } from "../sizes.slint";
+import { Finish, Layers } from "../glass.slint";
+import { PageScroll, SectionLabel } from "../page.slint";
+import { Button, ButtonKind, Icon, Pressable, Segmented, TextButton, TextTone } from "../controls.slint";
+import { Check } from "../check.slint";
+import { Panning } from "../presses.slint";
+import { Field } from "../field.slint";
+import { Slider } from "../slider.slint";
+import { Aside, Chevron, Note, NoteTone, OrderButtons, Row, RowCard, RowHint, RowTitle, Rule, Section, SegmentedRow, Switch, SwitchRow, Turned } from "../rows.slint";
+import { Settings } from "settings-pages.slint";
+
+// A theme as its tile draws it (Sample in the phone's ThemePicker.tsx): its page (its colour
+// and its layers), and a card on it with its edge and its light, two lines of its writing and a
+// dot of its colour. And what is said of it on the shelves: the one chosen (`on`, ringed), the
+// side of the light and dark it is the theme for (`sun`, `moon`), ticked for the draw while the
+// themes are ticked (`ticking`, `ticked`), and the Custom theme's pencil (`editable`).
+export struct ThemeTile {
+    id: string,
+    name: string,
+    bg: color,
+    page: [SkyLayer],
+    surface: color,
+    border: color,
+    text: color,
+    muted: color,
+    accent: color,
+    card-lights: [GlassLight],
+    card-insets: [GlassInset],
+    on: bool,
+    sun: bool,
+    moon: bool,
+    ticking: bool,
+    ticked: bool,
+    editable: bool,
+}
+
+// A shelf, unnamed (which is light and which dark is seen): its place among the shelves (`at`,
+// for its tick for all of it), whether every theme on it is ticked (its All or None while
+// ticking), and which of its tiles is the theme in use (`chosen`, -1 for none).
+export struct ThemeShelf {
+    at: int,
+    whole: bool,
+    chosen: int,
+    tiles: [ThemeTile],
+}
+
+// A kind of theme and its shelves under its name (ThemeShelves' kinds): glass, flat, special;
+// for glass, what it costs said once under its name (`costs`).
+export struct ThemeKind {
+    name: string,
+    costs: bool,
+    shelves: [ThemeShelf],
+}
+
+// One of the Custom theme's colours: its name, what was picked (or Automatic), what it came out
+// as, and the line saying so where the two differ.
+export struct ColourRow {
+    title: string,
+    code: string,
+    shown: color,
+    nudged: string,
+}
+
+// A colour suggested for the one open, and whether it is the one picked.
+export struct Swatch {
+    colour: color,
+    code: string,
+    on: bool,
+}
+
+// The Custom theme's colours as they came out, for the picture of the app in them.
+export struct PreviewColours {
+    bg: color,
+    bar: color,
+    surface: color,
+    surface-raised: color,
+    border: color,
+    border-strong: color,
+    text: color,
+    text-secondary: color,
+    text-muted: color,
+    text-faint: color,
+    text-disabled: color,
+    primary: color,
+    on-primary: color,
+    accent: color,
+    accent-muted: color,
+    selected: color,
+    on-selected: color,
+}
+
+// The words of these pages, the phone's own in the language in use (the words' `look`, src/look).
+export struct LookWords {
+    shelves-hide: string,
+    shelves-show: string,
+    effects-note: string,
+    plain-glass: string,
+    plain-glass-note: string,
+    follow: string,
+    follow-note: string,
+    sides: [string],
+    crossed: string,
+    edit: string,
+    shuffle: string,
+    shuffle-note: string,
+    tick: string,
+    done: string,
+    all: string,
+    none: string,
+    now: string,
+    empty: string,
+    preview: string,
+    automatic: string,
+    automatic-note: string,
+    presets: string,
+    hue: string,
+    saturation: string,
+    lightness: string,
+    hex: string,
+    hex-hint: string,
+    custom-note: string,
+    use: string,
+    reset: string,
+    sample-title: string,
+    sample-line: string,
+    sample-chip: string,
+    sample-button: string,
+    library: string,
+    auto-hide: string,
+    auto-hide-note: string,
+    dots: string,
+    dots-note: string,
+    undo: string,
+    undo-note: string,
+    scroll-bar: string,
+    scroll-bar-note: string,
+    scroll-bar-ways: [string],
+    still: string,
+    still-note: string,
+}
+
+// Settings › Look as it stands, and each thing pressed on its pages (src/look).
+export global Look {
+    in property <LookWords> words;
+
+    // Theme: the kinds and their shelves, or folded the theme in use (two, following the light
+    // and dark).
+    in property <[ThemeKind]> kinds;
+    in property <[ThemeTile]> folded;
+    in property <bool> shelves-shown: true;
+    in-out property <bool> following;
+    // The side a press chooses for while following: 0 light, 1 dark.
+    in-out property <int> side;
+    in property <bool> crossed;
+    in-out property <bool> shuffle;
+    in property <bool> ticking;
+    in property <string> split;
+    in property <bool> empty;
+    in-out property <bool> plain-glass;
+    in property <bool> plain-possible;
+    callback pick(string);
+    callback preview(string);
+    callback fold(bool);
+    callback set-plain-glass(bool);
+    callback set-side(int);
+    callback follow(bool);
+    callback set-shuffle(bool);
+    callback set-ticking(bool);
+    callback tick-shelf(int);
+    callback draw-now();
+
+    // The Custom theme: its three colours, the one open (-1 none) and its suggestions, its
+    // sliders (hue in degrees, strength and lightness out of one) over their strips, its code
+    // as typed, whether the card is worked out from the page, the picture's colours, and whether
+    // it is the theme in use.
+    in property <[ColourRow]> colours;
+    in property <int> open-colour: -1;
+    in property <[Swatch]> swatches;
+    in property <float> hue;
+    in property <float> strength;
+    in property <float> lightness;
+    in property <brush> hue-track;
+    in property <brush> strength-track;
+    in property <brush> lightness-track;
+    in property <color> picked;
+    in-out property <string> code;
+    in-out property <bool> automatic;
+    in property <PreviewColours> made;
+    in property <bool> custom-in-use;
+    callback open(int);
+    callback swatch(string);
+    // A slider (0 hue, 1 strength, 2 lightness) moved to a value, and whether it was let go.
+    callback slide(int, float, bool);
+    pure callback slider-said(int, float, string) -> string;
+    // A colour's code typed: as it goes, and once it is done (Return).
+    callback typed(string, bool);
+    callback set-automatic(bool);
+    callback use-custom();
+    callback reset-custom();
+
+    // Screen layout, Lists and rows, Motion.
+    in-out property <bool> auto-hide;
+    in-out property <bool> dots;
+    in-out property <bool> undo;
+    in-out property <int> scroll-bar;
+    in-out property <bool> still;
+    callback set-auto-hide(bool);
+    callback set-dots(bool);
+    callback set-undo(bool);
+    callback set-scroll-bar(int);
+    callback set-still(bool);
+    // The system's light or dark changed (SystemLook): the theme following it follows.
+    callback system-changed(bool);
+}
+
+// One theme as a tile (ThemeTile on the phone): a small picture of it with its name under it,
+// ringed in this theme's accent when it is the one chosen, the ring round the picture rather
+// than over it, where another theme's colours could hide it. Over the picture, the sides it is
+// for in a pill at its foot, its tick box at its top right while the themes are ticked, and the
+// Custom theme's pencil at its top left. Pressed, chosen (or ticked); held, the whole app shown
+// in it until it is let go, nothing chosen (Pressable `holds`, the phone's long press).
+component Tile inherits VerticalLayout {
+    in property <ThemeTile> tile;
+    callback clicked;
+    callback held;
+    callback let-go;
+    callback edit;
+    spacing: Measures.space-xs;
+    width: Sizes.tile-width;
+    Pressable {
+        border-radius: Theme.at-step(Sizes.tile-ring-corner);
+        border-width: Sizes.ring;
+        border-color: root.tile.on ? Theme.accent : transparent;
+        height: Sizes.tile-sample + 2 * (Sizes.ring + Measures.space-xxs);
+        holds: !root.tile.ticking;
+        accessible-checkable: root.tile.ticking;
+        accessible-label: root.tile.name;
+        accessible-checked: root.tile.ticking ? root.tile.ticked : root.tile.on;
+        clicked => {
+            root.clicked();
+        }
+        held => {
+            root.held();
+        }
+        let-go => {
+            root.let-go();
+        }
+        // The picture, with an edge in this theme's colours: a sample the colour of the card
+        // the tiles lie on would have none.
+        Rectangle {
+            x: Sizes.ring + Measures.space-xxs;
+            y: self.x;
+            width: parent.width - 2 * self.x;
+            height: Sizes.tile-sample;
+            border-radius: Theme.at-step(Sizes.tile-sample-corner);
+            border-width: Sizes.hairline;
+            border-color: Theme.border-strong;
+            background: root.tile.bg;
+            clip: true;
+            Layers {
+                layers: root.tile.page;
+            }
+            // Its card, at the foot of its page.
+            Rectangle {
+                x: Sizes.tile-page-room;
+                width: parent.width - 2 * Sizes.tile-page-room;
+                // Its lines (two, a line apart) or its dot, whichever is taller, with room above and below.
+                height: 2 * Sizes.tile-card-down + max(3 * Sizes.tile-line, Sizes.tile-dot);
+                y: parent.height - Sizes.tile-page-room - self.height;
+                border-radius: Theme.at-step(Sizes.tile-card-corner);
+                border-width: Sizes.hairline;
+                border-color: root.tile.border;
+                background: root.tile.surface;
+                Finish {
+                    radius: parent.border-radius;
+                    lights: root.tile.card-lights;
+                    insets: root.tile.card-insets;
+                }
+                HorizontalLayout {
+                    padding-left: Sizes.tile-card-across;
+                    padding-right: Sizes.tile-card-across;
+                    spacing: Measures.space-xs;
+                    alignment: stretch;
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        alignment: center;
+                        spacing: Sizes.tile-line;
+                        Rectangle {
+                            height: Sizes.tile-line;
+                            Rectangle {
+                                x: 0;
+                                width: parent.width * 0.9;
+                                border-radius: Sizes.tile-line / 2;
+                                background: root.tile.text;
+                            }
+                        }
+                        Rectangle {
+                            height: Sizes.tile-line;
+                            Rectangle {
+                                x: 0;
+                                width: parent.width * 0.55;
+                                border-radius: Sizes.tile-line / 2;
+                                background: root.tile.muted;
+                            }
+                        }
+                    }
+                    Rectangle {
+                        width: Sizes.tile-dot;
+                        height: Sizes.tile-dot;
+                        y: (parent.height - self.height) / 2;
+                        border-radius: Measures.round;
+                        background: root.tile.accent;
+                    }
+                }
+            }
+            // The sides of the light and dark it is the theme for: a sun, a moon, or both.
+            if root.tile.sun || root.tile.moon: Rectangle {
+                width: sides.preferred-width;
+                height: sides.preferred-height;
+                x: parent.width - Sizes.tile-mark-in - self.width;
+                y: parent.height - Sizes.tile-mark-in - self.height;
+                border-radius: Measures.round;
+                background: Theme.accent;
+                sides := HorizontalLayout {
+                    padding-left: Sizes.tile-side-across;
+                    padding-right: Sizes.tile-side-across;
+                    padding-top: Sizes.tile-side-down;
+                    padding-bottom: Sizes.tile-side-down;
+                    spacing: Sizes.tile-side-gap;
+                    if root.tile.sun: Icon {
+                        source: @image-url("../icons/sun.svg");
+                        ink: Theme.on-accent;
+                        width: Sizes.tile-side-icon;
+                        height: Sizes.tile-side-icon;
+                    }
+                    if root.tile.moon: Icon {
+                        source: @image-url("../icons/moon.svg");
+                        ink: Theme.on-accent;
+                        width: Sizes.tile-side-icon;
+                        height: Sizes.tile-side-icon;
+                    }
+                }
+            }
+            if root.tile.ticking: Check {
+                x: parent.width - Sizes.tile-mark-in - self.width;
+                y: Sizes.tile-mark-in;
+                on: root.tile.ticked;
+            }
+        }
+        if root.tile.editable: Pressable {
+            x: Sizes.ring + Measures.space-xxs + Sizes.tile-mark-in;
+            y: self.x;
+            width: Sizes.tile-edit;
+            height: Sizes.tile-edit;
+            border-radius: Measures.round;
+            background: Theme.surface-raised;
+            border-width: Theme.outline.alpha > 0 ? Sizes.hairline : 0px;
+            border-color: Theme.outline;
+            accessible-label: Look.words.edit;
+            clicked => {
+                root.edit();
+            }
+            Icon {
+                source: @image-url("../icons/pencil.svg");
+                ink: Theme.text;
+                width: Sizes.tile-edit-icon;
+                height: Sizes.tile-edit-icon;
+            }
+        }
+    }
+    HorizontalLayout {
+        padding-left: Sizes.tile-name-in;
+        Text {
+            text: root.tile.name;
+            color: root.tile.on ? Theme.text : Theme.text-secondary;
+            font-size: Measures.type-hint;
+            font-weight: root.tile.on ? 600 : 400;
+            wrap: word-wrap;
+            max-lines: 2;
+            overflow: elide;
+        }
+    }
+}
+
+// A tile as the shelves put it: pressed, chosen or ticked; held, shown; its pencil, the Custom
+// theme's page.
+component ShelfTile inherits Tile {
+    clicked => {
+        Look.pick(self.tile.id);
+    }
+    held => {
+        Look.preview(self.tile.id);
+    }
+    let-go => {
+        Look.preview("");
+    }
+    edit => {
+        Settings.open("theme");
+    }
+}
+
+// A shelf's row of tiles (the phone's ShelfRow): sideways from the card's edge to its edge, not
+// wrapped, dragged, Shift and the wheel, or the middle button (the patched Flickable: a drag
+// mostly sideways moves the row, one mostly down the page); put the first time it is laid out so
+// that the theme in use is in sight, in the middle as near as the row allows,
+// and after that where it was left.
+component ShelfRow {
+    in property <ThemeShelf> shelf;
+    property <bool> placed;
+    height: row.preferred-height;
+    accessible-role: list;
+    tiles := Flickable {
+        x: 0;
+        y: 0;
+        width: parent.width;
+        height: parent.height;
+        content-width: max(self.width, row.preferred-width);
+        content-height: self.height;
+        mouse-drag-pan-enabled: Panning.allowed;
+        // Laid out: the theme in use brought into the middle, once.
+        changed width => {
+            root.place();
+        }
+        init => {
+            root.place();
+        }
+        row := HorizontalLayout {
+            x: 0;
+            y: 0;
+            padding-left: Measures.space-l;
+            padding-right: Measures.space-l;
+            spacing: Measures.space-s;
+            alignment: start;
+            for tile in root.shelf.tiles: ShelfTile {
+                tile: tile;
+            }
+        }
+    }
+
+    function place() {
+        if self.placed || tiles.width <= 0 || root.shelf.chosen < 0 {
+            return;
+        }
+        self.placed = true;
+        let at = Measures.space-l + root.shelf.chosen * (Sizes.tile-width + Measures.space-s);
+        // The row's width counted rather than read: it may not be laid out yet.
+        let wide = 2 * Measures.space-l + root.shelf.tiles.length * (Sizes.tile-width + Measures.space-s) - Measures.space-s;
+        tiles.content-x = -clamp(at - (tiles.width - Sizes.tile-width) / 2, 0, max(0, wide - tiles.width));
+    }
+}
+
+// Look › Theme (settings-look, the phone's ThemeShelves): the themes on their shelves, folded to
+// the one in use if wanted; the plain page for glass; following the system's light and dark, a
+// side chosen over the switch; a different theme each time, its themes ticked on the shelves.
+export component ThemeSettings inherits PageScroll {
+    RowCard {
+        Row {
+            title: Settings.words.theme;
+            Pressable {
+                width: Sizes.shelves-fold;
+                height: Sizes.shelves-fold;
+                border-radius: Measures.round;
+                accessible-label: Look.shelves-shown ? Look.words.shelves-hide : Look.words.shelves-show;
+                accessible-expanded: Look.shelves-shown;
+                clicked => {
+                    Look.fold(!Look.shelves-shown);
+                }
+                Chevron {
+                    turned: Look.shelves-shown ? Turned.up : Turned.down;
+                }
+            }
+        }
+        // The shelves' rows from edge to edge of the card, everything else in from its edges.
+        if Look.shelves-shown: VerticalLayout {
+            padding-bottom: Measures.space-m;
+            spacing: Measures.space-xl;
+            for kind in Look.kinds: VerticalLayout {
+                spacing: Measures.space-m;
+                VerticalLayout {
+                    padding-left: Measures.space-l;
+                    padding-right: Measures.space-l;
+                    spacing: Measures.space-xxs;
+                    Text {
+                        text: kind.name;
+                        color: Theme.text;
+                        font-size: Measures.type-heading;
+                        font-weight: 700;
+                    }
+                    if kind.costs: Text {
+                        text: Look.words.effects-note;
+                        color: Theme.text-faint;
+                        font-size: Measures.type-label;
+                        wrap: word-wrap;
+                    }
+                }
+                for shelf in kind.shelves: VerticalLayout {
+                    spacing: Measures.space-xs;
+                    // While ticking, the whole shelf at once, at its end.
+                    if Look.ticking: HorizontalLayout {
+                        padding-left: Measures.space-l;
+                        padding-right: Measures.space-l;
+                        alignment: end;
+                        TextButton {
+                            label: shelf.whole ? Look.words.none : Look.words.all;
+                            clicked => {
+                                Look.tick-shelf(shelf.at);
+                            }
+                        }
+                    }
+                    ShelfRow {
+                        shelf: shelf;
+                    }
+                }
+            }
+        }
+        // Folded, the theme in use alone, or the two the light and dark go between; a tile
+        // pressed shows the shelves again.
+        if !Look.shelves-shown: HorizontalLayout {
+            padding-left: Measures.space-l;
+            padding-right: Measures.space-l;
+            padding-bottom: Measures.space-m;
+            spacing: Measures.space-s;
+            alignment: start;
+            for tile in Look.folded: Tile {
+                tile: tile;
+                clicked => {
+                    Look.fold(true);
+                }
+            }
+        }
+        Rule { }
+        // A plain gradient for a page in place of a theme of glass's photograph: faded while no
+        // theme in use has one.
+        SwitchRow {
+            title: Look.words.plain-glass;
+            hint: Look.words.plain-glass-note;
+            checked <=> Look.plain-glass;
+            enabled: Look.plain-possible;
+            toggled(on) => {
+                Look.set-plain-glass(on);
+            }
+        }
+        Rule { }
+        // Which side a pressed theme is for, over the switch it belongs to, and there whether or
+        // not it is on, only faded while it is off.
+        HorizontalLayout {
+            padding-left: Measures.space-l;
+            padding-right: Measures.space-l;
+            padding-top: Measures.space-m;
+            alignment: start;
+            Segmented {
+                options: Look.words.sides;
+                chosen <=> Look.side;
+                enabled: Look.following;
+                opacity: Look.following ? 1 : Measures.disabled;
+                picked(i) => {
+                    Look.set-side(i);
+                }
+            }
+        }
+        SwitchRow {
+            title: Look.words.follow;
+            hint: Look.words.follow-note;
+            checked <=> Look.following;
+            toggled(on) => {
+                Look.follow(on);
+            }
+        }
+        if Look.following && Look.crossed: VerticalLayout {
+            padding-left: Measures.space-l;
+            padding-right: Measures.space-l;
+            padding-bottom: Measures.space-m;
+            Note {
+                text: Look.words.crossed;
+            }
+        }
+        Rule { }
+        SwitchRow {
+            title: Look.words.shuffle;
+            hint: Look.words.shuffle-note;
+            checked <=> Look.shuffle;
+            toggled(on) => {
+                Look.set-shuffle(on);
+            }
+        }
+        if Look.shuffle: VerticalLayout {
+            padding-left: Measures.space-l;
+            padding-right: Measures.space-l;
+            padding-bottom: Measures.space-m;
+            spacing: Measures.space-s;
+            HorizontalLayout {
+                spacing: Measures.space-s;
+                alignment: start;
+                Button {
+                    kind: ButtonKind.secondary;
+                    label: Look.ticking ? Look.words.done : Look.words.tick;
+                    clicked => {
+                        Look.set-ticking(!Look.ticking);
+                    }
+                }
+                Button {
+                    kind: ButtonKind.secondary;
+                    label: Look.words.now;
+                    clicked => {
+                        Look.draw-now();
+                    }
+                }
+            }
+            // Following, how many each side's list holds: the one left empty is seen at once.
+            if Look.split != "": RowHint {
+                text: Look.split;
+            }
+            if Look.empty: Note {
+                text: Look.words.empty;
+                tone: NoteTone.warn;
+            }
+        }
+    }
+}
+
+// The app in the Custom theme's colours (ThemePreview): a heading, a card with a cover, a song's
+// two lines and a switch, a button, a chip and a slider, and the tabs along the foot. Shapes
+// only; nothing in it to press, and hidden from a screen reader.
+component ThemePreview inherits Rectangle {
+    in property <PreviewColours> p;
+    border-radius: Theme.radius-card;
+    border-width: Sizes.hairline;
+    border-color: Theme.border-strong;
+    background: root.p.bg;
+    clip: true;
+    accessible-role: none;
+    VerticalLayout {
+        VerticalLayout {
+            padding-left: Sizes.preview-across;
+            padding-right: Sizes.preview-across;
+            padding-top: Sizes.preview-down;
+            padding-bottom: Sizes.preview-down;
+            spacing: Sizes.preview-gap;
+            Text {
+                text: Look.words.library;
+                color: root.p.text;
+                font-size: Sizes.type-preview-heading;
+                font-weight: 600;
+                overflow: elide;
+            }
+            Rectangle {
+                border-radius: Theme.at-step(Sizes.preview-card-corner);
+                background: root.p.surface;
+                HorizontalLayout {
+                    padding: Sizes.preview-card-room;
+                    spacing: Sizes.preview-gap;
+                    Rectangle {
+                        width: Sizes.preview-cover;
+                        height: Sizes.preview-cover;
+                        border-radius: Theme.at-step(Sizes.preview-cover-corner);
+                        background: root.p.surface-raised;
+                        Rectangle {
+                            width: Sizes.preview-note;
+                            height: Sizes.preview-note;
+                            border-radius: Measures.round;
+                            background: root.p.text-disabled;
+                        }
+                    }
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        alignment: center;
+                        spacing: Measures.space-xxs;
+                        Text {
+                            text: Look.words.sample-title;
+                            color: root.p.accent;
+                            font-size: Sizes.type-preview-title;
+                            font-weight: 600;
+                            overflow: elide;
+                        }
+                        Text {
+                            text: Look.words.sample-line;
+                            color: root.p.text-muted;
+                            font-size: Sizes.type-preview-line;
+                            overflow: elide;
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        Rectangle {
+                            width: Sizes.preview-switch-width;
+                            height: Sizes.preview-switch;
+                            border-radius: Measures.round;
+                            background: root.p.accent-muted;
+                            Rectangle {
+                                x: parent.width - self.width;
+                                width: Sizes.preview-switch;
+                                height: Sizes.preview-switch;
+                                border-radius: Measures.round;
+                                background: root.p.accent;
+                            }
+                        }
+                    }
+                }
+            }
+            HorizontalLayout {
+                spacing: Measures.space-s;
+                Rectangle {
+                    border-radius: Theme.at-step(Sizes.preview-button-corner);
+                    background: root.p.primary;
+                    HorizontalLayout {
+                        padding-left: Sizes.preview-button-across;
+                        padding-right: Sizes.preview-button-across;
+                        padding-top: Sizes.preview-button-down;
+                        padding-bottom: Sizes.preview-button-down;
+                        Text {
+                            text: Look.words.sample-button;
+                            color: root.p.on-primary;
+                            font-size: Measures.type-hint;
+                            font-weight: 600;
+                        }
+                    }
+                }
+                Rectangle {
+                    border-radius: Theme.at-step(Sizes.preview-button-corner);
+                    background: root.p.surface-raised;
+                    HorizontalLayout {
+                        padding-left: Sizes.preview-chip-across;
+                        padding-right: Sizes.preview-chip-across;
+                        padding-top: Sizes.preview-button-down;
+                        padding-bottom: Sizes.preview-button-down;
+                        Text {
+                            text: Look.words.sample-chip;
+                            color: root.p.text-secondary;
+                            font-size: Measures.type-hint;
+                        }
+                    }
+                }
+                Rectangle {
+                    horizontal-stretch: 1;
+                    height: Sizes.preview-slider;
+                    Rectangle {
+                        y: (parent.height - self.height) / 2;
+                        height: Sizes.preview-rail;
+                        border-radius: self.height / 2;
+                        background: root.p.border-strong;
+                    }
+                    Rectangle {
+                        x: 0;
+                        y: (parent.height - self.height) / 2;
+                        width: parent.width * 0.55;
+                        height: Sizes.preview-rail;
+                        border-radius: self.height / 2;
+                        background: root.p.accent;
+                    }
+                    // At the fill's end: the phone's half way along is that on its narrow card.
+                    Rectangle {
+                        x: parent.width * 0.55 - self.width / 2;
+                        width: Sizes.preview-knob;
+                        height: Sizes.preview-knob;
+                        border-radius: Measures.round;
+                        border-width: Sizes.preview-knob-edge;
+                        border-color: root.p.bg;
+                        background: root.p.accent;
+                    }
+                }
+            }
+        }
+        Rectangle {
+            height: Sizes.preview-bar;
+            background: root.p.bar;
+            Rectangle {
+                y: 0;
+                height: Sizes.hairline;
+                background: root.p.border;
+            }
+            HorizontalLayout {
+                alignment: space-around;
+                Rectangle {
+                    width: Sizes.preview-tab-width;
+                    height: Sizes.preview-tab-height;
+                    y: (parent.height - self.height) / 2;
+                    border-radius: Theme.at-step(Sizes.preview-tab-corner);
+                    background: root.p.selected;
+                    Rectangle {
+                        width: Sizes.preview-dot;
+                        height: Sizes.preview-dot;
+                        border-radius: Measures.round;
+                        background: root.p.on-selected;
+                    }
+                }
+                for dot in [0, 1, 2]: Rectangle {
+                    width: Sizes.preview-dot;
+                    height: Sizes.preview-dot;
+                    y: (parent.height - self.height) / 2;
+                    border-radius: Measures.round;
+                    background: root.p.text-faint;
+                }
+            }
+        }
+    }
+}
+
+// A colour's suggestions, its three sliders over strips of where they go, and its code typed
+// (the phone's ColourEditor): what is dragged is shown at once and kept when let go.
+component ColourEditor inherits VerticalLayout {
+    padding-left: Measures.space-l;
+    padding-right: Measures.space-l;
+    padding-bottom: Measures.space-l;
+    spacing: Measures.space-s;
+    FlexboxLayout {
+        spacing: Measures.space-xs;
+        accessible-role: list;
+        accessible-label: Look.words.presets;
+        for swatch in Look.swatches: Pressable {
+            width: Sizes.swatch + 2 * (Sizes.ring + Sizes.swatch-room);
+            height: self.width;
+            border-radius: Measures.round;
+            border-width: Sizes.ring;
+            border-color: swatch.on ? Theme.accent : transparent;
+            accessible-label: swatch.code;
+            accessible-checked: swatch.on;
+            clicked => {
+                Look.swatch(swatch.code);
+            }
+            Rectangle {
+                width: Sizes.swatch;
+                height: Sizes.swatch;
+                border-radius: Measures.round;
+                border-width: Sizes.hairline;
+                border-color: Theme.border-strong;
+                background: swatch.colour;
+            }
+        }
+    }
+    for slider[i] in [
+        { label: Look.words.hue, value: Look.hue, top: 360, track: Look.hue-track },
+        { label: Look.words.saturation, value: Look.strength, top: 0.3, track: Look.strength-track },
+        { label: Look.words.lightness, value: Look.lightness, top: 1, track: Look.lightness-track },
+    ]: Slider {
+        label: slider.label;
+        value: slider.value;
+        maximum: slider.top;
+        track: slider.track;
+        thumb: Look.picked;
+        snap(value) => {
+            return value;
+        }
+        nudged(value, by) => {
+            return clamp(value + by * slider.top / 20, 0, slider.top);
+        }
+        format(value, language) => {
+            return Look.slider-said(i, value, language);
+        }
+        dragged(value) => {
+            Look.slide(i, value, false);
+        }
+        settled(value) => {
+            Look.slide(i, value, true);
+        }
+    }
+    HorizontalLayout {
+        spacing: Measures.space-m;
+        Text {
+            text: Look.words.hex;
+            color: Theme.text-secondary;
+            font-size: Measures.type-small;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+        Field {
+            width: Sizes.hex-box;
+            text <=> Look.code;
+            label: Look.words.hex;
+            hint: Look.words.hex-hint;
+            edited(text) => {
+                Look.typed(text, false);
+            }
+            accepted(text) => {
+                Look.typed(text, true);
+            }
+        }
+    }
+}
+
+// Look › Theme › Custom theme (the phone's theme.tsx): a picture of the app in its colours, the
+// two or three colours it is made from, each opened in turn to be picked, and the way to use
+// it; nothing to save, each colour kept as it is let go. Back closes the colour open first.
+export component CustomThemeSettings inherits PageScroll {
+    property <bool> unfolded: Settings.unfolded;
+    changed unfolded => {
+        if !self.unfolded && Look.open-colour >= 0 {
+            Look.open(-1);
+        }
+    }
+    VerticalLayout {
+        spacing: Measures.space-s;
+        HorizontalLayout {
+            padding-left: Measures.space-xs;
+            SectionLabel {
+                text: Words.upper(Look.words.preview, Words.tag);
+            }
+        }
+        ThemePreview {
+            p: Look.made;
+        }
+    }
+    VerticalLayout {
+        spacing: Measures.space-s;
+        RowCard {
+            for colour[i] in Look.colours: VerticalLayout {
+                if i > 0: Rule { }
+                Pressable {
+                    height: line.preferred-height;
+                    accessible-label: colour.title;
+                    accessible-value: colour.code;
+                    accessible-expanded: Look.open-colour == i;
+                    clicked => {
+                        Look.open(Look.open-colour == i ? -1 : i);
+                        Settings.unfolded = Look.open-colour == i;
+                    }
+                    line := HorizontalLayout {
+                        padding-left: Measures.row-horizontal;
+                        padding-right: Measures.row-horizontal;
+                        padding-top: Measures.row-vertical;
+                        padding-bottom: Measures.row-vertical;
+                        spacing: Measures.space-m;
+                        VerticalLayout {
+                            alignment: center;
+                            Rectangle {
+                                width: Sizes.swatch;
+                                height: Sizes.swatch;
+                                border-radius: Measures.round;
+                                border-width: Sizes.hairline;
+                                border-color: Theme.border-strong;
+                                background: colour.shown;
+                            }
+                        }
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            alignment: center;
+                            spacing: Measures.space-xxs;
+                            RowTitle {
+                                text: colour.title;
+                            }
+                            Text {
+                                text: colour.code;
+                                color: Theme.text-muted;
+                                font-size: Measures.type-hint;
+                            }
+                        }
+                        Chevron {
+                            turned: Look.open-colour == i ? Turned.down : Turned.none;
+                        }
+                    }
+                }
+                if colour.nudged != "": HorizontalLayout {
+                    padding-left: Measures.space-l;
+                    padding-right: Measures.space-l;
+                    padding-bottom: Measures.space-m;
+                    Text {
+                        text: colour.nudged;
+                        color: Theme.text-faint;
+                        font-size: Measures.type-hint;
+                        wrap: word-wrap;
+                    }
+                }
+                // The card's own: worked out from the page, or picked.
+                if Look.open-colour == i && i == 2: HorizontalLayout {
+                    padding-left: Measures.space-l;
+                    padding-right: Measures.space-l;
+                    padding-bottom: Measures.space-m;
+                    spacing: Measures.space-m;
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        spacing: Measures.space-xxs;
+                        RowTitle {
+                            text: Look.words.automatic;
+                        }
+                        Text {
+                            text: Look.words.automatic-note;
+                            color: Theme.text-muted;
+                            font-size: Measures.type-hint;
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        Switch {
+                            checked <=> Look.automatic;
+                            label: Look.words.automatic;
+                            toggled(on) => {
+                                Look.set-automatic(on);
+                            }
+                        }
+                    }
+                }
+                if Look.open-colour == i && !(i == 2 && Look.automatic): ColourEditor { }
+            }
+        }
+        Aside {
+            text: Look.words.custom-note;
+        }
+    }
+    if !Look.custom-in-use: Button {
+        large: true;
+        label: Look.words.use;
+        clicked => {
+            Look.use-custom();
+        }
+    }
+    HorizontalLayout {
+        alignment: center;
+        TextButton {
+            label: Look.words.reset;
+            body: true;
+            clicked => {
+                Look.reset-custom();
+            }
+        }
+    }
+}
+
+// Look › Screen layout (settings-layout): the bar over the page going out of the way as a list
+// goes down, how round every corner is and the covers' own. The phone's bars floating, each on a
+// switch of its own, and its tabs' order and those taken off, are not drawn (the
+// settings cleaned): the window is one frame of three columns, nothing floating, and its tabs are
+// the tree down the left, every one of them there.
+export component LayoutSettings inherits PageScroll {
+    in-out property <int> roundness;
+    callback choose-roundness(int);
+    RowCard {
+        SwitchRow {
+            title: Look.words.auto-hide;
+            hint: Look.words.auto-hide-note;
+            checked <=> Look.auto-hide;
+            toggled(on) => {
+                Look.set-auto-hide(on);
+            }
+        }
+    }
+    RowCard {
+        SegmentedRow {
+            options: Settings.words.corner-steps;
+            title: Settings.words.corners;
+            hint: Settings.words.corners-note;
+            chosen <=> root.roundness;
+            picked(i) => {
+                root.choose-roundness(i);
+            }
+        }
+        Rule { }
+        SegmentedRow {
+            options: Settings.words.corner-steps;
+            title: Settings.words.cover-corners;
+            hint: Settings.words.cover-corners-note;
+            chosen <=> Settings.cover-roundness;
+            picked(i) => {
+                Settings.choose-cover-roundness(i);
+            }
+        }
+    }
+}
+
+// Look › Lists and rows (settings-rows): the three dots at the end of a row, a song taken out
+// offered back for a moment, and when the bar beside a long list is there. The phone's crosses
+// at the end of the rows of the queue and of a list are not drawn: the desktop's rows have none.
+export component RowsSettings inherits PageScroll {
+    RowCard {
+        SwitchRow {
+            title: Look.words.dots;
+            hint: Look.words.dots-note;
+            checked <=> Look.dots;
+            toggled(on) => {
+                Look.set-dots(on);
+            }
+        }
+        Rule { }
+        SwitchRow {
+            title: Look.words.undo;
+            hint: Look.words.undo-note;
+            checked <=> Look.undo;
+            toggled(on) => {
+                Look.set-undo(on);
+            }
+        }
+        Rule { }
+        SegmentedRow {
+            title: Look.words.scroll-bar;
+            hint: Look.words.scroll-bar-note;
+            options: Look.words.scroll-bar-ways;
+            chosen <=> Look.scroll-bar;
+            picked(i) => {
+                Look.set-scroll-bar(i);
+            }
+        }
+    }
+}
+
+// Look › Motion and vibration (settings-haptics): holding the decoration still. The phone's
+// vibration and its sliding along the tabs have nothing to be on the desktop, which neither
+// vibrates nor is slid along by a finger, and are not drawn.
+export component MotionSettings inherits PageScroll {
+    RowCard {
+        SwitchRow {
+            title: Look.words.still;
+            hint: Look.words.still-note;
+            checked <=> Look.still;
+            toggled(on) => {
+                Look.set-still(on);
+            }
+        }
+    }
+}

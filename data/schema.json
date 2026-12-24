@@ -1,0 +1,320 @@
+{
+  "base": "\n  CREATE TABLE IF NOT EXISTS settings (\n    key   TEXT PRIMARY KEY NOT NULL,\n    value TEXT NOT NULL\n  );\n\n  -- Title and artist are denormalized on purpose: a media store id stops\n  -- resolving once the file is moved or deleted, and history has to outlive\n  -- the file it came from.\n  CREATE TABLE IF NOT EXISTS plays (\n    id             INTEGER PRIMARY KEY AUTOINCREMENT,\n    track_id       TEXT    NOT NULL,\n    title          TEXT    NOT NULL,\n    artist         TEXT,\n    filename       TEXT    NOT NULL,\n    started_at     INTEGER NOT NULL,\n    seconds_played REAL    NOT NULL,\n    completed      INTEGER NOT NULL\n  );\n\n  CREATE INDEX IF NOT EXISTS plays_started_at ON plays (started_at);\n  CREATE INDEX IF NOT EXISTS plays_track_id   ON plays (track_id);\n\n  -- Kept apart from plays so that re-running enrichment improves every past\n  -- statistic rather than only the listens recorded after it.\n  CREATE TABLE IF NOT EXISTS track_metadata (\n    track_id    TEXT PRIMARY KEY NOT NULL,\n    status      TEXT NOT NULL,\n    source      TEXT,\n    title       TEXT,\n    artist      TEXT,\n    album       TEXT,\n    genre       TEXT,\n    year        INTEGER,\n    artwork_url TEXT,\n    fetched_at  INTEGER NOT NULL\n  );\n\n  -- Tags rather than one genre, because a track is rarely one thing: the\n  -- sources describe a song as gothic *and* metal *and* japanese, and which\n  -- of those you want depends on what you are looking for.\n  --\n  -- position is the order of importance: 0 is the one that best describes the\n  -- track, so the list can be shown, and reordered, meaningfully.\n  CREATE TABLE IF NOT EXISTS track_tags (\n    track_id TEXT    NOT NULL,\n    tag      TEXT    NOT NULL,\n    position INTEGER NOT NULL,\n    source   TEXT    NOT NULL,\n    PRIMARY KEY (track_id, tag)\n  );\n\n  CREATE INDEX IF NOT EXISTS track_tags_tag ON track_tags (tag);\n\n  -- Both forms are kept. The timed one is what scrolls with the song, but it\n  -- is not always available, and plain words are better than none. A row with\n  -- neither records that the database was asked and had nothing.\n  CREATE TABLE IF NOT EXISTS track_lyrics (\n    track_id   TEXT PRIMARY KEY NOT NULL,\n    plain      TEXT,\n    synced     TEXT,\n    fetched_at INTEGER NOT NULL\n  );\n\n  -- Lists somebody made, as against tags, which say what a track is.\n  --\n  -- The two look alike and are not. A tag answers what a track *is* — a\n  -- property, unordered, shared, and half of them come off the internet. A\n  -- list answers what somebody wants to *hear*, in an order they chose. You\n  -- can build a list out of tags; you cannot express \"these nine, in this\n  -- order, and that one metal track because it belongs\" as a tag.\n  CREATE TABLE IF NOT EXISTS playlists (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    name       TEXT    NOT NULL,\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL\n  );\n\n  -- A track appears in a list once. That is what the primary key says, and it\n  -- is deliberate: adding a track already there should be a no-op rather than\n  -- a duplicate, which is what somebody adding an album twice actually meant.\n  --\n  -- Membership is not cleaned up when a list goes, because foreign keys are\n  -- off on this connection and a declared cascade would be decoration. The\n  -- deletes are written out instead, in one transaction.\n  CREATE TABLE IF NOT EXISTS playlist_tracks (\n    playlist_id INTEGER NOT NULL,\n    track_id    TEXT    NOT NULL,\n    position    INTEGER NOT NULL,\n    added_at    INTEGER NOT NULL,\n    PRIMARY KEY (playlist_id, track_id)\n  );\n\n  CREATE INDEX IF NOT EXISTS playlist_tracks_order\n    ON playlist_tracks (playlist_id, position);\n\n  -- One row per track and target language, so changing the language later adds\n  -- a translation rather than replacing the one already made.\n  --\n  -- The lines column is a JSON array holding one entry for every line of the\n  -- original,\n  -- blanks included. Keeping the shape rather than the text is what lets a\n  -- translation be laid against timed lyrics: line five of the song and line\n  -- five of the translation are the same moment, and joining them into a single\n  -- string would lose that the moment a translator merged two lines into one.\n  CREATE TABLE IF NOT EXISTS lyric_translations (\n    track_id      TEXT NOT NULL,\n    target        TEXT NOT NULL,\n    source        TEXT,\n    lines         TEXT NOT NULL,\n    translated_at INTEGER NOT NULL,\n    PRIMARY KEY (track_id, target)\n  );\n",
+  "migrations": [
+    "\n  -- Genres collected before tags existed become each track's first tag, so the\n  -- work already done is not thrown away and nothing has to be looked up again.\n  INSERT OR IGNORE INTO track_tags (track_id, tag, position, source)\n    SELECT track_id, LOWER(genre), 0, COALESCE(source, 'musicbrainz')\n    FROM track_metadata\n    WHERE genre IS NOT NULL AND genre != '';\n\n  -- expo-media-library identified assets by their full content uri; the native\n  -- module uses the bare media store id the uri is built from. Normalize the\n  -- older rows so history written before the switch still matches the library.\n  UPDATE plays\n    SET track_id = replace(track_id, 'content://media/external/audio/media/', '')\n    WHERE track_id LIKE 'content://media/external/audio/media/%';\n",
+    "\n  ALTER TABLE track_lyrics ADD COLUMN unreachable_at INTEGER;\n",
+    "\n  CREATE TABLE plays_rebuilt (\n    id             INTEGER PRIMARY KEY AUTOINCREMENT,\n    track_id       TEXT    NOT NULL,\n    title          TEXT    NOT NULL,\n    artist         TEXT,\n    filename       TEXT,\n    started_at     INTEGER NOT NULL,\n    seconds_played REAL    NOT NULL,\n    completed      INTEGER NOT NULL\n  );\n\n  INSERT INTO plays_rebuilt (id, track_id, title, artist, filename, started_at, seconds_played, completed)\n    SELECT id, track_id, title, artist, filename, started_at, seconds_played, completed FROM plays;\n\n  DROP TABLE plays;\n  ALTER TABLE plays_rebuilt RENAME TO plays;\n\n  CREATE INDEX IF NOT EXISTS plays_started_at ON plays (started_at);\n  CREATE INDEX IF NOT EXISTS plays_track_id   ON plays (track_id);\n",
+    "\n  ALTER TABLE track_lyrics ADD COLUMN source TEXT;\n  ALTER TABLE track_lyrics ADD COLUMN offset_ms INTEGER NOT NULL DEFAULT 0;\n",
+    "\n  ALTER TABLE playlists ADD COLUMN cover_track_id TEXT;\n",
+    "\n  ALTER TABLE track_metadata ADD COLUMN track_number INTEGER;\n  ALTER TABLE track_metadata ADD COLUMN disc_number INTEGER;\n",
+    "\n  ALTER TABLE playlists ADD COLUMN cover_uri TEXT;\n",
+    "\n  ALTER TABLE playlists ADD COLUMN tag TEXT;\n",
+    "\n  UPDATE OR IGNORE track_tags SET tag = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(tag), 'İ', 'i'), 'Ö', 'ö'), 'Ü', 'ü'), 'Ğ', 'ğ'), 'Ş', 'ş'), 'Ç', 'ç'), 'Â', 'â'), 'Î', 'î'), 'Û', 'û') WHERE tag <> REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(tag), 'İ', 'i'), 'Ö', 'ö'), 'Ü', 'ü'), 'Ğ', 'ğ'), 'Ş', 'ş'), 'Ç', 'ç'), 'Â', 'â'), 'Î', 'î'), 'Û', 'û');\n  DELETE FROM track_tags WHERE tag <> REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(tag), 'İ', 'i'), 'Ö', 'ö'), 'Ü', 'ü'), 'Ğ', 'ğ'), 'Ş', 'ş'), 'Ç', 'ç'), 'Â', 'â'), 'Î', 'î'), 'Û', 'û');\n  UPDATE track_metadata SET genre = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(genre), 'İ', 'i'), 'Ö', 'ö'), 'Ü', 'ü'), 'Ğ', 'ğ'), 'Ş', 'ş'), 'Ç', 'ç'), 'Â', 'â'), 'Î', 'î'), 'Û', 'û')\n    WHERE genre IS NOT NULL AND genre <> REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(genre), 'İ', 'i'), 'Ö', 'ö'), 'Ü', 'ü'), 'Ğ', 'ğ'), 'Ş', 'ş'), 'Ç', 'ç'), 'Â', 'â'), 'Î', 'î'), 'Û', 'û');\n",
+    "\n  CREATE TABLE IF NOT EXISTS artist_photos (\n    artist     TEXT PRIMARY KEY NOT NULL,\n    name       TEXT NOT NULL,\n    photo_uri  TEXT,\n    credit     TEXT,\n    licence    TEXT,\n    fetched_at INTEGER NOT NULL\n  );\n",
+    "\n  CREATE TABLE IF NOT EXISTS skips (\n    id             INTEGER PRIMARY KEY AUTOINCREMENT,\n    track_id       TEXT    NOT NULL,\n    title          TEXT    NOT NULL,\n    artist         TEXT,\n    started_at     INTEGER NOT NULL,\n    seconds_played REAL    NOT NULL,\n    duration_sec   REAL    NOT NULL\n  );\n\n  CREATE INDEX IF NOT EXISTS skips_track_id ON skips (track_id);\n  CREATE INDEX IF NOT EXISTS skips_started_at ON skips (started_at);\n",
+    "\n  CREATE TABLE IF NOT EXISTS artist_ids (\n    artist     TEXT PRIMARY KEY NOT NULL,\n    mbid       TEXT,\n    fetched_at INTEGER NOT NULL\n  );\n\n  CREATE TABLE IF NOT EXISTS discoveries (\n    recording_mbid TEXT PRIMARY KEY NOT NULL,\n    title          TEXT    NOT NULL,\n    artist         TEXT    NOT NULL,\n    artist_mbid    TEXT    NOT NULL,\n    release_name   TEXT,\n    cover_url      TEXT,\n    because        TEXT    NOT NULL,\n    rank           INTEGER NOT NULL,\n    found_at       INTEGER NOT NULL\n  );\n\n  CREATE INDEX IF NOT EXISTS discoveries_rank ON discoveries (rank);\n",
+    "\n  CREATE TABLE IF NOT EXISTS artist_credits (\n    credit     TEXT PRIMARY KEY NOT NULL,\n    one_artist INTEGER NOT NULL,\n    fetched_at INTEGER NOT NULL\n  );\n",
+    "CREATE TABLE IF NOT EXISTS discover_state (\n    id TEXT PRIMARY KEY NOT NULL, data TEXT NOT NULL\n  );\n  CREATE TABLE IF NOT EXISTS discover_exclusions (\n    id TEXT PRIMARY KEY NOT NULL, song_key TEXT NOT NULL, title TEXT NOT NULL,\n    artist TEXT NOT NULL, reason TEXT NOT NULL, until_at INTEGER\n  );",
+    "\n  DELETE FROM lyric_translations;\n",
+    "\n  CREATE TABLE IF NOT EXISTS track_files (\n    track_id     TEXT PRIMARY KEY NOT NULL,\n    filename     TEXT,\n    folder       TEXT,\n    title        TEXT,\n    artist       TEXT,\n    duration_sec REAL    NOT NULL,\n    size         INTEGER,\n    seen_at      INTEGER NOT NULL\n  );\n\n  CREATE TABLE IF NOT EXISTS track_pairs (\n    old_id   TEXT    NOT NULL,\n    new_id   TEXT    NOT NULL,\n    state    TEXT    NOT NULL,\n    noted_at INTEGER NOT NULL,\n    PRIMARY KEY (old_id, new_id)\n  );\n",
+    "\n  CREATE TABLE IF NOT EXISTS listenbrainz_listens (\n    play_id INTEGER PRIMARY KEY NOT NULL,\n    state   TEXT    NOT NULL,\n    at      INTEGER NOT NULL\n  );\n\n  CREATE INDEX IF NOT EXISTS listenbrainz_listens_state ON listenbrainz_listens (state);\n",
+    "\n  ALTER TABLE track_metadata ADD COLUMN cover_searched_at INTEGER;\n",
+    "\n  ALTER TABLE discover_exclusions ADD COLUMN created_at INTEGER;\n",
+    "\n  ALTER TABLE track_metadata ADD COLUMN album_artist TEXT;\n  ALTER TABLE track_metadata ADD COLUMN cover_removed_at INTEGER;\n  CREATE TABLE IF NOT EXISTS shared_covers (\n    track_id    TEXT PRIMARY KEY NOT NULL,\n    artwork_url TEXT NOT NULL,\n    shared_at   INTEGER NOT NULL\n  );\n  INSERT OR IGNORE INTO shared_covers (track_id, artwork_url, shared_at)\n    SELECT track_id, artwork_url, fetched_at FROM track_metadata\n    WHERE status = 'not_found' AND artwork_url LIKE 'file://%';\n",
+    "\n  ALTER TABLE track_metadata ADD COLUMN latin_title TEXT;\n  ALTER TABLE track_metadata ADD COLUMN latin_artist TEXT;\n  ALTER TABLE track_metadata ADD COLUMN native_title TEXT;\n  ALTER TABLE track_metadata ADD COLUMN native_artist TEXT;\n",
+    "\n  ALTER TABLE playlists ADD COLUMN kind TEXT;\n",
+    "\n  DELETE FROM skips WHERE duration_sec > 0 AND seconds_played >= duration_sec;\n",
+    "\n  ALTER TABLE playlists ADD COLUMN used_at INTEGER;\n",
+    "\n  CREATE TABLE IF NOT EXISTS podcasts (\n    feed_url      TEXT PRIMARY KEY NOT NULL,\n    title         TEXT NOT NULL,\n    author        TEXT,\n    image         TEXT,\n    summary       TEXT,\n    subscribed_at INTEGER NOT NULL,\n    checked_at    INTEGER,\n    auto_download INTEGER NOT NULL DEFAULT 1,\n    keep          INTEGER NOT NULL DEFAULT 3\n  );\n  CREATE TABLE IF NOT EXISTS podcast_episodes (\n    feed_url     TEXT NOT NULL,\n    guid         TEXT NOT NULL,\n    title        TEXT NOT NULL,\n    url          TEXT NOT NULL,\n    published_at INTEGER,\n    duration_sec REAL,\n    image        TEXT,\n    summary      TEXT,\n    seen_at      INTEGER NOT NULL,\n    PRIMARY KEY (feed_url, guid)\n  );\n",
+    "\n  ALTER TABLE podcasts ADD COLUMN fetch_next INTEGER NOT NULL DEFAULT 0;\n  CREATE TABLE IF NOT EXISTS tape_marks (\n    id           INTEGER PRIMARY KEY AUTOINCREMENT,\n    track_id     TEXT NOT NULL,\n    position_sec REAL NOT NULL,\n    note         TEXT,\n    created_at   INTEGER NOT NULL\n  );\n  CREATE INDEX IF NOT EXISTS tape_marks_track ON tape_marks (track_id);\n",
+    "\n  ALTER TABLE podcasts ADD COLUMN next_count INTEGER NOT NULL DEFAULT 3;\n",
+    "\n  ALTER TABLE podcasts ADD COLUMN folder TEXT;\n  UPDATE podcasts SET folder = title WHERE folder IS NULL;\n",
+    "\n  ALTER TABLE podcast_episodes ADD COLUMN chapters_url TEXT;\n  ALTER TABLE podcast_episodes ADD COLUMN transcript_url TEXT;\n  ALTER TABLE podcast_episodes ADD COLUMN transcript_type TEXT;\n",
+    "\n  ALTER TABLE playlists ADD COLUMN rules TEXT;\n",
+    "\n  ALTER TABLE plays ADD COLUMN source TEXT;\n",
+    "\n  CREATE TABLE IF NOT EXISTS set_aside (\n    kind TEXT NOT NULL,\n    key TEXT NOT NULL,\n    added_at INTEGER NOT NULL,\n    PRIMARY KEY (kind, key)\n  );\n",
+    "\n  DELETE FROM skips WHERE seconds_played < 1;\n",
+    "\n  CREATE INDEX IF NOT EXISTS playlist_tracks_track ON playlist_tracks (track_id);\n",
+    "\n  ALTER TABLE playlists ADD COLUMN pinned_at INTEGER;\n  UPDATE playlists SET pinned_at = 0 WHERE kind = 'favorites';\n",
+    "\n  ALTER TABLE playlists ADD COLUMN origin TEXT;\n  ALTER TABLE playlists ADD COLUMN position INTEGER;\n",
+    "\n  CREATE TABLE IF NOT EXISTS tape_listens (\n    id             INTEGER PRIMARY KEY AUTOINCREMENT,\n    track_id       TEXT    NOT NULL,\n    started_at     INTEGER NOT NULL,\n    seconds_played REAL    NOT NULL\n  );\n  CREATE INDEX IF NOT EXISTS tape_listens_started_at ON tape_listens (started_at);\n",
+    "\n  CREATE TABLE IF NOT EXISTS history_videos (\n    track_id TEXT PRIMARY KEY,\n    video_id TEXT NOT NULL\n  );\n",
+    "\n  CREATE TABLE IF NOT EXISTS sync_log (\n    device  TEXT    NOT NULL,\n    seq     INTEGER NOT NULL,\n    ms      INTEGER NOT NULL,\n    counter INTEGER NOT NULL,\n    kind    TEXT    NOT NULL,\n    key     TEXT    NOT NULL,\n    value   TEXT,\n    applied INTEGER NOT NULL DEFAULT 1,\n    PRIMARY KEY (device, seq)\n  );\n  CREATE INDEX IF NOT EXISTS sync_log_kind_key ON sync_log (kind, key);\n  CREATE TABLE IF NOT EXISTS sync_seen (\n    device TEXT PRIMARY KEY NOT NULL,\n    seq    INTEGER NOT NULL\n  );\n  CREATE TABLE IF NOT EXISTS sync_songs (\n    sid      TEXT PRIMARY KEY NOT NULL,\n    track_id TEXT,\n    size     INTEGER,\n    dur_s    INTEGER,\n    tail     TEXT\n  );\n  CREATE INDEX IF NOT EXISTS sync_songs_track ON sync_songs (track_id);\n",
+    "\n  CREATE TABLE IF NOT EXISTS sync_ids (kind TEXT NOT NULL, gid TEXT NOT NULL, local TEXT NOT NULL, PRIMARY KEY (kind, gid));\n  CREATE INDEX IF NOT EXISTS sync_ids_local ON sync_ids (kind, local);\n",
+    "\n  CREATE INDEX IF NOT EXISTS sync_log_waiting ON sync_log (applied, kind);\n"
+  ],
+  "version": 41,
+  "mark": -468280436,
+  "tables": [
+    {
+      "type": "index",
+      "name": "discoveries_rank",
+      "tbl_name": "discoveries",
+      "sql": "CREATE INDEX discoveries_rank ON discoveries (rank)"
+    },
+    {
+      "type": "index",
+      "name": "listenbrainz_listens_state",
+      "tbl_name": "listenbrainz_listens",
+      "sql": "CREATE INDEX listenbrainz_listens_state ON listenbrainz_listens (state)"
+    },
+    {
+      "type": "index",
+      "name": "playlist_tracks_order",
+      "tbl_name": "playlist_tracks",
+      "sql": "CREATE INDEX playlist_tracks_order\n    ON playlist_tracks (playlist_id, position)"
+    },
+    {
+      "type": "index",
+      "name": "playlist_tracks_track",
+      "tbl_name": "playlist_tracks",
+      "sql": "CREATE INDEX playlist_tracks_track ON playlist_tracks (track_id)"
+    },
+    {
+      "type": "index",
+      "name": "plays_started_at",
+      "tbl_name": "plays",
+      "sql": "CREATE INDEX plays_started_at ON plays (started_at)"
+    },
+    {
+      "type": "index",
+      "name": "plays_track_id",
+      "tbl_name": "plays",
+      "sql": "CREATE INDEX plays_track_id   ON plays (track_id)"
+    },
+    {
+      "type": "index",
+      "name": "skips_started_at",
+      "tbl_name": "skips",
+      "sql": "CREATE INDEX skips_started_at ON skips (started_at)"
+    },
+    {
+      "type": "index",
+      "name": "skips_track_id",
+      "tbl_name": "skips",
+      "sql": "CREATE INDEX skips_track_id ON skips (track_id)"
+    },
+    {
+      "type": "index",
+      "name": "sync_ids_local",
+      "tbl_name": "sync_ids",
+      "sql": "CREATE INDEX sync_ids_local ON sync_ids (kind, local)"
+    },
+    {
+      "type": "index",
+      "name": "sync_log_kind_key",
+      "tbl_name": "sync_log",
+      "sql": "CREATE INDEX sync_log_kind_key ON sync_log (kind, key)"
+    },
+    {
+      "type": "index",
+      "name": "sync_log_waiting",
+      "tbl_name": "sync_log",
+      "sql": "CREATE INDEX sync_log_waiting ON sync_log (applied, kind)"
+    },
+    {
+      "type": "index",
+      "name": "sync_songs_track",
+      "tbl_name": "sync_songs",
+      "sql": "CREATE INDEX sync_songs_track ON sync_songs (track_id)"
+    },
+    {
+      "type": "index",
+      "name": "tape_listens_started_at",
+      "tbl_name": "tape_listens",
+      "sql": "CREATE INDEX tape_listens_started_at ON tape_listens (started_at)"
+    },
+    {
+      "type": "index",
+      "name": "tape_marks_track",
+      "tbl_name": "tape_marks",
+      "sql": "CREATE INDEX tape_marks_track ON tape_marks (track_id)"
+    },
+    {
+      "type": "index",
+      "name": "track_tags_tag",
+      "tbl_name": "track_tags",
+      "sql": "CREATE INDEX track_tags_tag ON track_tags (tag)"
+    },
+    {
+      "type": "table",
+      "name": "artist_credits",
+      "tbl_name": "artist_credits",
+      "sql": "CREATE TABLE artist_credits (\n    credit     TEXT PRIMARY KEY NOT NULL,\n    one_artist INTEGER NOT NULL,\n    fetched_at INTEGER NOT NULL\n  )"
+    },
+    {
+      "type": "table",
+      "name": "artist_ids",
+      "tbl_name": "artist_ids",
+      "sql": "CREATE TABLE artist_ids (\n    artist     TEXT PRIMARY KEY NOT NULL,\n    mbid       TEXT,\n    fetched_at INTEGER NOT NULL\n  )"
+    },
+    {
+      "type": "table",
+      "name": "artist_photos",
+      "tbl_name": "artist_photos",
+      "sql": "CREATE TABLE artist_photos (\n    artist     TEXT PRIMARY KEY NOT NULL,\n    name       TEXT NOT NULL,\n    photo_uri  TEXT,\n    credit     TEXT,\n    licence    TEXT,\n    fetched_at INTEGER NOT NULL\n  )"
+    },
+    {
+      "type": "table",
+      "name": "discover_exclusions",
+      "tbl_name": "discover_exclusions",
+      "sql": "CREATE TABLE discover_exclusions (\n    id TEXT PRIMARY KEY NOT NULL, song_key TEXT NOT NULL, title TEXT NOT NULL,\n    artist TEXT NOT NULL, reason TEXT NOT NULL, until_at INTEGER\n  , created_at INTEGER)"
+    },
+    {
+      "type": "table",
+      "name": "discover_state",
+      "tbl_name": "discover_state",
+      "sql": "CREATE TABLE discover_state (\n    id TEXT PRIMARY KEY NOT NULL, data TEXT NOT NULL\n  )"
+    },
+    {
+      "type": "table",
+      "name": "discoveries",
+      "tbl_name": "discoveries",
+      "sql": "CREATE TABLE discoveries (\n    recording_mbid TEXT PRIMARY KEY NOT NULL,\n    title          TEXT    NOT NULL,\n    artist         TEXT    NOT NULL,\n    artist_mbid    TEXT    NOT NULL,\n    release_name   TEXT,\n    cover_url      TEXT,\n    because        TEXT    NOT NULL,\n    rank           INTEGER NOT NULL,\n    found_at       INTEGER NOT NULL\n  )"
+    },
+    {
+      "type": "table",
+      "name": "history_videos",
+      "tbl_name": "history_videos",
+      "sql": "CREATE TABLE history_videos (\n    track_id TEXT PRIMARY KEY,\n    video_id TEXT NOT NULL\n  )"
+    },
+    {
+      "type": "table",
+      "name": "listenbrainz_listens",
+      "tbl_name": "listenbrainz_listens",
+      "sql": "CREATE TABLE listenbrainz_listens (\n    play_id INTEGER PRIMARY KEY NOT NULL,\n    state   TEXT    NOT NULL,\n    at      INTEGER NOT NULL\n  )"
+    },
+    {
+      "type": "table",
+      "name": "lyric_translations",
+      "tbl_name": "lyric_translations",
+      "sql": "CREATE TABLE lyric_translations (\n    track_id      TEXT NOT NULL,\n    target        TEXT NOT NULL,\n    source        TEXT,\n    lines         TEXT NOT NULL,\n    translated_at INTEGER NOT NULL,\n    PRIMARY KEY (track_id, target)\n  )"
+    },
+    {
+      "type": "table",
+      "name": "playlist_tracks",
+      "tbl_name": "playlist_tracks",
+      "sql": "CREATE TABLE playlist_tracks (\n    playlist_id INTEGER NOT NULL,\n    track_id    TEXT    NOT NULL,\n    position    INTEGER NOT NULL,\n    added_at    INTEGER NOT NULL,\n    PRIMARY KEY (playlist_id, track_id)\n  )"
+    },
+    {
+      "type": "table",
+      "name": "playlists",
+      "tbl_name": "playlists",
+      "sql": "CREATE TABLE playlists (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    name       TEXT    NOT NULL,\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL\n  , cover_track_id TEXT, cover_uri TEXT, tag TEXT, kind TEXT, used_at INTEGER, rules TEXT, pinned_at INTEGER, origin TEXT, position INTEGER)"
+    },
+    {
+      "type": "table",
+      "name": "plays",
+      "tbl_name": "plays",
+      "sql": "CREATE TABLE \"plays\" (\n    id             INTEGER PRIMARY KEY AUTOINCREMENT,\n    track_id       TEXT    NOT NULL,\n    title          TEXT    NOT NULL,\n    artist         TEXT,\n    filename       TEXT,\n    started_at     INTEGER NOT NULL,\n    seconds_played REAL    NOT NULL,\n    completed      INTEGER NOT NULL\n  , source TEXT)"
+    },
+    {
+      "type": "table",
+      "name": "podcast_episodes",
+      "tbl_name": "podcast_episodes",
+      "sql": "CREATE TABLE podcast_episodes (\n    feed_url     TEXT NOT NULL,\n    guid         TEXT NOT NULL,\n    title        TEXT NOT NULL,\n    url          TEXT NOT NULL,\n    published_at INTEGER,\n    duration_sec REAL,\n    image        TEXT,\n    summary      TEXT,\n    seen_at      INTEGER NOT NULL, chapters_url TEXT, transcript_url TEXT, transcript_type TEXT,\n    PRIMARY KEY (feed_url, guid)\n  )"
+    },
+    {
+      "type": "table",
+      "name": "podcasts",
+      "tbl_name": "podcasts",
+      "sql": "CREATE TABLE podcasts (\n    feed_url      TEXT PRIMARY KEY NOT NULL,\n    title         TEXT NOT NULL,\n    author        TEXT,\n    image         TEXT,\n    summary       TEXT,\n    subscribed_at INTEGER NOT NULL,\n    checked_at    INTEGER,\n    auto_download INTEGER NOT NULL DEFAULT 1,\n    keep          INTEGER NOT NULL DEFAULT 3\n  , fetch_next INTEGER NOT NULL DEFAULT 0, next_count INTEGER NOT NULL DEFAULT 3, folder TEXT)"
+    },
+    {
+      "type": "table",
+      "name": "set_aside",
+      "tbl_name": "set_aside",
+      "sql": "CREATE TABLE set_aside (\n    kind TEXT NOT NULL,\n    key TEXT NOT NULL,\n    added_at INTEGER NOT NULL,\n    PRIMARY KEY (kind, key)\n  )"
+    },
+    {
+      "type": "table",
+      "name": "settings",
+      "tbl_name": "settings",
+      "sql": "CREATE TABLE settings (\n    key   TEXT PRIMARY KEY NOT NULL,\n    value TEXT NOT NULL\n  )"
+    },
+    {
+      "type": "table",
+      "name": "shared_covers",
+      "tbl_name": "shared_covers",
+      "sql": "CREATE TABLE shared_covers (\n    track_id    TEXT PRIMARY KEY NOT NULL,\n    artwork_url TEXT NOT NULL,\n    shared_at   INTEGER NOT NULL\n  )"
+    },
+    {
+      "type": "table",
+      "name": "skips",
+      "tbl_name": "skips",
+      "sql": "CREATE TABLE skips (\n    id             INTEGER PRIMARY KEY AUTOINCREMENT,\n    track_id       TEXT    NOT NULL,\n    title          TEXT    NOT NULL,\n    artist         TEXT,\n    started_at     INTEGER NOT NULL,\n    seconds_played REAL    NOT NULL,\n    duration_sec   REAL    NOT NULL\n  )"
+    },
+    {
+      "type": "table",
+      "name": "sqlite_sequence",
+      "tbl_name": "sqlite_sequence",
+      "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+    },
+    {
+      "type": "table",
+      "name": "sync_ids",
+      "tbl_name": "sync_ids",
+      "sql": "CREATE TABLE sync_ids (kind TEXT NOT NULL, gid TEXT NOT NULL, local TEXT NOT NULL, PRIMARY KEY (kind, gid))"
+    },
+    {
+      "type": "table",
+      "name": "sync_log",
+      "tbl_name": "sync_log",
+      "sql": "CREATE TABLE sync_log (\n    device  TEXT    NOT NULL,\n    seq     INTEGER NOT NULL,\n    ms      INTEGER NOT NULL,\n    counter INTEGER NOT NULL,\n    kind    TEXT    NOT NULL,\n    key     TEXT    NOT NULL,\n    value   TEXT,\n    applied INTEGER NOT NULL DEFAULT 1,\n    PRIMARY KEY (device, seq)\n  )"
+    },
+    {
+      "type": "table",
+      "name": "sync_seen",
+      "tbl_name": "sync_seen",
+      "sql": "CREATE TABLE sync_seen (\n    device TEXT PRIMARY KEY NOT NULL,\n    seq    INTEGER NOT NULL\n  )"
+    },
+    {
+      "type": "table",
+      "name": "sync_songs",
+      "tbl_name": "sync_songs",
+      "sql": "CREATE TABLE sync_songs (\n    sid      TEXT PRIMARY KEY NOT NULL,\n    track_id TEXT,\n    size     INTEGER,\n    dur_s    INTEGER,\n    tail     TEXT\n  )"
+    },
+    {
+      "type": "table",
+      "name": "tape_listens",
+      "tbl_name": "tape_listens",
+      "sql": "CREATE TABLE tape_listens (\n    id             INTEGER PRIMARY KEY AUTOINCREMENT,\n    track_id       TEXT    NOT NULL,\n    started_at     INTEGER NOT NULL,\n    seconds_played REAL    NOT NULL\n  )"
+    },
+    {
+      "type": "table",
+      "name": "tape_marks",
+      "tbl_name": "tape_marks",
+      "sql": "CREATE TABLE tape_marks (\n    id           INTEGER PRIMARY KEY AUTOINCREMENT,\n    track_id     TEXT NOT NULL,\n    position_sec REAL NOT NULL,\n    note         TEXT,\n    created_at   INTEGER NOT NULL\n  )"
+    },
+    {
+      "type": "table",
+      "name": "track_files",
+      "tbl_name": "track_files",
+      "sql": "CREATE TABLE track_files (\n    track_id     TEXT PRIMARY KEY NOT NULL,\n    filename     TEXT,\n    folder       TEXT,\n    title        TEXT,\n    artist       TEXT,\n    duration_sec REAL    NOT NULL,\n    size         INTEGER,\n    seen_at      INTEGER NOT NULL\n  )"
+    },
+    {
+      "type": "table",
+      "name": "track_lyrics",
+      "tbl_name": "track_lyrics",
+      "sql": "CREATE TABLE track_lyrics (\n    track_id   TEXT PRIMARY KEY NOT NULL,\n    plain      TEXT,\n    synced     TEXT,\n    fetched_at INTEGER NOT NULL\n  , unreachable_at INTEGER, source TEXT, offset_ms INTEGER NOT NULL DEFAULT 0)"
+    },
+    {
+      "type": "table",
+      "name": "track_metadata",
+      "tbl_name": "track_metadata",
+      "sql": "CREATE TABLE track_metadata (\n    track_id    TEXT PRIMARY KEY NOT NULL,\n    status      TEXT NOT NULL,\n    source      TEXT,\n    title       TEXT,\n    artist      TEXT,\n    album       TEXT,\n    genre       TEXT,\n    year        INTEGER,\n    artwork_url TEXT,\n    fetched_at  INTEGER NOT NULL\n  , track_number INTEGER, disc_number INTEGER, cover_searched_at INTEGER, album_artist TEXT, cover_removed_at INTEGER, latin_title TEXT, latin_artist TEXT, native_title TEXT, native_artist TEXT)"
+    },
+    {
+      "type": "table",
+      "name": "track_pairs",
+      "tbl_name": "track_pairs",
+      "sql": "CREATE TABLE track_pairs (\n    old_id   TEXT    NOT NULL,\n    new_id   TEXT    NOT NULL,\n    state    TEXT    NOT NULL,\n    noted_at INTEGER NOT NULL,\n    PRIMARY KEY (old_id, new_id)\n  )"
+    },
+    {
+      "type": "table",
+      "name": "track_tags",
+      "tbl_name": "track_tags",
+      "sql": "CREATE TABLE track_tags (\n    track_id TEXT    NOT NULL,\n    tag      TEXT    NOT NULL,\n    position INTEGER NOT NULL,\n    source   TEXT    NOT NULL,\n    PRIMARY KEY (track_id, tag)\n  )"
+    }
+  ]
+}

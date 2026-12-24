@@ -1,0 +1,70 @@
+// The tray (src/tray): the row of Settings › Player that says what closing the window does, and
+// the icon in the tray of Windows and macOS, which is Slint's own SystemTrayIcon (on Linux the
+// app is its own StatusNotifierItem, src/tray/sni.rs, for the theme's icon, the middle click and
+// the wheel Slint's does not have).
+
+// What closing the window does, as Settings › Player shows it.
+export global Tray {
+    in property <string> closing-title;
+    in property <string> closing-value;
+    callback choose-closing();
+    // Each new song said in a notice of the system's while the window is not in front
+    // (crates/app/src/notify.rs).
+    in property <string> notices-title;
+    in property <string> notices-note;
+    in-out property <bool> notices-on;
+    callback notices-turned(bool);
+}
+
+// A line of the tray's menu (src/tray/model.rs `Item::Does`), with the act it asks for by its
+// place in `Act`.
+export struct TrayLine {
+    label: string,
+    enabled: bool,
+    act: int,
+}
+
+// The icon and its menu in groups, a line between each: the song playing (none where nothing is
+// chosen), the player's buttons, the window and Quit. A SystemTrayIcon has globals of its own,
+// apart from the window's: everything it shows is given to it here.
+export component JukeboxTray inherits SystemTrayIcon {
+    in property <[TrayLine]> head;
+    in property <[TrayLine]> middle;
+    in property <[TrayLine]> foot;
+    // The app's name, and what the tooltip says.
+    in property <string> name;
+    in property <string> said;
+    callback chose(int);
+    callback pressed();
+    icon: @image-url("../packaging/icons/64x64.png");
+    title: root.name;
+    tooltip: root.said;
+    clicked => {
+        root.pressed();
+    }
+    Menu {
+        for line in root.head: MenuItem {
+            title: line.label;
+            enabled: line.enabled;
+            activated => {
+                root.chose(line.act);
+            }
+        }
+        if root.head.length > 0: MenuSeparator { }
+        for line in root.middle: MenuItem {
+            title: line.label;
+            enabled: line.enabled;
+            activated => {
+                root.chose(line.act);
+            }
+        }
+        MenuSeparator { }
+        for line in root.foot: MenuItem {
+            title: line.label;
+            enabled: line.enabled;
+            activated => {
+                root.chose(line.act);
+            }
+        }
+    }
+}

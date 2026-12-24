@@ -1,0 +1,274 @@
+// The words of the song the player shows (LyricsView on the phone): timed words centred, faint,
+// the line sung in full colour and weight, held one line down from the top and scrolled to as
+// the song goes, smoothly unless the decoration is held still; scrolled by hand they stay where
+// they are put, a button in the corner taking them back to the song; a line pressed goes there
+// in the song. Plain words sit still as text. Where they came from under the last of them.
+// What they are and which line is sung come from src/lyrics through the Lyrics global.
+
+import { Words } from "words.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Pressable, Icon, Busy } from "controls.slint";
+import { Panning } from "presses.slint";
+import { Motion } from "look.slint";
+import { Translate } from "translate.slint";
+
+export enum LyricsShape { looking, none, timed, plain }
+
+export global Lyrics {
+    // Whether the player shows the words in place of the songs to come; and beside them, in the
+    // whole player's third column (its words asked for then too).
+    in-out property <bool> shown;
+    in-out property <bool> beside;
+    in property <LyricsShape> shape: LyricsShape.none;
+    // The lines, timed or plain, and where the words came from ("" for words somebody chose).
+    in property <[string]> lines;
+    in property <string> origin;
+    // How far every time is shifted, in seconds, later being positive.
+    in property <float> offset;
+    // Which words these are, counted: new ones start at the top and follow the song.
+    in property <int> words;
+    // The line sung at [at] seconds into the words, -1 before the first (lineAt); [words] is
+    // asked along so that new words are asked again.
+    pure callback line-at(float, int) -> int;
+    callback seek(int);
+    callback show(bool);
+}
+
+export component LyricsView inherits Rectangle {
+    // Where the song is, in seconds.
+    in property <float> position;
+    in property <string> none-text: Words.say.no-lyrics;
+
+    property <bool> timed: Lyrics.shape == LyricsShape.timed;
+    property <int> now: root.timed ? Lyrics.line-at(root.position - Lyrics.offset, Lyrics.words) : -1;
+    // Whether the words go along with the song: not once scrolled by hand.
+    property <bool> following: true;
+    // The line last scrolled to; -1 for none, which has the line sung placed again.
+    property <int> shown: -1;
+    // Asked of every line now and then until the line sung is in its place: a line not yet laid
+    // out, or laid out again, is tried again rather than given up on.
+    property <int> asked;
+    property <int> words: Lyrics.words;
+    // The room the button in the corner takes, from the edge to where the words may end.
+    property <length> beside-button: Sizes.lyrics-follow-inset + Measures.touch-small;
+    // How far down the line sung is kept: a line down, as on the phone; a share of the way down
+    // in a tall view, the lines sung before it over it.
+    property <length> above: root.height >= Sizes.lyrics-roomy ? max(Sizes.lyrics-line, root.height * Sizes.lyrics-above-share) : Sizes.lyrics-line;
+
+    function place(line: int, y: length) {
+        if !root.following || !root.timed || line != root.now || line == root.shown {
+            return;
+        }
+        root.shown = line;
+        // Never past the first lines nor the last: no empty room left over the words or under
+        // them, the line sung where it falls at either end.
+        flick.scroll-to({ x: 0px, y: min(max(0px, y - root.above), max(0px, flick.content-height - flick.height)) }, Motion.still ? ScrollBehavior.instant : ScrollBehavior.smooth);
+    }
+
+    changed now => {
+        // Back before the first line, by a seek: the top is where the words are then.
+        if root.now < 0 && root.shown >= 0 {
+            root.shown = -1;
+            if root.following {
+                flick.scroll-to({ x: 0px, y: 0px }, Motion.still ? ScrollBehavior.instant : ScrollBehavior.smooth);
+            }
+        }
+    }
+    changed words => {
+        root.shown = -1;
+        root.following = true;
+        flick.scroll-to({ x: 0px, y: 0px }, ScrollBehavior.instant);
+    }
+    // Laid out again at another width, the lines wrap differently: the line sung is placed anew.
+    changed width => {
+        root.shown = -1;
+    }
+    // A translation coming or going puts a second row under every line: the line sung is
+    // somewhere else, though the song has not moved.
+    property <int> rendered: Translate.lines.length;
+    changed rendered => {
+        root.shown = -1;
+    }
+    changed height => {
+        root.shown = -1;
+    }
+
+    Timer {
+        interval: 250ms;
+        running: root.visible && root.timed && root.following && root.now >= 0 && root.shown != root.now;
+        triggered => {
+            root.asked += 1;
+        }
+    }
+
+    if Lyrics.shape == LyricsShape.looking: Busy {
+        x: (root.width - self.width) / 2;
+        y: (root.height - self.height) / 2;
+    }
+    // Each of these placed where it is (x and y): a child that is not, Slint takes into the
+    // view's own least and most size, and the words' Flickable is at most as tall as its
+    // words, which made the whole view as short as no words.
+    if Lyrics.shape == LyricsShape.none: Text {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        text: root.none-text;
+        color: Theme.text-faint;
+        font-size: Measures.type-small;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+
+    flick := Flickable {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        visible: root.timed || Lyrics.shape == LyricsShape.plain;
+        mouse-drag-pan-enabled: Panning.allowed;
+        // Taken by the hand: the words stay where they are put until asked to follow again.
+        flicked => {
+            if root.timed {
+                root.following = false;
+            }
+        }
+        VerticalLayout {
+            width: root.width;
+            // From the top, each line its own height: the content is at least as tall as the
+            // view, and a layout stretches its rows to fill it.
+            alignment: start;
+            // No room of their own over the words or under them: the first lines start at the top
+            // and the last end at the foot, the space all words.
+            padding-top: Measures.space-s;
+            padding-bottom: Measures.space-s;
+            // Said once, above the words rather than in their place: a translation on its way, or
+            // why there is none (the phone's aside).
+            if Translate.aside != "": VerticalLayout {
+                padding-bottom: Measures.space-s;
+                Text {
+                    text: Translate.aside;
+                    color: Theme.text-faint;
+                    font-size: Measures.type-hint;
+                    horizontal-alignment: center;
+                    wrap: word-wrap;
+                }
+            }
+            for line[i] in Lyrics.lines: Rectangle {
+                // The line's translation under it, where there is one: the row is the pair, so
+                // the line sung is placed by the whole of it.
+                property <string> rendering: i < Translate.lines.length ? Translate.lines[i] : "";
+                property <bool> sung: i == root.now;
+                property <int> asked: root.asked;
+                changed sung => {
+                    if self.sung {
+                        root.place(i, self.y);
+                    }
+                }
+                changed asked => {
+                    if self.sung {
+                        root.place(i, self.y);
+                    }
+                }
+                VerticalLayout {
+                    // Clear of the translation's button, which every line passes under as the words go
+                    // by: on its side alone, a narrow column having few words to a line already.
+                    padding-left: Measures.space-s;
+                    padding-right: Translate.offered ? root.beside-button : Measures.space-s;
+                    VerticalLayout {
+                        // A timed line stands a line's height, its words in the middle of it.
+                        padding-top: root.timed ? (Sizes.lyrics-line - Measures.line-heading) / 2 : 0px;
+                        padding-bottom: self.padding-top;
+                        Text {
+                            text: line;
+                            color: !root.timed ? Theme.text-secondary : sung ? Theme.text : Theme.text-faint;
+                            font-size: root.timed ? Measures.type-heading : Measures.type-body;
+                            font-weight: sung ? 600 : 400;
+                            horizontal-alignment: center;
+                            wrap: word-wrap;
+                        }
+                    }
+                    // Faint, as what is still meant to be read; the line sung's in the accent.
+                    if rendering != "": VerticalLayout {
+                        padding-bottom: Measures.space-xs;
+                        Text {
+                            text: rendering;
+                            color: root.timed && sung ? Theme.accent : Theme.text-faint;
+                            font-size: Measures.type-small;
+                            horizontal-alignment: center;
+                            wrap: word-wrap;
+                        }
+                    }
+                }
+                if root.timed: Pressable {
+                    accessible-label: rendering != "" ? line + ". " + rendering : line;
+                    clicked => {
+                        root.shown = -1;
+                        root.following = true;
+                        Lyrics.seek(i);
+                    }
+                }
+            }
+            if Lyrics.origin != "": VerticalLayout {
+                padding-top: Measures.space-l;
+                Text {
+                    text: Lyrics.origin;
+                    color: Theme.text-faint;
+                    font-size: Measures.type-label;
+                    horizontal-alignment: center;
+                }
+            }
+        }
+    }
+
+    // Translating the words, on the words themselves: in the corner across from the way back
+    // to the song, while there are words to translate (the phone's button, PlayerSheet).
+    if Translate.offered && (root.timed || Lyrics.shape == LyricsShape.plain): Pressable {
+        x: root.width - self.width - Sizes.lyrics-follow-inset;
+        y: Sizes.lyrics-follow-inset;
+        width: Measures.touch-small;
+        height: Measures.touch-small;
+        border-radius: Measures.round;
+        background: Theme.surface-raised;
+        border-width: Theme.outline.alpha > 0 ? Sizes.hairline : 0px;
+        border-color: Translate.on ? Theme.accent : Theme.outline;
+        accessible-label: Translate.button-said;
+        accessible-checkable: true;
+        accessible-checked: Translate.on;
+        clicked => {
+            Translate.turn(!Translate.on);
+        }
+        Icon {
+            source: @image-url("icons/translate.svg");
+            width: Sizes.lyrics-follow-icon;
+            height: Sizes.lyrics-follow-icon;
+            ink: Translate.on ? Theme.accent : Theme.text-muted;
+        }
+    }
+
+    // Back to the song, in the corner over the words while they are not following it: a map's
+    // "where you are".
+    if root.timed && !root.following: Pressable {
+        x: Sizes.lyrics-follow-inset;
+        y: Sizes.lyrics-follow-inset;
+        width: Measures.touch-small;
+        height: Measures.touch-small;
+        border-radius: Measures.round;
+        background: Theme.surface-raised;
+        border-width: Theme.outline.alpha > 0 ? Sizes.hairline : 0px;
+        border-color: Theme.outline;
+        accessible-label: Words.say.follow-lyrics;
+        clicked => {
+            root.shown = -1;
+            root.following = true;
+            root.asked += 1;
+        }
+        Icon {
+            source: @image-url("icons/locate.svg");
+            width: Sizes.lyrics-follow-icon;
+            height: Sizes.lyrics-follow-icon;
+        }
+    }
+}

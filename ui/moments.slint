@@ -1,0 +1,257 @@
+// What a press sets moving for a moment and then leaves as it was: a button that turns, swells
+// or beats once it is pressed (the phone's Animated values run from nought to one at a press,
+// PlayerSheet.tsx, Shuffle.tsx, Heart.tsx). Slint's own `animate` goes from where a property is
+// to where it is put and cannot go out and come back, nor begin again from the start at every
+// press, which is what all of these do; so a `Moment` counts its own time from the window's
+// clock (`animation-tick()`) while it runs, and only then, and what it moves reads how far
+// through it is, through the phone's curves in `Curves`. Every clock-driven movement of the app
+// goes through here (tests/ui_rules.rs), so that Hold the decoration still holds them all.
+
+import { Motion } from "look.slint";
+
+// The curves the phone's animations are eased by, and its interpolations, worked out here as
+// React Native and Android work them out.
+export global Curves {
+    // Easing.out(Easing.quad).
+    public pure function out-quad(t: float) -> float {
+        return 1 - (1 - t) * (1 - t);
+    }
+
+    // Easing.in(Easing.quad).
+    public pure function in-quad(t: float) -> float {
+        return t * t;
+    }
+
+    // Easing.inOut(Easing.quad).
+    public pure function in-out-quad(t: float) -> float {
+        return t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) * (2 - 2 * t) / 2;
+    }
+
+    // Easing.out(Easing.cubic).
+    public pure function out-cubic(t: float) -> float {
+        return 1 - (1 - t) * (1 - t) * (1 - t);
+    }
+
+    // Easing.out(Easing.back(s)): past the end by a little and back, s how far.
+    public pure function out-back(t: float, s: float) -> float {
+        let u = 1 - t;
+        return 1 - u * u * ((s + 1) * u - s);
+    }
+
+    // A cubic Bézier from (0, 0) to (1, 1) through (x1, y1) and (x2, y2), read at x as CSS and
+    // Android's PathInterpolator read one: x is found along the curve by Newton's method (five
+    // steps from x itself are far finer than a pixel for any curve that only goes forward), and
+    // its height there is the answer.
+    public pure function bezier(x: float, x1: float, y1: float, x2: float, y2: float) -> float {
+        let s0 = clamp(x, 0, 1);
+        let s1 = clamp(s0 - (Curves.along(s0, x1, x2) - x) / Curves.slope(s0, x1, x2), 0, 1);
+        let s2 = clamp(s1 - (Curves.along(s1, x1, x2) - x) / Curves.slope(s1, x1, x2), 0, 1);
+        let s3 = clamp(s2 - (Curves.along(s2, x1, x2) - x) / Curves.slope(s2, x1, x2), 0, 1);
+        let s4 = clamp(s3 - (Curves.along(s3, x1, x2) - x) / Curves.slope(s3, x1, x2), 0, 1);
+        let s5 = clamp(s4 - (Curves.along(s4, x1, x2) - x) / Curves.slope(s4, x1, x2), 0, 1);
+        return Curves.along(s5, y1, y2);
+    }
+
+    // One coordinate of the Bézier above at s along it, and how fast it changes there.
+    public pure function along(s: float, p1: float, p2: float) -> float {
+        return 3 * (1 - s) * (1 - s) * s * p1 + 3 * (1 - s) * s * s * p2 + s * s * s;
+    }
+    public pure function slope(s: float, p1: float, p2: float) -> float {
+        return max(0.0001, 3 * (1 - s) * (1 - s) * p1 + 6 * (1 - s) * s * (p2 - p1) + 3 * s * s * (1 - p2));
+    }
+
+    // Android's FAST_OUT_SLOW_IN, PathInterpolator(0.4, 0, 0.2, 1): its ripple spreading.
+    public pure function fast-out-slow-in(t: float) -> float {
+        return Curves.bezier(t, 0.4, 0, 0.2, 1);
+    }
+
+    // From [from] to [to] as [t] goes from [start] to [end], held at either end beyond them: one
+    // stretch of an interpolation's input and output ranges (Animated's interpolate, clamped).
+    public pure function between(t: float, start: float, end: float, from: float, to: float) -> float {
+        return from + (to - from) * clamp((t - start) / (end - start), 0, 1);
+    }
+
+    // An interpolation over three, four, five points: inputs a, b, c… with outputs v0, v1, v2…
+    // (the first input nought, the last one).
+    public pure function keys3(t: float, a: float, v0: float, v1: float, v2: float) -> float {
+        return t < a ? Curves.between(t, 0, a, v0, v1) : Curves.between(t, a, 1, v1, v2);
+    }
+    public pure function keys4(t: float, a: float, b: float, v0: float, v1: float, v2: float, v3: float) -> float {
+        return t < a ? Curves.between(t, 0, a, v0, v1) : t < b ? Curves.between(t, a, b, v1, v2) : Curves.between(t, b, 1, v2, v3);
+    }
+    public pure function keys5(t: float, a: float, b: float, c: float, v0: float, v1: float, v2: float, v3: float, v4: float) -> float {
+        return t < a ? Curves.between(t, 0, a, v0, v1) : t < b ? Curves.between(t, a, b, v1, v2)
+            : t < c ? Curves.between(t, b, c, v2, v3) : Curves.between(t, c, 1, v3, v4);
+    }
+
+    // A number from nought to one that looks drawn at random, the same for the same [seed] and
+    // [n]: Slint has no random numbers, and what the phone draws them for (where a heart goes)
+    // only has to look different from one press to the next. The seed is the clock at the press.
+    public pure function chance(seed: float, n: float) -> float {
+        let x = abs(sin((mod(seed, 9973) * 12.9898 + n * 78.233) * 1rad)) * 43758.5453;
+        return x - floor(x);
+    }
+}
+
+// A movement of [length] begun at each `start()`, from the beginning again if it was running:
+// `at` goes from nought to one along it, and is one at rest, before the first start too. It
+// asks the window for a frame at every step only while it runs. Held still (Motion.still), a
+// start moves nothing: `at` stays at rest, and `moved` says whether any start ever did move.
+// `run` is how many starts in a row there have been, none further from the one before than the
+// phone's RUN_GAP_MS (heart.ts, 650 ms): what a press in a run does differently (the repeat
+// button turns the other way at every other one, the heart lets go of one when emptied too).
+export component Moment {
+    in property <duration> length;
+    out property <float> at: root.going ? clamp((animation-tick() - root.begun) / root.length, 0, 1) : 1;
+    out property <bool> going;
+    out property <bool> moved;
+    out property <int> run;
+    out property <duration> begun;
+    // When it was last started, held still or not: a press's time on the window's clock.
+    out property <duration> last;
+    width: 0px;
+    height: 0px;
+
+    public function start() {
+        let now = animation-tick();
+        root.run = root.run > 0 && now - root.last <= 650ms ? root.run + 1 : 1;
+        root.last = now;
+        if Motion.still {
+            root.going = false;
+            return;
+        }
+        root.begun = now;
+        root.going = true;
+        root.moved = true;
+    }
+
+    // Brought to rest before its end: `at` is one again, and no more frames are asked for.
+    public function stop() {
+        root.going = false;
+    }
+
+    // Stops asking for frames once it is over. Begun again while running, the timer keeps its
+    // first beat: one that comes early finds the movement not over and waits for the next.
+    Timer {
+        interval: root.length;
+        running: root.going;
+        triggered => {
+            if animation-tick() - root.begun >= root.length {
+                root.going = false;
+            }
+        }
+    }
+}
+
+// One stretch of something turning on and on (src/face/turn.rs `Stretch`, the phone's
+// `Animated.timing` handed to its native side): from `from` to `to` turns over `lead`
+// milliseconds, eased by `ease` (0 linear, 1 in-quad, 2 out-quad, 3 in-out-quad, 4 out-cubic),
+// then on at `rate` turns a millisecond for `run` more. `handed` counts the stretches, so that
+// one handed over again from the same place still begins again.
+export struct Stretch {
+    handed: int,
+    from: float,
+    to: float,
+    lead: float,
+    ease: int,
+    rate: float,
+    run: float,
+}
+
+// How often what moves on and on is moved (the record's turning, what moves with the music): a
+// step of the window's clock rather than every frame it can draw, which on a screen of 165 a
+// second drew the whole window that often for a record going round, half a processor
+// ("too much processor while playing"). What is done once and over (a press's ripple, a
+// card opening) moves at every frame still. JUKEBOX_PACE=<ms> measures another.
+// One clock for all of them (`now`, stepped at the window's root), so that the records and what
+// moves with the music move at the same step and the window is drawn once for it: each with a
+// clock of its own, they were drawn one after the other, 135 a second at a step of 60.
+export global Pacing {
+    in-out property <duration> step: 16ms;
+    in-out property <duration> now;
+    // Whether the clock is stepped now: while the music plays or moves with what is heard. Each
+    // step draws the window whatever reads it, so it is stopped otherwise (63 frames a
+    // second, a third of a processor, with the music paused).
+    in-out property <bool> on;
+    // The time now, from Rust (main.rs): read off the window's animation clock instead, each step
+    // had the window draw a second frame after its own, an animation taken to be running
+    // (a step of 16 ms drew 117 frames a second).
+    pure callback clock() -> duration;
+}
+
+// A record or a cassette's reels going round as src/face hands it each stretch: moved by a
+// `Moment` as long as the stretch, so that it asks for frames only while it turns, and Hold the
+// decoration still stops it where it is handed.
+export component Turning {
+    in property <Stretch> stretch;
+    // Where it is, in turns.
+    out property <float> turn: root.gone < root.stretch.lead
+        ? root.stretch.from + (root.stretch.to - root.stretch.from) * root.eased(root.gone / root.stretch.lead)
+        : root.stretch.to + (root.gone - root.stretch.lead) * root.stretch.rate;
+    property <float> length: max(1, root.stretch.lead + root.stretch.run);
+    // Where along the stretch it is, by the window's clock as it was at the last step (Pacing),
+    // not as it is at every frame; at its end once the stretch is over or held still.
+    property <duration> clock: Pacing.now;
+    // With the clock stopped (the music paused: a record slowing to a stop), the window's own
+    // clock, at every frame for the little that is left.
+    property <float> gone: !moment.going ? root.length
+        : Pacing.on ? clamp((root.clock - root.began) / 1ms, 0, root.length)
+        : moment.at * root.length;
+    // When the stretch began, by the same clock as `clock`.
+    property <duration> began;
+    width: 0px;
+    height: 0px;
+
+    pure function eased(t: float) -> float {
+        return root.stretch.ease == 1 ? Curves.in-quad(t)
+            : root.stretch.ease == 2 ? Curves.out-quad(t)
+            : root.stretch.ease == 3 ? Curves.in-out-quad(t)
+            : root.stretch.ease == 4 ? Curves.out-cubic(t)
+            : t;
+    }
+
+    moment := Moment {
+        length: root.length * 1ms;
+    }
+    init => {
+        moment.start();
+        root.began = Pacing.clock();
+    }
+    changed stretch => {
+        moment.start();
+        root.began = Pacing.clock();
+    }
+}
+
+// Something that is stepped on at every step (Pacing) while it is [going] and the
+// decoration is not held still, for as long as that lasts (what moves with the music, worked out
+// in Rust as the phone's SpectrumView works it out at every frame of its Choreographer): `ticked`
+// with the milliseconds of the window's clock since it began; held still, it stops where it is.
+export component Ticking {
+    in property <bool> going;
+    callback ticked(float);
+    property <bool> on: root.going && !Motion.still;
+    width: 0px;
+    height: 0px;
+
+    // When it began, by the window's clock.
+    property <duration> began;
+    init => {
+        root.began = animation-tick();
+    }
+    changed on => {
+        if root.on {
+            root.began = animation-tick();
+        }
+    }
+    // At every step while it runs (Pacing), not at every frame the window could draw: a timer of
+    // its own, a change handler on the shared clock having the window drawn at every step even
+    // with nothing to move.
+    Timer {
+        interval: Pacing.step;
+        running: root.on;
+        triggered => {
+            root.ticked((animation-tick() - root.began) / 1ms);
+        }
+    }
+}

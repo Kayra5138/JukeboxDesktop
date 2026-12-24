@@ -1,0 +1,387 @@
+// The artists as a map (the phone's ArtistMap.tsx, the Artists view's second look):
+// a circle for each, as big as their songs are many, with their cover in it, a line to
+// everyone they share a song with, and the genres gathered each in a bubble of a colour of its
+// own. Dragged about and turned nearer or further with the wheel or a pinch; an artist clicked is
+// chosen and a card at the foot says who they are, with the artists they share songs with; an
+// artist dragged is moved by hand and kept there; the lasso draws round some of them to shuffle
+// them together. Laid out and answered in crates/app/src/artist_map.rs; drawn here at the place
+// and nearness it gives (`tx`, `ty`, `scale`: a point of the map at `tx + x * scale`).
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Page } from "page.slint";
+import { Pane } from "glass.slint";
+import { Button, ButtonKind, Chip, ControlIcon, Busy, Pressable } from "controls.slint";
+import { Pinches } from "presses.slint";
+
+// An artist's circle where the map has it, in the map's own measure: their cover, their genre's
+// colour under it, how much of it shows (`fade`), chosen (a ring), and their name under it where
+// it is said (chosen, or under the pointer).
+export struct MapDot {
+    x: length,
+    y: length,
+    r: length,
+    cover: image,
+    colour: color,
+    fade: float,
+    chosen: bool,
+    named: bool,
+    name: string,
+}
+
+// A genre's gathering, a faint bubble of its colour.
+export struct MapBubble {
+    x: length,
+    y: length,
+    r: length,
+    colour: color,
+    fade: float,
+}
+
+export global ArtistMap {
+    in property <[MapDot]> dots;
+    in property <[MapBubble]> bubbles;
+    // The lines, in the map's own measure, as a path's commands: the faint ones, two kinds
+    // thicker for those who share more songs, the chosen one's in the accent, and the one being
+    // moved's from where they are now.
+    in property <string> lines;
+    in property <string> lines-more;
+    in property <string> lines-most;
+    in property <float> lines-fade: 0.3;
+    in property <string> lit;
+    // Where it is and how near: a point of the map at `tx + x * scale` across the view; the same
+    // as the box of the map in sight, for the lines (a path's own measure is the map's), and the
+    // view's own, for the lasso's ring.
+    in property <length> tx;
+    in property <length> ty;
+    in property <float> scale: 1;
+    in property <float> view-x;
+    in property <float> view-y;
+    in property <float> view-width: 1;
+    in property <float> view-height: 1;
+    // Laid out for the first time: said in its place.
+    in property <bool> drawing;
+    in property <string> drawing-said;
+    // The lasso: on, and the ring drawn so far, in the map's own measure (it goes with the map),
+    // open while it is drawn and closed once let go.
+    in property <bool> lasso-on;
+    in property <bool> ring-closed;
+    in property <string> lasso-said;
+    in property <string> lasso-hint;
+    in property <string> ring;
+    // Artists moved by hand there are, and what the button that puts them back says.
+    in property <bool> moved;
+    in property <string> put-back-said;
+    // The card at the foot: who is chosen (an artist, a genre, those lassoed, or those moved by
+    // hand), its two lines, its buttons, and the artists on it (`with` before them).
+    in property <bool> card;
+    in property <string> card-title;
+    in property <string> card-detail;
+    in property <[string]> card-actions;
+    in property <string> with;
+    in property <[string]> chips;
+    // The view's size, told; a press, a move and a letting go on it, where in the view; the
+    // wheel turned; a pinch begun and come to a scale; a double click.
+    callback sized(length, length);
+    callback down(length, length, bool);
+    callback moved-to(length, length);
+    callback up(length, length);
+    callback hovered(length, length);
+    callback wheeled(length, length, length);
+    callback pinch-started(length, length);
+    callback pinched(float, length, length);
+    callback lasso();
+    callback put-back();
+    callback card-title-pressed();
+    callback card-action(int);
+    callback chip(int);
+}
+
+export component ArtistMapView inherits Rectangle {
+    in property <length> room-bottom;
+    init => {
+        ArtistMap.sized(self.width, self.height);
+    }
+    changed width => {
+        ArtistMap.sized(self.width, self.height);
+    }
+    changed height => {
+        ArtistMap.sized(self.width, self.height);
+    }
+    pinches := Pinches {
+        width: root.width;
+        height: root.height;
+        started(x, y) => {
+            ArtistMap.pinch-started(x, y);
+        }
+        pinched(scale, x, y) => {
+            ArtistMap.pinched(scale, x, y);
+        }
+        touch := Pressable {
+            // No ripple: the map's own ground, panned and pinched.
+            ripples: false;
+            width: root.width;
+            height: root.height;
+            dims: false;
+            drags: true;
+            wheel: true;
+            accessible-role: none;
+            cursor: self.pressed ? MouseCursor.grabbing : MouseCursor.default;
+            pointer-event(event) => {
+                if event.button == PointerEventButton.left && event.kind == PointerEventKind.down {
+                    ArtistMap.down(self.pointer-x, self.pointer-y, event.modifiers.control);
+                }
+                if event.button == PointerEventButton.left && event.kind == PointerEventKind.up {
+                    ArtistMap.up(self.pointer-x, self.pointer-y);
+                }
+            }
+            moved => {
+                ArtistMap.moved-to(self.pointer-x, self.pointer-y);
+            }
+            changed pointer-x => {
+                if !self.pressed && self.hovered {
+                    ArtistMap.hovered(self.pointer-x, self.pointer-y);
+                }
+            }
+            changed pointer-y => {
+                if !self.pressed && self.hovered {
+                    ArtistMap.hovered(self.pointer-x, self.pointer-y);
+                }
+            }
+            wheeled(delta) => {
+                ArtistMap.wheeled(self.pointer-x, self.pointer-y, delta);
+            }
+        }
+    }
+    // The genres' bubbles, then the lines, then the artists, each where the map is now.
+    for bubble in ArtistMap.bubbles: Rectangle {
+        x: ArtistMap.tx + (bubble.x - bubble.r) * ArtistMap.scale;
+        y: ArtistMap.ty + (bubble.y - bubble.r) * ArtistMap.scale;
+        width: 2 * bubble.r * ArtistMap.scale;
+        height: self.width;
+        border-radius: self.width / 2;
+        background: bubble.colour.with-alpha(0.08);
+        border-width: Sizes.hairline * 1.5;
+        border-color: bubble.colour.with-alpha(0.25);
+        opacity: bubble.fade;
+    }
+    // A path's own measure is the map's, its box the view's: what it draws is where the map is.
+    property <float> view-x: ArtistMap.view-x;
+    property <float> view-y: ArtistMap.view-y;
+    property <float> view-width: ArtistMap.view-width;
+    property <float> view-height: ArtistMap.view-height;
+    // A path's line is as thick as its own measure says, and the map's is drawn smaller or larger
+    // with it: as thick on the screen however near (the phone's `thick / lod`).
+    property <float> stroke: 1 / max(ArtistMap.scale, 0.05);
+    if ArtistMap.lines != "": Path {
+        width: root.width;
+        height: root.height;
+        viewbox-x: root.view-x;
+        viewbox-y: root.view-y;
+        viewbox-width: root.view-width;
+        viewbox-height: root.view-height;
+        commands: ArtistMap.lines;
+        stroke: Theme.text-muted;
+        stroke-width: Sizes.map-line * root.stroke;
+        opacity: ArtistMap.lines-fade;
+    }
+    if ArtistMap.lines-more != "": Path {
+        width: root.width;
+        height: root.height;
+        viewbox-x: root.view-x;
+        viewbox-y: root.view-y;
+        viewbox-width: root.view-width;
+        viewbox-height: root.view-height;
+        commands: ArtistMap.lines-more;
+        stroke: Theme.text-muted;
+        stroke-width: Sizes.map-line * 1.6 * root.stroke;
+        opacity: ArtistMap.lines-fade;
+    }
+    if ArtistMap.lines-most != "": Path {
+        width: root.width;
+        height: root.height;
+        viewbox-x: root.view-x;
+        viewbox-y: root.view-y;
+        viewbox-width: root.view-width;
+        viewbox-height: root.view-height;
+        commands: ArtistMap.lines-most;
+        stroke: Theme.text-muted;
+        stroke-width: Sizes.map-line * 2.4 * root.stroke;
+        opacity: ArtistMap.lines-fade;
+    }
+    if ArtistMap.lit != "": Path {
+        width: root.width;
+        height: root.height;
+        viewbox-x: root.view-x;
+        viewbox-y: root.view-y;
+        viewbox-width: root.view-width;
+        viewbox-height: root.view-height;
+        commands: ArtistMap.lit;
+        stroke: Theme.accent;
+        stroke-width: Sizes.map-line * 2.4 * root.stroke;
+        opacity: 0.95;
+    }
+    for dot in ArtistMap.dots: dot-box := Rectangle {
+        property <length> size: 2 * dot.r * ArtistMap.scale;
+        x: ArtistMap.tx + (dot.x - dot.r) * ArtistMap.scale;
+        y: ArtistMap.ty + (dot.y - dot.r) * ArtistMap.scale;
+        width: self.size;
+        height: self.size;
+        opacity: dot.fade;
+        // Off the view, nothing of it is drawn.
+        visible: self.x + self.width > 0 && self.y + self.height > 0 && self.x < root.width && self.y < root.height;
+        Rectangle {
+            border-radius: self.width / 2;
+            clip: true;
+            background: dot.colour;
+            // Too small to be made out, its colour alone.
+            if dot-box.size >= Sizes.map-face: Image {
+                width: parent.width;
+                height: parent.height;
+                source: dot.cover;
+                image-fit: cover;
+            }
+        }
+        if dot.chosen: Rectangle {
+            border-radius: self.width / 2;
+            border-width: Sizes.map-ring;
+            border-color: Theme.accent;
+        }
+        if dot.named: Text {
+            y: parent.height + Measures.space-xxs;
+            x: (parent.width - self.width) / 2;
+            text: dot.name;
+            color: Theme.text;
+            font-size: Measures.type-hint;
+            font-weight: 600;
+        }
+    }
+    // The ring the lasso draws, in the map's own measure: nearer or further, it goes with it.
+    if ArtistMap.ring != "": Path {
+        width: root.width;
+        height: root.height;
+        viewbox-x: root.view-x;
+        viewbox-y: root.view-y;
+        viewbox-width: root.view-width;
+        viewbox-height: root.view-height;
+        commands: ArtistMap.ring;
+        stroke: Theme.accent;
+        stroke-width: Sizes.map-ring * root.stroke;
+        fill: ArtistMap.ring-closed ? Theme.accent.with-alpha(0.08) : transparent;
+    }
+    if ArtistMap.drawing: VerticalLayout {
+        y: Page.top + Measures.space-xl;
+        height: self.preferred-height;
+        alignment: start;
+        spacing: Measures.space-m;
+        HorizontalLayout {
+            alignment: center;
+            Busy { }
+        }
+        Text {
+            text: ArtistMap.drawing-said;
+            color: Theme.text-muted;
+            font-size: Measures.type-small;
+            horizontal-alignment: center;
+        }
+    }
+    // Over the map and still as it moves: the lasso at its top right, and where artists were
+    // moved by hand, the button that puts them back at its top left.
+    ControlIcon {
+        x: root.width - self.width - Measures.page-side;
+        y: Page.top;
+        icon: @image-url("icons/lasso.svg");
+        label: ArtistMap.lasso-said;
+        on: ArtistMap.lasso-on;
+        clicked => {
+            ArtistMap.lasso();
+        }
+    }
+    if ArtistMap.moved && !ArtistMap.lasso-on: ControlIcon {
+        x: Measures.page-side;
+        y: Page.top;
+        icon: @image-url("icons/refresh.svg");
+        label: ArtistMap.put-back-said;
+        clicked => {
+            ArtistMap.put-back();
+        }
+    }
+    if ArtistMap.lasso-on && !ArtistMap.card: Text {
+        x: Measures.page-side;
+        y: Page.top + Sizes.bar-control + Measures.space-m;
+        width: root.width - 2 * Measures.page-side;
+        text: ArtistMap.lasso-hint;
+        color: Theme.text-secondary;
+        font-size: Measures.type-small;
+        horizontal-alignment: center;
+    }
+    if ArtistMap.card: Pane {
+        x: Measures.page-side;
+        width: root.width - 2 * Measures.page-side;
+        height: card.preferred-height;
+        y: root.height - root.room-bottom - self.height - Measures.space-m;
+        card := VerticalLayout {
+            padding: Measures.space-m;
+            spacing: Measures.space-m;
+            HorizontalLayout {
+                spacing: Measures.space-m;
+                Pressable {
+                    horizontal-stretch: 1;
+                    dims: false;
+                    accessible-role: button;
+                    accessible-label: ArtistMap.card-title;
+                    clicked => {
+                        ArtistMap.card-title-pressed();
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        spacing: Measures.space-xxs;
+                        Text {
+                            text: ArtistMap.card-title;
+                            color: Theme.text;
+                            font-size: Measures.type-heading;
+                            font-weight: 700;
+                            overflow: elide;
+                        }
+                        Text {
+                            text: ArtistMap.card-detail;
+                            color: Theme.text-muted;
+                            font-size: Measures.type-hint;
+                            overflow: elide;
+                        }
+                    }
+                }
+                for action[i] in ArtistMap.card-actions: VerticalLayout {
+                    alignment: center;
+                    Button {
+                        label: action;
+                        kind: i == ArtistMap.card-actions.length - 1 ? ButtonKind.primary : ButtonKind.secondary;
+                        clicked => {
+                            ArtistMap.card-action(i);
+                        }
+                    }
+                }
+            }
+            if ArtistMap.chips.length > 0: Flickable {
+                height: chips.preferred-height;
+                content-width: chips.preferred-width;
+                chips := HorizontalLayout {
+                    spacing: Measures.space-xs;
+                    if ArtistMap.with != "": Text {
+                        text: ArtistMap.with;
+                        color: Theme.text-faint;
+                        font-size: Measures.type-hint;
+                        vertical-alignment: center;
+                    }
+                    for chip[i] in ArtistMap.chips: Chip {
+                        label: chip;
+                        clicked => {
+                            ArtistMap.chip(i);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

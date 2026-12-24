@@ -1,0 +1,793 @@
+{
+  "root": "Music/Jukebox",
+  "rootName": "Jukebox",
+  "openKey": "library:folders:open",
+  "lookKey": "library:look:folders",
+  "tracks": [
+    {
+      "id": "a",
+      "title": "a",
+      "artist": null,
+      "album": null,
+      "folder": "Music/Jukebox/",
+      "filename": "a.mp3",
+      "durationSec": 100
+    },
+    {
+      "id": "b",
+      "title": "b",
+      "artist": null,
+      "album": null,
+      "folder": "Music/Jukebox/",
+      "filename": "b.mp3",
+      "durationSec": 100.5
+    },
+    {
+      "id": "q1",
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen",
+      "album": "Opera",
+      "folder": "Music/Jukebox/Queen/A Night at the Opera/",
+      "filename": "q1.mp3",
+      "durationSec": 100
+    },
+    {
+      "id": "q2",
+      "title": "Love of My Life",
+      "artist": "Queen",
+      "album": "Opera",
+      "folder": "Music/Jukebox/Queen/A Night at the Opera/",
+      "filename": "q2.mp3",
+      "durationSec": 100
+    },
+    {
+      "id": "q3",
+      "title": "Mustapha",
+      "artist": "Queen",
+      "album": "Jazz",
+      "folder": "Music/Jukebox/queen/Jazz/",
+      "filename": "q3.mp3",
+      "durationSec": 100
+    },
+    {
+      "id": "q4",
+      "title": "q4",
+      "artist": null,
+      "album": "Single",
+      "folder": "Music/Jukebox/Queen/",
+      "filename": "q4.mp3",
+      "durationSec": 120
+    },
+    {
+      "id": "x",
+      "title": "x",
+      "artist": null,
+      "album": null,
+      "folder": "Music/Jukebox/x d/",
+      "filename": "x.mp3",
+      "durationSec": 50
+    },
+    {
+      "id": "d",
+      "title": "Şarkı",
+      "artist": "Ayla",
+      "album": null,
+      "folder": "Music/Jukebox/deep/er/still/",
+      "filename": "d.mp3",
+      "durationSec": 70
+    },
+    {
+      "id": "o1",
+      "title": "o1",
+      "artist": null,
+      "album": "A",
+      "folder": "Music/Jukebox/Ölü/",
+      "filename": "o1.mp3",
+      "durationSec": 30
+    },
+    {
+      "id": "o2",
+      "title": "o2",
+      "artist": null,
+      "album": "A",
+      "folder": "Music/Jukebox/Ölü/",
+      "filename": "o2.mp3",
+      "durationSec": 30
+    },
+    {
+      "id": "o3",
+      "title": "o3",
+      "artist": null,
+      "album": "B",
+      "folder": "Music/Jukebox/Ölü/",
+      "filename": "o3.mp3",
+      "durationSec": 30
+    },
+    {
+      "id": "o4",
+      "title": "o4",
+      "artist": null,
+      "album": null,
+      "folder": "Music/Jukebox/Ölü/",
+      "filename": "o4.mp3",
+      "durationSec": 30
+    },
+    {
+      "id": "o5",
+      "title": "o5",
+      "artist": null,
+      "album": "C",
+      "folder": "Music/Jukebox/Ölü/",
+      "filename": "o5.mp3",
+      "durationSec": 30
+    },
+    {
+      "id": "o6",
+      "title": "o6",
+      "artist": null,
+      "album": "D",
+      "folder": "Music/Jukebox/Ölü/",
+      "filename": "o6.mp3",
+      "durationSec": 30
+    },
+    {
+      "id": "z",
+      "title": "z",
+      "artist": null,
+      "album": null,
+      "folder": "Music/Jukebox/Zebra/",
+      "filename": "z.mp3",
+      "durationSec": 10
+    },
+    {
+      "id": "e",
+      "title": "e",
+      "artist": null,
+      "album": null,
+      "folder": "Download/Elsewhere/",
+      "filename": "e.mp3",
+      "durationSec": 40
+    },
+    {
+      "id": "t",
+      "title": "t",
+      "artist": null,
+      "album": null,
+      "folder": "Music/Jukebox/Tapes/Dune/",
+      "filename": "t.mp3",
+      "durationSec": 1000
+    }
+  ],
+  "tree": [
+    {
+      "key": "Music/Jukebox",
+      "path": "",
+      "name": "Jukebox",
+      "tracks": [
+        "a",
+        "b"
+      ],
+      "total": 2,
+      "seconds": 200.5,
+      "children": []
+    },
+    {
+      "key": "Music/Jukebox/deep",
+      "path": "deep",
+      "name": "deep",
+      "tracks": [],
+      "total": 1,
+      "seconds": 70,
+      "children": [
+        {
+          "key": "Music/Jukebox/deep/er",
+          "path": "deep/er",
+          "name": "er",
+          "tracks": [],
+          "total": 1,
+          "seconds": 70,
+          "children": [
+            {
+              "key": "Music/Jukebox/deep/er/still",
+              "path": "deep/er/still",
+              "name": "still",
+              "tracks": [
+                "d"
+              ],
+              "total": 1,
+              "seconds": 70,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "Download",
+      "path": "Download",
+      "name": "Download",
+      "tracks": [],
+      "total": 1,
+      "seconds": 40,
+      "children": [
+        {
+          "key": "Download/Elsewhere",
+          "path": "Download/Elsewhere",
+          "name": "Elsewhere",
+          "tracks": [
+            "e"
+          ],
+          "total": 1,
+          "seconds": 40,
+          "children": []
+        }
+      ]
+    },
+    {
+      "key": "Music/Jukebox/Ölü",
+      "path": "Ölü",
+      "name": "Ölü",
+      "tracks": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6"
+      ],
+      "total": 6,
+      "seconds": 180,
+      "children": []
+    },
+    {
+      "key": "Music/Jukebox/Queen",
+      "path": "Queen",
+      "name": "Queen",
+      "tracks": [
+        "q4"
+      ],
+      "total": 4,
+      "seconds": 420,
+      "children": [
+        {
+          "key": "Music/Jukebox/Queen/A Night at the Opera",
+          "path": "Queen/A Night at the Opera",
+          "name": "A Night at the Opera",
+          "tracks": [
+            "q1",
+            "q2"
+          ],
+          "total": 2,
+          "seconds": 200,
+          "children": []
+        },
+        {
+          "key": "Music/Jukebox/queen/Jazz",
+          "path": "queen/Jazz",
+          "name": "Jazz",
+          "tracks": [
+            "q3"
+          ],
+          "total": 1,
+          "seconds": 100,
+          "children": []
+        }
+      ]
+    },
+    {
+      "key": "Music/Jukebox/x d",
+      "path": "x d",
+      "name": "x d",
+      "tracks": [
+        "x"
+      ],
+      "total": 1,
+      "seconds": 50,
+      "children": []
+    },
+    {
+      "key": "Music/Jukebox/Zebra",
+      "path": "Zebra",
+      "name": "Zebra",
+      "tracks": [
+        "z"
+      ],
+      "total": 1,
+      "seconds": 10,
+      "children": []
+    }
+  ],
+  "lines": [
+    [
+      [],
+      [
+        "0:folder:Music/Jukebox:shut",
+        "0:folder:Music/Jukebox/deep:shut",
+        "0:folder:Download:shut",
+        "0:folder:Music/Jukebox/Ölü:shut",
+        "0:folder:Music/Jukebox/Queen:shut",
+        "0:folder:Music/Jukebox/x d:shut",
+        "0:folder:Music/Jukebox/Zebra:shut"
+      ]
+    ],
+    [
+      [
+        "Music/Jukebox/Queen"
+      ],
+      [
+        "0:folder:Music/Jukebox:shut",
+        "0:folder:Music/Jukebox/deep:shut",
+        "0:folder:Download:shut",
+        "0:folder:Music/Jukebox/Ölü:shut",
+        "0:folder:Music/Jukebox/Queen:open",
+        "1:folder:Music/Jukebox/Queen/A Night at the Opera:shut",
+        "1:folder:Music/Jukebox/queen/Jazz:shut",
+        "1:track:q4:Music/Jukebox/Queen:0",
+        "0:folder:Music/Jukebox/x d:shut",
+        "0:folder:Music/Jukebox/Zebra:shut"
+      ]
+    ],
+    [
+      [
+        "Music/Jukebox/Queen",
+        "Music/Jukebox/queen/Jazz",
+        "Music/Jukebox",
+        "Music/Jukebox/deep"
+      ],
+      [
+        "0:folder:Music/Jukebox:open",
+        "1:track:a:Music/Jukebox:0",
+        "1:track:b:Music/Jukebox:1",
+        "0:folder:Music/Jukebox/deep:open",
+        "1:folder:Music/Jukebox/deep/er:shut",
+        "0:folder:Download:shut",
+        "0:folder:Music/Jukebox/Ölü:shut",
+        "0:folder:Music/Jukebox/Queen:open",
+        "1:folder:Music/Jukebox/Queen/A Night at the Opera:shut",
+        "1:folder:Music/Jukebox/queen/Jazz:open",
+        "2:track:q3:Music/Jukebox/queen/Jazz:0",
+        "1:track:q4:Music/Jukebox/Queen:0",
+        "0:folder:Music/Jukebox/x d:shut",
+        "0:folder:Music/Jukebox/Zebra:shut"
+      ]
+    ],
+    [
+      [
+        "Music/Jukebox/deep/er",
+        "Music/Jukebox/deep/er/still"
+      ],
+      [
+        "0:folder:Music/Jukebox:shut",
+        "0:folder:Music/Jukebox/deep:shut",
+        "0:folder:Download:shut",
+        "0:folder:Music/Jukebox/Ölü:shut",
+        "0:folder:Music/Jukebox/Queen:shut",
+        "0:folder:Music/Jukebox/x d:shut",
+        "0:folder:Music/Jukebox/Zebra:shut"
+      ]
+    ],
+    [
+      [
+        "Music/Jukebox/deep",
+        "Music/Jukebox/deep/er",
+        "Music/Jukebox/deep/er/still",
+        "Download",
+        "Download/Elsewhere",
+        "nowhere"
+      ],
+      [
+        "0:folder:Music/Jukebox:shut",
+        "0:folder:Music/Jukebox/deep:open",
+        "1:folder:Music/Jukebox/deep/er:open",
+        "2:folder:Music/Jukebox/deep/er/still:open",
+        "3:track:d:Music/Jukebox/deep/er/still:0",
+        "0:folder:Download:open",
+        "1:folder:Download/Elsewhere:open",
+        "2:track:e:Download/Elsewhere:0",
+        "0:folder:Music/Jukebox/Ölü:shut",
+        "0:folder:Music/Jukebox/Queen:shut",
+        "0:folder:Music/Jukebox/x d:shut",
+        "0:folder:Music/Jukebox/Zebra:shut"
+      ]
+    ]
+  ],
+  "libraryTree": [
+    {
+      "key": "Music/Jukebox",
+      "path": "",
+      "name": "Jukebox",
+      "tracks": [
+        "s22",
+        "s23"
+      ],
+      "total": 2,
+      "seconds": 165,
+      "children": []
+    },
+    {
+      "key": "Music/Jukebox/ABBA",
+      "path": "ABBA",
+      "name": "ABBA",
+      "tracks": [
+        "s2",
+        "s3"
+      ],
+      "total": 2,
+      "seconds": 125,
+      "children": []
+    },
+    {
+      "key": "Music/Jukebox/Coldplay",
+      "path": "Coldplay",
+      "name": "Coldplay",
+      "tracks": [
+        "s5",
+        "s4",
+        "s6"
+      ],
+      "total": 3,
+      "seconds": 195,
+      "children": []
+    },
+    {
+      "key": "Music/Jukebox/Eminem",
+      "path": "Eminem",
+      "name": "Eminem",
+      "tracks": [
+        "s14",
+        "s13",
+        "s15"
+      ],
+      "total": 3,
+      "seconds": 222,
+      "children": []
+    },
+    {
+      "key": "Music/Jukebox/EWF",
+      "path": "EWF",
+      "name": "EWF",
+      "tracks": [
+        "s16"
+      ],
+      "total": 1,
+      "seconds": 76,
+      "children": []
+    },
+    {
+      "key": "Music/Jukebox/Florence",
+      "path": "Florence",
+      "name": "Florence",
+      "tracks": [
+        "s20"
+      ],
+      "total": 1,
+      "seconds": 80,
+      "children": []
+    },
+    {
+      "key": "Music/Jukebox/Kuslar",
+      "path": "Kuslar",
+      "name": "Kuslar",
+      "tracks": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "total": 3,
+      "seconds": 213,
+      "children": []
+    },
+    {
+      "key": "Music/Jukebox/Minecraft",
+      "path": "Minecraft",
+      "name": "Minecraft",
+      "tracks": [
+        "s21"
+      ],
+      "total": 1,
+      "seconds": 81,
+      "children": []
+    },
+    {
+      "key": "Music/Jukebox/Now",
+      "path": "Now",
+      "name": "Now",
+      "tracks": [
+        "s9",
+        "s8",
+        "s7"
+      ],
+      "total": 3,
+      "seconds": 204,
+      "children": []
+    },
+    {
+      "key": "Music/Jukebox/Queen",
+      "path": "Queen",
+      "name": "Queen",
+      "tracks": [
+        "s0",
+        "s1"
+      ],
+      "total": 2,
+      "seconds": 121,
+      "children": []
+    },
+    {
+      "key": "Music/Jukebox/Rock",
+      "path": "Rock",
+      "name": "Rock",
+      "tracks": [
+        "s17"
+      ],
+      "total": 2,
+      "seconds": 155,
+      "children": [
+        {
+          "key": "Music/Jukebox/Rock/Live",
+          "path": "Rock/Live",
+          "name": "Live",
+          "tracks": [
+            "s18"
+          ],
+          "total": 1,
+          "seconds": 78,
+          "children": []
+        }
+      ]
+    },
+    {
+      "key": "Music/Jukebox/Rock Ballads",
+      "path": "Rock Ballads",
+      "name": "Rock Ballads",
+      "tracks": [
+        "s19"
+      ],
+      "total": 1,
+      "seconds": 79,
+      "children": []
+    },
+    {
+      "key": "Music/Jukebox/Şarkılar",
+      "path": "Şarkılar",
+      "name": "Şarkılar",
+      "tracks": [
+        "s25",
+        "s26",
+        "s24"
+      ],
+      "total": 3,
+      "seconds": 255,
+      "children": []
+    }
+  ],
+  "libraryLines": [
+    "0:folder:Music/Jukebox:open",
+    "1:track:s22:Music/Jukebox:0",
+    "1:track:s23:Music/Jukebox:1",
+    "0:folder:Music/Jukebox/ABBA:shut",
+    "0:folder:Music/Jukebox/Coldplay:shut",
+    "0:folder:Music/Jukebox/Eminem:shut",
+    "0:folder:Music/Jukebox/EWF:shut",
+    "0:folder:Music/Jukebox/Florence:shut",
+    "0:folder:Music/Jukebox/Kuslar:shut",
+    "0:folder:Music/Jukebox/Minecraft:shut",
+    "0:folder:Music/Jukebox/Now:shut",
+    "0:folder:Music/Jukebox/Queen:shut",
+    "0:folder:Music/Jukebox/Rock:open",
+    "1:folder:Music/Jukebox/Rock/Live:shut",
+    "1:track:s17:Music/Jukebox/Rock:0",
+    "0:folder:Music/Jukebox/Rock Ballads:shut",
+    "0:folder:Music/Jukebox/Şarkılar:shut"
+  ],
+  "everyKey": [
+    "Music/Jukebox",
+    "Music/Jukebox/deep",
+    "Music/Jukebox/deep/er",
+    "Music/Jukebox/deep/er/still",
+    "Download",
+    "Download/Elsewhere",
+    "Music/Jukebox/Ölü",
+    "Music/Jukebox/Queen",
+    "Music/Jukebox/Queen/A Night at the Opera",
+    "Music/Jukebox/queen/Jazz",
+    "Music/Jukebox/x d",
+    "Music/Jukebox/Zebra"
+  ],
+  "covers": [
+    [
+      "Music/Jukebox",
+      "Jukebox",
+      [
+        "a",
+        "b"
+      ]
+    ],
+    [
+      "Music/Jukebox/deep",
+      "deep",
+      [
+        "d"
+      ]
+    ],
+    [
+      "Music/Jukebox/deep/er",
+      "er",
+      [
+        "d"
+      ]
+    ],
+    [
+      "Music/Jukebox/deep/er/still",
+      "still",
+      [
+        "d"
+      ]
+    ],
+    [
+      "Download",
+      "Download",
+      [
+        "e"
+      ]
+    ],
+    [
+      "Download/Elsewhere",
+      "Elsewhere",
+      [
+        "e"
+      ]
+    ],
+    [
+      "Music/Jukebox/Ölü",
+      "Ölü",
+      [
+        "o1",
+        "o3",
+        "o4",
+        "o5"
+      ]
+    ],
+    [
+      "Music/Jukebox/Queen",
+      "Queen",
+      [
+        "q4",
+        "q1",
+        "q3"
+      ]
+    ],
+    [
+      "Music/Jukebox/Queen/A Night at the Opera",
+      "A Night at the Opera",
+      [
+        "q1"
+      ]
+    ],
+    [
+      "Music/Jukebox/queen/Jazz",
+      "Jazz",
+      [
+        "q3"
+      ]
+    ],
+    [
+      "Music/Jukebox/x d",
+      "x d",
+      [
+        "x"
+      ]
+    ],
+    [
+      "Music/Jukebox/Zebra",
+      "Zebra",
+      [
+        "z"
+      ]
+    ]
+  ],
+  "searched": [
+    [
+      "",
+      [
+        "0:folder:Music/Jukebox:shut",
+        "0:folder:Music/Jukebox/deep:shut",
+        "0:folder:Download:shut",
+        "0:folder:Music/Jukebox/Ölü:shut",
+        "0:folder:Music/Jukebox/Queen:shut",
+        "0:folder:Music/Jukebox/x d:shut",
+        "0:folder:Music/Jukebox/Zebra:shut"
+      ]
+    ],
+    [
+      "queen",
+      [
+        "0:folder:Music/Jukebox/Queen:open",
+        "1:folder:Music/Jukebox/Queen/A Night at the Opera:open",
+        "2:track:q1:Music/Jukebox/Queen/A Night at the Opera:0",
+        "2:track:q2:Music/Jukebox/Queen/A Night at the Opera:1",
+        "1:folder:Music/Jukebox/queen/Jazz:open",
+        "2:track:q3:Music/Jukebox/queen/Jazz:0",
+        "1:track:q4:Music/Jukebox/Queen:0"
+      ]
+    ],
+    [
+      "jazz",
+      [
+        "0:folder:Music/Jukebox/queen:open",
+        "1:folder:Music/Jukebox/queen/Jazz:open",
+        "2:track:q3:Music/Jukebox/queen/Jazz:0"
+      ]
+    ],
+    [
+      "sarki",
+      [
+        "0:folder:Music/Jukebox/deep:open",
+        "1:folder:Music/Jukebox/deep/er:open",
+        "2:folder:Music/Jukebox/deep/er/still:open",
+        "3:track:d:Music/Jukebox/deep/er/still:0"
+      ]
+    ],
+    [
+      "ayla",
+      [
+        "0:folder:Music/Jukebox/deep:open",
+        "1:folder:Music/Jukebox/deep/er:open",
+        "2:folder:Music/Jukebox/deep/er/still:open",
+        "3:track:d:Music/Jukebox/deep/er/still:0"
+      ]
+    ],
+    [
+      "el",
+      [
+        "0:folder:Download:open",
+        "1:folder:Download/Elsewhere:open",
+        "2:track:e:Download/Elsewhere:0"
+      ]
+    ],
+    [
+      "zzz",
+      []
+    ],
+    [
+      "jukebox",
+      []
+    ],
+    [
+      " Opera ",
+      [
+        "0:folder:Music/Jukebox/Queen:open",
+        "1:folder:Music/Jukebox/Queen/A Night at the Opera:open",
+        "2:track:q1:Music/Jukebox/Queen/A Night at the Opera:0",
+        "2:track:q2:Music/Jukebox/Queen/A Night at the Opera:1"
+      ]
+    ]
+  ],
+  "readOpen": [
+    [
+      "[\"Music/Jukebox/Queen\",\"Music/Jukebox\"]",
+      [
+        "Music/Jukebox/Queen",
+        "Music/Jukebox"
+      ]
+    ],
+    [
+      "[1,\"a\",null]",
+      [
+        "a"
+      ]
+    ],
+    [
+      "{\"a\":1}",
+      []
+    ],
+    [
+      "not json",
+      []
+    ],
+    [
+      null,
+      []
+    ]
+  ]
+}

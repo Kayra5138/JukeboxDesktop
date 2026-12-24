@@ -1,0 +1,399 @@
+// The recap's own choices (the phone's RecapSettings, under Customize beside its cards):
+// in the cards' place while they are open, what is chosen holding for every card and the cards
+// drawn again as chosen once they are put away. How the cards look first, what they say after,
+// then which of the later cards there are, what is kept off them, their words, their size, the
+// tapes, and everything back as it comes. The keys are the phone's `recap:*` (src/recap/read.rs
+// reads them; crates/app/src/recap/choices.rs writes them).
+
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { PageScroll } from "../page.slint";
+import { Aside, LinkRow, Row, RowCard, RowHint, RowTitle, Rule, Section, SegmentedRow, SwitchRow } from "../rows.slint";
+import { Button, ButtonKind, SearchField, TextButton } from "../controls.slint";
+
+// The words of the page (stats.customize), the trays' as lists in their order.
+export struct RecapChoiceWords {
+    look: string,
+    colours: string,
+    colours-options: [string],
+    backdrop: string,
+    backdrop-options: [string],
+    backdrop-note: string,
+    wall: string,
+    wall-options: [string],
+    photos: string,
+    photos-note: string,
+    content: string,
+    rank: string,
+    rank-options: [string],
+    rows: string,
+    rows-options: [string],
+    time: string,
+    time-options: [string],
+    minutes-on-rows: string,
+    minutes-note: string,
+    plays: string,
+    plays-note: string,
+    totals: string,
+    totals-note: string,
+    compare: string,
+    compare-note: string,
+    daily: string,
+    daily-note: string,
+    cards: string,
+    cards-note: string,
+    hidden: string,
+    hidden-note: string,
+    find-to-hide: string,
+    words: string,
+    name: string,
+    date: string,
+    home: string,
+    size: string,
+    size-options: [string],
+    tapes: string,
+    tapes-cards: string,
+    tapes-note: string,
+    reset: string,
+}
+
+// The trays and the switches of the page, by the phone's keys (`recap:colours`).
+export enum RecapTray { colours, backdrop, wall, rank, rows, time, size }
+export enum RecapSwitch { photos, minutes, plays, totals, compare, daily, name, date, home, tapes }
+
+// A row of the page that is on or off, or named with what it is set to: a later card, a heading.
+export struct RecapChoiceRow {
+    title: string,
+    on: bool,
+    value: string,
+}
+
+// A song or an artist found or kept off the recap, and the one thing to do with it here.
+export struct RecapHideRow {
+    title: string,
+    detail: string,
+    action: string,
+    said: string,
+}
+
+export global RecapChoices {
+    in property <RecapChoiceWords> words;
+    // Each tray's choice by its place, each switch by its own.
+    in-out property <int> colours;
+    in-out property <int> backdrop;
+    in-out property <int> wall;
+    in-out property <bool> photos;
+    in-out property <int> rank;
+    in-out property <int> rows;
+    in-out property <int> time;
+    in-out property <bool> minutes;
+    in-out property <bool> plays;
+    in-out property <bool> totals;
+    in-out property <bool> compare;
+    in-out property <bool> daily;
+    in-out property <bool> name;
+    in-out property <bool> date;
+    in-out property <bool> home;
+    in-out property <int> size;
+    in-out property <bool> tapes;
+    in property <[RecapChoiceRow]> cards;
+    in property <[RecapChoiceRow]> headings;
+    in-out property <string> looking;
+    in property <[RecapHideRow]> found;
+    in property <[RecapHideRow]> hidden;
+    // A tray's choice made, and a switch's.
+    callback pick(RecapTray, int);
+    callback switch(RecapSwitch, bool);
+    callback card(int, bool);
+    callback heading(int);
+    callback look-for(string);
+    callback hide(int);
+    callback show(int);
+    callback reset();
+}
+
+// A song or an artist and the one thing to do with it here: hide it, or show it again (Choice).
+component HideRow inherits HorizontalLayout {
+    in property <RecapHideRow> entry;
+    callback pressed();
+    padding-left: Measures.row-horizontal;
+    padding-right: Measures.row-horizontal;
+    padding-top: Measures.row-vertical;
+    padding-bottom: Measures.row-vertical;
+    spacing: Measures.space-m;
+    VerticalLayout {
+        alignment: center;
+        horizontal-stretch: 1;
+        RowTitle {
+            text: root.entry.title;
+            overflow: elide;
+        }
+        if root.entry.detail != "": RowHint {
+            text: root.entry.detail;
+            overflow: elide;
+            wrap: no-wrap;
+        }
+    }
+    VerticalLayout {
+        alignment: center;
+        TextButton {
+            label: root.entry.action;
+            accessible-label: root.entry.said;
+            clicked => {
+                root.pressed();
+            }
+        }
+    }
+}
+
+export component RecapSettings inherits PageScroll {
+    property <RecapChoiceWords> said: RecapChoices.words;
+    // How the cards look first, what they say after.
+    Section {
+        label: root.said.look;
+        RowCard {
+            SegmentedRow {
+                title: root.said.colours;
+                options: root.said.colours-options;
+                chosen <=> RecapChoices.colours;
+                picked(i) => {
+                    RecapChoices.pick(RecapTray.colours, i);
+                }
+            }
+            Rule { }
+            // Seven, and longer words in some languages than fit across: they run sideways.
+            SegmentedRow {
+                title: root.said.backdrop;
+                hint: root.said.backdrop-note;
+                options: root.said.backdrop-options;
+                scrolls: true;
+                chosen <=> RecapChoices.backdrop;
+                picked(i) => {
+                    RecapChoices.pick(RecapTray.backdrop, i);
+                }
+            }
+            Rule { }
+            SegmentedRow {
+                title: root.said.wall;
+                options: root.said.wall-options;
+                chosen <=> RecapChoices.wall;
+                picked(i) => {
+                    RecapChoices.pick(RecapTray.wall, i);
+                }
+            }
+            Rule { }
+            SwitchRow {
+                title: root.said.photos;
+                hint: root.said.photos-note;
+                checked <=> RecapChoices.photos;
+                toggled(on) => {
+                    RecapChoices.switch(RecapSwitch.photos, on);
+                }
+            }
+        }
+    }
+    Section {
+        label: root.said.content;
+        RowCard {
+            SegmentedRow {
+                title: root.said.rank;
+                options: root.said.rank-options;
+                chosen <=> RecapChoices.rank;
+                picked(i) => {
+                    RecapChoices.pick(RecapTray.rank, i);
+                }
+            }
+            Rule { }
+            SegmentedRow {
+                title: root.said.rows;
+                options: root.said.rows-options;
+                chosen <=> RecapChoices.rows;
+                picked(i) => {
+                    RecapChoices.pick(RecapTray.rows, i);
+                }
+            }
+            Rule { }
+            SegmentedRow {
+                title: root.said.time;
+                options: root.said.time-options;
+                chosen <=> RecapChoices.time;
+                picked(i) => {
+                    RecapChoices.pick(RecapTray.time, i);
+                }
+            }
+            Rule { }
+            SwitchRow {
+                title: root.said.minutes-on-rows;
+                hint: root.said.minutes-note;
+                checked <=> RecapChoices.minutes;
+                toggled(on) => {
+                    RecapChoices.switch(RecapSwitch.minutes, on);
+                }
+            }
+            Rule { }
+            SwitchRow {
+                title: root.said.plays;
+                hint: root.said.plays-note;
+                checked <=> RecapChoices.plays;
+                toggled(on) => {
+                    RecapChoices.switch(RecapSwitch.plays, on);
+                }
+            }
+            Rule { }
+            SwitchRow {
+                title: root.said.totals;
+                hint: root.said.totals-note;
+                checked <=> RecapChoices.totals;
+                toggled(on) => {
+                    RecapChoices.switch(RecapSwitch.totals, on);
+                }
+            }
+            Rule { }
+            SwitchRow {
+                title: root.said.compare;
+                hint: root.said.compare-note;
+                checked <=> RecapChoices.compare;
+                toggled(on) => {
+                    RecapChoices.switch(RecapSwitch.compare, on);
+                }
+            }
+            Rule { }
+            SwitchRow {
+                title: root.said.daily;
+                hint: root.said.daily-note;
+                checked <=> RecapChoices.daily;
+                toggled(on) => {
+                    RecapChoices.switch(RecapSwitch.daily, on);
+                }
+            }
+        }
+    }
+    // The later cards, one switch each: on as the recap comes, each shown only
+    // where it has something to say.
+    Section {
+        label: root.said.cards;
+        RowCard {
+            for card[i] in RecapChoices.cards: VerticalLayout {
+                if i > 0: Rule { }
+                SwitchRow {
+                    title: card.title;
+                    checked: card.on;
+                    toggled(on) => {
+                        RecapChoices.card(i, on);
+                    }
+                }
+            }
+        }
+        Aside {
+            text: root.said.cards-note;
+        }
+    }
+    // Looked for and added: songs and artists of the whole library, in one place.
+    Section {
+        label: root.said.hidden;
+        RowCard {
+            Row {
+                SearchField {
+                    horizontal-stretch: 1;
+                    hint: root.said.find-to-hide;
+                    text <=> RecapChoices.looking;
+                    edited(text) => {
+                        RecapChoices.look-for(text);
+                    }
+                }
+            }
+            for row[i] in RecapChoices.found: HideRow {
+                entry: row;
+                pressed => {
+                    RecapChoices.hide(i);
+                }
+            }
+            if RecapChoices.hidden.length > 0: Rule { }
+            for row[i] in RecapChoices.hidden: HideRow {
+                entry: row;
+                pressed => {
+                    RecapChoices.show(i);
+                }
+            }
+        }
+        Aside {
+            text: root.said.hidden-note;
+        }
+    }
+    Section {
+        label: root.said.words;
+        RowCard {
+            for heading[i] in RecapChoices.headings: VerticalLayout {
+                LinkRow {
+                    title: heading.title;
+                    value: heading.value;
+                    clicked => {
+                        RecapChoices.heading(i);
+                    }
+                }
+                Rule { }
+            }
+            SwitchRow {
+                title: root.said.name;
+                checked <=> RecapChoices.name;
+                toggled(on) => {
+                    RecapChoices.switch(RecapSwitch.name, on);
+                }
+            }
+            Rule { }
+            SwitchRow {
+                title: root.said.date;
+                checked <=> RecapChoices.date;
+                toggled(on) => {
+                    RecapChoices.switch(RecapSwitch.date, on);
+                }
+            }
+            Rule { }
+            SwitchRow {
+                title: root.said.home;
+                checked <=> RecapChoices.home;
+                toggled(on) => {
+                    RecapChoices.switch(RecapSwitch.home, on);
+                }
+            }
+        }
+    }
+    Section {
+        label: root.said.size;
+        RowCard {
+            SegmentedRow {
+                options: root.said.size-options;
+                scrolls: true;
+                chosen <=> RecapChoices.size;
+                picked(i) => {
+                    RecapChoices.pick(RecapTray.size, i);
+                }
+            }
+        }
+    }
+    Section {
+        label: root.said.tapes;
+        RowCard {
+            SwitchRow {
+                title: root.said.tapes-cards;
+                hint: root.said.tapes-note;
+                checked <=> RecapChoices.tapes;
+                toggled(on) => {
+                    RecapChoices.switch(RecapSwitch.tapes, on);
+                }
+            }
+        }
+    }
+    // Everything back as it comes, asked first: a page of choices made is a page
+    // to make again.
+    HorizontalLayout {
+        alignment: start;
+        Button {
+            kind: ButtonKind.secondary;
+            label: root.said.reset;
+            clicked => {
+                RecapChoices.reset();
+            }
+        }
+    }
+}

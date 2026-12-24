@@ -1,0 +1,319 @@
+// What a row of Settings is made of, for the tab and for every page it opens (the phone's
+// components/settings/rows.tsx): a card of rows ruled off from each other, a row that opens
+// more, a row with a switch, the mark at the end of one, the switch itself, and the words
+// round them. A row is the same row on every page, so each is drawn here once.
+
+import { Theme } from "theme.slint";
+import { Words } from "words.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Card } from "glass.slint";
+import { SectionLabel } from "page.slint";
+import { Marks, Pressable, Segmented } from "controls.slint";
+import { Check } from "check.slint";
+import { Motion } from "look.slint";
+
+// A heading and what is under it, a card's distance from the next (the phone's SectionLabel
+// over a card, `sectionAfter`): the label in small capitals a step in from the card's edge.
+export component Section inherits VerticalLayout {
+    in property <string> label;
+    spacing: Measures.space-s;
+    if root.label != "": HorizontalLayout {
+        padding-left: Measures.space-xs;
+        SectionLabel {
+            text: Words.upper(root.label, Words.tag);
+        }
+    }
+    @children
+}
+
+// One card of rows (useRows().card): the rows one under another, cut to its corners.
+export component RowCard inherits Card {
+    VerticalLayout {
+        alignment: start;
+        @children
+    }
+}
+
+// The line between two rows of a card (Rule): a hairline, in from the left as far as the
+// rows' names are.
+export component Rule inherits Rectangle {
+    height: Sizes.hairline;
+    Rectangle {
+        x: Measures.row-horizontal;
+        width: parent.width - self.x;
+        background: Theme.border;
+    }
+}
+
+// A row's name, what it is set to, and what it does, under the two (title, value, muted).
+export component RowTitle inherits Text {
+    color: Theme.text;
+    font-size: Measures.type-body;
+    vertical-alignment: center;
+    wrap: word-wrap;
+}
+
+export component RowValue inherits Text {
+    color: Theme.text-secondary;
+    font-size: Measures.type-small;
+    vertical-alignment: center;
+    overflow: elide;
+}
+
+export component RowHint inherits Text {
+    color: Theme.text-muted;
+    font-size: Measures.type-small;
+    wrap: word-wrap;
+}
+
+// A line under a card about the whole card rather than a row of it (useRows().aside).
+export component Aside inherits HorizontalLayout {
+    in property <string> text;
+    padding-left: Measures.space-xs;
+    Text {
+        text: root.text;
+        color: Theme.text-faint;
+        font-size: Measures.type-hint;
+        wrap: word-wrap;
+    }
+}
+
+// How something just done went, where it was done (the phone's Note): plain, done well
+// (`good`) or not (`bad`), or what is wrong with what was typed (`warn`, the phone's warning
+// colour). Nothing while there is nothing to say.
+export enum NoteTone { muted, good, bad, warn }
+
+export component Note inherits HorizontalLayout {
+    in property <string> text;
+    in property <NoteTone> tone: NoteTone.muted;
+    padding-left: Measures.space-xs;
+    if root.text != "": Text {
+        text: root.text;
+        color: root.tone == NoteTone.good ? Theme.success : root.tone == NoteTone.bad ? Theme.danger : root.tone == NoteTone.warn ? Theme.warning : Theme.text-muted;
+        font-size: Measures.type-small;
+        wrap: word-wrap;
+    }
+}
+
+// The mark at the end of what opens more (Chevron): a page, a list, what folds open under it;
+// `turned` down while what is under it is shut and about to open downwards, up once open.
+export enum Turned { none, down, up }
+
+// Standing in the middle of the line it is at the end of, however tall that is.
+export component Chevron inherits VerticalLayout {
+    in property <Turned> turned: Turned.none;
+    alignment: center;
+    Path {
+        width: Sizes.chevron;
+        height: Sizes.chevron;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        fill: Theme.text-disabled;
+        commands: root.turned == Turned.down ? Marks.down : root.turned == Turned.up ? Marks.up : Marks.onwards;
+    }
+}
+
+// On or off, as the phone's switch is (Switch: Android's, in the theme's colours,
+// switchColours): the track the accent's muted tone and the thumb the accent while on, the
+// theme's switch colours while off, the thumb sliding across.
+export component Switch inherits Pressable {
+    in-out property <bool> checked;
+    in property <string> label;
+    callback toggled(bool);
+    width: Sizes.switch-track-width + Sizes.switch-thumb - Sizes.switch-track-height;
+    height: Sizes.switch-thumb;
+    border-radius: Measures.round;
+    accessible-role: switch;
+    accessible-label: root.label;
+    accessible-checked: root.checked;
+    clicked => {
+        root.checked = !root.checked;
+        root.toggled(root.checked);
+    }
+    Rectangle {
+        x: (parent.width - Sizes.switch-track-width) / 2;
+        y: (parent.height - Sizes.switch-track-height) / 2;
+        width: Sizes.switch-track-width;
+        height: Sizes.switch-track-height;
+        border-radius: Measures.round;
+        background: root.checked ? Theme.accent-muted : Theme.switch-track;
+    }
+    Rectangle {
+        x: root.checked ? parent.width - Sizes.switch-thumb : 0;
+        width: Sizes.switch-thumb;
+        height: Sizes.switch-thumb;
+        border-radius: Measures.round;
+        background: root.checked ? Theme.accent : Theme.switch-thumb;
+        animate x { duration: Motion.still ? 0ms : 150ms; easing: ease-out; }
+    }
+}
+
+// A row: its name on the left, whatever acts on it on the right on the same line, and `hint`,
+// what it does, under them (useRows().row and .line). The rows below are made of it; a row of
+// a kind of its own puts what acts on it in as its children.
+export component Row inherits VerticalLayout {
+    in property <string> title;
+    in property <string> hint;
+    padding-left: Measures.row-horizontal;
+    padding-right: Measures.row-horizontal;
+    padding-top: Measures.row-vertical;
+    padding-bottom: Measures.row-vertical;
+    spacing: Measures.space-xs;
+    HorizontalLayout {
+        spacing: Measures.space-m;
+        min-height: Measures.touch-row;
+        RowTitle {
+            text: root.title;
+            horizontal-stretch: 1;
+        }
+        HorizontalLayout {
+            spacing: Measures.space-xs;
+            horizontal-stretch: 0;
+            @children
+        }
+    }
+    if root.hint != "": RowHint {
+        text: root.hint;
+    }
+}
+
+// A setting that is on or off (SwitchRow): its name and its switch on one line, what it does
+// under them.
+export component SwitchRow inherits Row {
+    in-out property <bool> checked;
+    in property <bool> enabled: true;
+    callback toggled(bool);
+    VerticalLayout {
+        alignment: center;
+        Switch {
+            checked <=> root.checked;
+            enabled: root.enabled;
+            label: root.title;
+            toggled(on) => {
+                root.toggled(on);
+            }
+        }
+    }
+}
+
+// A row that opens something more, a page or a list of choices (LinkRow): its name, what it
+// is set to beside the chevron that says there is more, and what it does under them; the
+// whole row pressed.
+export component LinkRow inherits Pressable {
+    in property <string> title;
+    in property <string> value;
+    in property <string> hint;
+    accessible-label: root.title;
+    accessible-value: root.value;
+    ripples: true;
+    height: row.preferred-height;
+    row := Row {
+        width: root.width;
+        height: root.height;
+        title: root.title;
+        hint: root.hint;
+        if root.value != "": RowValue {
+            text: root.value;
+        }
+        Chevron { }
+    }
+}
+
+// A setting ticked or not (the crossfade's "Keep albums together"): its name and what it does
+// on the left, the tick box at the end, the whole row pressed to tick it, as the phone's rows
+// with a Check at their end are. Fades with what it is in where that fades as a whole (`dims`).
+export component CheckRow inherits Pressable {
+    in property <string> title;
+    in property <string> hint;
+    in-out property <bool> checked;
+    callback toggled(bool);
+    accessible-role: checkbox;
+    accessible-label: root.title;
+    accessible-checked: root.checked;
+    accessible-checkable: true;
+    height: row.preferred-height;
+    clicked => {
+        root.checked = !root.checked;
+        root.toggled(root.checked);
+    }
+    row := Row {
+        width: root.width;
+        height: root.height;
+        title: root.title;
+        hint: root.hint;
+        VerticalLayout {
+            alignment: center;
+            Check {
+                on: root.checked;
+            }
+        }
+    }
+}
+
+// One of a few choices side by side under a row's name, what it does under them (the phone's
+// rows of chips: the corners' steps, the mini player's progress and cover). A tray of more than
+// fit across runs sideways rather than shrink its words (`scrolls`, the phone's Segmented
+// `scrolls`: the recap's backgrounds); a row with no name is the tray alone (the recap's size).
+export component SegmentedRow inherits VerticalLayout {
+    in property <string> title;
+    in property <string> hint;
+    in property <[string]> options;
+    in property <bool> scrolls;
+    in-out property <int> chosen;
+    callback picked(int);
+    padding-left: Measures.row-horizontal;
+    padding-right: Measures.row-horizontal;
+    padding-top: Measures.row-vertical;
+    padding-bottom: Measures.row-vertical;
+    spacing: Measures.space-s;
+    if root.title != "": RowTitle {
+        text: root.title;
+    }
+    HorizontalLayout {
+        alignment: start;
+        Segmented {
+            options: root.options;
+            scrolls: root.scrolls;
+            chosen <=> root.chosen;
+            picked(i) => {
+                root.picked(i);
+            }
+        }
+    }
+    if root.hint != "": RowHint {
+        text: root.hint;
+    }
+}
+
+// A place earlier and a place later beside a row of something whose order is chosen (the
+// phone's OrderButtons): two buttons rather than a drag, the one with nowhere to go there and
+// dimmed, so that the other does not move under the pointer.
+export component OrderButtons inherits HorizontalLayout {
+    in property <string> up-said;
+    in property <string> down-said;
+    in property <bool> first;
+    in property <bool> last;
+    callback moved(int);
+    spacing: Measures.space-xxs;
+    for way[i] in [{ arrow: "↑", said: root.up-said, off: root.first, by: -1 }, { arrow: "↓", said: root.down-said, off: root.last, by: 1 }]: Pressable {
+        width: Sizes.order-button-width;
+        height: Sizes.order-button-height;
+        border-radius: Theme.radius-check;
+        enabled: !way.off;
+        accessible-label: way.said;
+        clicked => {
+            root.moved(way.by);
+        }
+        Text {
+            text: way.arrow;
+            color: Theme.text-secondary;
+            font-size: Sizes.type-order-arrow;
+            font-weight: 600;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            accessible-role: none;
+        }
+    }
+}
+

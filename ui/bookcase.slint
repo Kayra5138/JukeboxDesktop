@@ -1,0 +1,535 @@
+// The tapes as a bookcase, the Tapes view's second look (the phone's TapeShelves.tsx,
+// with a physical feel): the books on their shelf as spines, each as tall as it is long and
+// as thick as it has parts, bound in its cover, a band at its foot filling as it is heard; those
+// being read first and face out, a ribbon out of the top and a button that carries on; the
+// followed shows face out in their cases, a note stuck on with how many are new and the same
+// button; the other tapes spine out, labelled with their cover; what has been heard to the end
+// at the end of its shelf. The case and the planks are the theme's, the things on them things.
+// Laid out in Rust (src/tapes/bookcase.rs: sizes, planks, the lean), each thing where it stands.
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { ListView } from "scrolls.slint";
+import { Page, SectionLabel } from "page.slint";
+import { Button, ButtonKind, Chip, Marks, Pressable } from "controls.slint";
+import { Words } from "words.slint";
+import { Motion } from "look.slint";
+
+// One thing on a shelf: a book spine out (0) or face out (1), a show's case (2), a tape's case
+// spine out (3); where it stands along its plank and how big; whether it leans on the one before;
+// its name (two lines where it is thick enough, broken near the middle), what it is read out as;
+// its cover and the cloth or label under it; how much of it is heard; a case's line and its
+// note; and its button, which carries on (or pauses, where it is playing).
+export struct ShelfThing {
+    kind: int,
+    x: length,
+    width: length,
+    height: length,
+    lean: bool,
+    title: string,
+    said: string,
+    cover: image,
+    covered: bool,
+    cloth: color,
+    share: float,
+    begun: bool,
+    line: string,
+    fresh: string,
+    carries: bool,
+    playing: bool,
+    carry-said: string,
+}
+
+// A line of the bookcase: a shelf's heading (over the first, the top of the case), or a plank
+// and what stands on it (the last, the foot of the case).
+export struct ShelfLine {
+    heading: string,
+    first: bool,
+    last: bool,
+    height: length,
+    things: [ShelfThing],
+}
+
+// One of the parts of the Tapes view to choose between, over the bookcase as over the list.
+export struct BookcaseChip {
+    label: string,
+    count: string,
+    on: bool,
+}
+
+export global Bookcase {
+    in property <[ShelfLine]> lines;
+    in property <[BookcaseChip]> chips;
+    callback chip(int);
+    // A thing pressed (a book, a show or a folder opens, a tape on its own plays), held (a tape
+    // on its own: its menu), its button pressed; each by its line and its place on it.
+    callback pressed(int, int);
+    callback held(int, int, length, length);
+    callback carry(int, int);
+    // The width the bookcase is laid out in, told as it changes.
+    callback sized(length);
+}
+
+// The button on a book being read and on a show's case (CarryOn).
+component CarryOn inherits Button {
+    in property <ShelfThing> thing;
+    label: root.thing.carry-said;
+    kind: ButtonKind.primary;
+    mark: root.thing.playing ? Marks.pause : Marks.play;
+    accessible-label: root.thing.carry-said + ", " + root.thing.title;
+    width: self.preferred-width;
+    height: self.preferred-height;
+}
+
+// A title along the middle of a spine, read from the foot up as a shelf's are.
+component SpineTitle inherits Rectangle {
+    in property <string> text;
+    in property <length> long;
+    in property <length> across;
+    in property <color> ink;
+    in property <int> weight: 700;
+    in property <length> size: Measures.type-hint;
+    Text {
+        x: (root.width - root.long) / 2;
+        y: (root.height - root.across) / 2;
+        width: root.long;
+        height: root.across;
+        text: root.text;
+        color: root.ink;
+        font-size: root.size;
+        font-weight: root.weight;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        overflow: elide;
+        transform-rotation: -90deg;
+        transform-origin: { x: self.width / 2, y: self.height / 2 };
+    }
+}
+
+// A book spine out, bound in its cover: a strip of the picture round it, its title on a darker
+// strip down the middle, a gilt band at its head and one at its foot that fills as it is heard.
+component Book inherits Rectangle {
+    in property <ShelfThing> thing;
+    Rectangle {
+        border-top-left-radius: Theme.radius-check;
+        border-top-right-radius: Theme.radius-check;
+        background: root.thing.cloth;
+        clip: true;
+        if root.thing.covered: Image {
+            width: parent.width;
+            height: parent.height;
+            source: root.thing.cover;
+            image-fit: cover;
+        }
+        if root.thing.covered: Rectangle {
+            x: Measures.space-xs;
+            y: Measures.space-l;
+            width: parent.width - 2 * Measures.space-xs;
+            height: parent.height - 2 * Measures.space-l;
+            border-radius: Theme.radius-check;
+            background: Theme.shelf-title-strip;
+        }
+        Rectangle {
+            background: Theme.shelf-spine-shade;
+        }
+        Rectangle {
+            y: Measures.space-s;
+            height: Sizes.shelf-band;
+            background: Theme.shelf-gilt;
+        }
+        Rectangle {
+            y: parent.height - Measures.space-s - self.height;
+            height: Sizes.shelf-band;
+            background: Theme.shelf-gilt;
+            Rectangle {
+                x: 0;
+                width: parent.width * root.thing.share;
+                background: Theme.shelf-gilt-heard;
+            }
+        }
+        SpineTitle {
+            text: root.thing.title;
+            long: root.height - 2 * Measures.space-l;
+            across: root.width;
+            ink: Theme.shelf-cloth-ink;
+        }
+    }
+}
+
+// A bookmark's ribbon, its end cut in a swallow's tail, standing out of the top of the book.
+component Ribbon inherits Rectangle {
+    width: Measures.space-s;
+    height: Measures.space-l + Measures.space-xs;
+    background: Theme.shelf-ribbon;
+    Path {
+        x: 0;
+        y: -Measures.space-xs;
+        width: parent.width;
+        height: Measures.space-xs;
+        viewbox-width: 2;
+        viewbox-height: 1;
+        fill: Theme.shelf-ribbon;
+        commands: "M0 0 L1 1 L0 1 Z M2 0 L2 1 L1 1 Z";
+    }
+}
+
+// A book being read, face out: its cover (or its name where it has none), the ribbon out of its
+// top, how far in it is, and the button that carries on.
+component FrontOfBook inherits Rectangle {
+    in property <ShelfThing> thing;
+    in property <int> line;
+    in property <int> at;
+    Ribbon {
+        x: root.width - Measures.space-xl;
+        y: -Measures.space-m;
+    }
+    Rectangle {
+        border-top-left-radius: Theme.radius-check / 2;
+        border-bottom-left-radius: Theme.radius-check / 2;
+        border-top-right-radius: Theme.radius-check;
+        border-bottom-right-radius: Theme.radius-check;
+        background: root.thing.cloth;
+        clip: true;
+        if root.thing.covered: Image {
+            width: parent.width;
+            height: parent.height;
+            source: root.thing.cover;
+            image-fit: cover;
+        }
+        if !root.thing.covered: Text {
+            x: Measures.space-m;
+            y: Measures.space-m;
+            width: parent.width - 2 * Measures.space-m;
+            height: parent.height - 2 * Measures.space-m;
+            text: root.thing.title;
+            color: Theme.shelf-cloth-ink;
+            font-size: Measures.type-heading;
+            font-weight: 700;
+            wrap: word-wrap;
+            overflow: elide;
+            vertical-alignment: top;
+        }
+        Rectangle {
+            background: Theme.shelf-front-fold;
+        }
+        Rectangle {
+            x: Measures.space-s;
+            y: parent.height - Measures.space-s - self.height;
+            width: parent.width - 2 * Measures.space-s;
+            height: Measures.space-xs;
+            border-radius: Measures.space-xxs;
+            background: Theme.progress-track;
+            clip: true;
+            Rectangle {
+                x: 0;
+                width: parent.width * root.thing.share;
+                background: Theme.accent;
+            }
+        }
+    }
+}
+
+// A followed show face out in its case: its picture behind the plastic, the window of its reels,
+// how many episodes; the button, and a note stuck on saying how many are new.
+component ShowCase inherits Rectangle {
+    in property <ShelfThing> thing;
+    in property <int> line;
+    in property <int> at;
+    property <length> pad: Measures.space-xs + Measures.space-xxs;
+    property <length> picture: root.width - 2 * root.pad;
+    border-radius: Theme.radius-check;
+    background: Theme.shelf-plastic;
+    border-width: Sizes.hairline;
+    border-color: Theme.shelf-case-edge;
+    Rectangle {
+        border-radius: Theme.radius-check;
+        background: Theme.shelf-case-shine;
+    }
+    Rectangle {
+        x: root.pad;
+        y: root.pad;
+        width: root.picture;
+        height: root.picture;
+        border-radius: Theme.radius-cover;
+        background: root.thing.cloth;
+        clip: true;
+        Image {
+            width: parent.width;
+            height: parent.height;
+            source: root.thing.cover;
+            image-fit: cover;
+        }
+    }
+    Rectangle {
+        x: root.pad;
+        y: root.pad + root.picture + Measures.space-xs;
+        width: root.picture;
+        height: Measures.space-l;
+        border-radius: Measures.round;
+        background: Theme.shelf-reel-window;
+        Rectangle {
+            x: Measures.space-xs + Measures.space-xxs;
+            width: Measures.space-m;
+            height: Measures.space-m;
+            border-radius: Measures.round;
+            border-width: Measures.space-xxs;
+            border-color: Theme.shelf-reel;
+        }
+        Rectangle {
+            x: parent.width - Measures.space-xs - Measures.space-xxs - self.width;
+            width: Measures.space-s;
+            height: Measures.space-s;
+            border-radius: Measures.round;
+            border-width: Measures.space-xxs;
+            border-color: Theme.shelf-reel;
+        }
+    }
+    Text {
+        x: root.pad;
+        y: root.pad + root.picture + Measures.space-l + Measures.space-xs + Measures.space-xxs;
+        width: root.picture;
+        text: root.thing.line;
+        color: Theme.shelf-cloth-ink;
+        opacity: 0.8;
+        font-size: Measures.type-label;
+        font-weight: 600;
+        overflow: elide;
+    }
+    if root.thing.fresh != "": Rectangle {
+        x: root.width + Measures.space-xs - self.width;
+        y: -Measures.space-s;
+        width: note.preferred-width + 2 * (Measures.space-xs + Measures.space-xxs);
+        height: note.preferred-height + 2 * Measures.space-xxs;
+        border-radius: Theme.radius-check;
+        background: Theme.shelf-note-paper;
+        transform-rotation: 6deg;
+        note := Text {
+            text: root.thing.fresh;
+            color: Theme.shelf-note-ink;
+            font-size: Measures.type-label;
+            font-weight: 800;
+        }
+    }
+}
+
+// A tape's case spine out, its label its cover, its title on a darker strip over it as a book's
+// is; a line along its foot for how much is heard, while it is part way through.
+component TapeSpine inherits Rectangle {
+    in property <ShelfThing> thing;
+    border-radius: Theme.radius-check;
+    background: Theme.shelf-plastic;
+    border-width: Sizes.hairline;
+    border-color: Theme.shelf-case-edge;
+    Rectangle {
+        border-radius: Theme.radius-check;
+        background: Theme.shelf-spine-shade;
+    }
+    label := Rectangle {
+        x: Measures.space-s;
+        y: Measures.space-s;
+        width: root.width - 2 * Measures.space-s;
+        height: root.height - 2 * Measures.space-s;
+        border-radius: Theme.radius-check;
+        background: root.thing.cloth;
+        clip: true;
+        if root.thing.covered: Image {
+            width: parent.width;
+            height: parent.height;
+            source: root.thing.cover;
+            image-fit: cover;
+        }
+        if root.thing.covered: Rectangle {
+            x: Measures.space-xxs;
+            y: Measures.space-xs;
+            width: parent.width - 2 * Measures.space-xxs;
+            height: parent.height - 2 * Measures.space-xs;
+            border-radius: Theme.radius-check;
+            background: Theme.shelf-title-strip;
+        }
+        SpineTitle {
+            text: root.thing.title;
+            long: label.height - 2 * Measures.space-xs;
+            across: label.width;
+            ink: Theme.shelf-label-ink;
+            weight: 800;
+            size: Measures.type-label;
+        }
+    }
+    if root.thing.begun: Rectangle {
+        x: Measures.space-s;
+        y: root.height - Measures.space-xxs - self.height;
+        width: root.width - 2 * Measures.space-s;
+        height: Measures.space-xxs;
+        background: Theme.border-strong;
+        Rectangle {
+            x: 0;
+            width: parent.width * root.thing.share;
+            background: Theme.accent;
+        }
+    }
+}
+
+// One thing on a shelf, lifted a little off it while pressed; pressed it opens or plays, held (a
+// tape on its own) its menu.
+component Thing inherits Pressable {
+    in property <ShelfThing> thing;
+    in property <int> line;
+    in property <int> at;
+    holds: root.thing.kind == 3;
+    accessible-label: root.thing.said;
+    accessible-role: button;
+    clicked => {
+        Bookcase.pressed(root.line, root.at);
+    }
+    held => {
+        Bookcase.held(root.line, root.at, self.absolute-position.x + self.pointer-x, self.absolute-position.y + self.pointer-y);
+    }
+    asked(x, y) => {
+        Bookcase.held(root.line, root.at, x, y);
+    }
+    Rectangle {
+        y: root.pressed && !Motion.still ? -Measures.space-s : 0;
+        transform-rotation: root.thing.lean ? -7deg : 0deg;
+        transform-origin: { x: 0, y: self.height };
+        if root.thing.kind == 0: Book {
+            thing: root.thing;
+        }
+        if root.thing.kind == 1: FrontOfBook {
+            thing: root.thing;
+            line: root.line;
+            at: root.at;
+        }
+        if root.thing.kind == 2: ShowCase {
+            thing: root.thing;
+            line: root.line;
+            at: root.at;
+        }
+        if root.thing.kind == 3: TapeSpine {
+            thing: root.thing;
+        }
+    }
+}
+
+// The bookcase: the theme's case drawn line by line down the list, a heading over the middle of
+// each shelf, its things standing on their plank.
+export component BookcaseView inherits ListView {
+    in property <length> room-bottom;
+    hides-bar: true;
+    tab: 0;
+    init => {
+        Bookcase.sized(self.visible-width);
+    }
+    changed visible-width => {
+        Bookcase.sized(self.visible-width);
+    }
+    for line[l] in Bookcase.lines: VerticalLayout {
+        padding-top: l == 0 ? Page.top : 0;
+        padding-bottom: l == Bookcase.lines.length - 1 ? root.room-bottom : 0;
+        if l == 0 && Bookcase.chips.length > 0: HorizontalLayout {
+            padding-left: Measures.space-l;
+            padding-right: Measures.space-l;
+            padding-top: Measures.space-xs;
+            padding-bottom: Measures.space-xs + Measures.space-xs;
+            spacing: Measures.space-s;
+            alignment: start;
+            for chip[c] in Bookcase.chips: Chip {
+                label: chip.label;
+                count: chip.count;
+                on: chip.on;
+                clicked => {
+                    Bookcase.chip(c);
+                }
+            }
+        }
+        HorizontalLayout {
+            padding-left: Measures.space-s;
+            padding-right: Measures.space-s;
+            Rectangle {
+                // The case drawn whole, its top and foot reaching past this line where they are
+                // another's, and cut to the line: its sides and corners where they are.
+                clip: true;
+                property <length> past: Theme.radius-card + Measures.space-xs;
+                Rectangle {
+                    y: line.first ? 0 : -parent.past;
+                    height: parent.height + (line.first ? 0 : parent.past) + (line.last ? 0 : parent.past);
+                    border-radius: Theme.radius-card;
+                    background: Theme.surface;
+                    border-width: Sizes.hairline;
+                    border-color: Theme.border;
+                }
+                VerticalLayout {
+                    padding-left: Measures.space-xs;
+                    padding-right: Measures.space-xs;
+                    padding-bottom: line.last ? Measures.space-s : 0;
+                    if line.heading != "": HorizontalLayout {
+                        padding-top: Measures.space-l;
+                        padding-left: Measures.space-m;
+                        padding-right: Measures.space-m;
+                        alignment: center;
+                        SectionLabel {
+                            text: Words.upper(line.heading, Words.tag);
+                            accessible-role: text;
+                        }
+                    }
+                    if line.heading == "": Rectangle {
+                        height: line.height + Sizes.shelf-headroom;
+                        for thing[t] in line.things: Thing {
+                            thing: thing;
+                            line: l;
+                            at: t;
+                            x: Measures.space-m + thing.x;
+                            y: parent.height - thing.height;
+                            width: thing.width;
+                            height: thing.height;
+                        }
+                        // A book's and a show's button to carry on, over the thing rather than in
+                        // it: inside, the thing's press lay over it and took its clicks, the book
+                        // opened where it was to go on. Where it was in each.
+                        for thing[t] in line.things: Rectangle {
+                            x: Measures.space-m + thing.x;
+                            y: parent.height - thing.height;
+                            width: thing.width;
+                            height: thing.height;
+                            if thing.kind == 1: CarryOn {
+                                thing: thing;
+                                x: parent.width - Measures.space-s - self.width;
+                                y: parent.height - Measures.space-l - Measures.space-xs - self.height;
+                                clicked => {
+                                    Bookcase.carry(l, t);
+                                }
+                            }
+                            if thing.kind == 2 && thing.carries: CarryOn {
+                                thing: thing;
+                                x: parent.width - (Measures.space-xs + Measures.space-xxs) - Measures.space-xs - self.width;
+                                y: parent.width - Measures.touch-small - Measures.space-xxs;
+                                clicked => {
+                                    Bookcase.carry(l, t);
+                                }
+                            }
+                        }
+                    }
+                    if line.heading == "": Rectangle {
+                        height: Sizes.shelf-plank;
+                        border-radius: Theme.radius-check;
+                        background: Theme.surface-raised;
+                        border-width: Sizes.hairline;
+                        border-color: Theme.border-strong;
+                        Rectangle {
+                            border-radius: Theme.radius-check;
+                            background: Theme.shelf-plank-light;
+                        }
+                    }
+                    if line.heading == "": HorizontalLayout {
+                        padding-left: Measures.space-xs;
+                        padding-right: Measures.space-xs;
+                        Rectangle {
+                            height: Measures.space-m;
+                            background: Theme.shelf-plank-shadow;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

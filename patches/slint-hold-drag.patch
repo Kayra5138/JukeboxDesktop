@@ -1,0 +1,27 @@
+--- a/i-slint-core/items/flickable.rs
++++ b/i-slint-core/items/flickable.rs
+@@ -484,6 +484,7 @@
+ #[cfg(target_os = "ios")]
+ pub(super) const DISTANCE_THRESHOLD: LogicalLength = LogicalLength::new(10 as _);
+ /// Time required before we stop caring about child event if the mouse hasn't been moved
++#[allow(dead_code)] // Jukebox: no longer limits a drag (patches/slint-hold-drag.patch)
+ pub(super) const DURATION_THRESHOLD: Duration = Duration::from_millis(500);
+ /// The delay to which press are forwarded to the inner item
+ pub(super) const FORWARD_DELAY: Duration = Duration::from_millis(100);
+@@ -1289,11 +1290,13 @@
+             MouseEvent::Moved { position, .. } => {
+                 let do_intercept = inner.capture_events.is_some()
+                     || inner.pressed_mouse_state.is_some_and(
+-                        |(pressed_time, pressed_mouse_position)| {
++                        |(_, pressed_mouse_position)| {
+                             let mouse_delta = *position - pressed_mouse_position;
+ 
+-                            crate::animations::current_tick() - pressed_time <= DURATION_THRESHOLD
+-                                && self.should_capture_mouse_direction(mouse_delta, flick, flick_rc)
++                            // Jukebox: a press held still a while and then dragged still drags
++                            // the list, as a finger does the phone's; Slint gave the drag up after
++                            // half a second. What is dragged itself turns the panning off instead.
++                            self.should_capture_mouse_direction(mouse_delta, flick, flick_rc)
+                         },
+                     );
+                 if do_intercept {

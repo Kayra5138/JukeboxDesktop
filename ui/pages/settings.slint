@@ -1,0 +1,288 @@
+// Settings, as a menu of what there is to set (the phone's settings.tsx): the language
+// alone, then its categories under four headings, Look, Listening, Library and Other, each a
+// row that opens its page inside the tab. Sideways, as the desktop always is, in two columns:
+// the language, Look and Library in the first, Listening and Other in the second. A page
+// opened has a way back on the bar over it, and Escape goes back too (app.slint).
+
+import { Words } from "../words.slint";
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { PageBar, PageScroll } from "../page.slint";
+import { ControlLook, HaloText, MarkButton, Marks, SearchField } from "../controls.slint";
+import { Tabs } from "../tabs.slint";
+import { EchoGlow } from "../echo.slint";
+import { Aside, LinkRow, RowCard, Rule, Section } from "../rows.slint";
+import {
+    AboutSettings, CreditsSettings, DataSettings, LanguageSettings, LaterSettings, LibrarySettings,
+    NoticesSettings, PageLinks, Settings,
+} from "settings-pages.slint";
+import { CustomThemeSettings, LayoutSettings, MotionSettings, RowsSettings, ThemeSettings } from "look-pages.slint";
+import { CrossfadeSettings, PlayerLookSettings, PlayerSettings, SoundSettings } from "sound-pages.slint";
+import { MiniPlayerSettings, QueueSettings } from "next-pages.slint";
+import { TapeSettingsPage } from "tape-pages.slint";
+import { AutoEqImport, EffectsSettings, EqualizerSettings } from "shaping-pages.slint";
+import { CopiesSettings, FreeSpaceSettings, SetAsideSettings, StorageSettings } from "upkeep-pages.slint";
+import { TagsSettings } from "lookup.slint";
+import { DownloadsSettings, DownloadsSettingsPage } from "search.slint";
+import { SyncSettings, SyncSongsSettings } from "sync-pages.slint";
+
+export { Settings }
+export { Look, LookWords, ThemeKind, ThemeShelf, ThemeTile, ColourRow, Swatch, PreviewColours } from "look-pages.slint";
+export { SettingsWords, SettingsHit, Credit, NoticeBlock, NoticeLine } from "settings-pages.slint";
+
+// What the search found, in place of the categories while anything is typed (SearchResults):
+// each word as it is shown, and under it where it is; a word pressed opens its page.
+component Found inherits VerticalLayout {
+    spacing: Measures.space-s;
+    if Settings.nothing != "": Aside {
+        text: Settings.nothing;
+    }
+    if Settings.hits.length > 0: RowCard {
+        for hit[i] in Settings.hits: VerticalLayout {
+            if i > 0: Rule { }
+            LinkRow {
+                title: hit.text;
+                hint: hit.trail;
+                clicked => {
+                    Settings.open-found(hit.page);
+                }
+            }
+        }
+    }
+}
+
+// The tab's own page: the categories, or what the search found.
+component RootSettings inherits PageScroll {
+    property <length> gap: Measures.space-xl;
+    property <bool> searching: Settings.hits.length > 0 || Settings.nothing != "";
+    if root.searching: Found { }
+    if !root.searching: HorizontalLayout {
+        spacing: root.gap;
+        // Each column half the width, whatever is written in it: from nothing, grown alike
+        // (the phone's Halves, shared by what they held, the wordier one was wider).
+        VerticalLayout {
+            horizontal-stretch: 1;
+            preferred-width: 0px;
+            spacing: Measures.card-gap;
+            alignment: start;
+            // First and alone: the one setting somebody may have to find without being able to
+            // read the rest.
+            PageLinks {
+                links: [{ title: Settings.words.language, value: Settings.words.language-name, page: "settings-language" }];
+            }
+            Section {
+                label: Settings.words.look;
+                PageLinks {
+                    links: [
+                        { title: Settings.words.theme, value: Settings.theme-name, page: "settings-look" },
+                        { title: Settings.words.layout, page: "settings-layout" },
+                        { title: Settings.words.rows, page: "settings-rows" },
+                        { title: Settings.words.motion, page: "settings-haptics" },
+                    ];
+                }
+            }
+            Section {
+                label: Settings.words.library;
+                PageLinks {
+                    links: [
+                        { title: Settings.words.library, page: "settings-library" },
+                        { title: Settings.words.lists, page: "settings-lists" },
+                        { title: Settings.words.storage, page: "settings-storage" },
+                    ];
+                }
+            }
+        }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            preferred-width: 0px;
+            spacing: Measures.card-gap;
+            alignment: start;
+            Section {
+                label: Settings.words.listening;
+                PageLinks {
+                    links: [
+                        { title: Settings.words.sound, page: "settings-sound" },
+                        { title: Settings.words.player, page: "settings-player" },
+                        { title: Settings.words.mini-player, page: "settings-miniplayer" },
+                        { title: Settings.words.queue, page: "settings-queue" },
+                        { title: Settings.words.tapes, page: "settings-tapes" },
+                    ];
+                }
+            }
+            Section {
+                label: Settings.words.other;
+                PageLinks {
+                    links: [
+                        { title: Settings.words.downloads, page: "settings-downloads" },
+                        { title: Settings.words.data, page: "settings-data" },
+                        { title: Settings.words.sync, page: "settings-sync" },
+                        { title: Settings.words.about, value: Settings.version, page: "settings-about" },
+                    ];
+                }
+            }
+        }
+    }
+}
+
+export component SettingsPage inherits Rectangle {
+    in property <length> room-bottom;
+    in-out property <int> roundness: 2;
+    // How taking out or bringing in a backup went (Your data), and whether it failed.
+    in property <string> notice;
+    in property <bool> notice-bad;
+    callback choose-roundness(int);
+    callback export-backup();
+    callback import-backup();
+
+    if Settings.page == "settings": RootSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-language": LanguageSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-look": ThemeSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "theme": CustomThemeSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-rows": RowsSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-haptics": MotionSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-layout": LayoutSettings {
+        room-bottom: root.room-bottom;
+        roundness <=> root.roundness;
+        choose-roundness(i) => {
+            root.choose-roundness(i);
+        }
+    }
+    if Settings.page == "settings-library": LibrarySettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-data": DataSettings {
+        room-bottom: root.room-bottom;
+        notice: root.notice;
+        notice-bad: root.notice-bad;
+        export-backup => {
+            root.export-backup();
+        }
+        import-backup => {
+            root.import-backup();
+        }
+    }
+    if Settings.page == "settings-sync": SyncSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "sync-songs": SyncSongsSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-about": AboutSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-credits": CreditsSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-notices": NoticesSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-sound": SoundSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "transitions": CrossfadeSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "equalizer": EqualizerSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "effects": EffectsSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "autoeq": AutoEqImport {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-player": PlayerSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "player-look": PlayerLookSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-queue": QueueSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-miniplayer": MiniPlayerSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-tapes": TapeSettingsPage {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-storage": StorageSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "set-aside": SetAsideSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "duplicates": CopiesSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "free-space": FreeSpaceSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "metadata": TagsSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "settings-downloads": DownloadsSettings {
+        room-bottom: root.room-bottom;
+    }
+    if Settings.page == "downloads": DownloadsSettingsPage {
+        room-bottom: root.room-bottom;
+    }
+    if !Settings.ready(Settings.page): LaterSettings {
+        room-bottom: root.room-bottom;
+    }
+
+    // On the tab's own page, the search of Settings; on a page it opened, the way back and the
+    // page's name (the phone's header over a page of the stack).
+    PageBar {
+        if Settings.page == "settings": SearchField {
+            hint: Settings.words.search;
+            text <=> Settings.query;
+            focus-asked: Tabs.box-asked;
+            focus-here: Tabs.box-tab == 3;
+            focus-chooses: !Tabs.box-typed;
+            edited(text) => {
+                Settings.search(text);
+            }
+        }
+        if Settings.page != "settings": MarkButton {
+            label: Words.say.back;
+            mark: Marks.back;
+            width: ControlLook.height;
+            height: ControlLook.height;
+            clicked => {
+                Settings.back();
+            }
+        }
+        // The page a row led to answers along its name, once (Echo).
+        if Settings.page != "settings": Rectangle {
+            horizontal-stretch: 0;
+            preferred-width: name.preferred-width;
+            min-width: name.min-width;
+            EchoGlow {
+                x: -Measures.space-s;
+                width: parent.width + 2 * Measures.space-s;
+                border-radius: Theme.radius-control;
+                ring: Settings.page;
+            }
+            name := HaloText {
+                width: parent.width;
+                height: parent.height;
+                text: Settings.title-of(Settings.page, Words.tag);
+                font-size: Measures.type-heading;
+                font-weight: 600;
+            }
+        }
+    }
+}

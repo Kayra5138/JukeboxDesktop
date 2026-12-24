@@ -1,0 +1,351 @@
+// The page of a thing that is played: a record, an artist, a folder, a book of tapes (MediaPage
+// on the phone); its head (MediaHead, as ListHeading fills it) and its songs under it. And the
+// wall of covers the records stand in (CoverGrid's wall, named under its covers).
+
+import { Words } from "words.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Pressable, TextButton, TextTone } from "controls.slint";
+import { Note, NoteTone } from "rows.slint";
+import { Song } from "media-row.slint";
+import { Check } from "check.slint";
+import { PlayButtons } from "play-buttons.slint";
+import { EchoGlow } from "echo.slint";
+
+// What a page is headed by: its name, how much is in it, who it is by (or where it is), its
+// cover, and whether it is shuffled as well as played (a folder of tapes is played in its order).
+export struct Opened {
+    open: bool,
+    // What kind of page it is, for the bar over it: Album, Artist, Folder, Tapes.
+    kind: string,
+    title: string,
+    line: string,
+    hint: string,
+    cover: image,
+    shuffles: bool,
+}
+
+// One of the links under a page's head (HeadLink): what it does, in red where it cannot be
+// undone (`danger`), faded where it cannot be done now (`off`).
+export struct HeadLink {
+    label: string,
+    danger: bool,
+    off: bool,
+}
+
+// The head every page of a thing has (MediaHead): its cover (HEAD_COVER) beside its name
+// (TYPE.head) and lines, the first the louder, and under them what is done with all of it, as
+// marks (PlayButtons: they say it in any language). A page whose cover is not one picture puts
+// its own in it, as a child. Under the buttons, where the page has one, a link to something more
+// to do with the whole of it (`link`, the phone's HeadLink: accent words, faded where it cannot
+// be pressed now) and a line saying how that is going (`note`, HeadNote; `note-bad` where it went
+// wrong). Where it has several, as a list of somebody's own has (Add tracks, Pin, Rename, Cover,
+// Delete list), they run on one after another and onto the next line (`links`, `link-at`); the
+// one `link` among them, after as many as `link-among` says (a record's page: Find the rest, Look
+// up, Set aside, as the phone has them), where it is not on a line of its own over them (-1).
+export component MediaHead inherits VerticalLayout {
+    in property <Opened> opened;
+    in property <[HeadLink]> links;
+    callback link-at(int);
+    in property <string> link;
+    in property <int> link-among: -1;
+    property <bool> joined: root.link != "" && root.link-among >= 0;
+    property <int> joined-at: min(root.link-among, root.links.length);
+    in property <bool> link-enabled: true;
+    in property <string> link-hint;
+    in property <string> note;
+    in property <bool> note-bad;
+    callback play-all;
+    callback shuffle-all;
+    callback link-pressed;
+    // What is done with it besides: nothing at all where it cannot be played (`plays` off: a song
+    // shared that the library has not), or put at the end of the queue (`queues`, the shared song
+    // page's Add to queue).
+    in property <bool> plays: true;
+    in property <bool> queues;
+    in property <string> queue-said;
+    callback queue-all;
+    padding-left: Measures.page-side;
+    padding-right: Measures.page-side;
+    padding-bottom: Measures.space-l;
+    spacing: Measures.space-l;
+    HorizontalLayout {
+        spacing: Measures.space-l;
+        Rectangle {
+            width: Measures.head-cover;
+            height: Measures.head-cover;
+            border-radius: Theme.radius-cover;
+            clip: true;
+            Image {
+                width: parent.width;
+                height: parent.height;
+                source: root.opened.cover;
+            }
+            // What stands for the cover where it is more than one picture, given by the page:
+            // a list's art (ListArt), drawn over the cover left empty.
+            @children
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: Measures.space-xs;
+            // The page arrived at answers along its name, once (Echo): a glow behind it.
+            Rectangle {
+                height: min(title.preferred-height, 3 * Measures.line-head);
+                EchoGlow {
+                    x: -Measures.space-s;
+                    width: parent.width + 2 * Measures.space-s;
+                    border-radius: Theme.radius-control;
+                    ring: root.opened.title;
+                }
+                title := Text {
+                    width: parent.width;
+                    height: parent.height;
+                    text: root.opened.title;
+                    color: Theme.text;
+                    font-size: Measures.type-head;
+                    font-weight: 600;
+                    wrap: word-wrap;
+                    overflow: elide;
+                    accessible-role: text;
+                }
+            }
+            Text {
+                text: root.opened.line;
+                color: Theme.text-secondary;
+                font-size: Measures.type-small;
+                overflow: elide;
+            }
+            if root.opened.hint != "": Text {
+                text: root.opened.hint;
+                color: Theme.text-muted;
+                font-size: Measures.type-hint;
+                overflow: elide;
+            }
+        }
+    }
+    if root.plays: PlayButtons {
+        shuffles: root.opened.shuffles;
+        queues: root.queues;
+        queue-said: root.queue-said;
+        play => {
+            root.play-all();
+        }
+        shuffle => {
+            root.shuffle-all();
+        }
+        queue => {
+            root.queue-all();
+        }
+    }
+    if root.link != "" && !root.joined: HorizontalLayout {
+        alignment: start;
+        TextButton {
+            label: root.link;
+            strong: true;
+            enabled: root.link-enabled;
+            accessible-description: root.link-hint;
+            clicked => {
+                root.link-pressed();
+            }
+        }
+    }
+    if root.links.length > 0 || root.joined: FlexboxLayout {
+        spacing: Measures.space-xs;
+        for place in root.links.length + (root.joined ? 1 : 0): TextButton {
+            // The one link here, or which of the others.
+            property <bool> own: root.joined && place == root.joined-at;
+            property <int> at: root.joined && place > root.joined-at ? place - 1 : place;
+            label: self.own ? root.link : root.links[self.at].label;
+            strong: true;
+            tone: !self.own && root.links[self.at].danger ? TextTone.danger : TextTone.accent;
+            enabled: self.own ? root.link-enabled : !root.links[self.at].off;
+            accessible-description: self.own ? root.link-hint : "";
+            clicked => {
+                if self.own {
+                    root.link-pressed();
+                } else {
+                    root.link-at(self.at);
+                }
+            }
+        }
+    }
+    if root.note != "": Note {
+        text: root.note;
+        tone: root.note-bad ? NoteTone.bad : NoteTone.muted;
+    }
+}
+
+// A line of the wall: as many covers as stand across it, the first of them [first] in the list,
+// [top] down the wall; or a heading over those after it (`head`, the songs' letter or month).
+export struct CoverLine {
+    first: int,
+    top: length,
+    head: string,
+    cells: [Song],
+    // How tall a line of the records with their songs is (`grouped`); nought for the others.
+    tall: length,
+}
+
+// How the wall is measured, by src/wall.rs (the phone's wallMeasure) for the level it is pinched
+// out to and its width: between it and the sides (`pad`), between its covers (`gap`), a cover's
+// side (`cell`), a line's height (`row`) and a heading's (`head`); names under the covers
+// (`named`, three to a line), and a line pressed as one (`dense`, thirteen and more: too small
+// to be pressed one by one).
+export struct WallMeasure {
+    pad: length,
+    gap: length,
+    cell: length,
+    row: length,
+    head: length,
+    named: bool,
+    dense: bool,
+}
+
+// One line of covers, each named under it with whoever it is by where the wall is close enough
+// (`named`), opened at a press; or the heading the covers after it stand under (the phone's
+// WallLine: its heading in the page's size, smaller from eight to a line). A dense line is one press, the cover where it landed (`cell-at`), its
+// covers square and only pictures (the phone's CoverRow and SquareCovers: a rounded corner on
+// each of hundreds of covers was a third of the frames missed).
+export component WallLine inherits Rectangle {
+    in property <CoverLine> line;
+    in property <WallMeasure> measure;
+    callback open(int);
+    // Which cover of the line a point across it is on (wallCellAt, in src/wall.rs).
+    pure callback cell-at(length) -> int;
+    // While songs are being chosen, a box over each cover's corner, ticked or half ticked as the
+    // record's songs are (`checking`); the other button on a cover chooses its songs (`held`, the
+    // phone's long press: its album menu's first entry, Select), where the pointer is.
+    in property <bool> checking;
+    callback held(int, length, length);
+    // How many covers are across it: what decides a heading's size.
+    in property <int> columns;
+    // The entry the keyboard is on (Library.cursor), a ring round its cover where it is on this
+    // line.
+    in property <int> cursor: -1;
+    height: root.line.head != "" ? root.measure.head : root.measure.row;
+    if root.line.head != "": Text {
+        x: root.measure.pad;
+        width: root.width - 2 * root.measure.pad;
+        y: root.height - self.height - Measures.space-xs;
+        text: root.line.head;
+        color: Theme.text;
+        font-size: root.columns >= 8 ? Measures.type-heading : Measures.type-head;
+        font-weight: 800;
+        overflow: elide;
+    }
+    if root.line.head == "" && !root.measure.dense: Rectangle {
+        y: 0;
+        height: root.measure.row;
+        for cell[j] in root.line.cells: Pressable {
+            x: root.measure.pad + j * (root.measure.cell + root.measure.gap);
+            y: 0;
+            width: root.measure.cell;
+            height: root.measure.row - root.measure.gap;
+            border-radius: Theme.radius-cover;
+            accessible-label: cell.title + ", " + cell.artist;
+            accessible-checkable: root.checking;
+            accessible-checked: cell.checked;
+            clicked => {
+                root.open(root.line.first + j);
+            }
+            asked(x, y) => {
+                root.held(root.line.first + j, x, y);
+            }
+            VerticalLayout {
+                alignment: start;
+                Rectangle {
+                    width: root.measure.cell;
+                    height: root.measure.cell;
+                    border-radius: Theme.radius-cover;
+                    // Cut round only where covers have corners: a square one is cut for nothing.
+                    clip: Theme.radius-cover > 0;
+                    Image {
+                        width: parent.width;
+                        height: parent.height;
+                        source: cell.cover;
+                    }
+                    // On the page's own colour, so that an empty box reads on any cover.
+                    if root.checking: Rectangle {
+                        x: Measures.space-s;
+                        y: Measures.space-s;
+                        width: Measures.check;
+                        height: Measures.check;
+                        border-radius: Theme.radius-check;
+                        background: Theme.surface;
+                        Check {
+                            on: cell.checked;
+                            mixed: cell.mixed;
+                        }
+                    }
+                }
+                if root.measure.named: Rectangle {
+                    height: Measures.space-xs;
+                }
+                if root.measure.named: Text {
+                    text: cell.title;
+                    color: Theme.text;
+                    font-size: Measures.type-hint;
+                    font-weight: 600;
+                    overflow: elide;
+                }
+                if root.measure.named: Text {
+                    text: cell.artist;
+                    color: Theme.text-muted;
+                    font-size: Measures.type-label;
+                    overflow: elide;
+                }
+            }
+        }
+    }
+    if root.line.head == "" && root.measure.dense: Pressable {
+        // No ripple: a whole line of a dense wall, its covers drawn as one.
+        ripples: false;
+        y: 0;
+        height: root.measure.row;
+        accessible-label: root.line.cells.length > 0 ? root.line.cells[0].title + ", " + root.line.cells[0].artist : "";
+        clicked => {
+            if root.cell-at(self.pressed-x) < root.line.cells.length {
+                root.open(root.line.first + root.cell-at(self.pressed-x));
+            }
+        }
+        asked(x, y) => {
+            if root.cell-at(self.pointer-x) < root.line.cells.length {
+                root.held(root.line.first + root.cell-at(self.pointer-x), x, y);
+            }
+        }
+        for cell[j] in root.line.cells: Image {
+            x: root.measure.pad + j * (root.measure.cell + root.measure.gap);
+            y: 0;
+            width: root.measure.cell;
+            height: root.measure.cell;
+            source: cell.cover;
+        }
+        // The boxes only while choosing: hundreds of hidden ones were drawn for nothing.
+        if root.checking: Rectangle {
+            x: 0;
+            y: 0;
+            for cell[j] in root.line.cells: Rectangle {
+                x: root.measure.pad + j * (root.measure.cell + root.measure.gap) + Measures.space-xxs;
+                y: Measures.space-xxs;
+                width: Measures.check;
+                height: Measures.check;
+                border-radius: Theme.radius-check;
+                background: Theme.surface;
+                Check {
+                    on: cell.checked;
+                    mixed: cell.mixed;
+                }
+            }
+        }
+    }
+    if root.line.head == "" && root.cursor >= root.line.first && root.cursor < root.line.first + root.line.cells.length: Rectangle {
+        x: root.measure.pad + (root.cursor - root.line.first) * (root.measure.cell + root.measure.gap) - Sizes.ring;
+        y: -Sizes.ring;
+        width: root.measure.cell + 2 * Sizes.ring;
+        height: root.measure.cell + 2 * Sizes.ring;
+        border-radius: Theme.radius-cover + Sizes.ring;
+        border-width: Sizes.ring;
+        border-color: Theme.accent;
+    }
+}

@@ -1,0 +1,448 @@
+// The player's settings over the player, from its gear, a tape's moon or the sleep timer's count
+// (the phone's PlayerPanel, PlayerSettings.tsx): a card with a tab for each part (TabbedCard), in
+// the place of the queue's column, as the phone's held sideways has it (panelPlace's `side`), the
+// cover and the buttons beside it where they are, nothing of the player dimmed. How it sounds
+// (SoundSettings: the effects worth choosing without leaving the song, and the equalizer and the
+// crossfade each with its switch and its few quick choices beside the way to the whole of it)
+// and when it stops (SleepSettings). The whole of the equalizer, the effects and the crossfade
+// open in the card (PageInCard), the pages Settings shows, a way back to where they were opened.
+//
+// And how it looks (LookSettings): what stands where the cover is, the cover or a record for a
+// song and the cover or a cassette for a tape, and the arm over a record (face.slint).
+//
+// What the phone's card has that the desktop's player does not do is left off rather than drawn
+// as settings that do nothing: the sliders of the music's own speed and pitch (Nightcore and
+// Slowed, which are made of them, are among the effects; a tape's speed is there); a tape's own
+// jumps; shaking for ten more minutes; and what moves with the music round the cover (the Look
+// tab's last row).
+
+import { Words } from "words.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Pressable, Chip, Segmented, TextButton } from "controls.slint";
+import { TabbedCard } from "cards.slint";
+import { PageScroll, SectionLabel } from "page.slint";
+import { Aside, LinkRow, RowCard, RowHint, Rule, Section, SwitchRow } from "rows.slint";
+import { Choosing, OptionPage, Sleep } from "next.slint";
+import { PromptPage, Prompting } from "menus.slint";
+import { Settings } from "pages/settings-pages.slint";
+import { AutoEqImport, Curve, EffectChip, EffectsSettings, EqualizerSettings, Shaping } from "pages/shaping-pages.slint";
+import { CrossfadeSettings, LengthSlider, Sound } from "pages/sound-pages.slint";
+import { Slider } from "slider.slint";
+import { CoverLookCard } from "face.slint";
+
+// The card as it stands: open or not, the tab showing (0 the sound, 1 the sleep timer, 2 the look), the page
+// open in it ("" none, or the Settings page it is: `equalizer`, `effects`, `transitions`), and
+// the words, the quick effects and whether a tape plays, which src/player_panel.rs puts in.
+export global Panel {
+    in-out property <bool> open;
+    in-out property <int> tab;
+    in-out property <string> page;
+    in property <bool> tape;
+    // The gear's name, and a tape's moon's.
+    in property <string> settings-said;
+    in property <string> sleep-said;
+    in property <string> sound-tab;
+    in property <string> sleep-tab;
+    in property <string> look-tab;
+    // How long the sleep timer has left, beside the tab's name; nothing with none counting.
+    in property <string> sleep-left;
+    in property <string> effects;
+    in property <string> more-effects;
+    in property <string> fewer-effects;
+    in property <string> all-effects;
+    in property <string> all-effects-note;
+    in property <string> equalizer-note;
+    // The effects beside the player in their order (EFFECT_CHIPS), the few always shown first
+    // (`first-chips`), each by its place among the Effects page's chips (`chip-at`), and whether
+    // the rest are shown (`more`); what a voice on does.
+    in property <[EffectChip]> chips;
+    in property <[EffectChip]> first-chips;
+    in property <[int]> chip-at;
+    in-out property <bool> more;
+    in property <string> voice-hint;
+    // A tape's speed on its slider: what it is, its words, where a drag stops, an arrow's step,
+    // how it is written, and the speed moved to, `keep` as it is let go.
+    in property <float> speed: 1;
+    in property <string> playback;
+    in property <string> normal;
+    in property <string> back-to-normal;
+    in property <string> speed-title;
+    pure callback snap-speed(float) -> float;
+    pure callback nudge-speed(float, int) -> float;
+    pure callback speed-said(float, string) -> string;
+    callback speed-moved(float, bool);
+    // Asked as the card opens, for what it shows to be read afresh.
+    callback opened();
+
+    // Opened at [tab], from the top of it.
+    public function show(tab: int) {
+        Settings.unfolded = false;
+        self.page = "";
+        self.tab = tab;
+        if !self.open {
+            self.open = true;
+            self.opened();
+        }
+    }
+
+    // A page of it opened in it.
+    public function go(page: string) {
+        Settings.unfolded = false;
+        self.page = page;
+    }
+
+    // Back from the page open: to the page of the card it was opened from (the equalizer's, for
+    // a correction brought in), or to the card itself.
+    public function up() {
+        if self.page == "choose" {
+            Choosing.open = false;
+            Choosing.paged = false;
+            self.go("");
+            return;
+        }
+        if self.page == "prompt" {
+            Prompting.open = false;
+            Prompting.paged = false;
+            self.go("");
+            return;
+        }
+        let parent = Settings.parent-of(self.page);
+        self.go(parent == "equalizer" || parent == "effects" || parent == "transitions" ? parent : "");
+    }
+
+    // Escape, or the window's way back: what is unfolded on its page folded, the page left, the
+    // card put away; false with no card open.
+    public function escape() -> bool {
+        if !self.open {
+            return false;
+        }
+        if self.page != "" {
+            if Settings.unfolded {
+                Settings.unfolded = false;
+            } else {
+                self.up();
+            }
+            return true;
+        }
+        self.open = false;
+        return true;
+    }
+}
+
+// What is faded and out of reach while what it belongs to is off, still there to come back to.
+component Dimmed inherits VerticalLayout {
+    in property <bool> off;
+    opacity: root.off ? Measures.disabled : 1;
+}
+
+// How it sounds (the phone's SoundSettings; the Settings tab's page of that name is another): the effects in one row of chips, the few first and the rest
+// behind More, and the way to all of them; the equalizer's card (EqualizerCard) and the
+// crossfade's (CrossfadeCard). None of it for a tape, which is heard as it was recorded.
+export component PanelSound inherits PageScroll {
+    in-card: true;
+    init => {
+        Shaping.read();
+        Sound.read();
+    }
+    // A tape's speed (the phone's Playback; its pitch is the voice's own): and the way back to
+    // normal, dimmed rather than taken away with nothing to undo, since it stands over a slider.
+    if Panel.tape: VerticalLayout {
+        spacing: Measures.space-s;
+        HorizontalLayout {
+            padding-left: Measures.space-xs;
+            SectionLabel {
+                horizontal-stretch: 1;
+                text: Words.upper(Panel.playback, Words.tag);
+                vertical-alignment: center;
+            }
+            TextButton {
+                label: Panel.normal;
+                accessible-label: Panel.back-to-normal;
+                enabled: Panel.speed != 1;
+                clicked => {
+                    Panel.speed-moved(1, true);
+                }
+            }
+        }
+        RowCard {
+            VerticalLayout {
+                padding-left: Measures.row-horizontal;
+                padding-right: Measures.row-horizontal;
+                padding-top: Measures.row-vertical;
+                padding-bottom: Measures.row-vertical;
+                Slider {
+                    label: Panel.speed-title;
+                    value: Panel.speed;
+                    minimum: 0.5;
+                    maximum: 2;
+                    centred: true;
+                    centre: 1;
+                    snap(value) => {
+                        return Panel.snap-speed(value);
+                    }
+                    nudged(value, by) => {
+                        return Panel.nudge-speed(value, by);
+                    }
+                    format(value, language) => {
+                        return Panel.speed-said(value, language);
+                    }
+                    dragged(value) => {
+                        Panel.speed-moved(value, false);
+                    }
+                    settled(value) => {
+                        Panel.speed-moved(value, true);
+                    }
+                }
+            }
+        }
+    }
+    if !Panel.tape: Section {
+        label: Panel.effects;
+        FlexboxLayout {
+            spacing: Measures.space-s;
+            for chip[i] in Panel.more ? Panel.chips : Panel.first-chips: Chip {
+                label: chip.label;
+                on: chip.on;
+                toggles: chip.toggles;
+                clicked => {
+                    Shaping.chip(Panel.chip-at[i]);
+                }
+            }
+            Chip {
+                label: Panel.more ? Panel.fewer-effects : Panel.more-effects;
+                accessible-expandable: true;
+                accessible-expanded: Panel.more;
+                clicked => {
+                    Panel.more = !Panel.more;
+                }
+            }
+        }
+        if Panel.voice-hint != "": Aside {
+            text: Panel.voice-hint;
+        }
+        VerticalLayout {
+            padding-top: Measures.space-s;
+            RowCard {
+                LinkRow {
+                    title: Panel.all-effects;
+                    hint: Panel.all-effects-note;
+                    clicked => {
+                        Panel.go("effects");
+                    }
+                }
+            }
+        }
+    }
+    // The equalizer's switch, its curve and the curves to choose from, as its page has them; the
+    // curve and the row under them lead to the page for the rest.
+    if !Panel.tape: RowCard {
+        SwitchRow {
+            title: Shaping.words.eq-title;
+            hint: Shaping.attached ? Shaping.words.attached : Shaping.words.saved;
+            checked <=> Shaping.eq-on;
+            toggled(on) => {
+                Shaping.switch-eq(on);
+            }
+        }
+        Dimmed {
+            off: !Shaping.eq-on;
+            padding-left: Measures.row-horizontal;
+            padding-right: Measures.row-horizontal;
+            padding-bottom: Measures.row-vertical;
+            spacing: Measures.space-m;
+            Pressable {
+                enabled: Shaping.eq-on;
+                dims: false;
+                border-radius: Theme.radius-control;
+                height: Sizes.curve-height;
+                accessible-label: Settings.title-of("equalizer", Words.tag);
+                clicked => {
+                    Panel.go("equalizer");
+                }
+                Curve {
+                    x: 0;
+                    y: 0;
+                    width: parent.width;
+                    height: parent.height;
+                }
+            }
+            Segmented {
+                options: Shaping.presets;
+                chosen: Shaping.preset;
+                scrolls: true;
+                enabled: Shaping.eq-on;
+                picked(at) => {
+                    Shaping.choose-preset(at);
+                }
+            }
+        }
+        Rule { }
+        LinkRow {
+            title: Panel.equalizer-note;
+            clicked => {
+                Panel.go("equalizer");
+            }
+        }
+    }
+    // The crossfade's switch and how far one song runs over the next, as its page has them
+    // first; the row under them leads there for the other transitions.
+    if !Panel.tape: RowCard {
+        SwitchRow {
+            title: Sound.words.title;
+            hint: Sound.words.about;
+            checked <=> Sound.enabled;
+            toggled => {
+                Sound.commit();
+            }
+        }
+        Rule { }
+        Dimmed {
+            off: !Sound.enabled;
+            padding-left: Measures.row-horizontal;
+            padding-right: Measures.row-horizontal;
+            padding-top: Measures.row-vertical;
+            padding-bottom: Measures.row-vertical;
+            LengthSlider {
+                label: Sound.words.overlap;
+                value <=> Sound.auto-ms;
+                ceiling: Sound.max-auto-ms;
+                enabled: Sound.enabled;
+            }
+        }
+        Rule { }
+        LinkRow {
+            title: Sound.words.more;
+            clicked => {
+                Panel.go("transitions");
+            }
+        }
+    }
+}
+
+// When it stops (the phone's SleepSettings, SleepTimerSection): the sleep timer's heading and the way to call
+// it off, dimmed with none set; what it is doing, or what it does; the chips that start it, the
+// one it was started from marked, pressed again starting afresh; and letting the song finish.
+export component PanelSleep inherits PageScroll {
+    in-card: true;
+    // What it is doing in the writing of a status, what it does in a hint's.
+    property <length> line-size: Sleep.running ? Measures.type-small : Measures.type-hint;
+    VerticalLayout {
+        spacing: Measures.space-m;
+        HorizontalLayout {
+            SectionLabel {
+                horizontal-stretch: 1;
+                text: Words.upper(Sleep.title, Words.tag);
+                vertical-alignment: center;
+            }
+            TextButton {
+                label: Sleep.cancel;
+                accessible-label: Sleep.cancel-said;
+                enabled: Sleep.running;
+                clicked => {
+                    Sleep.cancel-timer();
+                }
+            }
+        }
+        Text {
+            text: Sleep.line;
+            color: Sleep.running ? Theme.text : Theme.text-faint;
+            font-size: root.line-size;
+            wrap: word-wrap;
+        }
+        FlexboxLayout {
+            spacing: Measures.space-s;
+            for chip[i] in Sleep.chips: Chip {
+                label: chip;
+                on: i == Sleep.chosen;
+                clicked => {
+                    Sleep.chose(i);
+                }
+            }
+        }
+        RowCard {
+            SwitchRow {
+                title: Sleep.finish-title;
+                hint: Sleep.finish-note;
+                checked: Sleep.finish-track;
+                toggled(on) => {
+                    Sleep.let-finish(on);
+                }
+            }
+        }
+    }
+}
+
+// How it looks (the phone's LookSettings), as Settings › Player look has it.
+export component PanelLook inherits PageScroll {
+    in-card: true;
+    CoverLookCard { }
+}
+
+// The card itself, the tab's part in it or the page opened from it.
+export component PlayerPanel inherits TabbedCard {
+    tabs: [Panel.sound-tab, Panel.sleep-left == "" ? Panel.sleep-tab : Panel.sleep-tab + " " + Panel.sleep-left, Panel.look-tab];
+    tab: Panel.tab;
+    page-title: Panel.page == "" ? "" : Panel.page == "choose" ? Choosing.heading : Panel.page == "prompt" ? Prompting.heading : Settings.title-of(Panel.page, Words.tag);
+    picked(at) => {
+        Panel.show(at);
+    }
+    back => {
+        Panel.up();
+    }
+    close => {
+        Panel.open = false;
+    }
+    if Panel.page == "" && Panel.tab == 0: PanelSound {
+        x: 0;
+        y: 0;
+    }
+    if Panel.page == "" && Panel.tab == 1: PanelSleep {
+        x: 0;
+        y: 0;
+    }
+    if Panel.page == "" && Panel.tab == 2: PanelLook {
+        x: 0;
+        y: 0;
+    }
+    if Panel.page == "equalizer": EqualizerSettings {
+        x: 0;
+        y: 0;
+        in-card: true;
+    }
+    if Panel.page == "effects": EffectsSettings {
+        x: 0;
+        y: 0;
+        in-card: true;
+    }
+    if Panel.page == "autoeq": AutoEqImport {
+        x: 0;
+        y: 0;
+        in-card: true;
+    }
+    // A choice asked from the card, as a page of it (the cover's motion: OptionPage), not a card
+    // of its own over it.
+    if Panel.page == "choose": OptionPage {
+        x: 0;
+        y: 0;
+        picked => {
+            Choosing.open = false;
+            Choosing.paged = false;
+            Panel.up();
+        }
+    }
+    // A line asked for from the card (the sleep timer's minutes), as a page of it, as a choice is.
+    if Panel.page == "prompt": PromptPage {
+        x: 0;
+        y: 0;
+        done => {
+            Panel.up();
+        }
+    }
+    if Panel.page == "transitions": CrossfadeSettings {
+        x: 0;
+        y: 0;
+        in-card: true;
+    }
+}

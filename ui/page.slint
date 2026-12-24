@@ -1,0 +1,103 @@
+// What every tab's page has: a bar of its own controls floating over its top, and room
+// left above and below its content for the panes over it (usePageRoom, TopBar).
+
+import { ScrollView } from "scrolls.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Pane } from "glass.slint";
+import { Bars, Motion } from "look.slint";
+import { Tabs } from "tabs.slint";
+import { FrameGlass } from "frame.slint";
+
+export global Page {
+    out property <length> bar-height: Bars.bar-height;
+    // How wide the columns either side of the page are (columns.slint, set by the window): what
+    // moves sideways on a page (the shelves, the rack) runs on under them, seen through their
+    // frosted glass, its rows still beginning at the page's own edge.
+    in-out property <length> bleed-left;
+    in-out property <length> bleed-right;
+    // How tall the window is, for the frame's glass the bar lays (FrameGlass).
+    in-out property <length> window-height;
+    // Where a page's content starts: under its bar, with a little room.
+    out property <length> top: Measures.page-top + bar-height + Measures.space-m;
+}
+
+// The bar along the top of a page, floating: whatever the page puts in it, side by side. Where
+// the bars do not float, across the top of the page from the window's edge, its controls where
+// they were (Pane `docks`). Out of the way with a page's list as it goes down, where that is
+// set (Bars.top-out: the phone's barOut), gliding there only when it goes by itself.
+export component PageBar inherits Pane {
+    // Room at its left for a strip of tabs (Tabs.strip-width, none since the tabs are the tree
+    // down the left), the page's controls after.
+    in property <bool> tabs: true;
+    docks: true;
+    y: (self.docked ? 0px : Measures.page-top) - Bars.top-out;
+    height: self.docked ? Bars.room : Page.bar-height;
+    animate y { duration: Bars.gliding && !Motion.still ? Sizes.bar-glide : 0ms; }
+    // The page's controls after the tabs' room (Tabs.strip-width, app.slint: too narrow for all,
+    // the tabs run on sideways once the widest page's search box is down to its hint), or the
+    // row under the tabs where the bar is in two rows (Bars.two-rows).
+    property <length> top-room: (root.docked ? Measures.page-top : 0px) + Measures.space-s;
+    property <length> room: root.width - 2 * Measures.space-s;
+    // None where there is no strip (the tabs are a tree down the left: columns.slint).
+    property <length> own-x: Bars.two-rows || !root.tabs || Tabs.strip-width <= 0 ? 0px : Tabs.strip-width + Measures.control-gap;
+    // Docked, a part of the window's frame: its one glass laid from here, over the page and under
+    // the bar's own controls, the page below the bar left as it is (frame.slint).
+    framed: self.docked;
+    if root.docked: FrameGlass {
+        x: -Page.bleed-left;
+        y: -root.y;
+        width: Page.bleed-left + root.width + Page.bleed-right;
+        height: Page.window-height;
+        hole-x: Page.bleed-left;
+        hole-y: Bars.room;
+        hole-width: root.width;
+        hole-height: Page.window-height - Bars.room;
+    }
+    own := HorizontalLayout {
+        x: Measures.space-s + root.own-x;
+        y: root.top-room + (Bars.two-rows && root.tabs ? Sizes.bar-control + Measures.space-s : 0px);
+        width: root.room - root.own-x;
+        height: Sizes.bar-control;
+        spacing: Measures.control-gap;
+        @children
+    }
+}
+
+// A page's heading over a card (the phone's section label).
+export component SectionLabel inherits Text {
+    color: Theme.text-faint;
+    font-size: Measures.type-label;
+    font-weight: 600;
+    letter-spacing: Sizes.label-tracking;
+}
+
+// A page that scrolls as one piece (PageScroll, the phone's SettingsPage): its groups one
+// under another from under its bar, a card's distance apart, clear of the panes at its sides
+// and of the bar of what is playing at its foot (`room-bottom`).
+//
+// In a card that is a place of its own (`in-card`: the player's card of settings, TabbedCard), a
+// page of the card's: in from the card's edges by a step, from its top, under no bar (the phone's
+// usePageRoom in a card).
+export component PageScroll inherits ScrollView {
+    in property <length> room-bottom;
+    in property <bool> in-card;
+    hides-bar: !root.in-card;
+    VerticalLayout {
+        padding-left: root.in-card ? Measures.space-m : Measures.page-side;
+        padding-right: root.in-card ? Measures.space-m : Measures.page-side;
+        padding-top: root.in-card ? Measures.space-m : Page.top + Measures.space-s;
+        padding-bottom: root.in-card ? Measures.space-m : root.room-bottom;
+        spacing: Measures.card-gap;
+        alignment: start;
+        @children
+    }
+}
+
+// A short note at the head of a page, or where there is nothing yet (PageNote, ScreenState).
+export component PageNote inherits Text {
+    color: Theme.text-muted;
+    font-size: Measures.type-body;
+    wrap: word-wrap;
+}

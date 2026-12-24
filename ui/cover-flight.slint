@@ -1,0 +1,55 @@
+// A record opened from the rack: the sleeve in front lifted off it, turning as it
+// goes, and laid down where the record's page has its cover, top left, while the other records
+// fade; once it is there the page opens under it, its own cover where the flying one came down.
+// Where it starts and where it lands are said by the rack (rack.slint, `Flow.opening`); landed,
+// src/flow opens the page (`Flow.landed`). Held still (Motion), the page opens at once instead.
+
+import { Theme } from "theme.slint";
+import { Sizes } from "sizes.slint";
+import { Motion } from "look.slint";
+
+export global CoverFlight {
+    in-out property <bool> flying;
+    in-out property <image> face;
+    in-out property <length> from-x;
+    in-out property <length> from-y;
+    in-out property <length> from-side;
+    in-out property <length> to-x;
+    in-out property <length> to-y;
+    in-out property <length> to-side;
+    in-out property <length> perspective;
+    // Come down where it was going: the page is to be opened now.
+    callback landed();
+}
+
+// The sleeve on its way, over everything in the window; from nought to one along the way, quick
+// to leave and settling softly, a half turn's swing about its upright middle on the way.
+export component CoverFlightLayer inherits Rectangle {
+    if CoverFlight.flying: Rectangle {
+        property <float> t: 0;
+        init => {
+            self.t = 1;
+        }
+        animate t { duration: Motion.still ? 0ms : Sizes.cover-flight; easing: cubic-bezier(0.3, 0, 0.2, 1); }
+        property <length> side: CoverFlight.from-side + (CoverFlight.to-side - CoverFlight.from-side) * self.t;
+        Image {
+            x: CoverFlight.from-x + (CoverFlight.to-x - CoverFlight.from-x) * parent.t - root.absolute-position.x;
+            y: CoverFlight.from-y + (CoverFlight.to-y - CoverFlight.from-y) * parent.t - root.absolute-position.y;
+            width: parent.side;
+            height: parent.side;
+            source: CoverFlight.face;
+            image-fit: fill;
+            rotation-y: sin(parent.t * 180deg) * Sizes.cover-flight-turn * 1deg;
+            perspective: CoverFlight.perspective;
+            pivot-y: parent.side / 2;
+        }
+        Timer {
+            interval: Sizes.cover-flight;
+            running: true;
+            triggered => {
+                self.running = false;
+                CoverFlight.landed();
+            }
+        }
+    }
+}

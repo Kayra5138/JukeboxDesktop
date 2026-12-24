@@ -1,0 +1,96 @@
+// What is coming out of the speaker when it is a preview (the phone's PreviewBar and
+// useHeardPreview): where the bar of what is playing would be, and in its place, since a preview
+// is not in the player and the player's own bar would go on naming whatever was paused to make
+// room for it, the wrong song under the right sound. It names the song heard and says, before
+// anything else, that it is a preview of it and that the song itself is coming. One thing can be
+// done to it, which is to stop it; there is nothing to open. Filled by src/heard.rs.
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Pane, PaneSide } from "glass.slint";
+import { HaloText, MarkButton, Marks } from "controls.slint";
+
+export global Heard {
+    in property <bool> shown;
+    in property <string> title;
+    in property <string> artist;
+    in property <image> cover;
+    // The one word that matters here, in the language's capitals; the note after the artist;
+    // what the stop button is called.
+    in property <string> label;
+    in property <string> note;
+    in property <string> stop-said;
+    callback stop();
+}
+
+export component PreviewBar inherits Pane {
+    docks: true;
+    inner: PaneSide.top;
+    accessible-role: groupbox;
+    accessible-label: Heard.label + " " + Heard.title;
+    property <length> cover-size: root.height - 2 * Measures.space-m;
+    property <length> text-x: Measures.space-m + root.cover-size + Measures.space-s;
+    property <length> text-width: max(0px, stop.x - Measures.space-s - root.text-x);
+    Rectangle {
+        x: Measures.space-m;
+        y: Measures.space-m;
+        width: root.cover-size;
+        height: root.cover-size;
+        border-radius: Theme.radius-cover;
+        background: Theme.surface-raised;
+        clip: true;
+        Image {
+            width: parent.width;
+            height: parent.height;
+            source: Heard.cover;
+            image-fit: ImageFit.cover;
+        }
+    }
+    heading := HorizontalLayout {
+        x: root.text-x;
+        y: (root.height - self.preferred-height - Measures.space-xxs - note.height) / 2;
+        width: root.text-width;
+        height: self.preferred-height;
+        spacing: Measures.space-s;
+        alignment: start;
+        Text {
+            text: Heard.label;
+            color: Theme.accent;
+            font-size: Measures.type-label;
+            font-weight: 700;
+            letter-spacing: Sizes.label-tracking;
+            vertical-alignment: center;
+        }
+        HaloText {
+            horizontal-stretch: 1;
+            text: Heard.title;
+            color: Theme.text;
+            font-size: Measures.type-body;
+            overflow: elide;
+        }
+    }
+    note := HaloText {
+        x: root.text-x;
+        y: heading.y + heading.height + Measures.space-xxs;
+        width: root.text-width;
+        height: self.preferred-height;
+        text: Heard.artist == "" ? Heard.note : Heard.artist + " · " + Heard.note;
+        color: Theme.text-muted;
+        font-size: Measures.type-hint;
+        overflow: elide;
+    }
+    // A tap on the row being previewed stops it, and this is that tap; the song goes on coming.
+    stop := MarkButton {
+        x: root.width - Measures.space-m - self.width;
+        y: (root.height - self.height) / 2;
+        width: self.preferred-width;
+        height: self.preferred-height;
+        label: Heard.stop-said;
+        mark: Marks.pause;
+        mark-size: Sizes.tab-icon;
+        clicked => {
+            Heard.stop();
+        }
+    }
+}

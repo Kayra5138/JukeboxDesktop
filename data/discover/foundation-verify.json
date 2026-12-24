@@ -1,0 +1,2033 @@
+{
+  "jobs": [
+    {
+      "job": {
+        "id": "job1",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Twilight",
+          "channel": "bôa",
+          "thumbnail": null,
+          "duration": 200,
+          "discoveryTitle": "Frozen",
+          "discoveryArtist": "bôa"
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "done",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1
+      },
+      "placement": null,
+      "tagged": {
+        "title": "Frozen",
+        "artist": "bôa"
+      },
+      "suspect": true,
+      "foundAnother": true
+    },
+    {
+      "job": {
+        "id": "job1",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Frozen (Official Audio)",
+          "channel": "bôa",
+          "thumbnail": null,
+          "duration": 200,
+          "discoveryTitle": "Frozen",
+          "discoveryArtist": "bôa"
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "done",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1
+      },
+      "placement": null,
+      "tagged": {
+        "title": "Frozen",
+        "artist": "bôa"
+      },
+      "suspect": false,
+      "foundAnother": false
+    },
+    {
+      "job": {
+        "id": "job1",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "ヒグチアイ / いってらっしゃい",
+          "channel": "Ai Higuchi - Topic",
+          "thumbnail": null,
+          "duration": 200,
+          "discoveryTitle": "Itterasshai",
+          "discoveryArtist": "Ai Higuchi"
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "done",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1
+      },
+      "placement": null,
+      "tagged": {
+        "title": "Itterasshai",
+        "artist": "Ai Higuchi"
+      },
+      "suspect": false,
+      "foundAnother": false
+    },
+    {
+      "job": {
+        "id": "job1",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Linkin Park - Faint (Official Audio)",
+          "channel": "Linkin Park",
+          "thumbnail": null,
+          "duration": 200,
+          "placement": {
+            "album": "Meteora",
+            "title": "Faint",
+            "artist": "Linkin Park",
+            "track": 3,
+            "disc": null,
+            "year": 2003,
+            "genre": null
+          }
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "done",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1
+      },
+      "placement": {
+        "album": "Meteora",
+        "title": "Faint",
+        "artist": "Linkin Park",
+        "track": 3,
+        "disc": null,
+        "year": 2003,
+        "genre": null
+      },
+      "tagged": {
+        "title": "Faint",
+        "artist": "Linkin Park"
+      },
+      "suspect": false,
+      "foundAnother": false
+    },
+    {
+      "job": {
+        "id": "job1",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Linkin Park - Numb (Official Audio)",
+          "channel": "Linkin Park",
+          "thumbnail": null,
+          "duration": 200,
+          "placement": {
+            "album": "Meteora",
+            "title": "Faint",
+            "artist": "Linkin Park",
+            "track": 3,
+            "disc": null,
+            "year": 2003,
+            "genre": null
+          }
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "done",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1
+      },
+      "placement": {
+        "album": "Meteora",
+        "title": "Faint",
+        "artist": "Linkin Park",
+        "track": 3,
+        "disc": null,
+        "year": 2003,
+        "genre": null
+      },
+      "tagged": {
+        "title": "Faint",
+        "artist": "Linkin Park"
+      },
+      "suspect": true,
+      "foundAnother": true
+    },
+    {
+      "job": {
+        "id": "job1",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Twilight",
+          "channel": "bôa",
+          "thumbnail": null,
+          "duration": 200
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "done",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1
+      },
+      "placement": null,
+      "tagged": null,
+      "suspect": false,
+      "foundAnother": false
+    },
+    {
+      "job": {
+        "id": "job1",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Twilight",
+          "channel": "bôa",
+          "thumbnail": null,
+          "duration": 200,
+          "discoveryTitle": "Frozen"
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "failed",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1
+      },
+      "placement": null,
+      "tagged": {
+        "title": "Frozen",
+        "artist": ""
+      },
+      "suspect": false,
+      "foundAnother": true
+    },
+    {
+      "job": {
+        "id": "d",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Twilight",
+          "channel": "bôa",
+          "thumbnail": null,
+          "duration": 200,
+          "discoveryTitle": "Frozen",
+          "discoveryArtist": "bôa"
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "done",
+        "progress": 100,
+        "trackId": "discover:d",
+        "error": null,
+        "described": true,
+        "finishedAt": 1,
+        "discoverKey": "mbid"
+      },
+      "placement": null,
+      "tagged": {
+        "title": "Frozen",
+        "artist": "bôa"
+      },
+      "suspect": true,
+      "foundAnother": true
+    },
+    {
+      "job": {
+        "id": "h",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Twilight",
+          "channel": "bôa",
+          "thumbnail": null,
+          "duration": 200,
+          "discoveryTitle": "Frozen",
+          "discoveryArtist": "bôa"
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "found",
+        "progress": 100,
+        "trackId": null,
+        "error": null,
+        "described": true,
+        "finishedAt": 1,
+        "discoverKey": "mbid2"
+      },
+      "placement": null,
+      "tagged": {
+        "title": "Frozen",
+        "artist": "bôa"
+      },
+      "suspect": false,
+      "foundAnother": true
+    },
+    {
+      "job": {
+        "id": "l",
+        "video": {
+          "id": "",
+          "url": "",
+          "title": "Frozen",
+          "channel": "bôa",
+          "thumbnail": null,
+          "duration": 200,
+          "discoveryTitle": "Frozen",
+          "discoveryArtist": "bôa",
+          "find": {
+            "query": "bôa Frozen",
+            "artist": "bôa",
+            "title": "Frozen",
+            "durationSec": null
+          }
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "found",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1,
+        "discoverKey": "mbid3"
+      },
+      "placement": null,
+      "tagged": {
+        "title": "Frozen",
+        "artist": "bôa"
+      },
+      "suspect": false,
+      "foundAnother": false
+    },
+    {
+      "job": {
+        "id": "m",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Twilight",
+          "channel": "bôa",
+          "thumbnail": null,
+          "duration": 200,
+          "discoveryTitle": "Frozen",
+          "discoveryArtist": "bôa"
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "done",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1
+      },
+      "placement": null,
+      "tagged": {
+        "title": "Frozen",
+        "artist": "bôa"
+      },
+      "suspect": true,
+      "foundAnother": true
+    },
+    {
+      "job": {
+        "id": "f",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Twilight",
+          "channel": "bôa",
+          "thumbnail": null,
+          "duration": 200,
+          "discoveryTitle": "Frozen",
+          "discoveryArtist": "bôa"
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "failed",
+        "progress": 100,
+        "trackId": null,
+        "error": null,
+        "described": true,
+        "finishedAt": 1,
+        "discoverKey": "mbid4"
+      },
+      "placement": null,
+      "tagged": {
+        "title": "Frozen",
+        "artist": "bôa"
+      },
+      "suspect": false,
+      "foundAnother": true
+    },
+    {
+      "job": {
+        "id": "g",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Twilight",
+          "channel": "bôa",
+          "thumbnail": null,
+          "duration": 200,
+          "discoveryTitle": "Frozen",
+          "discoveryArtist": "bôa"
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "downloading",
+        "progress": 100,
+        "trackId": null,
+        "error": null,
+        "described": true,
+        "finishedAt": 1,
+        "discoverKey": "mbid5"
+      },
+      "placement": null,
+      "tagged": {
+        "title": "Frozen",
+        "artist": "bôa"
+      },
+      "suspect": false,
+      "foundAnother": true
+    },
+    {
+      "job": {
+        "id": "job1",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Twilight",
+          "channel": "bôa",
+          "thumbnail": null,
+          "duration": 200,
+          "discoveryTitle": "Frozen",
+          "discoveryArtist": "bôa"
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "downloading",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1
+      },
+      "placement": null,
+      "tagged": {
+        "title": "Frozen",
+        "artist": "bôa"
+      },
+      "suspect": false,
+      "foundAnother": true
+    },
+    {
+      "job": {
+        "id": "job1",
+        "video": {
+          "id": "",
+          "url": "",
+          "title": "bôa - Twilight",
+          "channel": "bôa",
+          "thumbnail": null,
+          "duration": 200,
+          "discoveryTitle": "Frozen",
+          "discoveryArtist": "bôa",
+          "find": {
+            "query": "bôa Frozen",
+            "artist": "bôa",
+            "title": "Frozen",
+            "durationSec": null
+          }
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "queued",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1
+      },
+      "placement": null,
+      "tagged": {
+        "title": "Frozen",
+        "artist": "bôa"
+      },
+      "suspect": false,
+      "foundAnother": false
+    },
+    {
+      "job": {
+        "id": "job1",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Song",
+          "channel": "x",
+          "thumbnail": null,
+          "duration": 200,
+          "discoveryTitle": "  ",
+          "placement": {
+            "album": "R",
+            "title": "Other",
+            "track": 1
+          }
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "done",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1
+      },
+      "placement": {
+        "album": "R",
+        "title": "Other",
+        "artist": null,
+        "track": 1,
+        "disc": null,
+        "year": null,
+        "genre": null
+      },
+      "tagged": {
+        "title": "Other",
+        "artist": ""
+      },
+      "suspect": true,
+      "foundAnother": true
+    },
+    {
+      "job": {
+        "id": "job1",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Song",
+          "channel": "x",
+          "thumbnail": null,
+          "duration": 200,
+          "placement": {
+            "album": "R",
+            "title": "Other",
+            "track": 0
+          }
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "done",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1
+      },
+      "placement": null,
+      "tagged": null,
+      "suspect": false,
+      "foundAnother": false
+    },
+    {
+      "job": {
+        "id": "job1",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Something Else",
+          "channel": "x",
+          "thumbnail": null,
+          "duration": 200,
+          "placement": {
+            "album": " R ",
+            "albumArtist": " ",
+            "title": " Other ",
+            "artist": "",
+            "track": 2,
+            "disc": 1.5,
+            "year": 1999,
+            "genre": " Rock "
+          }
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "done",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1
+      },
+      "placement": {
+        "album": "R",
+        "title": "Other",
+        "artist": null,
+        "track": 2,
+        "disc": null,
+        "year": 1999,
+        "genre": "Rock"
+      },
+      "tagged": {
+        "title": "Other",
+        "artist": ""
+      },
+      "suspect": true,
+      "foundAnother": true
+    },
+    {
+      "job": {
+        "id": "c2",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Twilight",
+          "channel": "bôa",
+          "thumbnail": null,
+          "duration": 200,
+          "discoveryTitle": "Frozen",
+          "discoveryArtist": "bôa"
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "cancelled",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1,
+        "discoverKey": ""
+      },
+      "placement": null,
+      "tagged": {
+        "title": "Frozen",
+        "artist": "bôa"
+      },
+      "suspect": false,
+      "foundAnother": true
+    },
+    {
+      "job": {
+        "id": "job1",
+        "video": {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "",
+          "channel": "x",
+          "thumbnail": null,
+          "duration": 200,
+          "discoveryTitle": "Frozen"
+        },
+        "format": "mp3",
+        "folder": "Music",
+        "status": "done",
+        "progress": 100,
+        "trackId": "42",
+        "error": null,
+        "described": true,
+        "finishedAt": 1
+      },
+      "placement": null,
+      "tagged": {
+        "title": "Frozen",
+        "artist": ""
+      },
+      "suspect": false,
+      "foundAnother": false
+    }
+  ],
+  "wrongFinds": [
+    7,
+    8,
+    11
+  ],
+  "tracks": [
+    {
+      "id": "42",
+      "title": "Frozen",
+      "artist": "bôa",
+      "durationSec": 200
+    },
+    {
+      "id": "43",
+      "title": "Twilight",
+      "artist": "bôa",
+      "durationSec": 200
+    },
+    {
+      "id": "44",
+      "title": "Faint",
+      "artist": null,
+      "durationSec": 1
+    }
+  ],
+  "mistakes": [
+    {
+      "jobs": [
+        {
+          "id": "a",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "42",
+          "error": null,
+          "described": true,
+          "finishedAt": 1
+        },
+        {
+          "id": "b",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "43",
+          "error": null,
+          "described": true,
+          "finishedAt": 1
+        },
+        {
+          "id": "c",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "discover:c",
+          "error": null,
+          "described": true,
+          "finishedAt": 1,
+          "discoverKey": "k"
+        },
+        {
+          "id": "d",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "99",
+          "error": null,
+          "described": true,
+          "finishedAt": 1
+        },
+        {
+          "id": "n",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "Linkin Park - Numb",
+            "channel": "Linkin Park",
+            "thumbnail": null,
+            "duration": 200,
+            "placement": {
+              "album": "Meteora",
+              "title": "Faint",
+              "artist": "Linkin Park",
+              "track": 3,
+              "disc": null,
+              "year": 2003,
+              "genre": null
+            }
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "44",
+          "error": null,
+          "described": true,
+          "finishedAt": null,
+          "createdAt": 3
+        }
+      ],
+      "right": [],
+      "found": [
+        [
+          "44",
+          "n"
+        ],
+        [
+          "42",
+          "a"
+        ]
+      ]
+    },
+    {
+      "jobs": [
+        {
+          "id": "a",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "42",
+          "error": null,
+          "described": true,
+          "finishedAt": 1
+        },
+        {
+          "id": "b",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "43",
+          "error": null,
+          "described": true,
+          "finishedAt": 1
+        },
+        {
+          "id": "c",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "discover:c",
+          "error": null,
+          "described": true,
+          "finishedAt": 1,
+          "discoverKey": "k"
+        },
+        {
+          "id": "d",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "99",
+          "error": null,
+          "described": true,
+          "finishedAt": 1
+        },
+        {
+          "id": "n",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "Linkin Park - Numb",
+            "channel": "Linkin Park",
+            "thumbnail": null,
+            "duration": 200,
+            "placement": {
+              "album": "Meteora",
+              "title": "Faint",
+              "artist": "Linkin Park",
+              "track": 3,
+              "disc": null,
+              "year": 2003,
+              "genre": null
+            }
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "44",
+          "error": null,
+          "described": true,
+          "finishedAt": null,
+          "createdAt": 3
+        }
+      ],
+      "right": [
+        "42:abcdefghijk"
+      ],
+      "found": [
+        [
+          "44",
+          "n"
+        ]
+      ]
+    },
+    {
+      "jobs": [
+        {
+          "id": "a",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "42",
+          "error": null,
+          "described": true,
+          "finishedAt": 1
+        },
+        {
+          "id": "b",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "43",
+          "error": null,
+          "described": true,
+          "finishedAt": 1
+        },
+        {
+          "id": "c",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "discover:c",
+          "error": null,
+          "described": true,
+          "finishedAt": 1,
+          "discoverKey": "k"
+        },
+        {
+          "id": "d",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "99",
+          "error": null,
+          "described": true,
+          "finishedAt": 1
+        },
+        {
+          "id": "n",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "Linkin Park - Numb",
+            "channel": "Linkin Park",
+            "thumbnail": null,
+            "duration": 200,
+            "placement": {
+              "album": "Meteora",
+              "title": "Faint",
+              "artist": "Linkin Park",
+              "track": 3,
+              "disc": null,
+              "year": 2003,
+              "genre": null
+            }
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "44",
+          "error": null,
+          "described": true,
+          "finishedAt": null,
+          "createdAt": 3
+        },
+        {
+          "id": "e",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Frozen",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "42",
+          "error": null,
+          "described": true,
+          "finishedAt": 5
+        }
+      ],
+      "right": [],
+      "found": [
+        [
+          "44",
+          "n"
+        ]
+      ]
+    },
+    {
+      "jobs": [
+        {
+          "id": "e",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Frozen",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "42",
+          "error": null,
+          "described": true,
+          "finishedAt": 0
+        },
+        {
+          "id": "a",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "42",
+          "error": null,
+          "described": true,
+          "finishedAt": 1
+        },
+        {
+          "id": "b",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "43",
+          "error": null,
+          "described": true,
+          "finishedAt": 1
+        },
+        {
+          "id": "c",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "discover:c",
+          "error": null,
+          "described": true,
+          "finishedAt": 1,
+          "discoverKey": "k"
+        },
+        {
+          "id": "d",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "bôa - Twilight",
+            "channel": "bôa",
+            "thumbnail": null,
+            "duration": 200,
+            "discoveryTitle": "Frozen",
+            "discoveryArtist": "bôa"
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "99",
+          "error": null,
+          "described": true,
+          "finishedAt": 1
+        },
+        {
+          "id": "n",
+          "video": {
+            "id": "abcdefghijk",
+            "url": "",
+            "title": "Linkin Park - Numb",
+            "channel": "Linkin Park",
+            "thumbnail": null,
+            "duration": 200,
+            "placement": {
+              "album": "Meteora",
+              "title": "Faint",
+              "artist": "Linkin Park",
+              "track": 3,
+              "disc": null,
+              "year": 2003,
+              "genre": null
+            }
+          },
+          "format": "mp3",
+          "folder": "Music",
+          "status": "done",
+          "progress": 100,
+          "trackId": "44",
+          "error": null,
+          "described": true,
+          "finishedAt": null,
+          "createdAt": 3
+        }
+      ],
+      "right": [],
+      "found": [
+        [
+          "44",
+          "n"
+        ],
+        [
+          "42",
+          "a"
+        ]
+      ]
+    }
+  ],
+  "names": [
+    [
+      "Frozen",
+      "bôa - Frozen (Official Audio)",
+      true
+    ],
+    [
+      "Numb (feat. Jay-Z)",
+      "Linkin Park - Numb [Official Music Video]",
+      true
+    ],
+    [
+      "Numb (Remastered 2011)",
+      "Numb",
+      true
+    ],
+    [
+      "Señorita",
+      "Shawn Mendes, Camila Cabello - Senorita (Lyrics)",
+      true
+    ],
+    [
+      "The Line (from the series Arcane League of Legends)",
+      "Twenty One Pilots - The Line (from Arcane Season 2) [Official Music Video]",
+      true
+    ],
+    [
+      "Frozen",
+      "bôa - Twilight",
+      false
+    ],
+    [
+      "A",
+      "B",
+      false
+    ],
+    [
+      "いってらっしゃい",
+      "ヒグチアイ / いってらっしゃい",
+      true
+    ],
+    [
+      "(Official Video)",
+      "x official video",
+      true
+    ]
+  ],
+  "another": [
+    [
+      "Frozen",
+      "bôa",
+      "bôa - Twilight",
+      true
+    ],
+    [
+      "Frozen",
+      null,
+      "bôa - Twilight",
+      true
+    ],
+    [
+      "Itterasshai",
+      "Ai Higuchi",
+      "ヒグチアイ / いってらっしゃい",
+      false
+    ],
+    [
+      "  ",
+      "x",
+      "y",
+      false
+    ],
+    [
+      "x",
+      "y",
+      " ",
+      false
+    ],
+    [
+      "Frozen",
+      "bôa",
+      "bôa - Frozen",
+      false
+    ],
+    [
+      "Frozen",
+      "bôa",
+      "bôa official video",
+      true
+    ],
+    [
+      "ありがとう",
+      "x",
+      "Thank You",
+      false
+    ]
+  ],
+  "videoNames": [
+    [
+      "bôa - Twilight (Official Audio)",
+      "bôa",
+      "bôa",
+      {
+        "title": "Twilight",
+        "artist": "bôa"
+      }
+    ],
+    [
+      "Twilight",
+      "bôa - Topic",
+      null,
+      {
+        "title": "Twilight",
+        "artist": "bôa"
+      }
+    ],
+    [
+      "Numb ft. Jay-Z [Lyrics]",
+      "",
+      "Linkin Park",
+      {
+        "title": "Numb",
+        "artist": "Linkin Park"
+      }
+    ],
+    [
+      "Numb",
+      "",
+      null,
+      {
+        "title": "Numb",
+        "artist": ""
+      }
+    ],
+    [
+      "Thriller",
+      "MichaelJacksonVEVO",
+      null,
+      {
+        "title": "Thriller",
+        "artist": "MichaelJackson"
+      }
+    ],
+    [
+      "Song",
+      "VEVO",
+      null,
+      {
+        "title": "Song",
+        "artist": "VEVO"
+      }
+    ],
+    [
+      "Song",
+      "",
+      "  Spaced  ",
+      {
+        "title": "Song",
+        "artist": "Spaced"
+      }
+    ]
+  ],
+  "rightKey": "42:abc",
+  "writings": [
+    [
+      "Itterasshai",
+      "ヒグチアイ / いってらっしゃい",
+      "Ai Higuchi",
+      true
+    ],
+    [
+      "Frozen",
+      "bôa - Twilight",
+      "bôa",
+      false
+    ],
+    [
+      "Frozen",
+      "Official Video",
+      "",
+      false
+    ],
+    [
+      "いってらっしゃい",
+      "Itterasshai MV",
+      "",
+      true
+    ],
+    [
+      "Song",
+      "bôa bôa",
+      "bôa",
+      false
+    ],
+    [
+      "Kelvin",
+      "Song 4K",
+      "",
+      false
+    ],
+    [
+      "",
+      "",
+      "",
+      false
+    ]
+  ],
+  "choices": [
+    {
+      "song": {
+        "title": "Faint",
+        "artist": "Linkin Park"
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Linkin Park - Numb",
+          "channel": "Linkin Park",
+          "duration": 162,
+          "thumbnail": null
+        },
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Linkin Park - Faint (Official Audio)",
+          "channel": "Linkin Park",
+          "duration": 162,
+          "thumbnail": null
+        }
+      ],
+      "chosen": 1
+    },
+    {
+      "song": {
+        "title": "Faint",
+        "artist": "Linkin Park"
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Faint live",
+          "channel": "Linkin Park",
+          "duration": 162,
+          "thumbnail": null
+        },
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Linkin Park Numb",
+          "channel": "Linkin Park",
+          "duration": 162,
+          "thumbnail": null
+        },
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Faint",
+          "channel": "Someone Else",
+          "duration": 162,
+          "thumbnail": null
+        }
+      ],
+      "chosen": -1
+    },
+    {
+      "song": {
+        "title": "Faint",
+        "artist": "Linkin Park"
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Linkin Park Faint cover",
+          "channel": "Linkin Park",
+          "duration": 162,
+          "thumbnail": null
+        },
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Linkin Park Faint reaction",
+          "channel": "Linkin Park",
+          "duration": 162,
+          "thumbnail": null
+        },
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Linkin Park Faint",
+          "channel": "Linkin Park",
+          "duration": 3600,
+          "thumbnail": null
+        }
+      ],
+      "chosen": -1
+    },
+    {
+      "song": {
+        "title": "Faint",
+        "artist": "Linkin Park",
+        "durationSec": 162
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Linkin Park Faint",
+          "channel": "Linkin Park",
+          "duration": 300,
+          "thumbnail": null
+        }
+      ],
+      "chosen": -1
+    },
+    {
+      "song": {
+        "title": "Itterasshai",
+        "artist": "Ai Higuchi",
+        "durationSec": 235
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "some other song",
+          "channel": "Somebody",
+          "duration": 235,
+          "thumbnail": null
+        },
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "ヒグチアイ / いってらっしゃい",
+          "channel": "Ai Higuchi - Topic",
+          "duration": 236,
+          "thumbnail": null
+        }
+      ],
+      "chosen": 1
+    },
+    {
+      "song": {
+        "title": "Itterasshai",
+        "artist": "Ai Higuchi",
+        "durationSec": 235
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "ぜんぜん別の曲",
+          "channel": "Somebody",
+          "duration": 235,
+          "thumbnail": null
+        }
+      ],
+      "chosen": -1
+    },
+    {
+      "song": {
+        "title": "Itterasshai",
+        "artist": "Ai Higuchi",
+        "durationSec": 235
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Ai Higuchi live",
+          "channel": "Ai Higuchi",
+          "duration": 235,
+          "thumbnail": null
+        }
+      ],
+      "chosen": -1
+    },
+    {
+      "song": {
+        "title": "Itterasshai",
+        "artist": "Ai Higuchi",
+        "durationSec": 235,
+        "loose": true
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "いってらっしゃい MV",
+          "channel": "ヒグチアイ",
+          "duration": 250,
+          "thumbnail": null
+        },
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "ヒグチアイ / いってらっしゃい",
+          "channel": "ヒグチアイ",
+          "duration": 235,
+          "thumbnail": null
+        }
+      ],
+      "chosen": 1
+    },
+    {
+      "song": {
+        "title": "Itterasshai",
+        "artist": "Ai Higuchi",
+        "durationSec": 235,
+        "loose": true
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "いってらっしゃい cover",
+          "channel": "x",
+          "duration": 235,
+          "thumbnail": null
+        },
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "いってらっしゃい MV",
+          "channel": "ヒグチアイ",
+          "duration": 250,
+          "thumbnail": null
+        }
+      ],
+      "chosen": 1
+    },
+    {
+      "song": {
+        "title": "Itterasshai",
+        "artist": "Ai Higuchi",
+        "durationSec": 235,
+        "loose": true
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "cover",
+          "channel": "x",
+          "duration": 235,
+          "thumbnail": null
+        },
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "full concert",
+          "channel": "x",
+          "duration": 3600,
+          "thumbnail": null
+        },
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "別の曲",
+          "channel": "x",
+          "duration": 400,
+          "thumbnail": null
+        }
+      ],
+      "chosen": -1
+    },
+    {
+      "song": {
+        "title": "Itterasshai",
+        "artist": "Ai Higuchi",
+        "loose": true
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "いってらっしゃい",
+          "channel": "ヒグチアイ",
+          "duration": 235,
+          "thumbnail": null
+        }
+      ],
+      "chosen": -1
+    },
+    {
+      "song": {
+        "title": "Itterasshai",
+        "artist": "Ai Higuchi",
+        "loose": true
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Ai Higuchi いってらっしゃい",
+          "channel": "ヒグチアイ",
+          "duration": 235,
+          "thumbnail": null
+        }
+      ],
+      "chosen": 0
+    },
+    {
+      "song": {
+        "title": "Faint",
+        "artist": "Linkin Park",
+        "durationSec": 162,
+        "loose": true
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Something",
+          "channel": "Linkin Park",
+          "duration": 162,
+          "thumbnail": null
+        },
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Linkin Park - Faint (Official Audio)",
+          "channel": "Linkin Park",
+          "duration": 164,
+          "thumbnail": null
+        }
+      ],
+      "chosen": 1
+    },
+    {
+      "song": {
+        "title": "Frozen",
+        "artist": "bôa",
+        "durationSec": 228,
+        "loose": true
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Twilight (Official Audio)",
+          "channel": "bôa",
+          "duration": 228,
+          "thumbnail": null
+        }
+      ],
+      "chosen": -1
+    },
+    {
+      "song": {
+        "title": "Frozen",
+        "artist": "bôa",
+        "durationSec": 228,
+        "loose": false
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Twilight (Official Audio)",
+          "channel": "bôa",
+          "duration": 228,
+          "thumbnail": null
+        }
+      ],
+      "chosen": -1
+    },
+    {
+      "song": {
+        "title": "Frozen",
+        "artist": "bôa",
+        "durationSec": 228,
+        "loose": true
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Duvet",
+          "channel": "bôa - Topic",
+          "duration": 230,
+          "thumbnail": null
+        },
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Twilight (Official Audio)",
+          "channel": "bôa",
+          "duration": 228,
+          "thumbnail": null
+        }
+      ],
+      "chosen": -1
+    },
+    {
+      "song": {
+        "title": "Frozen",
+        "artist": "bôa",
+        "durationSec": 228,
+        "loose": true
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Twilight (Official Audio)",
+          "channel": "bôa",
+          "duration": 228,
+          "thumbnail": null
+        },
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "bôa - Frozen (Official Audio)",
+          "channel": "bôa",
+          "duration": 229,
+          "thumbnail": null
+        }
+      ],
+      "chosen": 1
+    },
+    {
+      "song": {
+        "title": "The Line (from the series Arcane League of Legends)",
+        "artist": "Twenty One Pilots",
+        "durationSec": 211,
+        "loose": true
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Twenty One Pilots - The Line (from Arcane Season 2) [Official Music Video]",
+          "channel": "Twenty One Pilots",
+          "duration": 212,
+          "thumbnail": null
+        }
+      ],
+      "chosen": 0
+    },
+    {
+      "song": {
+        "title": "Let Me Heal You (demo)",
+        "artist": "AURORA",
+        "durationSec": 240,
+        "loose": true
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "AURORA - Let Me Heal You (Lyric Video)",
+          "channel": "AURORA",
+          "duration": 240,
+          "thumbnail": null
+        }
+      ],
+      "chosen": -1
+    },
+    {
+      "song": {
+        "title": "Let Me Heal You (demo)",
+        "artist": "AURORA",
+        "durationSec": 240,
+        "loose": true
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "AURORA - Let Me Heal You (Lyric Video)",
+          "channel": "AURORA",
+          "duration": 240,
+          "thumbnail": null
+        },
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "AURORA - Let Me Heal You (Demo)",
+          "channel": "AURORA",
+          "duration": 238,
+          "thumbnail": null
+        }
+      ],
+      "chosen": 1
+    },
+    {
+      "song": {
+        "title": "Let Me Heal You (from the album A Different Kind of Human)",
+        "artist": "AURORA",
+        "durationSec": 240
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "AURORA - Let Me Heal You (Lyric Video)",
+          "channel": "AURORA",
+          "duration": 240,
+          "thumbnail": null
+        }
+      ],
+      "chosen": 0
+    },
+    {
+      "song": {
+        "title": "1979",
+        "artist": "The Smashing Pumpkins",
+        "durationSec": 0
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "The Smashing Pumpkins - 1979 (Official Video)",
+          "channel": "SmashingPumpkinsVEVO",
+          "duration": 266,
+          "thumbnail": null
+        },
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "1979",
+          "channel": "x",
+          "duration": 0,
+          "thumbnail": null
+        }
+      ],
+      "chosen": 0
+    },
+    {
+      "song": {
+        "title": "Faint",
+        "artist": "",
+        "loose": true
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Faint",
+          "channel": "x",
+          "duration": 100,
+          "thumbnail": null
+        }
+      ],
+      "chosen": -1
+    },
+    {
+      "song": {
+        "title": "Live Forever",
+        "artist": "Oasis"
+      },
+      "videos": [
+        {
+          "id": "abcdefghijk",
+          "url": "",
+          "title": "Oasis - Live Forever (Official Video)",
+          "channel": "Oasis",
+          "duration": 280,
+          "thumbnail": null
+        }
+      ],
+      "chosen": 0
+    }
+  ],
+  "queries": [
+    [
+      "Linkin Park",
+      "Numb",
+      "Linkin Park Numb official audio"
+    ],
+    [
+      "",
+      "Numb",
+      "Numb official audio"
+    ],
+    [
+      "  ",
+      "  ",
+      "official audio"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+// The tabs as the window keeps them (three columns, the tabs a tree down the left,
+// ui/columns.slint NavColumn): which is open, the views of the three tabs that have some with
+// the one chosen, kept in step with each tab's own (app.slint); a view picked (`picked`), a tab
+// pressed again (`again`) and a tab's search box gone into (`box-*`), answered by
+// crates/app/src/tabs.rs.
+
+export global Tabs {
+    in-out property <int> open;
+    // How wide a strip of tabs over a page's bar would be: none since the tabs are the tree
+    // (app.slint keeps it at nought, and the page's bar its controls at its left: page.slint).
+    in-out property <length> strip-width;
+    in property <[string]> library;
+    in property <int> library-at;
+    in property <[string]> lists;
+    in property <int> lists-at;
+    in property <[string]> search;
+    in property <int> search-at;
+    callback picked(int, int);
+    // Tab [int] pressed again while it is open, on its own row or on the view of it already
+    // chosen (`true` for the tab's own row: the Library's goes on to its next view at the last):
+    // the way back to the start of it a step at a time (crates/app/src/tabs.rs).
+    callback again(int, bool);
+    // The search box of tab `box-tab` gone into, one more each time: Search's at the last of its
+    // steps pressed again, any tab's for Ctrl+F. Every tab's box takes both (SearchField
+    // `focus-asked`, `focus-here`): the Library's is there under every other tab.
+    in-out property <int> box-asked;
+    in-out property <int> box-tab;
+    // Gone into with a letter typed from the page, put at its end (type to find).
+    in-out property <bool> box-typed;
+}

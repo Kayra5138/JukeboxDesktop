@@ -1,0 +1,73 @@
+// What the window says, in the language in use: the one way a word reaches a .slint file
+// (src/words fills it, and fills it again when the language changes, so the whole window
+// changes at once). No word is written in a .slint file (tests/ui_rules.rs); a page's own words
+// come in its global (Settings.words, Next, Sound…), filled the same way, and these are the
+// window's own parts': its buttons, the player's, the cards' answers.
+
+export struct WindowWords {
+    // The tabs down the left.
+    library: string,
+    lists: string,
+    search: string,
+    stats: string,
+    settings: string,
+    back: string,
+    close: string,
+    cancel: string,
+    save: string,
+    play: string,
+    pause: string,
+    next: string,
+    previous: string,
+    shuffle: string,
+    clear-search: string,
+    position: string,
+    // The player's column: its words, and the heading over what comes next (with how many, in
+    // capitals as the phone writes a heading).
+    lyrics: string,
+    lyrics-heading: string,
+    up-next-heading: string,
+    // The same as the name of the player column's tab, as it is written.
+    up-next: string,
+    // The player's jumps, by the seconds chosen.
+    back-seconds: string,
+    forward-seconds: string,
+    jump-back: string,
+    jump-forward: string,
+    opens-player: string,
+    close-player: string,
+    no-lyrics: string,
+    follow-lyrics: string,
+    track-menu: string,
+    view: string,
+    pinned: string,
+    list-menu: string,
+    new-list: string,
+    your-lists: string,
+    from-listening: string,
+    search-lists: string,
+    follows-tag: string,
+    smart-list: string,
+    // A list's shuffle: what goes before its name and after it (Slint has no way to put a name
+    // in a line's slot, so Rust parts the line there).
+    shuffle-list-before: string,
+    shuffle-list-after: string,
+    move: string,
+    // What a row pulled sideways uncovers (SwipeRow): taken out of the queue, a song put next
+    // or at the end of the queue.
+    remove: string,
+    swipe-play-next: string,
+    swipe-queue: string,
+}
+
+export global Words {
+    // The language in use, by its tag (`en`, `pt-BR`): read by a binding that asks Rust for
+    // words (a page's name, a value as a slider shows it), so that it is asked again when the
+    // language changes.
+    in property <string> tag;
+    in property <WindowWords> say;
+    // [line] in capitals as the language in use writes them (format.upper): Slint's own
+    // to-uppercase knows no language, and a Turkish i lost its dot ("DINLEME"). [tag] is passed
+    // so that a binding is asked again when the language changes.
+    pure callback upper(string, string) -> string;
+}

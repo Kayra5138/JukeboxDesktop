@@ -1,0 +1,295 @@
+{
+  "checkboxColumn": 52,
+  "groups": [
+    {
+      "group": [
+        "a",
+        "b"
+      ],
+      "selected": [],
+      "mark": false,
+      "toggled": [
+        "a",
+        "b"
+      ],
+      "holdsAll": false
+    },
+    {
+      "group": [
+        "a",
+        "b"
+      ],
+      "selected": [
+        "a"
+      ],
+      "mark": "mixed",
+      "toggled": [
+        "a",
+        "b"
+      ],
+      "holdsAll": false
+    },
+    {
+      "group": [
+        "a",
+        "b"
+      ],
+      "selected": [
+        "a",
+        "b",
+        "c"
+      ],
+      "mark": true,
+      "toggled": [
+        "c"
+      ],
+      "holdsAll": true
+    },
+    {
+      "group": [],
+      "selected": [
+        "a"
+      ],
+      "mark": false,
+      "toggled": [
+        "a"
+      ],
+      "holdsAll": false
+    },
+    {
+      "group": [
+        "a",
+        "b",
+        "c"
+      ],
+      "selected": [
+        "x"
+      ],
+      "mark": false,
+      "toggled": [
+        "x",
+        "a",
+        "b",
+        "c"
+      ],
+      "holdsAll": false
+    },
+    {
+      "group": [
+        "a"
+      ],
+      "selected": [
+        "a"
+      ],
+      "mark": true,
+      "toggled": [],
+      "holdsAll": true
+    },
+    {
+      "group": [
+        "a",
+        "b"
+      ],
+      "selected": [
+        "b",
+        "x"
+      ],
+      "mark": "mixed",
+      "toggled": [
+        "b",
+        "x",
+        "a"
+      ],
+      "holdsAll": false
+    }
+  ],
+  "drags": [
+    {
+      "ids": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "selected": [],
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "after": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "ids": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "selected": [
+        "b"
+      ],
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "after": []
+    },
+    {
+      "ids": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "selected": [
+        "f"
+      ],
+      "rows": [
+        4,
+        2,
+        0
+      ],
+      "after": [
+        "f",
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ]
+    },
+    {
+      "ids": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "selected": [],
+      "rows": [
+        2,
+        4,
+        1
+      ],
+      "after": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "ids": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "selected": [
+        "c",
+        "d"
+      ],
+      "rows": [
+        3,
+        3,
+        5,
+        -4
+      ],
+      "after": []
+    },
+    {
+      "ids": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "selected": [],
+      "rows": [
+        0,
+        9
+      ],
+      "after": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "ids": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "selected": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "rows": [
+        5,
+        0
+      ],
+      "after": []
+    },
+    {
+      "ids": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "selected": [
+        "x"
+      ],
+      "rows": [
+        0
+      ],
+      "after": [
+        "x",
+        "a"
+      ]
+    },
+    {
+      "ids": [
+        "only"
+      ],
+      "selected": [],
+      "rows": [
+        0,
+        3,
+        -1
+      ],
+      "after": [
+        "only"
+      ]
+    }
+  ]
+}

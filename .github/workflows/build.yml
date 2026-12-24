@@ -1,0 +1,71 @@
+# Builds, tests and packages Jukebox Desktop on Windows and macOS: the packages cargo-packager
+# makes on each (crates/app/Cargo.toml, package.metadata.packager) are kept as the run's
+# artifacts. Only when started by hand (Actions, Build, Run workflow): never by a push. Linux's
+# are made on one's own machine (scripts/package-linux.sh). The tests that need a sound card and
+# music (#[ignore]) are left out.
+name: Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      system:
+        description: Which to build
+        type: choice
+        options: [both, windows, macos]
+        default: both
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # The version the packages were tried with; a newer one is taken by choice, not by chance.
+  CARGO_PACKAGER_VERSION: 0.11.8
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.system == 'windows' && '["windows-latest"]' || inputs.system == 'macos' && '["macos-latest"]' || '["windows-latest", "macos-latest"]') }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # The patch to Slint and the scripts must keep their line ends on Windows for patch and
+      # bash to read them.
+      - name: Keep line ends as they are
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Slint with the lens
+        run: bash scripts/vendor-slint.sh
+
+      # In the packages' own profile, so that they are built once; every crate of the workspace,
+      # the tests that ask for a release build among them. Every failure at once, a run being dear.
+      - name: Test
+        run: cargo test --profile dist --no-fail-fast
+
+      - name: Install cargo-packager
+        run: cargo install cargo-packager --locked --version "$CARGO_PACKAGER_VERSION"
+
+      - name: Package
+        run: cargo packager --profile dist
+
+      # The .app itself is left out: an artifact is a zip, which loses what in it may be run;
+      # the .dmg carries it whole.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jukebox-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            target/packages/*-setup.exe
+            target/packages/*.dmg

@@ -1,0 +1,56 @@
+// The rest of a record (the phone's album-rest.tsx, Find the rest of this album): every track of
+// it as MusicBrainz lists the pressing the library's tracks fit best, the ones here and the
+// missing ones, ticked to be downloaded; each missing one's row says how its download is getting
+// on (crates/app/src/album_rest.rs). A page over the Library tab, a card to a disc.
+
+import { CardAction, CardListPage, FootBarData, ListCardData } from "card-list.slint";
+
+export global AlbumRest {
+    // Open over the Library's view, and what its bar says it is.
+    in-out property <bool> page;
+    in property <string> title;
+    // The record, the pressing read and how much of it is here; what the list cannot vouch for.
+    in property <string> note;
+    // Try again, where asking again could be answered differently; the quiet links under the
+    // note (the other list, Undo of the order).
+    in property <CardAction> head;
+    in property <[CardAction]> links;
+    in property <[ListCardData]> cards;
+    in property <bool> loading;
+    // Said in place of the list: looking, or why there is none.
+    in property <string> empty;
+    // Download the ticked, and Stop searching, along the foot while anything is missing.
+    in property <bool> footed;
+    in property <FootBarData> foot;
+    callback head-pressed();
+    callback link-pressed(int);
+    callback row-pressed(int, int);
+    callback row-link(int, int);
+    callback foot-pressed(int);
+}
+
+export component AlbumRestPage inherits CardListPage {
+    note: AlbumRest.note;
+    head: AlbumRest.head;
+    links: AlbumRest.links;
+    cards: AlbumRest.cards;
+    loading: AlbumRest.loading;
+    empty: AlbumRest.empty;
+    footed: AlbumRest.footed;
+    foot: AlbumRest.foot;
+    head-pressed => {
+        AlbumRest.head-pressed();
+    }
+    row-pressed(card, row) => {
+        AlbumRest.row-pressed(card, row);
+    }
+    row-link(card, row) => {
+        AlbumRest.row-link(card, row);
+    }
+    link-pressed(at) => {
+        AlbumRest.link-pressed(at);
+    }
+    foot-pressed(at) => {
+        AlbumRest.foot-pressed(at);
+    }
+}

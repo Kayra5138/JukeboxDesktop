@@ -1,0 +1,361 @@
+// Settings › Sync (settings-sync, the desktop's own page; crates/app/src/sync.rs): pairing a
+// phone by the QR or the code typed in its place, the phones paired, each removable, when each
+// last caught up, Sync now, which groups of settings are shared with the phone, and where this
+// computer listens (docs/sync-protocol.md). From a phone's row, the songs only on it, ticked and
+// fetched (SyncSongsSettings, sync-songs; §8.1).
+
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { PageNote, PageScroll } from "../page.slint";
+import { Sizes } from "../sizes.slint";
+import { Button, ButtonKind, TextButton, TextTone } from "../controls.slint";
+import { LinkRow, Note, NoteTone, Row, RowCard, RowHint, RowValue, Rule, Section, SwitchRow } from "../rows.slint";
+import { CardGroupData, FootBarData, GroupedCardListPage } from "../card-list.slint";
+import { Settings } from "settings-pages.slint";
+
+export struct SyncWords {
+    note: string,
+    pair: string,
+    pair-hint: string,
+    code: string,
+    stop-pairing: string,
+    paired: string,
+    none: string,
+    remove: string,
+    now: string,
+    now-hint: string,
+    addresses: string,
+    shared: string,
+    theme: string,
+    theme-hint: string,
+    language: string,
+    language-hint: string,
+    playing: string,
+    playing-hint: string,
+    shared-note: string,
+    firewall: string,
+    firewall-note: string,
+    copy: string,
+    songs: string,
+    songs-hint: string,
+    songs-open-hint: string,
+    auto-fetch: string,
+    auto-fetch-hint: string,
+    waiting: string,
+}
+
+// A command that lets the phone in, under the firewall it is for (src/sync/firewall.rs).
+export struct SyncFirewallLine {
+    tool: string,
+    command: string,
+}
+
+// A phone paired: its name, and when it last caught up or that it is connected now.
+export struct SyncPeer {
+    id: string,
+    name: string,
+    said: string,
+}
+
+export global SyncPage {
+    in property <SyncWords> words;
+    // The pair being shown: its QR drawn, its code, how long it has left.
+    in property <bool> pairing;
+    in property <image> qr;
+    in property <string> code;
+    in property <string> left;
+    in property <[SyncPeer]> peers;
+    // Where this computer listens, and the port with what the firewall needs.
+    in property <string> addresses;
+    in property <string> port;
+    // What came of Sync now, or why nothing listens.
+    in property <string> note;
+    in property <bool> note-bad;
+    // The groups of settings shared with the phone (docs/sync-protocol.md §5.2, sync:apart):
+    // theme, language, what plays (by their place in data/sync-settings.json's groups); on unless
+    // kept apart here.
+    in-out property <bool> share-theme: true;
+    in-out property <bool> share-language: true;
+    in-out property <bool> share-playing: true;
+    callback share(int, bool);
+    // If the phone cannot get in: what to run (Linux), or where the system's answer is.
+    in property <[SyncFirewallLine]> firewall;
+    callback copy(string);
+    callback pair();
+    callback stop-pairing();
+    callback remove(string);
+    callback sync-now();
+    // Sync now's states: pressed only with a phone connected (none: why, under the card), and
+    // running, not pressed again, while a round of catching up is under way.
+    in property <bool> connected;
+    in property <bool> syncing;
+    // Bring new songs by themselves (docs/sync-protocol.md §8.2b, sync:autoFetch).
+    in-out property <bool> auto-fetch: true;
+    callback auto-fetch-changed(bool);
+    // The songs only on a phone (§8.1): what the page says over them, or while there are none
+    // (`songs-empty`, after `songs-loading`); in groups by folder; the bar along the foot while
+    // any are ticked or coming.
+    in property <string> songs-note;
+    in property <string> songs-empty;
+    in property <bool> songs-loading;
+    in property <[CardGroupData]> songs-groups;
+    in property <FootBarData> songs-foot;
+    in property <bool> songs-footed;
+    callback open-songs(string);
+    callback songs-group(int);
+    callback songs-group-check(int);
+    callback songs-row(int, int);
+    callback songs-foot-pressed(int);
+}
+
+export component SyncSettings inherits PageScroll {
+    PageNote {
+        text: SyncPage.words.note;
+    }
+    Section {
+        if !SyncPage.pairing: RowCard {
+            LinkRow {
+                title: SyncPage.words.pair;
+                hint: SyncPage.words.pair-hint;
+                clicked => {
+                    SyncPage.pair();
+                }
+            }
+        }
+        if SyncPage.pairing: RowCard {
+            VerticalLayout {
+                padding: Measures.space-m;
+                spacing: Measures.space-s;
+                alignment: start;
+                RowHint {
+                    text: SyncPage.words.pair-hint;
+                }
+                HorizontalLayout {
+                    alignment: center;
+                    Image {
+                        source: SyncPage.qr;
+                        width: Sizes.pair-code;
+                        height: Sizes.pair-code;
+                        image-rendering: pixelated;
+                        accessible-role: image;
+                        accessible-label: SyncPage.words.pair;
+                    }
+                }
+                HorizontalLayout {
+                    alignment: center;
+                    Text {
+                        text: SyncPage.code;
+                        color: Theme.text;
+                        font-size: Measures.type-heading;
+                        font-weight: 600;
+                        letter-spacing: Sizes.label-tracking;
+                        accessible-role: text;
+                        accessible-label: SyncPage.words.code;
+                        accessible-value: SyncPage.code;
+                    }
+                }
+                HorizontalLayout {
+                    alignment: center;
+                    RowHint {
+                        text: SyncPage.left;
+                    }
+                }
+                HorizontalLayout {
+                    alignment: center;
+                    Button {
+                        label: SyncPage.words.stop-pairing;
+                        kind: ButtonKind.secondary;
+                        clicked => {
+                            SyncPage.stop-pairing();
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Section {
+        label: SyncPage.words.paired;
+        RowCard {
+            if SyncPage.peers.length == 0: Row {
+                title: SyncPage.words.none;
+            }
+            for peer[i] in SyncPage.peers: VerticalLayout {
+                if i > 0: Rule { }
+                Row {
+                    title: peer.name;
+                    hint: peer.said;
+                    VerticalLayout {
+                        alignment: center;
+                        TextButton {
+                            label: SyncPage.words.remove;
+                            tone: TextTone.danger;
+                            clicked => {
+                                SyncPage.remove(peer.id);
+                            }
+                        }
+                    }
+                }
+                Rule { }
+                LinkRow {
+                    title: SyncPage.words.songs;
+                    hint: SyncPage.words.songs-hint;
+                    clicked => {
+                        SyncPage.open-songs(peer.id);
+                        Settings.open("sync-songs");
+                    }
+                }
+            }
+            // Sync now, a button where its row was: what it does over it.
+            Rule { }
+            VerticalLayout {
+                padding: Measures.space-m;
+                spacing: Measures.space-s;
+                RowHint {
+                    text: SyncPage.words.now-hint;
+                }
+                HorizontalLayout {
+                    alignment: start;
+                    Button {
+                        label: SyncPage.words.now;
+                        kind: ButtonKind.secondary;
+                        busy: SyncPage.syncing;
+                        enabled: SyncPage.connected && !SyncPage.syncing;
+                        clicked => {
+                            SyncPage.sync-now();
+                        }
+                    }
+                }
+            }
+        }
+        Note {
+            text: SyncPage.note != "" ? SyncPage.note : SyncPage.peers.length > 0 && !SyncPage.connected ? SyncPage.words.waiting : "";
+            tone: SyncPage.note-bad ? NoteTone.bad : NoteTone.muted;
+        }
+    }
+    Section {
+        RowCard {
+            SwitchRow {
+                title: SyncPage.words.auto-fetch;
+                hint: SyncPage.words.auto-fetch-hint;
+                checked <=> SyncPage.auto-fetch;
+                toggled(on) => {
+                    SyncPage.auto-fetch-changed(on);
+                }
+            }
+        }
+    }
+    Section {
+        label: SyncPage.words.shared;
+        RowCard {
+            SwitchRow {
+                title: SyncPage.words.theme;
+                hint: SyncPage.words.theme-hint;
+                checked <=> SyncPage.share-theme;
+                toggled(on) => {
+                    SyncPage.share(0, on);
+                }
+            }
+            Rule { }
+            SwitchRow {
+                title: SyncPage.words.language;
+                hint: SyncPage.words.language-hint;
+                checked <=> SyncPage.share-language;
+                toggled(on) => {
+                    SyncPage.share(1, on);
+                }
+            }
+            Rule { }
+            SwitchRow {
+                title: SyncPage.words.playing;
+                hint: SyncPage.words.playing-hint;
+                checked <=> SyncPage.share-playing;
+                toggled(on) => {
+                    SyncPage.share(2, on);
+                }
+            }
+        }
+        RowHint {
+            text: SyncPage.words.shared-note;
+        }
+    }
+    Section {
+        RowCard {
+            Row {
+                title: SyncPage.words.addresses;
+                hint: SyncPage.port;
+                RowValue {
+                    text: SyncPage.addresses;
+                }
+            }
+        }
+    }
+    // If the phone cannot reach this computer: a firewall in between (everybody
+    // may have one; his ufw dropped the phone until he let the port in).
+    Section {
+        label: SyncPage.words.firewall;
+        RowCard {
+            VerticalLayout {
+                padding: Measures.space-m;
+                spacing: Measures.space-s;
+                RowHint {
+                    text: SyncPage.words.firewall-note;
+                }
+                for line[i] in SyncPage.firewall: VerticalLayout {
+                    spacing: Measures.space-xxs;
+                    if i == 0 || SyncPage.firewall[i - 1].tool != line.tool: Text {
+                        text: line.tool;
+                        color: Theme.text-secondary;
+                        font-size: Measures.type-label;
+                        font-weight: 600;
+                    }
+                    HorizontalLayout {
+                        spacing: Measures.space-s;
+                        Text {
+                            text: line.command;
+                            color: Theme.text;
+                            font-size: Measures.type-small;
+                            wrap: word-wrap;
+                            vertical-alignment: center;
+                            horizontal-stretch: 1;
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            TextButton {
+                                label: SyncPage.words.copy;
+                                accessible-description: line.command;
+                                clicked => {
+                                    SyncPage.copy(line.command);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// The songs only on the phone (sync-songs; the phone's page of the same): in
+// groups by their folder, each ticked or all of a folder at once, fetched from the bar along the
+// foot, one at a time, how far it has come said there.
+export component SyncSongsSettings inherits GroupedCardListPage {
+    note: SyncPage.songs-note;
+    empty: SyncPage.songs-empty;
+    open-hint: SyncPage.words.songs-open-hint;
+    groups: SyncPage.songs-groups;
+    loading: SyncPage.songs-loading;
+    foot: SyncPage.songs-foot;
+    footed: SyncPage.songs-footed;
+    group-pressed(g) => {
+        SyncPage.songs-group(g);
+    }
+    group-check(g) => {
+        SyncPage.songs-group-check(g);
+    }
+    row-pressed(g, r) => {
+        SyncPage.songs-row(g, r);
+    }
+    foot-pressed(at) => {
+        SyncPage.songs-foot-pressed(at);
+    }
+}

@@ -1,0 +1,100 @@
+// Words on one line that, where they are longer than their room, run round (the phone's
+// RunningText): off to the left and in again from the right, the same words a gap
+// behind, until they stand at their start again, where they rest; rather than being cut short.
+// Where they fit they stand still; held still (Motion), cut short with an ellipsis; out of sight
+// (`runs` false: the songs either side of the bar's, clipped out of it) or with the window put
+// away in the tray (InSight), they stand at their start.
+//
+// The phone draws the bar afresh at every frame while they run, more than half a core on a theme
+// of glass (6424bf1b), which is why they rest four seconds at the start. Here they are moved by a
+// timer one pixel of the screen at a time (`Sizes.hairline`), at the phone's pace: the bar is drawn only
+// when they have moved, and nothing at all while they rest; never by the window's clock, which
+// would draw every frame.
+
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Theme } from "theme.slint";
+import { HaloText } from "controls.slint";
+import { InSight, Motion } from "look.slint";
+
+export component RunningText {
+    in property <string> text;
+    in property <brush> color: Theme.text;
+    in property <length> font-size: Measures.type-body;
+    in property <int> font-weight: 400;
+    in property <bool> runs: true;
+    // How far along they have run, for the tests: nought at their start.
+    out property <length> at;
+    // Resting at their start, before they run again.
+    out property <bool> resting: true;
+    // Running round now: longer than their room, in sight and free to move.
+    out property <bool> going: root.over && InSight.window;
+    min-height: line.min-height;
+    preferred-height: line.preferred-height;
+    property <length> wide: line.preferred-width;
+    property <bool> over: root.runs && !Motion.still && root.width > 0 && root.wide > root.width;
+    // Once round is the words and the gap after them; at its end the copy behind stands where
+    // they began, and the two change places unseen.
+    property <length> round: root.wide + Sizes.running-gap;
+    // Clipped to its room: Slint clips only a Rectangle's children.
+    Rectangle {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        clip: true;
+        line := HaloText {
+            x: root.at;
+            y: 0;
+            width: root.over ? root.wide : root.width;
+            height: root.height;
+            text: root.text;
+            color: root.color;
+            font-size: root.font-size;
+            font-weight: root.font-weight;
+        }
+        // The same words again, a gap behind, for coming in from the right: only while they may run.
+        if root.over: HaloText {
+            x: root.at + root.round;
+            y: 0;
+            width: root.wide;
+            height: root.height;
+            text: root.text;
+            color: root.color;
+            font-size: root.font-size;
+            font-weight: root.font-weight;
+        }
+    }
+    Timer {
+        interval: Sizes.running-rest;
+        running: root.going && root.resting;
+        triggered => {
+            root.resting = false;
+        }
+    }
+    // A pixel of the screen at a time: a point every `running-point`, a pixel in the share of
+    // that a point's pixels come to.
+    Timer {
+        interval: Sizes.running-point * (Sizes.hairline / Sizes.point);
+        running: root.going && !root.resting;
+        triggered => {
+            if root.at - Sizes.hairline <= -root.round {
+                root.at = 0;
+                root.resting = true;
+            } else {
+                root.at -= Sizes.hairline;
+            }
+        }
+    }
+    // Begun again from their start when they stop or start running, and when their length
+    // changes (another song); not at every change of what they say, which the line of time left
+    // does every second: as the phone's, whose run is set again only when its length changes.
+    changed going => {
+        root.at = 0;
+        root.resting = true;
+    }
+    changed wide => {
+        root.at = 0;
+        root.resting = true;
+    }
+}

@@ -1,0 +1,86 @@
+// The keys of the window (src/keys.rs) and the card that teaches them: no tooltip anywhere,
+// so ? or F1 shows every shortcut at once, in groups, each a line of what it does
+// with its keys at the right (Spotify's, Roon's card of shortcuts).
+
+import { Theme } from "theme.slint";
+import { Sizes } from "sizes.slint";
+import { Measures } from "generated/measures.slint";
+import { Dialog } from "cards.slint";
+import { SectionLabel } from "page.slint";
+
+// One line of the card: what it does, and its keys, each a cap; "+" and "/" between them are
+// written plainly, as the joins they are.
+export struct ShortcutLine {
+    said: string,
+    keys: [string],
+}
+
+export struct ShortcutGroup {
+    heading: string,
+    lines: [ShortcutLine],
+}
+
+// A key the window was given that no page took: Rust does what it is for (`pressed`, true where
+// it was one) and fills the card (`groups`, `title`).
+export global Shortcuts {
+    in-out property <bool> open;
+    in property <string> title;
+    in property <[ShortcutGroup]> groups;
+    callback pressed(string, bool, bool, bool) -> bool;
+}
+
+// A key as it is printed on the keyboard: its name in a small cap of the control's face.
+component KeyCap inherits Rectangle {
+    in property <string> text;
+    property <bool> join: root.text == "+" || root.text == "/";
+    min-width: root.join ? 0 : Sizes.key-cap;
+    height: Sizes.key-cap;
+    border-radius: root.join ? 0 : Theme.radius-check;
+    border-width: root.join ? 0 : Sizes.hairline;
+    border-color: Theme.border-strong;
+    background: root.join ? transparent : Theme.surface-raised;
+    HorizontalLayout {
+        padding-left: root.join ? 0 : Measures.space-s;
+        padding-right: root.join ? 0 : Measures.space-s;
+        Text {
+            text: root.text;
+            color: root.join ? Theme.text-faint : Theme.text;
+            font-size: Measures.type-small;
+            font-weight: root.join ? 400 : 600;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+        }
+    }
+}
+
+export component ShortcutsCard inherits Dialog {
+    title: Shortcuts.title;
+    crossed: true;
+    VerticalLayout {
+        spacing: Measures.space-l;
+        for group in Shortcuts.groups: VerticalLayout {
+            spacing: Measures.space-s;
+            SectionLabel {
+                text: group.heading;
+            }
+            for line in group.lines: HorizontalLayout {
+                spacing: Measures.space-m;
+                Text {
+                    text: line.said;
+                    color: Theme.text;
+                    font-size: Measures.type-small;
+                    vertical-alignment: center;
+                    wrap: word-wrap;
+                    horizontal-stretch: 1;
+                }
+                HorizontalLayout {
+                    spacing: Measures.space-xs;
+                    horizontal-stretch: 0;
+                    for key in line.keys: KeyCap {
+                        text: key;
+                    }
+                }
+            }
+        }
+    }
+}

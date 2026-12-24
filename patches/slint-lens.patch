@@ -1,0 +1,300 @@
+diff --color -ruN a/i-slint-compiler/builtin_elements.rs b/i-slint-compiler/builtin_elements.rs
+--- a/i-slint-compiler/builtin_elements.rs	2026-12-04 16:34:03.436659844 +0300
++++ b/i-slint-compiler/builtin_elements.rs	2026-12-04 16:34:03.527591580 +0300
+@@ -2405,6 +2405,11 @@
+ 
+     item! { BackdropBlur: Empty {
+         in property <length> blur;
++        in property <float> lens-strength;
++        in property <float> lens-across;
++        in property <float> lens-fish;
++        in property <float> lens-zoom;
++        in property <length> lens-width;
+         in property <length> border-top-left-radius;
+         in property <length> border-top-right-radius;
+         in property <length> border-bottom-left-radius;
+diff --color -ruN a/i-slint-compiler/passes/inlining.rs b/i-slint-compiler/passes/inlining.rs
+--- a/i-slint-compiler/passes/inlining.rs	2026-12-04 16:34:03.448412929 +0300
++++ b/i-slint-compiler/passes/inlining.rs	2026-12-04 16:34:03.509272457 +0300
+@@ -1023,6 +1023,7 @@
+         if prop.starts_with("drop-shadow-")
+             || prop.starts_with("inner-shadow-")
+             || prop == "backdrop-blur"
++            || prop.starts_with("backdrop-lens-")
+             || prop == "opacity"
+             || prop == "cache-rendering-hint"
+             || prop == "visible"
+diff --color -ruN a/i-slint-compiler/passes/lower_shadows.rs b/i-slint-compiler/passes/lower_shadows.rs
+--- a/i-slint-compiler/passes/lower_shadows.rs	2026-12-04 16:34:03.449445534 +0300
++++ b/i-slint-compiler/passes/lower_shadows.rs	2026-12-04 16:34:03.509304371 +0300
+@@ -224,9 +224,36 @@
+     };
+     element.set_binding(SmolStr::new_static("blur"), binding);
+     bind_border_radius(&mut element, sibling_element);
++    for (from, to) in crate::typeregister::BACKDROP_LENS_PROPERTIES {
++        if let Some(lens) = take_lens_binding(sibling_element, from) {
++            element.set_binding(SmolStr::new_static(to), lens);
++        }
++    }
+     Some(element)
+ }
+ 
++/// Jukebox: a lens property of the rectangle, moved to the `BackdropBlur` drawn for it as the
++/// blur itself is (see `take_backdrop_blur_binding`).
++fn take_lens_binding(element: &ElementRc, name: &'static str) -> Option<BindingExpression> {
++    let assigned = element
++        .borrow()
++        .property_analysis
++        .borrow()
++        .get(name)
++        .is_some_and(|a| a.is_set || a.is_linked);
++    if assigned {
++        let mut binding = BindingExpression::new_two_way(
++            NamedReference::new(element, SmolStr::new_static(name)).into(),
++        );
++        binding.span = Some(element.borrow().to_source_location());
++        return Some(binding);
++    }
++    let mut element = element.borrow_mut();
++    let binding = element.take_binding(name)?;
++    element.property_declarations.remove(name);
++    Some(binding)
++}
++
+ // The element that an `Opacity` or `Layer` was injected for, looking through the `Layer`,
+ // `Clip`, and `Transform` elements injected for `cache-rendering-hint`, `visible`, and the
+ // transform properties.
+diff --color -ruN a/i-slint-compiler/typeregister.rs b/i-slint-compiler/typeregister.rs
+--- a/i-slint-compiler/typeregister.rs	2026-12-04 16:34:03.464155764 +0300
++++ b/i-slint-compiler/typeregister.rs	2026-12-04 16:34:03.527640090 +0300
+@@ -331,8 +331,24 @@
+     ("inner-shadow-color", Type::Color),
+ ];
+ 
+-pub const RESERVED_BACKDROP_BLUR_PROPERTIES: &[(&str, Type)] =
+-    &[("backdrop-blur", Type::LogicalLength)];
++pub const RESERVED_BACKDROP_BLUR_PROPERTIES: &[(&str, Type)] = &[
++    ("backdrop-blur", Type::LogicalLength),
++    // Jukebox: the glass bends what is under it as a lens does, see `BackdropBlur`.
++    ("backdrop-lens-strength", Type::Float32),
++    ("backdrop-lens-across", Type::Float32),
++    ("backdrop-lens-fish", Type::Float32),
++    ("backdrop-lens-zoom", Type::Float32),
++    ("backdrop-lens-width", Type::LogicalLength),
++];
++
++/// Jukebox: the lens properties of a `Rectangle` with their names on the `BackdropBlur` item.
++pub const BACKDROP_LENS_PROPERTIES: &[(&str, &str)] = &[
++    ("backdrop-lens-strength", "lens-strength"),
++    ("backdrop-lens-across", "lens-across"),
++    ("backdrop-lens-fish", "lens-fish"),
++    ("backdrop-lens-zoom", "lens-zoom"),
++    ("backdrop-lens-width", "lens-width"),
++];
+ 
+ pub const RESERVED_TRANSFORM_PROPERTIES: &[(&str, Type)] = &[
+     ("transform-rotation", Type::Angle),
+diff --color -ruN a/i-slint-core/items.rs b/i-slint-core/items.rs
+--- a/i-slint-core/items.rs	2026-12-04 16:34:03.485936453 +0300
++++ b/i-slint-core/items.rs	2026-12-04 16:34:03.532666076 +0300
+@@ -1929,6 +1929,18 @@
+ #[pin]
+ pub struct BackdropBlur {
+     pub blur: Property<LogicalLength>,
++    /// Jukebox: how far towards its spine the glass draws from at its rim, magnifying
++    /// what is under it there as a thick lens does (0 for none).
++    pub lens_strength: Property<f32>,
++    /// Jukebox: how far towards its middle it draws from at its ends, sideways.
++    pub lens_across: Property<f32>,
++    /// Jukebox: how much its middle is drawn larger than its edges, as through a fisheye.
++    pub lens_fish: Property<f32>,
++    /// Jukebox: how much nearer the whole of it is drawn.
++    pub lens_zoom: Property<f32>,
++    /// Jukebox: how wide a pane the lens was made for (0 for this one). A wider pane is bent
++    /// as that one with its middle drawn out: its ends as that one's, its middle not sideways.
++    pub lens_width: Property<LogicalLength>,
+     pub border_top_left_radius: Property<LogicalLength>,
+     pub border_top_right_radius: Property<LogicalLength>,
+     pub border_bottom_left_radius: Property<LogicalLength>,
+diff --color -ruN a/i-slint-renderer-skia/itemrenderer.rs b/i-slint-renderer-skia/itemrenderer.rs
+--- a/i-slint-renderer-skia/itemrenderer.rs	2026-12-04 16:34:03.497744326 +0300
++++ b/i-slint-renderer-skia/itemrenderer.rs	2026-12-04 16:34:03.534398969 +0300
+@@ -94,6 +94,20 @@
+     /// A paint for restoring a layer that starts as a copy of what's beneath it.
+     /// Blending such a layer with source-over would draw what's beneath twice,
+     /// so this interpolates between the two instead.
++    /// Jukebox: the whole of what is drawn into, the window or the layer, in local pixels
++    /// (left, top, right, bottom), for the glass's lens not to take from past it.
++    fn drawn_in_local(&self) -> [f32; 4] {
++        let size = self.canvas.base_layer_size();
++        let device = skia_safe::Rect::from_wh(size.width as f32, size.height as f32);
++        let local = self
++            .canvas
++            .local_to_device_as_3x3()
++            .invert()
++            .map(|to_local| to_local.map_rect(device).0)
++            .unwrap_or(device);
++        [local.left, local.top, local.right, local.bottom]
++    }
++
+     fn backdrop_layer_paint(alpha: f32) -> skia_safe::Paint {
+         let mut paint = skia_safe::Paint::default();
+         paint.set_blender(skia_safe::Blender::arithmetic(0., alpha, 1. - alpha, 0., true));
+@@ -947,12 +961,30 @@
+         size: LogicalSize,
+     ) {
+         let sigma = (backdrop_blur.blur() * self.scale_factor).get();
+-        if sigma <= 0. {
++        let bounds = to_skia_rect(&PhysicalRect::from_size(size * self.scale_factor));
++        // Jukebox: the backdrop bent as through a lens first, then blurred, so that what the
++        // rim draws in from nearer the middle is as far out of focus as the rest (Lens.kt).
++        let lens = crate::lens::Lens {
++            size: (bounds.width(), bounds.height()),
++            corner: (backdrop_blur.logical_border_radius().top_left * self.scale_factor.get()).max(0.),
++            strength: backdrop_blur.lens_strength(),
++            across: backdrop_blur.lens_across(),
++            fish: backdrop_blur.lens_fish(),
++            zoom: backdrop_blur.lens_zoom(),
++            made_for: (backdrop_blur.lens_width() * self.scale_factor).get(),
++            drawn: self.drawn_in_local(),
++        };
++        let bent = if lens.bends() { lens.filter() } else { None };
++        if sigma <= 0. && bent.is_none() {
+             return;
+         }
+-        let bounds = to_skia_rect(&PhysicalRect::from_size(size * self.scale_factor));
+         // Skia reads the backdrop around the bounds too, see `BackdropBlur::bounding_rect`.
+-        let Some(filter) = skia_safe::image_filters::blur((sigma, sigma), None, None, None) else {
++        let filter = if sigma > 0. {
++            skia_safe::image_filters::blur((sigma, sigma), None, bent, None)
++        } else {
++            bent
++        };
++        let Some(filter) = filter else {
+             return;
+         };
+         self.canvas.save();
+diff --color -ruN a/i-slint-renderer-skia/lens.rs b/i-slint-renderer-skia/lens.rs
+--- a/i-slint-renderer-skia/lens.rs	1970-01-01 02:00:00.000000000 +0200
++++ b/i-slint-renderer-skia/lens.rs	2026-12-04 16:34:03.534351024 +0300
+@@ -0,0 +1,109 @@
++// Jukebox: the glass's lens, carried over from the Android app (Lens.kt) to Skia's SkSL, which
++// Android's AGSL is a dialect of.
++
++use skia_safe::{ImageFilter, RuntimeEffect, runtime_effect::RuntimeShaderBuilder};
++
++/// The edge of a pane of glass bending what is behind it, as a thick lens does: what is drawn
++/// near its rim is what lies nearer its middle, drawn larger, more so the nearer the edge; its
++/// middle drawn larger than its edges as through a fisheye; the whole of it a little nearer.
++/// Read the Android app's Lens.kt for why each step is as it is.
++const SOURCE: &str = r#"
++    uniform shader content;
++    uniform float2 size;
++    uniform float corner;
++    uniform float strength;
++    uniform float zoom;
++    uniform float across;
++    uniform float fish;
++    uniform float reach;
++    uniform float4 drawn;
++
++    float shape(float2 p, float2 box, float r) {
++      float2 q = abs(p) - box + r;
++      return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
++    }
++
++    // The lens of a pane [box] (half its size) at [p] from its middle: where in the pane that
++    // point is drawn from, from the middle. Lens.kt's, step for step.
++    float2 bent(float2 p, float2 box) {
++      float2 q = p / box;
++      float f = 1.0 - fish + fish * min(dot(q, q), 1.0);
++      float2 at = p * f * (1.0 - zoom);
++      float r = min(box.x, box.y);
++      float2 spine = box - r;
++      float2 v = p - clamp(p, -spine, spine);
++      float l = length(v);
++      if (l > 0.0001) {
++        float k = clamp(l / r, 0.0, 1.0);
++        at = at - (v / l) * (strength * 0.5 * r * k * k);
++      }
++      float side = clamp(abs(p.x) / box.x, 0.0, 1.0);
++      at.x = at.x - sign(p.x) * across * 0.5 * box.x * side * side;
++      return at;
++    }
++
++    half4 main(float2 xy) {
++      float2 box = size * 0.5;
++      float2 p = xy - box;
++      if (shape(p, box, corner) > 0.0) return content.eval(xy);
++      /*
++        A pane wider than the one the lens was made for is that pane with its middle drawn out
++        ([reach] is half that one's width): a point is bent as the point of that pane it stands
++        for, its ends as that pane's ends, and the part drawn out not sideways at all. Bent over
++        the whole width, the ends of a wide pane drew from far into it and the rows under it
++        stood away from those beside it.
++      */
++      float half_made = reach > 0.0 ? min(reach, box.x) : box.x;
++      float out_x = max(abs(p.x) - (box.x - half_made), 0.0) * sign(p.x);
++      float2 stands = float2(out_x, p.y);
++      float2 at = xy + (bent(stands, float2(half_made, box.y)) - stands);
++      at = drawn.zw - abs(drawn.zw - at);
++      at = drawn.xy + abs(at - drawn.xy);
++      at = clamp(at, drawn.xy, drawn.zw);
++      return content.eval(at);
++    }
++"#;
++
++thread_local! {
++    // Compiling the program is the dear part; it is made once and its uniforms set per pane.
++    static EFFECT: Option<RuntimeEffect> = RuntimeEffect::make_for_shader(SOURCE, None)
++        .map_err(|error| eprintln!("the glass's lens does not compile: {error}"))
++        .ok();
++}
++
++/// What shapes the lens, in the pane's own pixels with its top left at the origin.
++pub struct Lens {
++    pub size: (f32, f32),
++    pub corner: f32,
++    pub strength: f32,
++    pub across: f32,
++    pub fish: f32,
++    pub zoom: f32,
++    /// How wide a pane the lens was made for, in the pane's pixels; 0 for this one.
++    pub made_for: f32,
++    /// The part of the backdrop that is drawn (left, top, right, bottom): the lens never takes
++    /// from past it, where there is only the window's colour, but mirrors back in.
++    pub drawn: [f32; 4],
++}
++
++impl Lens {
++    pub fn bends(&self) -> bool {
++        self.strength != 0. || self.across != 0. || self.fish != 0. || self.zoom != 0.
++    }
++
++    /// The lens as an image filter over what is behind the pane.
++    pub fn filter(&self) -> Option<ImageFilter> {
++        let effect = EFFECT.with(|effect| effect.clone())?;
++        let mut builder = RuntimeShaderBuilder::new(effect);
++        let corner = self.corner.min(self.size.0.min(self.size.1) / 2.);
++        builder.set_uniform_float("size", &[self.size.0, self.size.1]).ok()?;
++        builder.set_uniform_float("corner", &[corner]).ok()?;
++        builder.set_uniform_float("strength", &[self.strength]).ok()?;
++        builder.set_uniform_float("zoom", &[self.zoom]).ok()?;
++        builder.set_uniform_float("across", &[self.across]).ok()?;
++        builder.set_uniform_float("fish", &[self.fish]).ok()?;
++        builder.set_uniform_float("reach", &[self.made_for / 2.]).ok()?;
++        builder.set_uniform_float("drawn", &self.drawn).ok()?;
++        skia_safe::image_filters::runtime_shader(&builder, "content", None)
++    }
++}
+diff --color -ruN a/i-slint-renderer-skia/lib.rs b/i-slint-renderer-skia/lib.rs
+--- a/i-slint-renderer-skia/lib.rs	2026-12-04 16:34:03.497981380 +0300
++++ b/i-slint-renderer-skia/lib.rs	2026-12-04 16:34:03.534367022 +0300
+@@ -38,6 +38,7 @@
+ mod cached_image;
+ mod font_cache;
+ mod itemrenderer;
++mod lens;
+ 
+ #[cfg(skia_backend_software)]
+ pub mod software_surface;

@@ -1,0 +1,318 @@
+// What moves with the music in the player, round or over what stands where the cover is (the
+// phone's `player:coverMotion`: components/Spectrum.tsx and spectrum/SpectrumView.kt,
+// SpectrumExtras.kt): bars or spokes of how loud each pitch is, rings going out on each beat, the
+// line of the sound, the spectrum as it has gone; what stands there jumping or swelling with it;
+// and the size of the player, a breath's glow and clouds of the cover's colours behind everything
+// and sparks over it. Everything here is laid where src/face/music works out at each frame, as the
+// phone's view works it out at each frame and draws it on its own canvas: these only lay it down.
+// Its frames come from the player's `Ticking`, while it plays with the player open, and are held
+// still with the decoration (the phone draws none of it then).
+
+import { Motion } from "look.slint";
+import { Tape } from "tape.slint";
+
+// A bar standing up the foot of a cover, as SpectrumView's drawBars has it (none where its
+// height is nought).
+export struct SpectrumBar {
+    x: length,
+    y: length,
+    width: length,
+    height: length,
+}
+
+// A ring going out from the edge (drawRings): a rounded box with its border, as the phone's
+// picture of the ring is, laid down stretched by [scale-x] and [scale-y] about its middle.
+export struct SpectrumRing {
+    x: length,
+    y: length,
+    width: length,
+    height: length,
+    radius: length,
+    border: length,
+    scale-x: float,
+    scale-y: float,
+    alpha: float,
+}
+
+// A spark (Sparks.draw): a dot about [x], [y].
+export struct SpectrumDot {
+    x: length,
+    y: length,
+    radius: length,
+    alpha: float,
+}
+
+// A cloud of one of the cover's colours (Aurora.draw), its fill fading to nothing at its edge.
+export struct SpectrumCloud {
+    x: length,
+    y: length,
+    radius: length,
+    alpha: float,
+    fill: brush,
+}
+
+// Where what stands where the cover is is within the player, how large, which it is (0 the cover,
+// 1 a record, 2 a cassette), and the corner the cover is drawn with (the phone's coverCornerOf).
+export struct SpectrumPlace {
+    x: length,
+    y: length,
+    size: length,
+    face: int,
+    corner: length,
+}
+
+// A box laid at a place, as strong as [alpha] (the dark under the bars).
+export struct SpectrumArea {
+    x: length,
+    y: length,
+    width: length,
+    height: length,
+    alpha: float,
+}
+
+// A picture laid at a place, as bright as [alpha], grown by [scale] about its middle.
+export struct SpectrumPicture {
+    image: image,
+    x: length,
+    y: length,
+    width: length,
+    height: length,
+    alpha: float,
+    scale: float,
+}
+
+// What is chosen, its words, and what src/face/music lays down at each frame.
+export global Spectrum {
+    // The choice, by its place in the phone's MOTIONS (nought: nothing), and the row's words
+    // (a `LinkRow`, which opens the choices in a card).
+    in-out property <int> motion;
+    in property <string> title;
+    in property <string> note;
+    in property <string> chosen-said;
+    callback ask();
+
+    // Whether it is drawn at all (a choice on, a song and not a tape, not held still), and how
+    // much smaller what stands where the cover is is drawn for what goes out round it (roomTaken).
+    out property <bool> drawn: root.motion != 0 && !Motion.still && !Tape.playing;
+    in property <length> room;
+    // The player as it is, told as it changes (wanted: a choice on, open, playing, not held
+    // still, not a tape; and whether it is open) and where what stands where the cover is is;
+    // frames asked for while `going`, each with the milliseconds of the window's clock.
+    callback want(bool, bool);
+    callback placed(SpectrumPlace);
+    in property <bool> going;
+    callback frame(float);
+
+    // Over and round what stands there, in its own box: how much larger it is drawn, the bars,
+    // the dark under them, the spokes and the line of the sound as paths in a box as many across
+    // as it is points, the rings, the waterfall and its needle.
+    in property <float> grow: 1;
+    in property <float> box: 1;
+    in property <brush> ink;
+    in property <float> ink-alpha;
+    in property <bool> cut;
+    in property <length> cut-corner;
+    in property <[SpectrumBar]> bars;
+    in property <SpectrumArea> shade;
+    in property <brush> shade-fill;
+    in property <string> strokes;
+    in property <length> stroke-width;
+    in property <string> line;
+    in property <length> line-width;
+    in property <length> under-width;
+    in property <brush> under;
+    in property <float> under-alpha;
+    in property <[SpectrumRing]> rings;
+    in property <SpectrumPicture> waterfall;
+    in property <bool> blocky;
+    in property <string> needle;
+    in property <length> needle-width;
+    in property <float> needle-alpha;
+    in property <brush> needle-ink;
+
+    // The size of the player: a breath's glow and the clouds behind everything, the sparks over.
+    in property <SpectrumPicture> glow;
+    in property <[SpectrumCloud]> clouds;
+    in property <[SpectrumDot]> sparks;
+}
+
+// What stands where the cover is, [size] across, as its children, with what moves with the music
+// behind it (rings) and over it (the rest), grown as a whole when it jumps or swells.
+export component SpectrumFace {
+    in property <length> size;
+    width: root.size;
+    height: root.size;
+    transform-scale: Spectrum.drawn ? Spectrum.grow : 1;
+
+    if Spectrum.drawn: Rectangle {
+        x: 0;
+        y: 0;
+        for ring in Spectrum.rings: Rectangle {
+            x: ring.x;
+            y: ring.y;
+            width: ring.width;
+            height: ring.height;
+            border-radius: ring.radius;
+            border-width: ring.border;
+            border-color: Spectrum.ink;
+            opacity: ring.alpha;
+            transform-scale-x: ring.scale-x;
+            transform-scale-y: ring.scale-y;
+            visible: ring.alpha > 0;
+        }
+    }
+
+    @children
+
+    if Spectrum.drawn: Rectangle {
+        x: 0;
+        y: 0;
+        width: root.size;
+        height: root.size;
+        // Kept inside a cover's corners where the phone cuts to them.
+        clip: Spectrum.cut;
+        border-radius: Spectrum.cut-corner;
+        Rectangle {
+            x: Spectrum.shade.x;
+            y: Spectrum.shade.y;
+            width: Spectrum.shade.width;
+            height: Spectrum.shade.height;
+            background: Spectrum.shade-fill;
+            opacity: Spectrum.shade.alpha;
+            visible: Spectrum.shade.alpha > 0;
+        }
+        for bar in Spectrum.bars: Rectangle {
+            x: bar.x;
+            y: bar.y;
+            width: bar.width;
+            height: bar.height;
+            border-radius: bar.width / 2;
+            background: Spectrum.ink;
+            opacity: Spectrum.ink-alpha;
+            visible: bar.height > 0;
+        }
+        Image {
+            x: Spectrum.waterfall.x;
+            y: Spectrum.waterfall.y;
+            width: Spectrum.waterfall.width;
+            height: Spectrum.waterfall.height;
+            source: Spectrum.waterfall.image;
+            image-fit: fill;
+            image-rendering: Spectrum.blocky ? pixelated : smooth;
+            opacity: Spectrum.waterfall.alpha;
+        }
+        Path {
+            x: 0;
+            y: 0;
+            width: root.size;
+            height: root.size;
+            viewbox-x: 0;
+            viewbox-y: 0;
+            viewbox-width: Spectrum.box;
+            viewbox-height: Spectrum.box;
+            commands: Spectrum.needle;
+            stroke: Spectrum.needle-ink;
+            stroke-width: Spectrum.needle-width;
+            stroke-line-cap: round;
+            opacity: Spectrum.needle-alpha;
+            visible: Spectrum.needle != "";
+        }
+        Path {
+            x: 0;
+            y: 0;
+            width: root.size;
+            height: root.size;
+            viewbox-x: 0;
+            viewbox-y: 0;
+            viewbox-width: Spectrum.box;
+            viewbox-height: Spectrum.box;
+            commands: Spectrum.strokes;
+            stroke: Spectrum.ink;
+            stroke-width: Spectrum.stroke-width;
+            stroke-line-cap: round;
+            opacity: Spectrum.ink-alpha;
+            visible: Spectrum.strokes != "";
+        }
+        // The line of the sound over a darker one a little wider, so that it reads over a cover
+        // as light as it is.
+        Path {
+            x: 0;
+            y: 0;
+            width: root.size;
+            height: root.size;
+            viewbox-x: 0;
+            viewbox-y: 0;
+            viewbox-width: Spectrum.box;
+            viewbox-height: Spectrum.box;
+            commands: Spectrum.line;
+            stroke: Spectrum.under;
+            stroke-width: Spectrum.under-width;
+            stroke-line-cap: round;
+            stroke-line-join: round;
+            opacity: Spectrum.under-alpha;
+            visible: Spectrum.line != "";
+        }
+        Path {
+            x: 0;
+            y: 0;
+            width: root.size;
+            height: root.size;
+            viewbox-x: 0;
+            viewbox-y: 0;
+            viewbox-width: Spectrum.box;
+            viewbox-height: Spectrum.box;
+            commands: Spectrum.line;
+            stroke: Spectrum.ink;
+            stroke-width: Spectrum.line-width;
+            stroke-line-cap: round;
+            stroke-line-join: round;
+            opacity: Spectrum.ink-alpha;
+            visible: Spectrum.line != "";
+        }
+    }
+}
+
+// The size of the player: behind everything, a breath's glow and the clouds; over it, the
+// sparks. Never what a press lands on.
+export component SpectrumStage {
+    in property <bool> over;
+    if Spectrum.drawn && !root.over: Rectangle {
+        x: 0;
+        y: 0;
+        for cloud in Spectrum.clouds: Rectangle {
+            x: cloud.x - cloud.radius;
+            y: cloud.y - cloud.radius;
+            width: cloud.radius * 2;
+            height: cloud.radius * 2;
+            border-radius: cloud.radius;
+            background: cloud.fill;
+            opacity: cloud.alpha;
+            visible: cloud.alpha > 0;
+        }
+        Image {
+            x: Spectrum.glow.x;
+            y: Spectrum.glow.y;
+            width: Spectrum.glow.width;
+            height: Spectrum.glow.height;
+            source: Spectrum.glow.image;
+            image-fit: fill;
+            opacity: Spectrum.glow.alpha;
+            transform-scale: Spectrum.glow.scale;
+            visible: Spectrum.glow.alpha > 0;
+        }
+    }
+    if Spectrum.drawn && root.over: Rectangle {
+        x: 0;
+        y: 0;
+        for dot in Spectrum.sparks: Rectangle {
+            x: dot.x - dot.radius;
+            y: dot.y - dot.radius;
+            width: dot.radius * 2;
+            height: dot.radius * 2;
+            border-radius: dot.radius;
+            background: Spectrum.ink;
+            opacity: dot.alpha;
+            visible: dot.alpha > 0;
+        }
+    }
+}

@@ -1,0 +1,232 @@
+// The theme in use: its colours by what they are for (the Android app's Palette, tokens.ts),
+// its corners at the roundness chosen, and what its glass is made of. Filled from
+// theme/themes.json by src/theme.rs; what is written here is only what shows before that.
+
+// One layer of the sky behind the pages, as the theme writes it in CSS (gradient.rs): drawn
+// over the whole window, or, for a circle of light, in a box round its point (x, y as shares
+// of the window) that reaches the window's farthest corner from there, as CSS's circle does.
+export struct SkyLayer {
+    round: bool,
+    x: float,
+    y: float,
+    brush: brush,
+}
+
+// The light of glass, one layer of it, on a pane (paneFinishOf, PaneLight on the phone) or on
+// the chosen one's mark (markGlowOf): over the whole of it (`side` 0), or coming in from one
+// edge (1 top, 2 bottom, 3 left, 4 right) a band `depth` deep.
+export struct GlassLight {
+    side: int,
+    depth: length,
+    brush: brush,
+}
+
+// An inset shadow finishing glass: a line of light along its top, a ring inside.
+export struct GlassInset {
+    x: length,
+    y: length,
+    blur: length,
+    spread: length,
+    colour: color,
+}
+
+// A glint of light along the rim of a floating pane (Magnify.rim): an ellipse round a point of
+// it (x, y as shares of the pane) going from `from` to `to` `reach` away along the longer of its
+// two radii (gradient.rs `Rim`), seen through the pane's edge alone.
+export struct RimLight {
+    x: float,
+    y: float,
+    reach: length,
+    from: color,
+    to: color,
+}
+
+// A tile of the rain on Rainy glass's pane, as it was last drawn (src/rain): where it is on the
+// window and its picture.
+export struct RainTile {
+    x: length,
+    y: length,
+    width: length,
+    height: length,
+    image: image,
+}
+
+// The rain on the pane, its tiles laid over the theme's photograph by the window's sky
+// (crates/app rain.rs runs it while it can be seen).
+export global Rain {
+    in property <[RainTile]> tiles;
+}
+
+export global Theme {
+    in-out property <string> id: "dark";
+    in-out property <bool> dark: true;
+
+    in-out property <color> bg: #121212;
+    in-out property <color> bar: #171717;
+    in-out property <color> surface: #1c1c1c;
+    in-out property <color> surface-raised: #242424;
+    in-out property <color> border: #2a2a2a;
+    in-out property <color> border-strong: #3a3a3a;
+    in-out property <color> text: #ededed;
+    in-out property <color> text-secondary: #9a9a9a;
+    in-out property <color> text-muted: #7a7a7a;
+    in-out property <color> text-faint: #6a6a6a;
+    in-out property <color> text-disabled: #5f5f5f;
+    in-out property <color> primary: #ededed;
+    in-out property <color> on-primary: #121212;
+    in-out property <color> accent: #7ab8ff;
+    in-out property <color> on-accent: #121212;
+    in-out property <color> accent-muted: #2f4a63;
+    in-out property <color> accent-soft: #1d2733;
+    // A chart's columns not being read: the accent seen through (UNLIT_ALPHA in BarChart.tsx).
+    out property <color> accent-unlit: accent.with-alpha(0.36);
+    // The mini player filling as the song goes on (NowPlayingBar's progressFill).
+    out property <color> accent-fill: accent.with-alpha(0.16);
+    in-out property <color> danger: #ff8a8a;
+    in-out property <color> danger-soft: #2a1a1a;
+    in-out property <color> success: #7ac48a;
+    in-out property <color> success-soft: #26372a;
+    in-out property <color> warning: #e8c46a;
+    in-out property <color> scrim: #000000cc;
+    // Under how far into a tape it is, on its cover: dark on every theme (Artwork.tsx's track).
+    out property <color> progress-track: #0000008c;
+    in-out property <color> pressed: #ffffff14;
+    in-out property <color> switch-track: #2a2a2a;
+    in-out property <color> switch-thumb: #6a6a6a;
+    in-out property <color> selected: #242424;
+    in-out property <color> on-selected: #ededed;
+    in-out property <color> outline: #00000000;
+    // The button that starts the music (Button `go`, controlGo): the theme's own fill and sign,
+    // or a quiet button's.
+    in-out property <color> go-fill: #242424;
+    in-out property <color> go-ink: #ededed;
+
+    // The corners at the roundness chosen (radiiAt in measures.ts).
+    in-out property <length> radius-check: 5px;
+    in-out property <length> radius-control: 10px;
+    in-out property <length> radius-card: 14px;
+    in-out property <length> radius-pill: 999px;
+    in-out property <length> radius-cover: 6px;
+    // The corner of everything that floats over the pages (paneRadius in Frosted.tsx): the
+    // control's, the room round it and the edge; square where the controls are.
+    // A corner drawn at [normal] at the middle step of roundness, at the step chosen: for
+    // pictures of the app drawn small (atStep in measures.ts).
+    public pure function at-step(normal: length) -> length {
+        return round(normal / 1px * (radius-control / 1px) / 10) * 1px;
+    }
+    // A cover drawn at one size (the player's, a page's head) at [normal] at the middle step of
+    // the covers' own roundness, at the step they are set to (coverAtStep).
+    public pure function cover-at-step(normal: length) -> length {
+        return round(normal / 1px * (radius-cover / 1px) / 6) * 1px;
+    }
+    out property <length> radius-pane: radius-control > 0 ? radius-control + 8px + 1px : 0;
+    // A cover's corner at [size], rounded by its size from the middle step's 6 up, at the step
+    // the covers are set to (coverCorner in measures.ts, its share 0.09): a list's art.
+    public pure function cover-corner(size: length) -> length {
+        return cover-at-step(max(6px, size * 0.09));
+    }
+    // What dims a list's art under its sign, and the sign's colour over it (MarkedArt's veil):
+    // the same in every theme, as it is over covers rather than over the page.
+    out property <color> art-veil: #00000061;
+    out property <color> art-sign: #ffffff;
+    // The soft shadow under a sign over a cover, that keeps it read over a light one too
+    // (ComputerIcon `shadowed`: rgba(0,0,0,0.7)).
+    out property <color> art-sign-shade: #000000b3;
+    // The record a cover becomes while repeat's run spins it (VinylFace), over the cover in every
+    // theme: its grooves, its label and the label's edge.
+    out property <color> vinyl-groove: #00000059;
+    out property <color> vinyl-label: #00000040;
+    out property <color> vinyl-label-edge: #ffffff40;
+
+    // The things on the bookcase are things, in their own colours whatever the theme (the
+    // phone's TapeShelves.tsx: cloth, gilt, plastic, paper): a spine lit from the left and shaded
+    // on the right, a book's front darker at its fold, the strip under a title bound into a cover,
+    // the gilt bands and their part heard, a bookmark's ribbon, a cassette's case and its shine,
+    // the window of its reels, a note stuck on it, the ink of a cloth's title, the light along a
+    // plank and its shadow under it.
+    out property <brush> shelf-spine-shade: @linear-gradient(90deg, #ffffff2e 0%, #ffffff00 18%, #00000000 78%, #00000059 100%);
+    out property <brush> shelf-front-fold: @linear-gradient(90deg, #00000059 0%, #00000000 8%, #ffffff1a 55%, #ffffff00 100%);
+    out property <color> shelf-title-strip: #00000073;
+    out property <color> shelf-gilt: #ffd77873;
+    out property <color> shelf-gilt-heard: #ffd778f2;
+    out property <color> shelf-ribbon: #d64541;
+    out property <color> shelf-plastic: #1b1c24;
+    out property <brush> shelf-case-shine: @linear-gradient(160deg, #ffffff52 0%, #ffffff0a 42%, #ffffff0a 100%);
+    out property <color> shelf-case-edge: #ffffff4d;
+    out property <color> shelf-reel-window: #0c0d16;
+    out property <color> shelf-reel: #8a7356;
+    out property <color> shelf-note-paper: #ffeaa7;
+    out property <color> shelf-note-ink: #3d2c00;
+    out property <color> shelf-cloth-ink: #fff3dc;
+    out property <color> shelf-label-ink: #ffffff;
+    out property <brush> shelf-plank-light: @linear-gradient(180deg, #ffffff59 0%, #ffffff00 55%, #00000033 100%);
+    out property <brush> shelf-plank-shadow: @linear-gradient(180deg, #0000004d 0%, #00000000 100%);
+
+    // The glass, where the theme has it: what washes the blur on a bar, on a pane, the pane's
+    // edge, and glass-magnify's lens (Effects.magnify). A theme without it has none of these.
+    in-out property <bool> glass: false;
+    // How far out of focus glass puts what is behind it, as the phone draws it (theme.rs), and
+    // how strongly its grain is laid over it.
+    in-out property <length> blur: 0px;
+    in-out property <float> grain: 0;
+    // Behind the player: how far out of focus the app is (the theme's veil), and how thick the
+    // page's colour is over the cover drawn out of focus there (0: no cover behind it).
+    in-out property <length> veil: 0px;
+    in-out property <float> cover-wash: 0;
+    in-out property <color> bar-wash: #171717ed;
+    in-out property <color> frosted-wash: #171717be;
+    in-out property <color> pane-edge: #2a2a2a;
+    // What sets a pane apart outside its edge, the theme family's way (src/look/outside.rs,
+    // OutsideEdge): a shade or light fading out over `outside-reach`, `outside-drop` further
+    // below; a ring round it.
+    in-out property <color> outside-shade: transparent;
+    in-out property <length> outside-reach: 0px;
+    in-out property <length> outside-drop: 0px;
+    in-out property <color> outside-ring: transparent;
+    in-out property <length> outside-ring-width: 0px;
+    // The glints its glass catches along the rim of a floating pane, under its edge (paneRim).
+    in-out property <[RimLight]> rims;
+    // Its light, the lowest layer first, and its inset shadows (none on a flat theme).
+    in-out property <[GlassLight]> pane-lights;
+    in-out property <[GlassInset]> pane-insets;
+    // The same for the chosen one's mark (controlMark), over its `selected` fill.
+    in-out property <[GlassLight]> mark-lights;
+    in-out property <[GlassInset]> mark-insets;
+    // A card floating over a page in glass (CardGlass: Frost with no lens): what is under it out
+    // of focus by the frost's own radius, under the frosted wash, and the light of a surface of
+    // the theme (finishOf), which its tiles show too.
+    in-out property <color> card-wash: #171717be;
+    in-out property <length> card-blur: 0px;
+    in-out property <[GlassLight]> card-lights;
+    in-out property <[GlassInset]> card-insets;
+    in-out property <float> lens-strength: 0;
+    in-out property <float> lens-across: 0;
+    in-out property <float> lens-fish: 0;
+    in-out property <float> lens-zoom: 0;
+    // The glow of the page's colour round writing on glass-magnify (lensHalo), drawn as a soft
+    // box behind it (HaloText): transparent where the theme has none.
+    in-out property <color> halo-colour: transparent;
+    in-out property <length> halo-blur: 0px;
+    // How wide a pane the lens was made for: the phone's (theme.rs).
+    in-out property <length> lens-width: 0px;
+    // The theme's photograph behind the pages (src/backdrop), "" for none, and where an upright
+    // window cuts it across (a share of its width, -1 for the middle).
+    in-out property <string> picture: "";
+    in-out property <float> picture-across: -1;
+    // The photograph cut to the window, pixel for pixel, as the app made it (src/backdrop): the
+    // last one made, stretched to the window while a new size is being cut.
+    in-out property <image> picture-cut;
+    // Rain on the pane in front of the photograph (Effects.rain, Rainy glass): see Rain.
+    in-out property <bool> rain;
+    // The colour the page is at its foot: its photograph's there, else its own (FootFade).
+    in-out property <color> page-foot: #121212;
+    // What is drawn behind the pages (over the photograph where there is one), the lowest layer
+    // first; none for a page of one colour.
+    in-out property <[SkyLayer]> sky;
+    // Cover glass: the beams and ribbons over its sky, as one picture the window's size; and the
+    // sky there was while a new record's comes in under it (`sky-going` let go of: it fades).
+    in-out property <image> sky-pattern;
+    in-out property <[SkyLayer]> going-sky;
+    in-out property <image> going-pattern;
+    in-out property <bool> sky-going;
+}

@@ -1,0 +1,135 @@
+{
+  "credits": [
+    {
+      "use": "aero",
+      "work": "Orb Waves",
+      "by": "Jason Benjamin",
+      "from": "PerfectHue",
+      "url": "https://perfecthue.com/wallpapers/orb-waves",
+      "licence": "permission",
+      "changed": false
+    },
+    {
+      "use": "sundown",
+      "work": null,
+      "by": "Md Mahmudul hasan",
+      "from": "WordPress Photo Directory",
+      "url": "https://wordpress.org/photos/photo/7716a27f58/",
+      "licence": "CC0",
+      "changed": true
+    },
+    {
+      "use": "dorfic",
+      "work": "DORFic 4K",
+      "by": "Jason Benjamin",
+      "from": "PerfectHue",
+      "url": "https://perfecthue.com/wallpapers/dorfic-4k",
+      "licence": "permission",
+      "changed": false
+    },
+    {
+      "use": "frost",
+      "work": "Cobalt Tech Waves",
+      "by": "Jason Benjamin",
+      "from": "PerfectHue",
+      "url": "https://perfecthue.com/wallpapers/cobalt-tech-waves",
+      "licence": "permission",
+      "changed": false
+    },
+    {
+      "use": "night",
+      "work": "Deep Blue Mist",
+      "by": "Jason Benjamin",
+      "from": "PerfectHue",
+      "url": "https://perfecthue.com/wallpapers/deep-blue-mist",
+      "licence": "permission",
+      "changed": false
+    },
+    {
+      "use": "rain",
+      "work": null,
+      "by": null,
+      "from": null,
+      "url": null,
+      "licence": "permission",
+      "changed": true
+    },
+    {
+      "use": "abyss",
+      "work": "Neon jellyfish under a black light",
+      "by": "mdburnette",
+      "from": "WordPress Photo Directory",
+      "url": "https://wordpress.org/photos/photo/12161f866d/",
+      "licence": "CC0",
+      "changed": true
+    },
+    {
+      "use": "grove",
+      "work": "Panoramic view of the rainforest in Sarapiquí",
+      "by": "Juan Pablo Vega Murillo",
+      "from": "WordPress Photo Directory",
+      "url": "https://wordpress.org/photos/photo/8266a5c34d/",
+      "licence": "CC0",
+      "changed": true
+    },
+    {
+      "use": "amber",
+      "work": "Wave Ripples - Amber",
+      "by": "Jason Benjamin",
+      "from": "PerfectHue",
+      "url": "https://perfecthue.com/wallpapers/wave-ripples-amber",
+      "licence": "permission",
+      "changed": false
+    },
+    {
+      "use": "obsidian",
+      "work": "Obsidienne 20",
+      "by": "Renhour48",
+      "from": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Obsidienne_20.jpg",
+      "licence": "CC0",
+      "changed": true
+    },
+    {
+      "use": "sakura",
+      "work": "Cherry blossoms in bloom",
+      "by": "annezazu",
+      "from": "WordPress Photo Directory",
+      "url": "https://wordpress.org/photos/photo/26241e5bcb/",
+      "licence": "CC0",
+      "changed": true
+    },
+    {
+      "use": "seaglass",
+      "work": "Sea Waves - Alt",
+      "by": "Jason Benjamin",
+      "from": "PerfectHue",
+      "url": "https://perfecthue.com/wallpapers/sea-waves-alt",
+      "licence": "permission",
+      "changed": true
+    },
+    {
+      "use": "citrus",
+      "work": "Data Waves",
+      "by": "Jason Benjamin",
+      "from": "PerfectHue",
+      "url": "https://perfecthue.com/wallpapers/data-waves",
+      "licence": "permission",
+      "changed": true
+    },
+    {
+      "use": "recapType",
+      "work": "Fira Sans Condensed Heavy",
+      "by": "Carrois Apostrophe for Mozilla",
+      "from": "Fira",
+      "url": "https://github.com/mozilla/Fira",
+      "licence": "OFL",
+      "changed": true
+    }
+  ],
+  "licences": {
+    "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "OFL": "https://openfontlicense.org/open-font-license-official-text/",
+    "permission": null
+  }
+}

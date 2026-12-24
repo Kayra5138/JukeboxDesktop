@@ -1,0 +1,309 @@
+// What answers the pointer: the only file with TouchAreas of its own (tests/ui_rules.rs).
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Motion } from "look.slint";
+import { Curves } from "moments.slint";
+import { Carry } from "carry.slint";
+
+// Whether pressing and dragging with the mouse scrolls what it is pressed in, as a finger
+// drags a list on the phone ("lists should scroll by clicking and dragging").
+// Every scroller reads it (Scrolls, tests/ui_rules.rs). Off while the pointer is over
+// something that is dragged itself (a slider, the seek bar, a row's handle ≡: a Pressable that
+// `drags`), so that a drag begun there is that thing's and never the list's under it. Told by
+// the hover, which with a mouse always comes before the press: a scroller asks whether it may
+// pan when the press comes, before anything in it has been pressed.
+export global Panning {
+    in-out property <bool> allowed: true;
+}
+
+// Everything that can be pressed, and the only thing that can (tests/ui_rules.rs): a button,
+// a tab, a row, a tile. It answers the pointer the same way wherever it is: a wash while the
+// pointer is over it, a stronger one while pressed, faint when it cannot be pressed (Pressable
+// on the phone). What it is pressed for is the one using it; how it looks is given to it.
+// One click does what a tap does on the phone: a song plays, a page opens; there
+// is no double click. A press that strays further than a tap may (TAP_SLOP) is a drag and not a
+// click: inside a list the list takes it and scrolls (Slint's Flickable cancels the press once
+// the pointer has gone 8 logical pixels, Android's own touch slop), and anywhere else it comes to
+// nothing, so that a drag never plays a song.
+export component Pressable inherits Rectangle {
+    in property <bool> enabled: true;
+    // Whether it fades itself while it cannot be pressed: not where what it is in is faded
+    // as a whole (the crossfade's settings while it is off), which would fade it twice.
+    in property <bool> dims: true;
+    // It is dragged itself (a slider, the seek bar, a row's handle): the list it is in does not
+    // scroll for a drag begun on it (Panning), and it is clicked wherever it is let go.
+    in property <bool> drags;
+    callback clicked;
+    out property <bool> pressed: touch.pressed && !root.strayed;
+    out property <bool> hovered: touch.has-hover;
+    // Where the pointer is on it, and told as it moves while pressed: a bar dragged along.
+    out property <length> pointer-x: touch.mouse-x;
+    callback moved;
+    // Pressed with the other button, where a desktop asks for a menu: where, in the window, for
+    // the menu to open there (MenuCard). What has no menu leaves it untold.
+    callback asked(length, length);
+    // Let go of with the middle button, the keys held with it told: Ctrl with it on a song's row
+    // puts the song at the end of the queue (the middle button alone is the lists'
+    // autoscroll, held back while Ctrl is down: crates/app/src/winit_events.rs).
+    callback middled(KeyboardModifiers);
+    // Where the pointer went down on it, and each press, move and release as it happens, in
+    // the order they happen: a slider dragged from where it was taken.
+    out property <length> pressed-x: touch.pressed-x;
+    // The same down it: a row dragged up or down by its handle.
+    out property <length> pointer-y: touch.mouse-y;
+    out property <length> pressed-y: touch.pressed-y;
+    callback pointer-event(PointerEvent);
+    // The pointer over it, where it says what a press does differently (a handle: grab).
+    in property <MouseCursor> cursor: MouseCursor.default;
+    // Whether it takes the wheel, told how far each turn went (`wheeled`): the recap's cards,
+    // paged through by it. Otherwise the wheel goes on to what is under it, a list to scroll.
+    in property <bool> wheel;
+    callback wheeled(length);
+    // Whether a press held still a moment is the phone's long press (`held`, a theme's tile
+    // shown as the whole app), let go after it (`let-go`) rather than a click: what a finger
+    // held does on the phone, with the button held down (Sizes.hold).
+    in property <bool> holds;
+    callback held;
+    callback let-go;
+    // A song carried by Ctrl and a drag from it (ui/carry.slint): `carries` while what it stands
+    // for can be carried (Carry.control on a song's row or cover), `carry-asked` as the drag
+    // begins, the pill then following the pointer and let go of where the press is; the press
+    // then no click.
+    in property <bool> carries;
+    callback carry-asked;
+    property <bool> carrying;
+    property <bool> dragged-itself: root.drags || root.carries;
+    property <bool> holding;
+    property <bool> was-held;
+    // The press has gone further than a tap's slop from where it went down: a drag.
+    property <bool> strayed: !root.dragged-itself && touch.pressed
+        && (abs(touch.mouse-x - touch.pressed-x) > Sizes.tap-slop || abs(touch.mouse-y - touch.pressed-y) > Sizes.tap-slop);
+    accessible-role: button;
+    accessible-enabled: root.enabled;
+    opacity: root.enabled || !root.dims ? 1 : Measures.disabled;
+    // What is under the pointer says whether a drag there may scroll: anything else gives back
+    // what something dragged had taken, so that it is never left off for good by a handle taken
+    // away while the pointer was over it (a row moved in the queue is drawn anew).
+    changed hovered => {
+        if root.hovered {
+            Panning.allowed = !root.dragged-itself;
+        } else if root.dragged-itself {
+            Panning.allowed = true;
+        }
+    }
+    // The phone's press is Android's ripple (android_ripple, the wash drawn over the thing in
+    // `usePressed`'s colour, kept to its shape: Pressable.tsx): `ripples` draws it so, where the
+    // flat wash is drawn otherwise. Held still, the flat wash: nothing spreads.
+    // On by default (everything pressed answers so); off only where the press is
+    // not one: a ground dragged or panned, a whole line or list under the pointer, a column read
+    // as it is crossed (each says why at its `ripples: false`).
+    in property <bool> ripples: true;
+    // The ripple's colour: the pressed colour, or what stands out on a fill the thing takes as it
+    // is pressed (a chip chosen, whose wash in the pressed colour was lost on it).
+    in property <color> ripple-ink: Theme.pressed;
+    property <bool> rippled: root.ripples && !Motion.still;
+    // No wash is laid over the whole of a thing as the pointer rests on it (a wash
+    // over every button and over the whole of CoverFlow as the mouse crossed it: "nowhere"). Only
+    // the ripple, where asked for, and with it a faint wash while it is held down.
+    // The press under what is drawn in it (the bookcase's Continue opened the book,
+    // the side's Play opened the list): what is drawn takes nothing, so a press anywhere on it is
+    // this one's, and a button drawn in it has its own clicks before this does.
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.cursor;
+        clicked => {
+            // Held and let go: not a click as well, whichever of the two Slint tells first.
+            if root.holding {
+                root.holding = false;
+                root.let-go();
+                return;
+            }
+            if root.was-held {
+                root.was-held = false;
+                return;
+            }
+            if root.carrying {
+                root.carrying = false;
+                return;
+            }
+            // Let go where it went down, near enough: a click. Further, a drag (`strayed` is
+            // false again once let go, so it is measured here).
+            if root.drags || (abs(self.mouse-x - self.pressed-x) <= Sizes.tap-slop && abs(self.mouse-y - self.pressed-y) <= Sizes.tap-slop) {
+                root.clicked();
+            }
+        }
+        moved => {
+            if root.carries && !root.carrying
+                && (abs(self.mouse-x - self.pressed-x) > Sizes.tap-slop || abs(self.mouse-y - self.pressed-y) > Sizes.tap-slop) {
+                root.carrying = true;
+                root.carry-asked();
+            }
+            if root.carrying {
+                Carry.x = self.absolute-position.x + self.mouse-x;
+                Carry.y = self.absolute-position.y + self.mouse-y;
+            }
+            root.moved();
+        }
+        scroll-event(event) => {
+            if root.wheel {
+                root.wheeled(event.delta-y);
+                return accept;
+            }
+            reject
+        }
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.down {
+                root.was-held = false;
+                // Pressed again while carrying (another button, a second click): let go of
+                // there, never left with its pill standing.
+                if root.carrying {
+                    Carry.let-go();
+                }
+                root.carrying = false;
+            }
+            if root.carrying && (event.kind == PointerEventKind.up || event.kind == PointerEventKind.cancel) {
+                Carry.let-go();
+            }
+            if root.rippled && event.button == PointerEventButton.left && event.kind == PointerEventKind.down {
+                root.ripple-from = animation-tick();
+                root.ripple-x = self.mouse-x;
+                root.ripple-y = self.mouse-y;
+                root.ripple-held = true;
+                root.rippling = true;
+            }
+            if root.ripple-held && (event.kind == PointerEventKind.up || event.kind == PointerEventKind.cancel) {
+                root.ripple-held = false;
+                root.ripple-to = animation-tick();
+            }
+            if root.holding && (event.kind == PointerEventKind.up || event.kind == PointerEventKind.cancel) {
+                root.holding = false;
+                root.was-held = true;
+                root.let-go();
+            }
+            if event.button == PointerEventButton.right && event.kind == PointerEventKind.down {
+                root.asked(self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y);
+            }
+            if event.button == PointerEventButton.middle && event.kind == PointerEventKind.up {
+                root.middled(event.modifiers);
+            }
+            root.pointer-event(event);
+        }
+    }
+    @children
+    // Android's ripple as it draws it (RippleAnimationSession.java, RippleShader.java): a
+    // circle in the pressed colour spreads from where the press went down, its middle moving to
+    // the middle of the thing as it goes, growing to 2.3 times half the thing's diagonal along
+    // `in_progress`. That runs to a half in 450 ms on FAST_OUT_SLOW_IN while pressed, and once let
+    // go, but never before those 450 ms are over, from a half to one in 375 ms evenly. The wash
+    // comes in over the first 0.13 of it and goes from 0.4 to the end; its edge is soft from half
+    // its radius to half as much again past it (softCircle's smoothstep, its blur one). The
+    // sparkles and noise Android draws in it are left out: a few percent of a faint wash.
+    property <bool> rippling;
+    property <bool> ripple-held;
+    property <duration> ripple-from;
+    property <duration> ripple-to;
+    property <length> ripple-x;
+    property <length> ripple-y;
+    property <duration> ripple-ends: max(root.ripple-to, root.ripple-from + 450ms);
+    property <float> ripple-at: !root.rippling ? 1
+        : root.ripple-held || animation-tick() < root.ripple-from + 450ms
+            ? 0.5 * Curves.fast-out-slow-in(clamp((animation-tick() - root.ripple-from) / 450ms, 0, 1))
+            : 0.5 + 0.5 * clamp((animation-tick() - root.ripple-ends) / 375ms, 0, 1);
+    property <length> ripple-most: 2.3 * root.width * sqrt(1 + pow(root.height / max(root.width, Sizes.hairline), 2)) / 2;
+    if root.rippling: wave := Rectangle {
+        border-radius: root.border-radius;
+        clip: true;
+        // Held down, a faint wash of the ripple's colour under it, from the press to the letting
+        // go ("B", the feel of a press while the finger is still on it): the
+        // ripple's own ground, no element of its own (Pressable is in every press of the window,
+        // and one more element in it held the window's crate in rustc for a quarter of an hour).
+        background: root.ripple-held && !root.strayed ? root.ripple-ink : transparent;
+        property <float> towards: min(root.ripple-at * 2, 1);
+        property <length> radius: root.ripple-most * root.ripple-at;
+        Rectangle {
+            x: root.ripple-x + (root.width / 2 - root.ripple-x) * parent.towards - 1.5 * parent.radius;
+            y: root.ripple-y + (root.height / 2 - root.ripple-y) * parent.towards - 1.5 * parent.radius;
+            width: 3 * parent.radius;
+            height: 3 * parent.radius;
+            opacity: min(Curves.between(root.ripple-at, 0, 0.13, 0, 1), 1 - Curves.between(root.ripple-at, 0.4, 1, 0, 1));
+            // smoothstep(0.5, 1.5, d / r) over the circle of 1.5 r, at its quarters.
+            background: @radial-gradient(circle, root.ripple-ink 0%, root.ripple-ink 33.3%, root.ripple-ink.transparentize(0.156) 50%,
+                root.ripple-ink.transparentize(0.5) 66.7%, root.ripple-ink.transparentize(0.844) 83.3%, root.ripple-ink.transparentize(1) 100%);
+        }
+    }
+    // Let go, the ripple ends once it has run out, and asks for no more frames.
+    Timer {
+        interval: root.ripple-ends + 375ms - root.ripple-to;
+        running: root.rippling && !root.ripple-held;
+        triggered => {
+            root.rippling = false;
+        }
+    }
+    changed strayed => {
+        if root.strayed && root.ripple-held {
+            root.ripple-held = false;
+            root.ripple-to = animation-tick();
+        }
+    }
+    Timer {
+        interval: Sizes.hold;
+        running: root.holds && touch.pressed && !root.strayed && !root.holding;
+        triggered => {
+            root.holding = true;
+            root.held();
+        }
+    }
+}
+
+// What stands over the pages and keeps them from being pressed, hovered or scrolled through it:
+// a pane's back (a press on the mini player went to the row under it). It does
+// nothing itself; what is on it is pressed as ever. Round a card floating over the page it is
+// what is pressed for never mind (Floating): told of a press of any button, which goes no further.
+export component Absorb inherits Rectangle {
+    callback touched;
+    TouchArea {
+        scroll-event => {
+            return accept;
+        }
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.down {
+                root.touched();
+            }
+        }
+    }
+}
+
+// What takes a drag of its own without being pressed as a whole: a box of text, where a press
+// dragged selects words. While the pointer is over it no scroller under it pans, as over a
+// Pressable that `drags` (what is dragged itself keeps its drag); what it holds is
+// its children, and they answer the pointer themselves.
+export component KeepsDrag inherits Rectangle {
+    TouchArea {
+        changed has-hover => {
+            Panning.allowed = !self.has-hover;
+        }
+        @children
+    }
+}
+
+// A pinch over what it holds (Slint's ScaleRotateGestureHandler: two fingers on a touch screen,
+// a touchpad's pinch where the system tells one, macOS), told how far the fingers have gone
+// since it began and about which point; what it holds answers the pointer as ever. The phone's
+// pinch between a list and its walls (ZoomStack); the wheel with Ctrl is the same, from src/wall.rs.
+export component Pinches inherits Rectangle {
+    callback started(length, length);
+    callback pinched(float, length, length);
+    ScaleRotateGestureHandler {
+        x: 0;
+        y: 0;
+        started => {
+            root.started(self.center.x, self.center.y);
+        }
+        updated => {
+            root.pinched(self.scale, self.center.x, self.center.y);
+        }
+        @children
+    }
+}

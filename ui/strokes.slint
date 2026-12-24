@@ -1,0 +1,121 @@
+// The marks the phone draws from bars rather than from a file (Icons.tsx: TickIcon, PlusIcon,
+// MinusIcon): each bar a rounded stroke, as long as a share of the mark, turned and moved from
+// its middle by shares of it, the stroke a tenth of the mark and never thinner than the least
+// (strokeOf). Drawn here the same way, so that a tick, a plus and a minus are the phone's.
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+
+// A download is the phone's ArrowToBar pointing down, an arrow coming down into a tray; `front`
+// the same pointing up, to the line it will stand at (ToFrontIcon: to the front of a queue).
+export enum StrokeMark { tick, plus, minus, download, front }
+
+// One bar: its length, its turn in degrees, and how far its middle is from the mark's, each a
+// share of the mark.
+struct Bar {
+    length: float,
+    angle: float,
+    x: float,
+    y: float,
+}
+
+export component Strokes inherits Rectangle {
+    in property <StrokeMark> mark;
+    in property <length> size: Measures.icon;
+    in property <color> ink: Theme.text;
+    width: root.size;
+    height: root.size;
+    property <length> stroke: max(Sizes.stroke-least, root.size * 0.1);
+    property <[Bar]> bars: root.mark == StrokeMark.tick
+        ? [{ length: 0.36, angle: 45, x: -0.21, y: 0.1 }, { length: 0.66, angle: -45, x: 0.12, y: -0.01 }]
+        : root.mark == StrokeMark.plus
+        ? [{ length: 0.72, angle: 0, x: 0, y: 0 }, { length: 0.72, angle: 90, x: 0, y: 0 }]
+        : root.mark == StrokeMark.front
+        ? [{ length: 0.5, angle: 90, x: 0, y: 0.13 }, { length: 0.36, angle: -45, x: -0.1273, y: 0.0073 },
+           { length: 0.36, angle: 45, x: 0.1273, y: 0.0073 }, { length: 0.74, angle: 0, x: 0, y: -0.37 }]
+        : root.mark == StrokeMark.download
+        ? [{ length: 0.5, angle: 90, x: 0, y: -0.13 }, { length: 0.36, angle: 45, x: -0.1273, y: -0.0073 },
+           { length: 0.36, angle: -45, x: 0.1273, y: -0.0073 }, { length: 0.74, angle: 0, x: 0, y: 0.37 }]
+        : [{ length: 0.72, angle: 0, x: 0, y: 0 }];
+    for bar in root.bars: Rectangle {
+        width: root.size * bar.length;
+        height: root.stroke;
+        x: root.size * (0.5 + bar.x) - self.width / 2;
+        y: root.size * (0.5 + bar.y) - self.height / 2;
+        border-radius: root.stroke / 2;
+        background: root.ink;
+        transform-rotation: bar.angle * 1deg;
+    }
+}
+
+// A ring with a bar and a dot in it (the phone's Ringed: InfoIcon and AlertIcon): the dot leads
+// on an "i" and follows on an exclamation mark; the ring 0.92 of the mark, every stroke 0.09 of
+// it and never thinner than the phone's least.
+export component Ringed inherits Rectangle {
+    in property <bool> alert;
+    in property <length> size: Measures.icon;
+    in property <color> ink: Theme.text;
+    width: root.size;
+    height: root.size;
+    property <length> stroke: max(Sizes.ring-least, root.size * 0.09);
+    property <float> way: root.alert ? -1 : 1;
+    Rectangle {
+        width: root.size * 0.92;
+        height: root.size * 0.92;
+        border-radius: self.width / 2;
+        border-width: root.stroke;
+        border-color: root.ink;
+    }
+    Rectangle {
+        width: root.stroke * 1.15;
+        height: root.stroke * 1.15;
+        x: (root.width - self.width) / 2;
+        y: (root.height - self.height) / 2 - root.way * root.size * 0.21;
+        border-radius: self.width / 2;
+        background: root.ink;
+    }
+    Rectangle {
+        width: root.stroke;
+        height: root.size * 0.3;
+        x: (root.width - self.width) / 2;
+        y: (root.height - self.height) / 2 + root.way * root.size * 0.09;
+        border-radius: self.width / 2;
+        background: root.ink;
+    }
+}
+
+// How far something without a song yet has got, as a ring filling round from the top (the
+// phone's ProgressRing: Discover's mark of a song being fetched), the track under it; what is
+// inside it is its children (the small play of the one that will start).
+export component ProgressRing inherits Rectangle {
+    in property <float> progress;
+    in property <length> size: Sizes.discover-mark;
+    in property <color> ink: Theme.accent;
+    in property <color> track: Theme.border-strong;
+    // How thick the ring is: a small mark's, or a bigger ring's (the downloads' button, 3).
+    in property <length> thickness: Sizes.ring-width;
+    width: root.size;
+    height: root.size;
+    property <float> share: clamp(root.progress, 0, 1);
+    property <angle> turned: root.share * 360deg;
+    Rectangle {
+        border-radius: self.width / 2;
+        border-width: root.thickness;
+        border-color: root.share >= 0.999 ? root.ink : root.track;
+    }
+    if root.share > 0 && root.share < 0.999: Path {
+        width: root.size;
+        height: root.size;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        stroke: root.ink;
+        stroke-width: root.thickness;
+        fill: transparent;
+        commands: "M 12 " + (root.thickness / root.size * 12) + " A " + (12 - root.thickness / root.size * 12) + " "
+            + (12 - root.thickness / root.size * 12) + " 0 " + (root.share > 0.5 ? "1" : "0") + " 1 "
+            + (12 + (12 - root.thickness / root.size * 12) * sin(root.turned)) + " "
+            + (12 - (12 - root.thickness / root.size * 12) * cos(root.turned));
+    }
+    @children
+}

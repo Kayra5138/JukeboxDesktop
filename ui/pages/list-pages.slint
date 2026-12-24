@@ -1,0 +1,580 @@
+// The pages the Lists tab opens in its own place, as the phone opens them in the tab: a smart
+// list's rules written (smart-list.tsx), a list made out of a tag (the tag page of
+// PlaylistsScreen), a list's cover chosen (playlist.tsx's CoverPage) and songs fetched into a list
+// (TrackPicker). Each has the bar of a page over it, the way back and what it is; what each shows
+// is worked out in src/lists/pages.rs and put in the global ListPages, which says too which is open.
+
+import { Words } from "../words.slint";
+import { ListView } from "../scrolls.slint";
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { Sizes } from "../sizes.slint";
+import { Card } from "../glass.slint";
+import { Page, PageBar, PageNote, PageScroll } from "../page.slint";
+import { Chip, ControlIcon, HaloText, Marks, MarkButton, Pressable, SearchField, Segmented, TextButton } from "../controls.slint";
+import { Field } from "../field.slint";
+import { NumberStepper } from "../stepper.slint";
+import { Chevron, LinkRow, RowCard, RowHint, Rule, Section } from "../rows.slint";
+import { FootBar, FootBarData } from "../card-list.slint";
+import { MediaRow, Song } from "../media-row.slint";
+import { MenuEntry } from "../cards.slint";
+import { Strokes, StrokeMark } from "../strokes.slint";
+
+// One rule as the editor shows it (a card of smart-list.tsx): what it asks about, the ways it can
+// ask (`ops`, the one chosen `op`), and what it asks for: words (`words`; a tag's with Choose…
+// beside the box), nothing (`never`), one number or two (`between`), each with what it counts
+// said (`value-said`, `to-said`); and what is wrong with it, once Save has been pressed.
+export struct RuleRow {
+    field: string,
+    field-said: string,
+    remove-said: string,
+    ops: [string],
+    op: int,
+    words: bool,
+    tag: bool,
+    text: string,
+    placeholder: string,
+    text-said: string,
+    never: bool,
+    between: bool,
+    value: int,
+    to: int,
+    least: int,
+    most: int,
+    value-said: string,
+    to-said: string,
+    from-label: string,
+    to-label: string,
+    wrong: string,
+}
+
+// A tag a list can be made from, and how many songs carry it.
+export struct TagRow {
+    tag: string,
+    count: string,
+}
+
+// What the pages say, in the language in use.
+export struct ListPagesWords {
+    name: string,
+    name-placeholder: string,
+    match: string,
+    match-options: [string],
+    rules: string,
+    no-rules: string,
+    add-rule: string,
+    choose-tag: string,
+    and: string,
+    limit: string,
+    limit-options: [string],
+    limit-name: string,
+    order: string,
+    orders: [string],
+    tag-kinds: [string],
+    no-tags: string,
+    choose-picture: string,
+    first-four: string,
+    search: string,
+}
+
+export global ListPages {
+    // Which is open: 0 none, 1 a smart list's rules, 2 a list from a tag, 3 a list's cover,
+    // 4 songs fetched into a list.
+    in-out property <int> page;
+    in property <string> title;
+    in property <ListPagesWords> words;
+    // The rules: the list's name and what is wrong with it, all or any, the rules, the limit
+    // (`limited`, how many, said with what it counts), the order, and the bar along the foot with
+    // the count and Save.
+    in property <string> name;
+    in property <string> name-wrong;
+    in property <int> match;
+    in property <[RuleRow]> rules;
+    in property <bool> limited;
+    in property <int> limit;
+    in property <int> limit-least;
+    in property <int> limit-most;
+    in property <string> limit-said;
+    in property <int> order;
+    in property <FootBarData> foot;
+    callback named(string);
+    callback matched(int);
+    callback field-asked(int, length, length);
+    callback op-chosen(int, int);
+    callback typed(int, string);
+    callback tag-asked(int);
+    callback value-chosen(int, int);
+    callback to-chosen(int, int);
+    callback removed(int);
+    callback added();
+    callback limit-kind(int);
+    callback limit-chosen(int);
+    callback order-chosen(int);
+    callback foot-pressed(int);
+    // A list from a tag: following it or a copy, what that means, and the tags.
+    in property <int> kind;
+    in property <string> kind-hint;
+    in property <[TagRow]> tags;
+    callback kind-chosen(int);
+    callback tag-pressed(int);
+    // A list's cover: a picture, the first four, or one of its songs.
+    in property <[Song]> songs;
+    callback picture();
+    callback first-four();
+    callback song-chosen(int);
+    // Songs fetched: those found, each one's tick (0 none, 1 ticked, 2 in the list already), and
+    // the bar along the foot with Done and Add.
+    in property <[Song]> found;
+    in property <[int]> ticks;
+    in-out property <string> query;
+    in property <FootBarData> add-foot;
+    callback search(string);
+    callback toggled(int);
+    callback add-foot-pressed(int);
+    // Back from the page open: where something was written and not saved, asked first.
+    callback back();
+}
+
+// The bar over a page: the way back and what the page is, and what else it puts in it.
+component PagesBar inherits PageBar {
+    ControlIcon {
+        mark: Marks.back;
+        label: Words.say.back;
+        clicked => {
+            ListPages.back();
+        }
+    }
+    HaloText {
+        text: ListPages.title;
+        color: Theme.text-secondary;
+        font-size: Measures.type-body;
+        font-weight: 600;
+        horizontal-stretch: 1;
+    }
+    @children
+}
+
+// The bar along the foot of a page, a card's distance above the bar of what is playing, as the
+// page of cards has it (card-list.slint's CardFrame).
+component Foot inherits FootBar {
+    in property <length> room-bottom;
+    in property <length> page-height;
+    x: 0;
+    y: root.page-height - root.room-bottom + Measures.space-m - Measures.card-gap - self.height;
+}
+
+// The button a rule asks about with: on a control's raised face, its name and the chevron that
+// says there is more (smart-list.tsx's `field`).
+component FieldButton inherits Pressable {
+    in property <string> label;
+    in property <string> said;
+    callback chosen(length, length);
+    min-height: Measures.touch-normal;
+    border-radius: Theme.radius-control;
+    background: Theme.surface-raised;
+    border-width: Theme.outline.alpha > 0 ? Sizes.hairline : 0px;
+    border-color: Theme.outline;
+    accessible-label: root.said;
+    clicked => {
+        root.chosen(self.absolute-position.x + self.width / 2, self.absolute-position.y + self.height / 2);
+    }
+    HorizontalLayout {
+        padding-left: Measures.space-m;
+        padding-right: Measures.space-m;
+        spacing: Measures.space-s;
+        Text {
+            text: root.label;
+            color: Theme.text;
+            font-size: Measures.type-body;
+            font-weight: 600;
+            vertical-alignment: center;
+            overflow: elide;
+            horizontal-stretch: 1;
+        }
+        Chevron { }
+    }
+}
+
+// One rule's card.
+component RuleCard inherits Card {
+    in property <RuleRow> rule;
+    in property <int> at;
+    VerticalLayout {
+        padding: Measures.space-m;
+        spacing: Measures.space-m;
+        HorizontalLayout {
+            spacing: Measures.space-s;
+            FieldButton {
+                label: root.rule.field;
+                said: root.rule.field-said;
+                horizontal-stretch: 1;
+                chosen(x, y) => {
+                    ListPages.field-asked(root.at, x, y);
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                MarkButton {
+                    label: root.rule.remove-said;
+                    mark: Marks.cross;
+                    mark-size: Measures.icon-small;
+                    clicked => {
+                        ListPages.removed(root.at);
+                    }
+                }
+            }
+        }
+        FlexboxLayout {
+            spacing: Measures.space-s;
+            for op[i] in root.rule.ops: Chip {
+                label: op;
+                on: i == root.rule.op;
+                clicked => {
+                    ListPages.op-chosen(root.at, i);
+                }
+            }
+        }
+        if root.rule.words: HorizontalLayout {
+            spacing: Measures.space-s;
+            Field {
+                text: root.rule.text;
+                hint: root.rule.placeholder;
+                label: root.rule.text-said;
+                horizontal-stretch: 1;
+                edited(text) => {
+                    ListPages.typed(root.at, text);
+                }
+            }
+            if root.rule.tag: VerticalLayout {
+                alignment: center;
+                TextButton {
+                    label: ListPages.words.choose-tag;
+                    clicked => {
+                        ListPages.tag-asked(root.at);
+                    }
+                }
+            }
+        }
+        if !root.rule.words && !root.rule.never: VerticalLayout {
+            spacing: Measures.space-s;
+            NumberStepper {
+                name: root.rule.between ? root.rule.from-label : root.rule.text-said;
+                value: root.rule.value;
+                minimum: root.rule.least;
+                maximum: root.rule.most;
+                said: root.rule.value-said;
+                chose(value) => {
+                    ListPages.value-chosen(root.at, value);
+                }
+            }
+            if root.rule.between: Text {
+                text: ListPages.words.and;
+                color: Theme.text-muted;
+                font-size: Measures.type-small;
+            }
+            if root.rule.between: NumberStepper {
+                name: root.rule.to-label;
+                value: root.rule.to;
+                minimum: root.rule.least;
+                maximum: root.rule.most;
+                said: root.rule.to-said;
+                chose(value) => {
+                    ListPages.to-chosen(root.at, value);
+                }
+            }
+        }
+        if root.rule.wrong != "": Text {
+            text: root.rule.wrong;
+            color: Theme.danger;
+            font-size: Measures.type-hint;
+            wrap: word-wrap;
+        }
+    }
+}
+
+// The button under the rules that adds one: the accent's plus and words, ruled round (the phone
+// draws the rim dashed, which Slint does not).
+component AddRule inherits Pressable {
+    in property <string> label;
+    min-height: Measures.touch-normal;
+    border-radius: Theme.radius-card;
+    border-width: Sizes.hairline;
+    border-color: Theme.border;
+    accessible-label: root.label;
+    HorizontalLayout {
+        alignment: center;
+        spacing: Measures.space-s;
+        VerticalLayout {
+            alignment: center;
+            Strokes {
+                mark: StrokeMark.plus;
+                size: Measures.icon-small;
+                ink: Theme.accent;
+            }
+        }
+        Text {
+            text: root.label;
+            color: Theme.accent;
+            font-size: Measures.type-body;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+    }
+}
+
+// A smart list's rules written (smart-list.tsx): its name, all or any, each rule a card, a rule
+// added, how many and in which order; the count and Save along the foot, held there so that the
+// count can be watched while a rule is changed.
+component RulesPage inherits Rectangle {
+    in property <length> room-bottom;
+    PageScroll {
+        room-bottom: root.room-bottom + foot.height + Measures.card-gap;
+        Section {
+            label: ListPages.words.name;
+            Field {
+                text: ListPages.name;
+                hint: ListPages.words.name-placeholder;
+                label: ListPages.words.name;
+                edited(text) => {
+                    ListPages.named(text);
+                }
+            }
+            if ListPages.name-wrong != "": Text {
+                text: ListPages.name-wrong;
+                color: Theme.danger;
+                font-size: Measures.type-small;
+                wrap: word-wrap;
+            }
+        }
+        Section {
+            label: ListPages.words.match;
+            HorizontalLayout {
+                alignment: start;
+                Segmented {
+                    options: ListPages.words.match-options;
+                    chosen: ListPages.match;
+                    picked(i) => {
+                        ListPages.matched(i);
+                    }
+                }
+            }
+        }
+        Section {
+            label: ListPages.words.rules;
+            if ListPages.rules.length == 0: Text {
+                text: ListPages.words.no-rules;
+                color: Theme.text-faint;
+                font-size: Measures.type-small;
+                wrap: word-wrap;
+            }
+            // A card's distance between the rules, as between any two cards.
+            VerticalLayout {
+                spacing: Measures.card-gap;
+                for rule[i] in ListPages.rules: RuleCard {
+                    rule: rule;
+                    at: i;
+                }
+                AddRule {
+                    label: ListPages.words.add-rule;
+                    clicked => {
+                        ListPages.added();
+                    }
+                }
+            }
+        }
+        Section {
+            label: ListPages.words.limit;
+            VerticalLayout {
+                spacing: Measures.space-m;
+                HorizontalLayout {
+                    alignment: start;
+                    Segmented {
+                        options: ListPages.words.limit-options;
+                        chosen: ListPages.limited ? 1 : 0;
+                        picked(i) => {
+                            ListPages.limit-kind(i);
+                        }
+                    }
+                }
+                if ListPages.limited: NumberStepper {
+                    name: ListPages.words.limit-name;
+                    value: ListPages.limit;
+                    minimum: ListPages.limit-least;
+                    maximum: ListPages.limit-most;
+                    said: ListPages.limit-said;
+                    chose(value) => {
+                        ListPages.limit-chosen(value);
+                    }
+                }
+            }
+        }
+        Section {
+            label: ListPages.words.order;
+            FlexboxLayout {
+                spacing: Measures.space-s;
+                for order[i] in ListPages.words.orders: Chip {
+                    label: order;
+                    on: i == ListPages.order;
+                    clicked => {
+                        ListPages.order-chosen(i);
+                    }
+                }
+            }
+        }
+    }
+    foot := Foot {
+        width: root.width;
+        room-bottom: root.room-bottom;
+        page-height: root.height;
+        bar: ListPages.foot;
+        pressed(i) => {
+            ListPages.foot-pressed(i);
+        }
+    }
+    PagesBar { }
+}
+
+// A list made from a tag (the tag page of PlaylistsScreen): whether it follows the tag or is a
+// copy of what carries it now, what that means, and the tags, a press making the list.
+component TagPage inherits Rectangle {
+    in property <length> room-bottom;
+    PageScroll {
+        room-bottom: root.room-bottom;
+        RowCard {
+            VerticalLayout {
+                padding-left: Measures.row-horizontal;
+                padding-right: Measures.row-horizontal;
+                padding-top: Measures.row-vertical;
+                padding-bottom: Measures.row-vertical;
+                spacing: Measures.space-s;
+                HorizontalLayout {
+                    alignment: start;
+                    Segmented {
+                        options: ListPages.words.tag-kinds;
+                        chosen: ListPages.kind;
+                        picked(i) => {
+                            ListPages.kind-chosen(i);
+                        }
+                    }
+                }
+                RowHint {
+                    text: ListPages.kind-hint;
+                }
+            }
+        }
+        RowCard {
+            if ListPages.tags.length == 0: VerticalLayout {
+                padding-left: Measures.row-horizontal;
+                padding-right: Measures.row-horizontal;
+                padding-top: Measures.row-vertical;
+                padding-bottom: Measures.row-vertical;
+                RowHint {
+                    text: ListPages.words.no-tags;
+                }
+            }
+            for tag[i] in ListPages.tags: VerticalLayout {
+                if i > 0: Rule { }
+                LinkRow {
+                    title: tag.tag;
+                    value: tag.count;
+                    clicked => {
+                        ListPages.tag-pressed(i);
+                    }
+                }
+            }
+        }
+    }
+    PagesBar { }
+}
+
+// A list's cover chosen (CoverPage): a picture of somebody's own, the first four of its songs'
+// covers, or one song's; its songs the page's own list, for they can be hundreds.
+component CoverPage inherits Rectangle {
+    in property <length> room-bottom;
+    ListView {
+        for song[i] in ListPages.songs: VerticalLayout {
+            padding-top: i == 0 ? Page.top : 0;
+            if i == 0: VerticalLayout {
+                MenuEntry {
+                    icon: @image-url("../icons/picture.svg");
+                    label: ListPages.words.choose-picture;
+                    clicked => {
+                        ListPages.picture();
+                    }
+                }
+                MenuEntry {
+                    icon: @image-url("../icons/lists.svg");
+                    label: ListPages.words.first-four;
+                    clicked => {
+                        ListPages.first-four();
+                    }
+                }
+            }
+            MediaRow {
+                song: song;
+                compact: true;
+                below: i == ListPages.songs.length - 1 ? root.room-bottom : 0;
+                play => {
+                    ListPages.song-chosen(i);
+                }
+            }
+        }
+    }
+    PagesBar { }
+}
+
+// Songs fetched into a list (TrackPicker): the library searched, each song ticked or not, one
+// already in the list ticked and kept; Done and Add along the foot. The page stays open after
+// Add, for a list is made of several searches.
+component AddPage inherits Rectangle {
+    in property <length> room-bottom;
+    ListView {
+        for song[i] in ListPages.found: MediaRow {
+            song: song;
+            compact: true;
+            above: i == 0 ? Page.top : 0;
+            below: i == ListPages.found.length - 1 ? root.room-bottom + foot.height + Measures.card-gap : 0;
+            checking: true;
+            checked: ListPages.ticks[i] != 0;
+            play => {
+                ListPages.toggled(i);
+            }
+        }
+    }
+    foot := Foot {
+        width: root.width;
+        room-bottom: root.room-bottom;
+        page-height: root.height;
+        bar: ListPages.add-foot;
+        pressed(i) => {
+            ListPages.add-foot-pressed(i);
+        }
+    }
+    PagesBar {
+        SearchField {
+            hint: ListPages.words.search;
+            text <=> ListPages.query;
+            horizontal-stretch: 1;
+            edited(text) => {
+                ListPages.search(text);
+            }
+        }
+    }
+}
+
+// Whichever of them is open.
+export component ListPagesView inherits Rectangle {
+    in property <length> room-bottom;
+    if ListPages.page == 1: RulesPage {
+        room-bottom: root.room-bottom;
+    }
+    if ListPages.page == 2: TagPage {
+        room-bottom: root.room-bottom;
+    }
+    if ListPages.page == 3: CoverPage {
+        room-bottom: root.room-bottom;
+    }
+    if ListPages.page == 4: AddPage {
+        room-bottom: root.room-bottom;
+    }
+}

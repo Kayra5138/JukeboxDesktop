@@ -1,0 +1,257 @@
+// The queue in the player (the phone's QueueList.tsx and AutoplayDivider.tsx), as src/playing.rs
+// keeps it: every song of it, the one playing marked, each played from by a click, taken out by
+// its cross or its menu, moved by its handle ≡ (Reorder); over the songs picked to keep the music
+// going, a heading with the button that takes them all away; the one playing kept in sight as
+// the player moves on.
+
+import { Words } from "words.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { EdgePull, ListView } from "scrolls.slint";
+import { TextButton } from "controls.slint";
+import { SectionLabel } from "page.slint";
+import { MediaRow, Reorder, Song, SwipeTone } from "media-row.slint";
+import { SongMenu } from "menus.slint";
+import { FootBar, FootBarData } from "card-list.slint";
+import { Carry } from "carry.slint";
+
+// The queue as the player has it: its songs, the one playing (-1 none), where the picks begin
+// (-1 none: the heading stands over that song), and `follow`, moved on each time the player goes
+// to another song by itself or by a button, not by an edit made here, for the list to bring the
+// one playing into sight (the phone's anchorToCurrent, only for a change the player made).
+export global Queue {
+    in property <[Song]> songs;
+    in property <int> at: -1;
+    // The row the keyboard is on while it has the queue (Tab or F6; crates/app/src/queue_keys.rs),
+    // -1 while it has the page.
+    in property <int> cursor: -1;
+    in property <int> follow;
+    in property <int> picks: -1;
+    // The heading over the picks, and its button, what a screen reader calls it and adds.
+    in property <string> picks-heading;
+    in property <string> picks-remove;
+    in property <string> picks-remove-said;
+    in property <string> picks-remove-hint;
+    // The one playing's row on screen (shownIndex: after the heading, one further on).
+    in property <int> at-row: -1;
+    // Whether the rows have their cross (ui:removeButton:queue, on unless turned off), and what
+    // a handle is called.
+    in property <bool> crosses: true;
+    in property <string> grip-said: Words.say.move;
+    // A row's cross, named with its song, in the language given (Words.tag).
+    pure callback cross-said(string, string) -> string;
+    callback play(int);
+    // A row dragged from one row on screen to another (the heading one of the rows).
+    callback move(int, int);
+    // A row moved a place up or down by a screen reader.
+    callback step(int, int);
+    callback take-out(int);
+    callback remove-picks();
+    // For a picture of a row in the hand (JUKEBOX_QUEUE_DRAG): the row on screen taken, and how
+    // many rows it has been dragged.
+    in property <int> held-row: -1;
+    in property <float> held-rows;
+}
+
+// The heading over the songs picked to keep the music going (AutoplayDivider), as tall as a row,
+// with the button that takes them all away.
+component PicksHeading inherits Rectangle {
+    height: Sizes.media-row-compact;
+    HorizontalLayout {
+        padding-left: Measures.space-l;
+        padding-right: Measures.space-l;
+        spacing: Measures.space-s;
+        SectionLabel {
+            horizontal-stretch: 1;
+            text: Words.upper(Queue.picks-heading, Words.tag);
+            vertical-alignment: center;
+            overflow: elide;
+            accessible-role: text;
+            accessible-label: Queue.picks-heading;
+        }
+        VerticalLayout {
+            alignment: center;
+            TextButton {
+                label: Queue.picks-remove;
+                strong: true;
+                accessible-label: Queue.picks-remove-said;
+                accessible-description: Queue.picks-remove-hint;
+                clicked => {
+                    Queue.remove-picks();
+                }
+            }
+        }
+    }
+}
+
+// Songs of the queue chosen together (crates/app/src/queue_choice.rs): whether choosing is on,
+// which rows are ticked, and the bar along the queue's foot (how many, take out, play next,
+// let go).
+export global QueueChoice {
+    in property <bool> on;
+    in property <[bool]> ticks;
+    in property <FootBarData> foot;
+    callback pick(int, bool, bool);
+    callback pressed(int);
+    // Choosing let go of; whether it was on (Escape).
+    callback stop() -> bool;
+    // The keyboard given back to the page, where it had the queue; whether it had (Escape).
+    callback leave-keys() -> bool;
+}
+
+export component QueueList inherits Rectangle {
+    // Whether it is in sight: opened, it shows the one playing.
+    in property <bool> shown;
+    property <length> step: Sizes.media-row-compact;
+    property <int> follow: Queue.follow;
+    // The heading's row on screen, which is the first pick's place in the queue.
+    property <int> heading: Queue.picks >= 0 && Queue.picks < Queue.songs.length ? Queue.picks : -1;
+    reorder := Reorder {
+        count: Queue.songs.length + (root.heading >= 0 ? 1 : 0);
+        step: root.step;
+        heading: root.heading;
+        moved(from, to) => {
+            Queue.move(from, to);
+        }
+    }
+
+    // The one playing a row below the top, where the list goes that far (anchorToCurrent): the
+    // song before it in sight above it.
+    function show-playing() {
+        if reorder.dragging >= 0 || Queue.at-row < 0 {
+            return;
+        }
+        let row = Queue.at-row;
+        // From the rows' count rather than the list's own height, which a queue just given has
+        // not yet worked out.
+        let most = max(0px, reorder.count * root.step - list.visible-height);
+        list.content-y = -clamp((row - 1) * root.step, 0px, most);
+    }
+    property <int> held: Queue.held-row;
+    changed held => {
+        if root.held >= 0 {
+            reorder.drag(root.held, Queue.held-rows * root.step);
+        }
+    }
+    changed follow => {
+        root.show-playing();
+    }
+    // The keyboard's row kept in sight, the list moved the least for it.
+    property <int> cursor: Queue.cursor;
+    changed cursor => {
+        if root.cursor < 0 {
+            return;
+        }
+        let row = root.heading >= 0 && root.cursor >= root.heading ? root.cursor + 1 : root.cursor;
+        let top = row * root.step;
+        if top < -list.content-y {
+            list.content-y = -top;
+        } else if top + root.step > -list.content-y + list.visible-height {
+            list.content-y = -(top + root.step - list.visible-height);
+        }
+    }
+    changed shown => {
+        if root.shown {
+            root.show-playing();
+        }
+    }
+
+    list := ListView {
+        for song[i] in Queue.songs: VerticalLayout {
+            // Its row on screen, the heading among the rows.
+            property <int> shown-at: root.heading >= 0 && i >= root.heading ? i + 1 : i;
+            // A song carried over it (ui/carry.slint): put before it from its upper half, after
+            // it from its lower, a line where it would go; let go, said so.
+            property <bool> carried-over: Carry.over(self.absolute-position.x, self.absolute-position.y, self.width, self.height);
+            property <bool> carried-after: Carry.y > self.absolute-position.y + self.height / 2;
+            property <int> released: Carry.released;
+            changed released => {
+                if Carry.over(self.absolute-position.x, self.absolute-position.y, self.width, self.height) {
+                    Carry.dropped("queue:" + (Carry.y > self.absolute-position.y + self.height / 2 ? i + 1 : i));
+                }
+            }
+            if i == root.heading: PicksHeading { }
+            MediaRow {
+                song: song;
+                compact: true;
+                playing: i == Queue.at;
+                menu: true;
+                crossed: Queue.crosses;
+                cross-said: Queue.cross-said(song.title, Words.tag);
+                grip: true;
+                grip-said: Queue.grip-said;
+                cursor: i == Queue.cursor;
+                // Chosen with Ctrl or Shift, or a click while choosing (QueueChoice).
+                pickable: true;
+                checking: QueueChoice.on;
+                checked: i < QueueChoice.ticks.length && QueueChoice.ticks[i];
+                below: i == Queue.songs.length - 1 && QueueChoice.on ? choice-bar.height + Measures.space-m : 0;
+                pick(control, shift) => {
+                    QueueChoice.pick(i, control, shift);
+                }
+                hold => {
+                    QueueChoice.pick(i, true, false);
+                }
+                hand-down(y, on-row) => {
+                    reorder.drag(parent.shown-at, 0);
+                    pull.take(y);
+                }
+                hand-at(y) => {
+                    pull.hold(y);
+                }
+                hand-up => {
+                    pull.let-go();
+                }
+                // Pulled to the left, out of the queue, as a song is turned away in Discover
+                // (QueueList's SwipeRow); offered back as the cross is.
+                pull-left: { label: Words.say.remove, tone: SwipeTone.danger };
+                swiped(right) => {
+                    Queue.take-out(i);
+                }
+                lifted: parent.shown-at == reorder.dragging;
+                landing: parent.carried-over ? (parent.carried-after ? 1 : -1) : reorder.line(parent.shown-at);
+                step(by) => {
+                    Queue.step(i, by);
+                }
+                play => {
+                    Queue.play(i);
+                }
+                crossed-out => {
+                    Queue.take-out(i);
+                }
+                ask-menu(x, y) => {
+                    SongMenu.ask("next", i, x, y);
+                }
+            }
+        }
+    }
+    // What is done to the songs chosen, along the queue's foot.
+    choice-bar := FootBar {
+        visible: QueueChoice.on;
+        x: 0;
+        width: root.width;
+        y: root.height - self.height - Measures.space-s;
+        bar: QueueChoice.foot;
+        pressed(i) => {
+            QueueChoice.pressed(i);
+        }
+    }
+    // Pulled past its top or its foot while a row is in the hand, which it follows.
+    pull := EdgePull {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        content-y <=> list.content-y;
+        content-height: list.content-height;
+        visible-height: list.visible-height;
+        top: list.absolute-position.y;
+        went(by) => {
+            reorder.drag(reorder.dragging, by);
+        }
+        ended(by) => {
+            reorder.drop(reorder.dragging, by);
+        }
+    }
+}

@@ -1,0 +1,122 @@
+// What was just done, said for a moment along the foot of the window, with the way to take it
+// back where there is one (the phone's Snack, UndoNotice and lib/ui/undo.ts): a song taken out
+// of a list or out of the queue, offered back; how something went, or that it could not be done.
+// Said and put away by src/notice.rs, one at a time, a new one in the old one's place.
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Finish } from "glass.slint";
+import { Absorb, TextButton } from "controls.slint";
+import { Motion } from "look.slint";
+import { OutsideEdge } from "outside.slint";
+
+// The notice standing, as src/notice.rs says it: its words, whether it says something went wrong
+// (`bad`), the word of what can be done from it (Undo, none where it only tells), and `id`, a new
+// number for each notice, which comes up afresh as it is said.
+export global Notice {
+    in property <bool> shown;
+    in property <int> id;
+    in property <string> text;
+    in property <bool> bad;
+    in property <string> action;
+    callback act();
+}
+
+// The card itself (Snack): as wide as the room it is put in, on one line, what is too long cut
+// at its end, which is where every such sentence puts the song's name, and what can be done
+// always at the right. Its corners those of everything that floats (paneRadius). In glass, what
+// is under it out of focus behind its words, as behind the bars, with the grain and the light of
+// a surface of the theme (Frost, outlinedClip); otherwise a flat colour, the raised surface as it
+// looks laid over the page (laid), since it lies over rows that go on scrolling underneath and
+// through a fill of glass their titles would be read through its own words. The theme's strong
+// rim where it draws one. Comes up a few points as it fades in, once, as it is first drawn.
+export component Snack inherits Rectangle {
+    in property <string> text;
+    in property <bool> bad;
+    in property <string> action;
+    callback acted;
+
+    property <float> along: 0;
+    init => {
+        self.along = 1;
+    }
+    animate along { duration: Motion.still ? 0ms : 160ms; }
+    opacity: root.along;
+
+    // Held still, a card to be read: its own flat colour in glass too (Snack, CardGlass).
+    property <bool> frosted: Theme.glass && !Motion.still;
+    height: max(Measures.touch-normal, line.preferred-height);
+    border-radius: Theme.radius-pane;
+    clip: true;
+    background: root.frosted ? Theme.frosted-wash : Theme.bg;
+    backdrop-blur: root.frosted ? Theme.blur : 0px;
+    border-width: Theme.outline.alpha > 0 ? Sizes.hairline : 0px;
+    border-color: Theme.border-strong;
+    // Nothing under it is pressed through it.
+    Absorb { }
+    if !root.frosted: Rectangle {
+        background: Theme.surface-raised;
+    }
+    if root.frosted: Finish {
+        radius: root.border-radius;
+        grain: Theme.grain;
+        lights: Theme.card-lights;
+        insets: Theme.card-insets;
+    }
+    line := HorizontalLayout {
+        // Risen into its place from a step below it.
+        y: (1 - root.along) * Measures.space-s;
+        height: root.height;
+        padding-left: Measures.space-l;
+        padding-right: Measures.space-l;
+        spacing: Measures.space-s;
+        Text {
+            text: root.text;
+            accessible-role: AccessibleRole.text;
+            accessible-label: root.text;
+            color: root.bad ? Theme.danger : Theme.text;
+            font-size: Measures.type-small;
+            overflow: elide;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+        if root.action != "": TextButton {
+            label: root.action;
+            strong: true;
+            y: (root.height - self.height) / 2;
+            clicked => {
+                root.acted();
+            }
+        }
+    }
+}
+
+// Where the notice stands (UndoNotice): put in the room the pages have, along its foot, a card's
+// gap above the bar of what is playing and as wide as the pages; over the player, at the foot of
+// the window, which the player fills. The desktop has no floating downloads button for it to keep
+// clear of (BesideDownloads). A new card for each notice, which rises as it comes.
+// Set apart from the page outside its edge, as a floating card is (OutsideEdge), coming in with it.
+export component NoticeLayer inherits Rectangle {
+    for id in Notice.shown ? [Notice.id] : []: Rectangle {
+        OutsideEdge {
+            x: snack.x;
+            y: snack.y;
+            width: snack.width;
+            height: snack.height;
+            radius: snack.border-radius;
+            opacity: snack.opacity;
+        }
+        snack := Snack {
+            x: 0;
+            y: root.height - self.height;
+            width: root.width;
+            text: Notice.text;
+            bad: Notice.bad;
+            action: Notice.action;
+            acted => {
+                Notice.act();
+            }
+        }
+    }
+}

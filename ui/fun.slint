@@ -1,0 +1,272 @@
+// What the player's buttons let go when they are pressed again and again (the phone's Heart.tsx,
+// Shuffle.tsx, PlayerFun.tsx and PlayerSheet.tsx): hearts rising from the heart, and at the height
+// of a run hearts and glints all over the window; words of the song rising off the lyrics button,
+// and lines of it falling over everything; and what the player itself does about a run (the queue
+// and the player shaken by shuffle, the songs thrown and put back, the cover turned into a record
+// by repeat and the player turned round, the song's name waving), read from here by the player. One layer over everything in the window, the player included, so that
+// what a button lets go is never cut to the column it is in. What is let go and when is worked
+// out in Rust (src/fun.rs, crates/app/src/fun.rs); each flight here only moves once and is let
+// go of there when it has landed. Held still (Motion.still), nothing is let go.
+
+import { Moment, Curves } from "moments.slint";
+import { Icon } from "controls.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+
+// One heart in the air: from [origin] (the middle of the button, in the window) or, for one of
+// the shower, at [place]; its colour the accent where `accent`, else its own.
+export struct HeartFlight {
+    origin-x: length,
+    origin-y: length,
+    reach: length,
+    // Its size in times the button's own heart.
+    size: float,
+    drift: float,
+    rise: float,
+    turn: float,
+    ms: float,
+    wait: float,
+    swell: bool,
+    placed: bool,
+    place-x: length,
+    place-y: length,
+    spark: bool,
+    accent: bool,
+    colour: color,
+}
+
+// One word in the air: rising from [origin] (the lyrics button) or, `falls`, one of the lines
+// of the song falling over the window from `x`, a share of its width.
+export struct WordFlight {
+    origin-x: length,
+    origin-y: length,
+    text: string,
+    falls: bool,
+    x: float,
+    size: float,
+    turn: float,
+    ms: float,
+    wait: float,
+}
+
+export global Fun {
+    in property <[HeartFlight]> hearts;
+    in property <[WordFlight]> words;
+    // Shuffle: each press counted, how far into a run the last was (0 by itself to 4 at its
+    // height), how many times the button turns at it, how hard the queue and the whole player
+    // shake (in times a nudge), and the songs thrown all over at the height of a run, counted.
+    in property <int> dealt;
+    in property <int> deal-step;
+    in property <int> turns: 1;
+    in property <float> queue-shake: 1;
+    in property <float> screen-shake;
+    in property <int> scattered;
+    // Repeat: how far its button turns at the last press and the whole turn it goes on to, in
+    // turns; the cover a record while a run spins it, how far it and the player have turned.
+    in property <float> repeat-turned: 0.5;
+    in property <float> repeat-upright: 1;
+    in property <bool> vinyl;
+    in property <float> record;
+    in property <float> screen-round;
+    // Lyrics: the song's name waving letter by letter while a run keeps it going, its letters.
+    in property <bool> waving;
+    in property <[string]> wave-letters;
+    callback shuffle-pressed(duration);
+    callback repeat-pressed(duration);
+    callback lyrics-pressed(length, length, duration);
+
+    // A shake's nudge [t] of the way through it (out of a quadratic), in points: out one way,
+    // back further the other and less and less (PlayerSheet.tsx's shake).
+    public pure function shake-at(t: float) -> float {
+        return t < 0.15 ? Curves.between(t, 0, 0.15, 0, -14)
+            : t < 0.3 ? Curves.between(t, 0.15, 0.3, -14, 11)
+            : t < 0.45 ? Curves.between(t, 0.3, 0.45, 11, -8)
+            : t < 0.6 ? Curves.between(t, 0.45, 0.6, -8, 5)
+            : t < 0.75 ? Curves.between(t, 0.6, 0.75, 5, -2)
+            : Curves.between(t, 0.75, 1, -2, 0);
+    }
+
+    // The songs thrown, [ms] into it: out in 300 ms out of a cubic, held 120, and back on React
+    // Native's spring (friction 6, tension 70: stiffness 338.8, damping 19, so it rings at 15.77
+    // a second and dies away by e to the 9.5 a second).
+    public pure function thrown-at(ms: float) -> float {
+        let back = max(0, ms - 420) / 1000;
+        return ms < 300 ? Curves.out-cubic(ms / 300)
+            : ms < 420 ? 1
+            : exp(-9.5 * back) * (cos(15.77 * back * 1rad) + 9.5 / 15.77 * sin(15.77 * back * 1rad));
+    }
+    // The heart pressed, its middle in the window, how far its hearts may rise, whether the press
+    // filled it, and when (the window's clock, which a test moves on).
+    callback heart-pressed(length, length, length, bool, duration);
+}
+
+component Flying {
+    in property <HeartFlight> flight;
+    property <float> whole: root.flight.wait + root.flight.ms;
+    // How far along its own flight it is, once its wait is over.
+    property <float> along: clamp((flown.at * root.whole - root.flight.wait) / max(1, root.flight.ms), 0, 1);
+    // The phone eases the value its keys are read at, so every key here goes by the eased one.
+    // Off once its wait is over (the first of a press goes at once).
+    property <bool> started: flown.at * root.whole >= root.flight.wait;
+    property <float> eased: root.flight.swell ? Curves.out-cubic(root.along) : Curves.out-quad(root.along);
+    property <color> ink: root.flight.accent ? Theme.accent : root.flight.colour;
+    property <length> drawn: Measures.icon * root.flight.size;
+    width: 0px;
+    height: 0px;
+    flown := Moment {
+        length: root.whole * 1ms;
+    }
+    init => {
+        flown.start();
+    }
+    // One of the shower: where it was put, coming and going in brightness three times before it
+    // is gone, swelling a little each time and drifting up, a paler larger heart behind it.
+    if root.flight.placed && flown.going && root.started: Rectangle {
+        x: root.flight.place-x - root.flight.origin-x;
+        y: root.flight.place-y - root.flight.origin-y - Sizes.heart-glitter-rise * root.eased;
+        width: 0px;
+        height: 0px;
+        property <float> beat: root.eased < 0.12 ? Curves.between(root.eased, 0, 0.12, 0, 1)
+            : root.eased < 0.3 ? Curves.between(root.eased, 0.12, 0.3, 1, 0.35)
+            : root.eased < 0.48 ? Curves.between(root.eased, 0.3, 0.48, 0.35, 1)
+            : root.eased < 0.66 ? Curves.between(root.eased, 0.48, 0.66, 1, 0.4)
+            : root.eased < 0.84 ? Curves.between(root.eased, 0.66, 0.84, 0.4, 1)
+            : Curves.between(root.eased, 0.84, 1, 1, 0);
+        property <float> grown: root.eased < 0.12 ? Curves.between(root.eased, 0, 0.12, 0.2, 1.15)
+            : root.eased < 0.3 ? Curves.between(root.eased, 0.12, 0.3, 1.15, 0.85)
+            : root.eased < 0.48 ? Curves.between(root.eased, 0.3, 0.48, 0.85, 1.2)
+            : root.eased < 0.66 ? Curves.between(root.eased, 0.48, 0.66, 1.2, 0.9)
+            : root.eased < 0.84 ? Curves.between(root.eased, 0.66, 0.84, 0.9, 1.15)
+            : Curves.between(root.eased, 0.84, 1, 1.15, 0.6);
+        if root.flight.spark: Text {
+            x: -self.width / 2;
+            y: -self.height / 2;
+            text: "✦";
+            color: root.ink;
+            font-size: root.drawn;
+            opacity: parent.beat;
+            transform-rotation: root.flight.turn * root.eased * 1deg;
+            transform-scale: parent.grown;
+        }
+        if !root.flight.spark: Icon {
+            x: -self.width / 2;
+            y: -self.height / 2;
+            width: root.drawn * 1.6;
+            height: root.drawn * 1.6;
+            source: @image-url("icons/heart-full.svg");
+            ink: root.ink;
+            opacity: 0.28 * parent.beat;
+            transform-rotation: root.flight.turn * root.eased * 1deg;
+            transform-scale: parent.grown;
+        }
+        if !root.flight.spark: Icon {
+            x: -self.width / 2;
+            y: -self.height / 2;
+            width: root.drawn;
+            height: root.drawn;
+            source: @image-url("icons/heart-full.svg");
+            ink: root.ink;
+            opacity: parent.beat;
+            transform-rotation: root.flight.turn * root.eased * 1deg;
+            transform-scale: parent.grown;
+        }
+    }
+    // From the button: a swelling one where it stands, or one up and out to one side and a
+    // little way back, the way a thing let go in the air goes.
+    if !root.flight.placed && flown.going && root.started: risen := Icon {
+        width: root.drawn;
+        height: root.drawn;
+        source: @image-url("icons/heart-full.svg");
+        ink: root.ink;
+        x: -self.width / 2 + (root.flight.swell ? 0px : root.flight.drift * Curves.keys4(root.eased, 0.35, 0.7, 0, Sizes.heart-sway-out / Sizes.heart-sway-end, Sizes.heart-sway-back / Sizes.heart-sway-end, 1) * Sizes.heart-sway-end);
+        y: -self.height / 2 - root.flight.reach * root.flight.rise * root.eased;
+        opacity: root.flight.swell ? Curves.keys3(root.eased, 0.15, 0, 0.9, 0) : Curves.keys4(root.eased, 0.08, 0.7, 0, 1, 1, 0);
+        transform-rotation: root.flight.turn * root.eased * 1deg;
+        transform-scale: root.flight.swell ? 0.2 + 1.05 * root.eased : Curves.keys3(root.eased, 0.18, 0.3, 1.1, 0.85);
+    }
+}
+
+// A word off the lyrics button, rising over a third of the window to one side, turning, growing
+// and shrinking again; or a line of the song falling down the whole of it (PlayerFun.tsx's Word).
+component Word {
+    in property <WordFlight> flight;
+    in property <length> sky-width;
+    in property <length> sky-height;
+    property <float> whole: root.flight.wait + root.flight.ms;
+    property <float> along: clamp((flown.at * root.whole - root.flight.wait) / max(1, root.flight.ms), 0, 1);
+    property <bool> started: flown.at * root.whole >= root.flight.wait;
+    property <float> eased: root.flight.falls ? Curves.in-quad(root.along) : Curves.out-quad(root.along);
+    width: 0px;
+    height: 0px;
+    flown := Moment {
+        length: root.whole * 1ms;
+    }
+    init => {
+        flown.start();
+    }
+    if flown.going && root.started: Text {
+        text: root.flight.text;
+        font-size: root.flight.size * Sizes.fun-point;
+        font-weight: 700;
+        color: root.flight.falls && root.flight.size > 20 ? Theme.accent : Theme.text;
+        x: root.flight.falls ? root.flight.x * root.sky-width * 0.8 - root.flight.origin-x
+            : root.flight.x * Sizes.word-drift * root.eased;
+        y: root.flight.falls ? -root.flight.origin-y - Sizes.word-fall-past + (root.sky-height + 2 * Sizes.word-fall-past) * root.eased
+            : -root.sky-height * 0.32 * root.eased;
+        opacity: root.flight.falls ? Curves.keys4(root.eased, 0.1, 0.85, 0, 0.95, 0.95, 0) : Curves.keys4(root.eased, 0.1, 0.7, 0, 1, 1, 0);
+        transform-rotation: root.flight.turn * (root.flight.falls ? 1 : root.eased) * 1deg;
+        transform-scale: root.flight.falls ? 1 : Curves.keys3(root.eased, 0.2, 0.4, 1.1, 0.9);
+    }
+}
+
+// The layer itself, the window's size, taking no presses.
+export component FunSky inherits Rectangle {
+    for flight in Fun.words: Word {
+        x: flight.origin-x;
+        y: flight.origin-y;
+        flight: flight;
+        sky-width: root.width;
+        sky-height: root.height;
+    }
+    for flight in Fun.hearts: Flying {
+        x: flight.origin-x;
+        y: flight.origin-y;
+        flight: flight;
+    }
+}
+
+// The record a cover becomes while repeat's run spins it (PlayerFun.tsx's VinylFace): grooves
+// round it, the label, and the hole in the middle, laid over the picture as it turns.
+export component VinylFace inherits Rectangle {
+    in property <length> size;
+    width: root.size;
+    height: root.size;
+    for share in [0.92, 0.78, 0.64, 0.5]: Rectangle {
+        x: (root.size - self.width) / 2;
+        y: (root.size - self.height) / 2;
+        width: root.size * share;
+        height: root.size * share;
+        border-radius: self.width / 2;
+        border-width: Sizes.groove;
+        border-color: Theme.vinyl-groove;
+    }
+    Rectangle {
+        x: (root.size - self.width) / 2;
+        y: (root.size - self.height) / 2;
+        width: root.size * 0.3;
+        height: self.width;
+        border-radius: self.width / 2;
+        background: Theme.vinyl-label;
+        border-width: Sizes.hairline;
+        border-color: Theme.vinyl-label-edge;
+    }
+    Rectangle {
+        x: (root.size - self.width) / 2;
+        y: (root.size - self.height) / 2;
+        width: root.size * 0.06;
+        height: self.width;
+        border-radius: self.width / 2;
+        background: Theme.bg;
+    }
+}

@@ -1,0 +1,1131 @@
+{
+  "lookups": [
+    {
+      "name": "Şebnem Ferah",
+      "search": {
+        "artists": [
+          {
+            "id": "mbid-1",
+            "name": "Şebnem Ferah",
+            "score": 100
+          }
+        ]
+      },
+      "relations": {
+        "relations": [
+          {
+            "type": "url",
+            "url": {
+              "resource": "https://example.com"
+            }
+          },
+          {
+            "type": "image",
+            "url": {
+              "resource": "https://commons.wikimedia.org/wiki/File:Aurora_WBW_(2)%C3%A9.jpg"
+            }
+          }
+        ]
+      },
+      "commons": {
+        "query": {
+          "pages": {
+            "12345": {
+              "imageinfo": [
+                {
+                  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Photo.jpg",
+                  "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Photo.jpg/640px-Photo.jpg",
+                  "extmetadata": {
+                    "LicenseShortName": {
+                      "value": "CC BY-SA 3.0"
+                    },
+                    "Artist": {
+                      "value": "<a href=\"//commons.wikimedia.org/wiki/User:Jd\" title=\"User:Jd\">Jane&nbsp;Doe</a> &amp; Ali"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "asked": [
+        "https://musicbrainz.org/ws/2/artist/?query=%C5%9Eebnem%20Ferah&fmt=json&limit=1",
+        "https://musicbrainz.org/ws/2/artist/mbid-1?inc=url-rels&fmt=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3AAurora%20WBW%20(2)%C3%A9.jpg&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=640&format=json"
+      ],
+      "found": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Photo.jpg/640px-Photo.jpg",
+        "credit": "Jane Doe & Ali",
+        "licence": "CC BY-SA 3.0"
+      },
+      "refused": null
+    },
+    {
+      "name": "AC/DC - Live",
+      "search": {
+        "artists": [
+          {
+            "id": "mbid-2",
+            "name": "AC/DC - Live",
+            "score": 95
+          }
+        ]
+      },
+      "relations": {
+        "relations": [
+          {
+            "type": "url",
+            "url": {
+              "resource": "https://example.com"
+            }
+          },
+          {
+            "type": "image",
+            "url": {
+              "resource": "https://commons.wikimedia.org/wiki/File:Aurora_WBW_(2)%C3%A9.jpg"
+            }
+          }
+        ]
+      },
+      "commons": {
+        "query": {
+          "pages": {
+            "12345": {
+              "imageinfo": [
+                {
+                  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Photo.jpg",
+                  "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Photo.jpg/640px-Photo.jpg",
+                  "extmetadata": {
+                    "LicenseShortName": {
+                      "value": "Public domain"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "asked": [
+        "https://musicbrainz.org/ws/2/artist/?query=AC%20DC%20%20%20Live&fmt=json&limit=1",
+        "https://musicbrainz.org/ws/2/artist/mbid-2?inc=url-rels&fmt=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3AAurora%20WBW%20(2)%C3%A9.jpg&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=640&format=json"
+      ],
+      "found": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Photo.jpg/640px-Photo.jpg",
+        "credit": null,
+        "licence": "Public domain"
+      },
+      "refused": null
+    },
+    {
+      "name": "Nobody",
+      "search": {
+        "artists": [
+          {
+            "id": "x",
+            "name": "Somebody Else",
+            "score": 100
+          }
+        ]
+      },
+      "relations": null,
+      "commons": null,
+      "asked": [
+        "https://musicbrainz.org/ws/2/artist/?query=Nobody&fmt=json&limit=1"
+      ],
+      "found": null,
+      "refused": null
+    },
+    {
+      "name": "Low",
+      "search": {
+        "artists": [
+          {
+            "id": "x",
+            "name": "Low",
+            "score": 89
+          }
+        ]
+      },
+      "relations": null,
+      "commons": null,
+      "asked": [
+        "https://musicbrainz.org/ws/2/artist/?query=Low&fmt=json&limit=1"
+      ],
+      "found": null,
+      "refused": null
+    },
+    {
+      "name": "Empty",
+      "search": {
+        "artists": []
+      },
+      "relations": null,
+      "commons": null,
+      "asked": [
+        "https://musicbrainz.org/ws/2/artist/?query=Empty&fmt=json&limit=1"
+      ],
+      "found": null,
+      "refused": null
+    },
+    {
+      "name": "Site",
+      "search": {
+        "artists": [
+          {
+            "id": "mbid-3",
+            "name": "Site",
+            "score": 100
+          }
+        ]
+      },
+      "relations": {
+        "relations": [
+          {
+            "type": "url",
+            "url": {
+              "resource": "https://example.com"
+            }
+          },
+          {
+            "type": "image",
+            "url": {
+              "resource": "https://en.wikipedia.org/wiki/File:X.jpg"
+            }
+          }
+        ]
+      },
+      "commons": null,
+      "asked": [
+        "https://musicbrainz.org/ws/2/artist/?query=Site&fmt=json&limit=1",
+        "https://musicbrainz.org/ws/2/artist/mbid-3?inc=url-rels&fmt=json"
+      ],
+      "found": null,
+      "refused": null
+    },
+    {
+      "name": "No licence",
+      "search": {
+        "artists": [
+          {
+            "id": "mbid-4",
+            "name": "No licence",
+            "score": 100
+          }
+        ]
+      },
+      "relations": {
+        "relations": [
+          {
+            "type": "url",
+            "url": {
+              "resource": "https://example.com"
+            }
+          },
+          {
+            "type": "image",
+            "url": {
+              "resource": "https://commons.wikimedia.org/wiki/File:Aurora_WBW_(2)%C3%A9.jpg"
+            }
+          }
+        ]
+      },
+      "commons": {
+        "query": {
+          "pages": {
+            "12345": {
+              "imageinfo": [
+                {
+                  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Photo.jpg",
+                  "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Photo.jpg/640px-Photo.jpg",
+                  "extmetadata": {
+                    "Artist": {
+                      "value": "Somebody"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "asked": [
+        "https://musicbrainz.org/ws/2/artist/?query=No%20licence&fmt=json&limit=1",
+        "https://musicbrainz.org/ws/2/artist/mbid-4?inc=url-rels&fmt=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3AAurora%20WBW%20(2)%C3%A9.jpg&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=640&format=json"
+      ],
+      "found": null,
+      "refused": null
+    },
+    {
+      "name": "Missing",
+      "search": {
+        "artists": [
+          {
+            "id": "mbid-5",
+            "name": "Missing",
+            "score": 100
+          }
+        ]
+      },
+      "relations": {
+        "relations": [
+          {
+            "type": "url",
+            "url": {
+              "resource": "https://example.com"
+            }
+          },
+          {
+            "type": "image",
+            "url": {
+              "resource": "https://commons.wikimedia.org/wiki/File:Bad%E0%A4.jpg"
+            }
+          }
+        ]
+      },
+      "commons": {
+        "query": {
+          "pages": {
+            "-1": {
+              "missing": ""
+            }
+          }
+        }
+      },
+      "asked": [
+        "https://musicbrainz.org/ws/2/artist/?query=Missing&fmt=json&limit=1",
+        "https://musicbrainz.org/ws/2/artist/mbid-5?inc=url-rels&fmt=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3ABad%25E0%25A4.jpg&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=640&format=json"
+      ],
+      "found": null,
+      "refused": null
+    },
+    {
+      "name": "Original only",
+      "search": {
+        "artists": [
+          {
+            "id": "mbid-6",
+            "name": "Original only",
+            "score": 100
+          }
+        ]
+      },
+      "relations": {
+        "relations": [
+          {
+            "type": "url",
+            "url": {
+              "resource": "https://example.com"
+            }
+          },
+          {
+            "type": "image",
+            "url": {
+              "resource": "https://commons.wikimedia.org/wiki/File:Aurora_WBW_(2)%C3%A9.jpg"
+            }
+          }
+        ]
+      },
+      "commons": {
+        "query": {
+          "pages": {
+            "12345": {
+              "imageinfo": [
+                {
+                  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Photo.jpg",
+                  "extmetadata": {
+                    "LicenseShortName": {
+                      "value": "CC BY 4.0"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "asked": [
+        "https://musicbrainz.org/ws/2/artist/?query=Original%20only&fmt=json&limit=1",
+        "https://musicbrainz.org/ws/2/artist/mbid-6?inc=url-rels&fmt=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3AAurora%20WBW%20(2)%C3%A9.jpg&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=640&format=json"
+      ],
+      "found": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Photo.jpg",
+        "credit": null,
+        "licence": "CC BY 4.0"
+      },
+      "refused": null
+    },
+    {
+      "name": "Refused",
+      "search": 404,
+      "relations": null,
+      "commons": null,
+      "asked": [
+        "https://musicbrainz.org/ws/2/artist/?query=Refused&fmt=json&limit=1"
+      ],
+      "found": null,
+      "refused": 404
+    },
+    {
+      "name": "Commons down",
+      "search": {
+        "artists": [
+          {
+            "id": "mbid-7",
+            "name": "Commons down",
+            "score": 100
+          }
+        ]
+      },
+      "relations": {
+        "relations": [
+          {
+            "type": "url",
+            "url": {
+              "resource": "https://example.com"
+            }
+          },
+          {
+            "type": "image",
+            "url": {
+              "resource": "https://commons.wikimedia.org/wiki/File:Aurora_WBW_(2)%C3%A9.jpg"
+            }
+          }
+        ]
+      },
+      "commons": 500,
+      "asked": [
+        "https://musicbrainz.org/ws/2/artist/?query=Commons%20down&fmt=json&limit=1",
+        "https://musicbrainz.org/ws/2/artist/mbid-7?inc=url-rels&fmt=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3AAurora%20WBW%20(2)%C3%A9.jpg&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=640&format=json"
+      ],
+      "found": null,
+      "refused": 500
+    },
+    {
+      "name": "   ",
+      "search": {
+        "artists": []
+      },
+      "relations": null,
+      "commons": null,
+      "asked": [],
+      "found": null,
+      "refused": null
+    }
+  ],
+  "pure": {
+    "strip": [
+      [
+        "<a href=\"x\">Jane</a>&nbsp;Doe",
+        "Jane Doe"
+      ],
+      [
+        "&#233;&#x41;&bogus; &amp;",
+        "éA&bogus; &"
+      ],
+      [
+        "  <span>  a\n b </span> ",
+        "a b"
+      ]
+    ],
+    "queries": [
+      [
+        "Aurora WBW (2)é.jpg",
+        "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3AAurora%20WBW%20(2)%C3%A9.jpg&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=640&format=json"
+      ],
+      [
+        "A&B=C?.jpg",
+        "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3AA%26B%3DC%3F.jpg&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=640&format=json"
+      ]
+    ]
+  },
+  "photos": {
+    "Şebnem Ferah": {
+      "uri": "file:///p.jpg",
+      "credit": "User:Jane Doe",
+      "licence": "CC BY-SA 3.0"
+    },
+    "Ali": {
+      "uri": "file:///p.jpg",
+      "credit": "Ali Veli",
+      "licence": "CC BY 4.0"
+    },
+    "Given": {
+      "uri": "file:///p.jpg",
+      "credit": "Someone",
+      "licence": "Public domain"
+    },
+    "Zero": {
+      "uri": "file:///p.jpg",
+      "credit": null,
+      "licence": "CC0"
+    },
+    "Unnamed": {
+      "uri": "file:///p.jpg",
+      "credit": null,
+      "licence": "CC BY-SA 4.0"
+    },
+    "Twice": {
+      "uri": "file:///p.jpg",
+      "credit": "Jane Doe",
+      "licence": "CC BY-SA 3.0"
+    }
+  },
+  "cards": [
+    {
+      "kind": "ranking",
+      "of": "artists",
+      "entries": [
+        {
+          "key": "Şebnem Ferah",
+          "label": "Şebnem Ferah",
+          "detail": null,
+          "plays": 1,
+          "seconds": 60,
+          "share": 1,
+          "sample": null
+        },
+        {
+          "key": "Ali",
+          "label": "Ali",
+          "detail": null,
+          "plays": 1,
+          "seconds": 60,
+          "share": 1,
+          "sample": null
+        },
+        {
+          "key": "Given",
+          "label": "Given",
+          "detail": null,
+          "plays": 1,
+          "seconds": 60,
+          "share": 1,
+          "sample": null
+        },
+        {
+          "key": "Nobody",
+          "label": "Nobody",
+          "detail": null,
+          "plays": 1,
+          "seconds": 60,
+          "share": 1,
+          "sample": null
+        },
+        {
+          "key": "Twice",
+          "label": "Twice",
+          "detail": null,
+          "plays": 1,
+          "seconds": 60,
+          "share": 1,
+          "sample": null
+        }
+      ]
+    },
+    {
+      "kind": "ranking",
+      "of": "tracks",
+      "entries": [
+        {
+          "key": "Şebnem Ferah",
+          "label": "Şebnem Ferah",
+          "detail": null,
+          "plays": 1,
+          "seconds": 60,
+          "share": 1,
+          "sample": null
+        }
+      ]
+    },
+    {
+      "kind": "ranking",
+      "of": "artists",
+      "entries": [
+        {
+          "key": "Zero",
+          "label": "Zero",
+          "detail": null,
+          "plays": 1,
+          "seconds": 60,
+          "share": 1,
+          "sample": null
+        },
+        {
+          "key": "Given",
+          "label": "Given",
+          "detail": null,
+          "plays": 1,
+          "seconds": 60,
+          "share": 1,
+          "sample": null
+        }
+      ]
+    },
+    {
+      "kind": "closing",
+      "artist": "Unnamed"
+    },
+    {
+      "kind": "closing",
+      "artist": null
+    },
+    {
+      "kind": "newFaces",
+      "stuck": {
+        "name": "Ali"
+      }
+    },
+    {
+      "kind": "listener",
+      "pictures": [
+        {
+          "name": "Unnamed"
+        },
+        {
+          "name": null
+        },
+        {
+          "name": "Şebnem Ferah"
+        }
+      ]
+    },
+    {
+      "kind": "numbers"
+    }
+  ],
+  "credits": {
+    "en": [
+      "Photos: Jane Doe, Ali Veli · CC BY-SA 3.0, CC BY 4.0",
+      null,
+      null,
+      "Photo: CC BY-SA 4.0",
+      null,
+      "Photo: Ali Veli · CC BY 4.0",
+      "Photos: Jane Doe · CC BY-SA 4.0, CC BY-SA 3.0",
+      null
+    ],
+    "tr": [
+      "Fotoğraf: Jane Doe, Ali Veli · CC BY-SA 3.0, CC BY 4.0",
+      null,
+      null,
+      "Fotoğraf: CC BY-SA 4.0",
+      null,
+      "Fotoğraf: Ali Veli · CC BY 4.0",
+      "Fotoğraf: Jane Doe · CC BY-SA 4.0, CC BY-SA 3.0",
+      null
+    ],
+    "de": [
+      "Fotos: Jane Doe, Ali Veli · CC BY-SA 3.0, CC BY 4.0",
+      null,
+      null,
+      "Foto: CC BY-SA 4.0",
+      null,
+      "Foto: Ali Veli · CC BY 4.0",
+      "Fotos: Jane Doe · CC BY-SA 4.0, CC BY-SA 3.0",
+      null
+    ],
+    "es": [
+      "Fotos: Jane Doe, Ali Veli · CC BY-SA 3.0, CC BY 4.0",
+      null,
+      null,
+      "Foto: CC BY-SA 4.0",
+      null,
+      "Foto: Ali Veli · CC BY 4.0",
+      "Fotos: Jane Doe · CC BY-SA 4.0, CC BY-SA 3.0",
+      null
+    ],
+    "fr": [
+      "Photos : Jane Doe, Ali Veli · CC BY-SA 3.0, CC BY 4.0",
+      null,
+      null,
+      "Photo : CC BY-SA 4.0",
+      null,
+      "Photo : Ali Veli · CC BY 4.0",
+      "Photos : Jane Doe · CC BY-SA 4.0, CC BY-SA 3.0",
+      null
+    ],
+    "it": [
+      "Foto: Jane Doe, Ali Veli · CC BY-SA 3.0, CC BY 4.0",
+      null,
+      null,
+      "Foto: CC BY-SA 4.0",
+      null,
+      "Foto: Ali Veli · CC BY 4.0",
+      "Foto: Jane Doe · CC BY-SA 4.0, CC BY-SA 3.0",
+      null
+    ],
+    "pt-BR": [
+      "Fotos: Jane Doe, Ali Veli · CC BY-SA 3.0, CC BY 4.0",
+      null,
+      null,
+      "Foto: CC BY-SA 4.0",
+      null,
+      "Foto: Ali Veli · CC BY 4.0",
+      "Fotos: Jane Doe · CC BY-SA 4.0, CC BY-SA 3.0",
+      null
+    ],
+    "ru": [
+      "Фото: Jane Doe, Ali Veli · CC BY-SA 3.0, CC BY 4.0",
+      null,
+      null,
+      "Фото: CC BY-SA 4.0",
+      null,
+      "Фото: Ali Veli · CC BY 4.0",
+      "Фото: Jane Doe · CC BY-SA 4.0, CC BY-SA 3.0",
+      null
+    ],
+    "ja": [
+      "写真：Jane Doe, Ali Veli · CC BY-SA 3.0, CC BY 4.0",
+      null,
+      null,
+      "写真：CC BY-SA 4.0",
+      null,
+      "写真：Ali Veli · CC BY 4.0",
+      "写真：Jane Doe · CC BY-SA 4.0, CC BY-SA 3.0",
+      null
+    ],
+    "zh-Hans": [
+      "照片：Jane Doe, Ali Veli · CC BY-SA 3.0, CC BY 4.0",
+      null,
+      null,
+      "照片：CC BY-SA 4.0",
+      null,
+      "照片：Ali Veli · CC BY 4.0",
+      "照片：Jane Doe · CC BY-SA 4.0, CC BY-SA 3.0",
+      null
+    ]
+  },
+  "hide": {
+    "tracks": [
+      {
+        "id": "a",
+        "title": "Gölgesizler",
+        "artist": "Şebnem Ferah"
+      },
+      {
+        "id": "b",
+        "title": "Sil Baştan",
+        "artist": "Şebnem Ferah & Teoman"
+      },
+      {
+        "id": "c",
+        "title": "Fear",
+        "artist": "Ferahnaz"
+      },
+      {
+        "id": "d",
+        "title": "Ferah",
+        "artist": "Somebody"
+      },
+      {
+        "id": "e",
+        "title": "Out of Breath",
+        "artist": "Ali Veli feat. Ferah Duo"
+      },
+      {
+        "id": "f",
+        "title": "Nothing",
+        "artist": null
+      }
+    ],
+    "cases": [
+      {
+        "query": "",
+        "hidden": {
+          "songs": [],
+          "artists": []
+        },
+        "found": []
+      },
+      {
+        "query": "",
+        "hidden": {
+          "songs": [
+            "d"
+          ],
+          "artists": [
+            "şebnem ferah"
+          ]
+        },
+        "found": []
+      },
+      {
+        "query": "f",
+        "hidden": {
+          "songs": [],
+          "artists": []
+        },
+        "found": []
+      },
+      {
+        "query": "f",
+        "hidden": {
+          "songs": [
+            "d"
+          ],
+          "artists": [
+            "şebnem ferah"
+          ]
+        },
+        "found": []
+      },
+      {
+        "query": "fe",
+        "hidden": {
+          "songs": [],
+          "artists": []
+        },
+        "found": [
+          {
+            "kind": "artist",
+            "name": "Ferah Duo"
+          },
+          {
+            "kind": "artist",
+            "name": "Ferahnaz"
+          },
+          {
+            "kind": "artist",
+            "name": "Şebnem Ferah"
+          },
+          {
+            "kind": "song",
+            "id": "c",
+            "title": "Fear",
+            "artist": "Ferahnaz"
+          },
+          {
+            "kind": "song",
+            "id": "d",
+            "title": "Ferah",
+            "artist": "Somebody"
+          },
+          {
+            "kind": "song",
+            "id": "a",
+            "title": "Gölgesizler",
+            "artist": "Şebnem Ferah"
+          },
+          {
+            "kind": "song",
+            "id": "e",
+            "title": "Out of Breath",
+            "artist": "Ali Veli feat. Ferah Duo"
+          },
+          {
+            "kind": "song",
+            "id": "b",
+            "title": "Sil Baştan",
+            "artist": "Şebnem Ferah & Teoman"
+          }
+        ]
+      },
+      {
+        "query": "fe",
+        "hidden": {
+          "songs": [
+            "d"
+          ],
+          "artists": [
+            "şebnem ferah"
+          ]
+        },
+        "found": [
+          {
+            "kind": "artist",
+            "name": "Ferah Duo"
+          },
+          {
+            "kind": "artist",
+            "name": "Ferahnaz"
+          },
+          {
+            "kind": "song",
+            "id": "c",
+            "title": "Fear",
+            "artist": "Ferahnaz"
+          },
+          {
+            "kind": "song",
+            "id": "a",
+            "title": "Gölgesizler",
+            "artist": "Şebnem Ferah"
+          },
+          {
+            "kind": "song",
+            "id": "e",
+            "title": "Out of Breath",
+            "artist": "Ali Veli feat. Ferah Duo"
+          },
+          {
+            "kind": "song",
+            "id": "b",
+            "title": "Sil Baştan",
+            "artist": "Şebnem Ferah & Teoman"
+          }
+        ]
+      },
+      {
+        "query": "FERAH",
+        "hidden": {
+          "songs": [],
+          "artists": []
+        },
+        "found": [
+          {
+            "kind": "artist",
+            "name": "Ferah Duo"
+          },
+          {
+            "kind": "artist",
+            "name": "Ferahnaz"
+          },
+          {
+            "kind": "artist",
+            "name": "Şebnem Ferah"
+          },
+          {
+            "kind": "song",
+            "id": "d",
+            "title": "Ferah",
+            "artist": "Somebody"
+          },
+          {
+            "kind": "song",
+            "id": "c",
+            "title": "Fear",
+            "artist": "Ferahnaz"
+          },
+          {
+            "kind": "song",
+            "id": "a",
+            "title": "Gölgesizler",
+            "artist": "Şebnem Ferah"
+          },
+          {
+            "kind": "song",
+            "id": "e",
+            "title": "Out of Breath",
+            "artist": "Ali Veli feat. Ferah Duo"
+          },
+          {
+            "kind": "song",
+            "id": "b",
+            "title": "Sil Baştan",
+            "artist": "Şebnem Ferah & Teoman"
+          }
+        ]
+      },
+      {
+        "query": "FERAH",
+        "hidden": {
+          "songs": [
+            "d"
+          ],
+          "artists": [
+            "şebnem ferah"
+          ]
+        },
+        "found": [
+          {
+            "kind": "artist",
+            "name": "Ferah Duo"
+          },
+          {
+            "kind": "artist",
+            "name": "Ferahnaz"
+          },
+          {
+            "kind": "song",
+            "id": "c",
+            "title": "Fear",
+            "artist": "Ferahnaz"
+          },
+          {
+            "kind": "song",
+            "id": "a",
+            "title": "Gölgesizler",
+            "artist": "Şebnem Ferah"
+          },
+          {
+            "kind": "song",
+            "id": "e",
+            "title": "Out of Breath",
+            "artist": "Ali Veli feat. Ferah Duo"
+          },
+          {
+            "kind": "song",
+            "id": "b",
+            "title": "Sil Baştan",
+            "artist": "Şebnem Ferah & Teoman"
+          }
+        ]
+      },
+      {
+        "query": "ali",
+        "hidden": {
+          "songs": [],
+          "artists": []
+        },
+        "found": [
+          {
+            "kind": "artist",
+            "name": "Ali Veli"
+          },
+          {
+            "kind": "song",
+            "id": "e",
+            "title": "Out of Breath",
+            "artist": "Ali Veli feat. Ferah Duo"
+          }
+        ]
+      },
+      {
+        "query": "ali",
+        "hidden": {
+          "songs": [
+            "d"
+          ],
+          "artists": [
+            "şebnem ferah"
+          ]
+        },
+        "found": [
+          {
+            "kind": "artist",
+            "name": "Ali Veli"
+          },
+          {
+            "kind": "song",
+            "id": "e",
+            "title": "Out of Breath",
+            "artist": "Ali Veli feat. Ferah Duo"
+          }
+        ]
+      },
+      {
+        "query": "teo",
+        "hidden": {
+          "songs": [],
+          "artists": []
+        },
+        "found": [
+          {
+            "kind": "artist",
+            "name": "Teoman"
+          },
+          {
+            "kind": "song",
+            "id": "b",
+            "title": "Sil Baştan",
+            "artist": "Şebnem Ferah & Teoman"
+          }
+        ]
+      },
+      {
+        "query": "teo",
+        "hidden": {
+          "songs": [
+            "d"
+          ],
+          "artists": [
+            "şebnem ferah"
+          ]
+        },
+        "found": [
+          {
+            "kind": "artist",
+            "name": "Teoman"
+          },
+          {
+            "kind": "song",
+            "id": "b",
+            "title": "Sil Baştan",
+            "artist": "Şebnem Ferah & Teoman"
+          }
+        ]
+      },
+      {
+        "query": "sil",
+        "hidden": {
+          "songs": [],
+          "artists": []
+        },
+        "found": [
+          {
+            "kind": "song",
+            "id": "b",
+            "title": "Sil Baştan",
+            "artist": "Şebnem Ferah & Teoman"
+          }
+        ]
+      },
+      {
+        "query": "sil",
+        "hidden": {
+          "songs": [
+            "d"
+          ],
+          "artists": [
+            "şebnem ferah"
+          ]
+        },
+        "found": [
+          {
+            "kind": "song",
+            "id": "b",
+            "title": "Sil Baştan",
+            "artist": "Şebnem Ferah & Teoman"
+          }
+        ]
+      },
+      {
+        "query": "xyz",
+        "hidden": {
+          "songs": [],
+          "artists": []
+        },
+        "found": []
+      },
+      {
+        "query": "xyz",
+        "hidden": {
+          "songs": [
+            "d"
+          ],
+          "artists": [
+            "şebnem ferah"
+          ]
+        },
+        "found": []
+      },
+      {
+        "query": "ş",
+        "hidden": {
+          "songs": [],
+          "artists": []
+        },
+        "found": []
+      },
+      {
+        "query": "ş",
+        "hidden": {
+          "songs": [
+            "d"
+          ],
+          "artists": [
+            "şebnem ferah"
+          ]
+        },
+        "found": []
+      }
+    ]
+  }
+}

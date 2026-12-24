@@ -1,0 +1,57 @@
+// Keep and let go beside the name of what plays (the phone's PlayerSide,
+// PlayerListenSide and PlayingActions): for a song of Discover's playing, or a song listened to
+// from Search and not kept, a plus at the left of its name puts it into the library and a minus
+// at its right turns it away (Discover's) or takes it out of the queue (listened to); kept, a tick
+// stands where the plus was for as long as it plays. Both sides keep their room while either has
+// something in it, so that the name stays in the middle. Nothing for any other song.
+// What it is and what it does: crates/app/src/player_side.rs.
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { MarkButton, Marks } from "controls.slint";
+
+export global PlayerSide {
+    // 0 nothing; 1 the plus and the minus; 2 kept, a tick.
+    in property <int> shows;
+    // A keep under way: the plus waits.
+    in property <bool> busy;
+    in property <string> keep-said;
+    in property <string> drop-said;
+    in property <string> kept-said;
+    callback keep();
+    callback drop();
+}
+
+// One side: the plus (or the tick) where [keeps], else the minus.
+export component SideButton inherits Rectangle {
+    in property <bool> keeps;
+    width: PlayerSide.shows == 0 ? 0px : Measures.touch-normal;
+    height: PlayerSide.shows == 0 ? 0px : Measures.touch-normal;
+    if PlayerSide.shows == 1 && root.keeps: MarkButton {
+        label: PlayerSide.keep-said;
+        mark: Marks.plus;
+        enabled: !PlayerSide.busy;
+        clicked => {
+            PlayerSide.keep();
+        }
+    }
+    if PlayerSide.shows == 1 && !root.keeps: MarkButton {
+        label: PlayerSide.drop-said;
+        mark: Marks.minus;
+        clicked => {
+            PlayerSide.drop();
+        }
+    }
+    if PlayerSide.shows == 2 && root.keeps: Path {
+        x: (parent.width - Measures.icon) / 2;
+        y: (parent.height - Measures.icon) / 2;
+        width: Measures.icon;
+        height: Measures.icon;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        commands: Marks.tick;
+        fill: Theme.accent;
+        accessible-role: text;
+        accessible-label: PlayerSide.kept-said;
+    }
+}

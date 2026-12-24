@@ -1,0 +1,147 @@
+diff --color -ruN -x target -x '*.orig' a/i-slint-compiler/builtin_elements.rs b/i-slint-compiler/builtin_elements.rs
+--- a/i-slint-compiler/builtin_elements.rs	2026-12-08 13:52:35.084707122 +0300
++++ b/i-slint-compiler/builtin_elements.rs	2026-12-08 15:41:46.114914093 +0300
+@@ -894,6 +894,13 @@
+         /// }
+         /// ```
+         in property <ImageRendering> image-rendering;
++        /// Jukebox: turned about the upright line through its middle by this angle and seen
++        /// through a camera `perspective` off (Android's rotationY with its camera), the camera
++        /// level with `pivot-y` from the image's top; drawn anti-aliased and from its mipmaps.
++        /// Nothing turned where either is 0. Only the Skia renderer turns it.
++        in property <angle> rotation-y;
++        in property <length> perspective;
++        in property <length> pivot-y;
+ 
+         @deprecated in property <angle> rotation-angle <=> transform-rotation;
+     } }
+diff --color -ruN -x target -x '*.orig' a/i-slint-core/item_rendering.rs b/i-slint-core/item_rendering.rs
+--- a/i-slint-core/item_rendering.rs	2006-07-24 04:21:28.000000000 +0300
++++ b/i-slint-core/item_rendering.rs	2026-12-08 15:41:46.113910526 +0300
+@@ -508,6 +508,12 @@
+     fn colorize(self: Pin<&Self>) -> Brush;
+     fn alignment(self: Pin<&Self>) -> (ImageHorizontalAlignment, ImageVerticalAlignment);
+     fn tiling(self: Pin<&Self>) -> (ImageTiling, ImageTiling);
++    /// Jukebox: how the image is turned about the upright line through its middle and seen
++    /// through a camera: the angle in degrees, the camera's distance and how far down from the
++    /// item's top it is level with. Nothing turned where the angle or the distance is 0.
++    fn turned(self: Pin<&Self>) -> (f32, LogicalLength, LogicalLength) {
++        (0., LogicalLength::new(0 as _), LogicalLength::new(0 as _))
++    }
+ }
+ 
+ /// Trait for an item that has font properties.
+diff --color -ruN -x target -x '*.orig' a/i-slint-core/items/image.rs b/i-slint-core/items/image.rs
+--- a/i-slint-core/items/image.rs	2006-07-24 04:21:28.000000000 +0300
++++ b/i-slint-core/items/image.rs	2026-12-08 15:41:46.113260723 +0300
+@@ -43,6 +43,12 @@
+     pub image_fit: Property<ImageFit>,
+     pub image_rendering: Property<ImageRendering>,
+     pub colorize: Property<Brush>,
++    /// Jukebox: turned about the upright line through its middle by this angle (degrees) and
++    /// seen through a camera [perspective] off, as Android's rotationY with its camera; the
++    /// camera level with [pivot_y] from its top. Nothing turned where either is 0.
++    pub rotation_y: Property<f32>,
++    pub perspective: Property<LogicalLength>,
++    pub pivot_y: Property<LogicalLength>,
+     pub cached_rendering_data: CachedRenderingData,
+     animation: OnceBox<ImageAnimationSlot>,
+ }
+@@ -181,6 +187,10 @@
+         Default::default()
+     }
+ 
++    fn turned(self: Pin<&Self>) -> (f32, LogicalLength, LogicalLength) {
++        (self.rotation_y(), self.perspective(), self.pivot_y())
++    }
++
+     fn tiling(self: Pin<&Self>) -> (ImageTiling, ImageTiling) {
+         Default::default()
+     }
+@@ -204,6 +214,12 @@
+     pub image_fit: Property<ImageFit>,
+     pub image_rendering: Property<ImageRendering>,
+     pub colorize: Property<Brush>,
++    /// Jukebox: turned about the upright line through its middle by this angle (degrees) and
++    /// seen through a camera [perspective] off, as Android's rotationY with its camera; the
++    /// camera level with [pivot_y] from its top. Nothing turned where either is 0.
++    pub rotation_y: Property<f32>,
++    pub perspective: Property<LogicalLength>,
++    pub pivot_y: Property<LogicalLength>,
+     pub source_clip_x: Property<i32>,
+     pub source_clip_y: Property<i32>,
+     pub source_clip_width: Property<i32>,
+@@ -358,6 +374,10 @@
+         (self.horizontal_alignment(), self.vertical_alignment())
+     }
+ 
++    fn turned(self: Pin<&Self>) -> (f32, LogicalLength, LogicalLength) {
++        (self.rotation_y(), self.perspective(), self.pivot_y())
++    }
++
+     fn tiling(self: Pin<&Self>) -> (ImageTiling, ImageTiling) {
+         (self.horizontal_tiling(), self.vertical_tiling())
+     }
+diff --color -ruN -x target -x '*.orig' a/i-slint-renderer-skia/itemrenderer.rs b/i-slint-renderer-skia/itemrenderer.rs
+--- a/i-slint-renderer-skia/itemrenderer.rs	2026-12-08 13:52:35.088140491 +0300
++++ b/i-slint-renderer-skia/itemrenderer.rs	2026-12-08 15:41:59.158881375 +0300
+@@ -506,11 +506,37 @@
+             .collect()
+         };
+ 
++        // Jukebox: turned (see `draw_image`), it has edges that slope and is drawn far narrower
++        // than it is across: its edges anti-aliased rather than clipped to whole pixels, and read
++        // from its mipmaps, across more than down, rather than from one level of it.
++        let turned = {
++            let (angle, distance, _) = item.turned();
++            angle != 0. && distance.get() > 0.
++        };
+         let _saved_canvas = self.pixel_align_origin_auto_restore();
+         for fit in fits {
+             self.canvas.save();
+ 
+             let dst = to_skia_rect(&PhysicalRect::new(fit.offset, fit.size));
++            if turned && fit.tiled.is_none() {
++                let src = skia_safe::Rect::from_xywh(
++                    (skia_image.width() * fit.clip_rect.origin.x / source_size.width as i32) as f32,
++                    (skia_image.height() * fit.clip_rect.origin.y / source_size.height as i32) as f32,
++                    (skia_image.width() * fit.clip_rect.size.width / source_size.width as i32) as f32,
++                    (skia_image.height() * fit.clip_rect.size.height / source_size.height as i32) as f32,
++                );
++                let mut paint = self.default_paint().unwrap_or_default();
++                paint.set_anti_alias(true);
++                self.canvas.draw_image_rect_with_sampling_options(
++                    skia_image.clone(),
++                    Some((&src, skia_safe::canvas::SrcRectConstraint::Fast)),
++                    dst,
++                    skia_safe::SamplingOptions::from_aniso(16),
++                    &paint,
++                );
++                self.canvas.restore();
++                continue;
++            }
+             self.canvas.clip_rect(dst, None, None);
+             let src = skia_safe::IRect::from_xywh(
+                 skia_image.width() * fit.clip_rect.origin.x / source_size.width as i32,
+@@ -734,6 +760,21 @@
+         if geometry.is_empty() {
+             return;
+         }
++        // Jukebox: an image turned about the upright line through its middle is drawn through
++        // the camera's matrix (Android's rotationY with its camera): x' = x cos / w, y' = y / w,
++        // w = 1 + x sin / distance, about that line and the height the camera is level with.
++        let (angle, distance, pivot_y) = image.turned();
++        let distance = (distance * self.scale_factor).get();
++        if angle != 0. && distance > 0. {
++            let (sin, cos) = angle.to_radians().sin_cos();
++            let (x, y) = (geometry.width() as f32 / 2., (pivot_y * self.scale_factor).get());
++            let camera = skia_safe::Matrix::new_all(cos, 0., 0., 0., 1., 0., sin / distance, 0., 1.);
++            self.canvas.save();
++            self.canvas.concat(&(skia_safe::Matrix::translate((x, y)) * camera * skia_safe::Matrix::translate((-x, -y))));
++            self.draw_image_impl(self_rc, image, geometry);
++            self.canvas.restore();
++            return;
++        }
+         self.draw_image_impl(self_rc, image, geometry);
+     }
+ 

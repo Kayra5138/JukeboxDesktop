@@ -1,0 +1,150 @@
+// The frame round the pages is one whole: the column down the left, the bar along
+// the top of the page, the column down the right, one glass. What lies behind that glass lies
+// behind all of it, so that each part sees it through its own frost where it reaches it: a cloud
+// of the aurora round the player's cover is seen through the bar over the page as through the
+// player's column. Drawn here, once for each part of the frame and cut to it, under the window's
+// pages and panes and over its sky; never inside a pane, whose glass sees only what is under it.
+//
+// Anything else that comes to lie behind the frame goes into `BehindFrame`, and nowhere else
+// (tests/ui_rules.rs holds the panes to that).
+
+import { SpectrumStage } from "spectrum.slint";
+import { Theme } from "theme.slint";
+import { Sizes } from "sizes.slint";
+import { Motion } from "look.slint";
+import { Finish } from "glass.slint";
+
+// What lies behind the frame, in the window's places: the player's breath and the clouds of its
+// cover's colours, laid about the player's column (`player-x`) as src/face/music works them out.
+component BehindFrame inherits Rectangle {
+    in property <length> player-x;
+    in property <bool> player-shown;
+    if root.player-shown: SpectrumStage {
+        x: root.player-x;
+        y: 0;
+        width: root.width - root.player-x;
+        height: root.height;
+        over: false;
+    }
+}
+
+// The frame's parts: [left] and [right] the columns' widths, [top] the bar's height over the page
+// between them. What is behind the frame drawn behind each, cut to it.
+export component FrameBehind inherits Rectangle {
+    in property <length> left;
+    in property <length> right;
+    in property <length> top;
+    in property <bool> player-shown;
+    property <[{ x: length, y: length, width: length, height: length }]> parts: [
+        { x: 0px, y: 0px, width: root.left, height: root.height },
+        { x: root.left, y: 0px, width: root.width - root.left - root.right, height: root.top },
+        { x: root.width - root.right, y: 0px, width: root.right, height: root.height },
+    ];
+    for part in root.parts: Rectangle {
+        x: part.x;
+        y: part.y;
+        width: part.width;
+        height: part.height;
+        clip: true;
+        BehindFrame {
+            x: -part.x;
+            y: -part.y;
+            width: root.width;
+            height: root.height;
+            player-x: root.width - root.right;
+            player-shown: root.player-shown;
+        }
+    }
+}
+
+// What lies over the frame and stays on it (the sparks not out over the page): the
+// player's sparks, laid about its column as src/face/music works them out, drawn over each part of
+// the frame and cut to it, never over the page between. Anything else that is to be over the frame
+// and only there goes here.
+component OverFrame inherits Rectangle {
+    in property <length> player-x;
+    in property <bool> player-shown;
+    if root.player-shown: SpectrumStage {
+        x: root.player-x;
+        y: 0;
+        width: root.width - root.player-x;
+        height: root.height;
+        over: true;
+    }
+}
+
+// The frame's parts with what is over them (OverFrame), each cut to its part, as FrameBehind lays
+// what is behind them.
+export component FrameOver inherits Rectangle {
+    in property <length> left;
+    in property <length> right;
+    in property <length> top;
+    in property <bool> player-shown;
+    property <[{ x: length, y: length, width: length, height: length }]> parts: [
+        { x: 0px, y: 0px, width: root.left, height: root.height },
+        { x: root.left, y: 0px, width: root.width - root.left - root.right, height: root.top },
+        { x: root.width - root.right, y: 0px, width: root.right, height: root.height },
+    ];
+    for part in root.parts: Rectangle {
+        x: part.x;
+        y: part.y;
+        width: part.width;
+        height: part.height;
+        clip: true;
+        OverFrame {
+            x: -part.x;
+            y: -part.y;
+            width: root.width;
+            height: root.height;
+            player-x: root.width - root.right;
+            player-shown: root.player-shown;
+        }
+    }
+}
+
+// The frame's glass, one for all of it ("one whole, no line between them"): a
+// single frost over the whole window but the page under the bar (the hole, `hole-*`, in the
+// window's places), so that the column down the left, the bar over the page and the column down
+// the right are parts of one glass and never meet. Its film and grain in the same three parts,
+// each cut from one film over the whole window, so that they run on unbroken. On a flat theme the
+// frame's one colour. Laid by the page's bar over the page and under its own controls (page.slint),
+// the columns' over it having no glass of their own (Pane `framed`).
+export component FrameGlass inherits Rectangle {
+    in property <length> hole-x;
+    in property <length> hole-y;
+    in property <length> hole-width;
+    in property <length> hole-height;
+    property <bool> glassy: Theme.glass;
+    property <bool> blurs: root.glassy && !Motion.still;
+    property <brush> film: !root.glassy ? Theme.bar : Motion.still ? Theme.bar-wash : Theme.frosted-wash.mix(Theme.bar-wash, Sizes.frame-film);
+    if root.blurs: Rectangle {
+        backdrop-blur: Theme.blur * Sizes.frame-blur;
+        backdrop-hole-x: root.hole-x;
+        backdrop-hole-y: root.hole-y;
+        backdrop-hole-width: root.hole-width;
+        backdrop-hole-height: root.hole-height;
+    }
+    property <[{ x: length, y: length, width: length, height: length }]> parts: [
+        { x: 0px, y: 0px, width: root.hole-x, height: root.height },
+        { x: root.hole-x, y: 0px, width: root.hole-width, height: root.hole-y },
+        { x: root.hole-x + root.hole-width, y: 0px, width: root.width - root.hole-x - root.hole-width, height: root.height },
+    ];
+    for part in root.parts: Rectangle {
+        x: part.x;
+        y: part.y;
+        width: part.width;
+        height: part.height;
+        clip: true;
+        Rectangle {
+            x: -part.x;
+            y: -part.y;
+            width: root.width;
+            height: root.height;
+            background: root.film;
+            if root.glassy: Finish {
+                radius: 0px;
+                grain: Theme.grain;
+            }
+        }
+    }
+}

@@ -1,0 +1,353 @@
+// Stats: what was listened to in a period, as the phone's StatsScreen shows it
+// (screens/ListeningScreen.tsx). On the bar, the period and which reading of it; on the page,
+// the period's name, how long was listened and how that compares with the period before, the
+// chart of it a column at a time, the seven figures with what each was before, and the most
+// played tracks, artists and genres. What is shown is worked out in src/stats and put in the
+// `Stats` global; the page only lays it out.
+
+import { Theme } from "../theme.slint";
+import { Words } from "../words.slint";
+import { Measures } from "../generated/measures.slint";
+import { Sizes } from "../sizes.slint";
+import { Card } from "../glass.slint";
+import { PageBar, PageNote, PageScroll } from "../page.slint";
+import { Segmented, Pressable, HaloText, ControlIcon, Marks, Button, ButtonKind } from "../controls.slint";
+import { Section } from "../rows.slint";
+import { BarChart, ChartColumn } from "../chart.slint";
+import { MediaRow } from "../media-row.slint";
+import { Words } from "../words.slint";
+import { Recap, RecapPage } from "recap.slint";
+
+export { ChartColumn }
+
+// One of the seven figures, and what it was the period before ("" where that says nothing).
+export struct StatFigure {
+    label: string,
+    value: string,
+    before: string,
+}
+
+// A row of figures, as many as stand side by side.
+export struct StatFigureRow {
+    figures: [StatFigure],
+}
+
+// A line of a chart of the most played: its name, a second line where there is one, how often,
+// and its share of the first's plays.
+export struct StatRow {
+    title: string,
+    detail: string,
+    meta: string,
+    share: float,
+}
+
+// One chart of the most played, under its heading; [empty] said where it has nothing.
+export struct StatList {
+    heading: string,
+    empty: string,
+    // Each row an artist, a click opening their page (the phone's chart Row).
+    opens: bool,
+    rows: [StatRow],
+}
+
+export global Stats {
+    // The period and which reading of it, by their place in what is offered (PERIODS, WHICH),
+    // kept in the shared database under the phone's own settings.
+    in-out property <int> period: 1;
+    in-out property <int> which: 1;
+    in property <[string]> period-options;
+    in property <[string]> which-options;
+    // Whether the history has been read, and whether anything has ever been listened to.
+    in property <bool> read;
+    in property <bool> ever;
+    in property <string> empty-title;
+    in property <string> empty-body;
+    in property <string> title;
+    in property <string> headline;
+    // The change against the period before (`↑ 12%`), whether it rose, and what it is against;
+    // where there is no change, [quiet] in its place.
+    in property <string> change;
+    in property <bool> rose;
+    in property <string> against;
+    in property <string> quiet;
+    // What the chart's columns measure: time (0) or plays (1).
+    in-out property <int> metric;
+    in property <[string]> metric-options;
+    in property <[ChartColumn]> columns;
+    in property <int> current: -1;
+    in property <int> pinned: -1;
+    in property <int> reading;
+    in property <string> chart-label;
+    in property <[StatFigureRow]> figure-rows;
+    in property <[StatList]> lists;
+    // The page opened: read again if the history has changed or a while has gone.
+    callback opened();
+    callback open-artist(string);
+    callback choose-period(int);
+    callback choose-which(int);
+    callback choose-metric(int);
+    callback pin(int);
+    pure callback labelled(length, length, int, int) -> [int];
+}
+
+// One figure (Card on the phone): the value, its name under it, and dimmest, what it was.
+component Figure inherits Card {
+    in property <StatFigure> figure;
+    horizontal-stretch: 1;
+    VerticalLayout {
+        padding: Measures.space-m;
+        spacing: Measures.space-xxs;
+        Text {
+            text: root.figure.value;
+            color: Theme.text;
+            font-size: Measures.type-heading;
+            font-weight: 600;
+            overflow: elide;
+        }
+        Text {
+            text: root.figure.label;
+            color: Theme.text-faint;
+            font-size: Measures.type-label;
+            overflow: elide;
+        }
+        if root.figure.before != "": Text {
+            text: root.figure.before;
+            color: Theme.text-disabled;
+            font-size: Measures.type-label;
+            overflow: elide;
+        }
+    }
+}
+
+// The head of the page: the period's name, the time listened, the change, and what the chart
+// measures.
+component Head inherits VerticalLayout {
+    alignment: start;
+    HorizontalLayout {
+        padding-left: Measures.space-xs;
+        padding-bottom: Measures.space-s;
+        Text {
+            text: Words.upper(Stats.title, Words.tag);
+            color: Theme.text-faint;
+            font-size: Measures.type-label;
+            font-weight: 600;
+            letter-spacing: Sizes.label-tracking;
+        }
+    }
+    HorizontalLayout {
+        spacing: Measures.space-m;
+        Text {
+            text: Stats.headline;
+            color: Theme.text;
+            font-size: Sizes.type-headline;
+            font-weight: 600;
+            height: Sizes.headline-line;
+            vertical-alignment: center;
+        }
+        // The period's recap, where it has enough in it to make one (worthReporting).
+        if Recap.offered: VerticalLayout {
+            alignment: center;
+            Button {
+                kind: ButtonKind.secondary;
+                label: Recap.label;
+                accessible-label: Recap.open-label;
+                clicked => {
+                    Recap.show();
+                }
+            }
+        }
+        Rectangle {
+            horizontal-stretch: 1;
+        }
+    }
+    HorizontalLayout {
+        alignment: start;
+        if Stats.change != "": Text {
+            text: Stats.change;
+            color: Stats.rose ? Theme.success : Theme.danger;
+            font-size: Measures.type-small;
+        }
+        Text {
+            // The figure as well as the change: a percentage of something unstated is only half
+            // a comparison.
+            text: Stats.change != "" ? " " + Stats.against : Stats.quiet;
+            color: Theme.text-muted;
+            font-size: Measures.type-small;
+            overflow: elide;
+        }
+    }
+    // Time or plays: one of two, underlined as well as coloured, so that which is on can be
+    // told without the colour.
+    HorizontalLayout {
+        alignment: start;
+        spacing: Measures.space-l;
+        for option[i] in Stats.metric-options: Pressable {
+            min-height: Measures.touch-normal;
+            accessible-role: radio-button;
+            accessible-label: option;
+            accessible-checked: i == Stats.metric;
+            clicked => {
+                Stats.metric = i;
+                Stats.choose-metric(i);
+            }
+            VerticalLayout {
+                alignment: center;
+                Text {
+                    text: option;
+                    color: i == Stats.metric ? Theme.accent : Theme.text-faint;
+                    font-size: Measures.type-hint;
+                    letter-spacing: Sizes.metric-tracking;
+                }
+                Rectangle {
+                    height: Sizes.hairline;
+                    background: i == Stats.metric ? Theme.accent : transparent;
+                }
+            }
+        }
+    }
+}
+
+component Chart inherits BarChart {
+    columns: Stats.columns;
+    current: Stats.current;
+    pinned: Stats.pinned;
+    reading: Stats.reading;
+    label: Stats.chart-label;
+    labelled(step, room, touched, reading) => {
+        return Stats.labelled(step, room, touched, reading);
+    }
+    pin(i) => {
+        Stats.pin(i);
+    }
+}
+
+// One chart of the most played: its heading, then its rows, each with its share behind it.
+component TopList inherits Section {
+    in property <StatList> list;
+    horizontal-stretch: 1;
+    label: root.list.heading;
+    if root.list.rows.length == 0: Text {
+        text: root.list.empty;
+        color: Theme.text-muted;
+        font-size: Measures.type-small;
+        wrap: word-wrap;
+    }
+    for row[i] in root.list.rows: MediaRow {
+        compact: true;
+        still: !root.list.opens;
+        opens: root.list.opens;
+        open => {
+            Stats.open-artist(row.title);
+        }
+        lead: "" + (i + 1);
+        share: row.share;
+        song: { title: row.title, artist: row.detail, length: row.meta };
+    }
+}
+
+export component StatsPage inherits Rectangle {
+    in property <length> room-bottom;
+    // Sideways, as the phone's is, the head and the chart sit beside each other and the three
+    // charts of the most played in three columns.
+    property <bool> wide: root.width > root.height;
+    init => {
+        Stats.opened();
+    }
+    // The recap open, in the statistics' place, the bars kept (the phone's OnAPage).
+    if Recap.open: RecapPage {
+        room-bottom: root.room-bottom;
+    }
+    if !Recap.open: PageScroll {
+        room-bottom: root.room-bottom;
+        // With nothing listened to yet, the phone's word for it in the middle.
+        if Stats.read && !Stats.ever: VerticalLayout {
+            padding-top: Measures.space-xl;
+            padding-bottom: Measures.space-xl;
+            spacing: Measures.space-m;
+            Text {
+                text: Stats.empty-title;
+                color: Theme.text;
+                font-size: Measures.type-heading;
+                font-weight: 600;
+                horizontal-alignment: center;
+            }
+            PageNote {
+                text: Stats.empty-body;
+                font-size: Measures.type-small;
+                horizontal-alignment: center;
+            }
+        }
+        if Stats.ever && root.wide: HorizontalLayout {
+            spacing: Measures.card-gap;
+            Head {
+                horizontal-stretch: 1;
+            }
+            Chart {
+                horizontal-stretch: 1;
+            }
+        }
+        if Stats.ever && !root.wide: VerticalLayout {
+            spacing: Measures.card-gap;
+            Head { }
+            Chart { }
+        }
+        if Stats.ever: VerticalLayout {
+            spacing: Measures.space-s;
+            for row in Stats.figure-rows: HorizontalLayout {
+                spacing: Measures.space-s;
+                for figure in row.figures: Figure {
+                    figure: figure;
+                }
+            }
+        }
+        if Stats.ever && root.wide: HorizontalLayout {
+            spacing: Measures.card-gap;
+            for list in Stats.lists: TopList {
+                list: list;
+            }
+        }
+        if Stats.ever && !root.wide: VerticalLayout {
+            spacing: Measures.card-gap;
+            for list in Stats.lists: TopList {
+                list: list;
+            }
+        }
+    }
+    PageBar {
+        // On the recap: the way back, and its name (the phone's bar over a page).
+        if Recap.open: ControlIcon {
+            mark: Marks.back;
+            label: Words.say.back;
+            clicked => {
+                Recap.close();
+            }
+        }
+        if Recap.open: HaloText {
+            text: Recap.label;
+            color: Theme.text-secondary;
+            font-size: Measures.type-body;
+            font-weight: 600;
+            horizontal-stretch: 1;
+        }
+        if !Recap.open: Segmented {
+            options: Stats.period-options;
+            chosen <=> Stats.period;
+            scrolls: true;
+            picked(i) => {
+                Stats.choose-period(i);
+            }
+        }
+        // All time is read one way, and has no second tray.
+        if !Recap.open && Stats.period != 4: Segmented {
+            options: Stats.which-options;
+            chosen <=> Stats.which;
+            scrolls: true;
+            picked(i) => {
+                Stats.choose-which(i);
+            }
+        }
+        if !Recap.open: Rectangle {
+            horizontal-stretch: 1;
+        }
+    }
+}

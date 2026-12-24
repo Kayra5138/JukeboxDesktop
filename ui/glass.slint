@@ -1,0 +1,223 @@
+// What stands over the pages: the rail, each page's bar, the mini player, cards laid over a
+// page. One stuff for all of them, as on the phone (BarGlass, paneRadius, paneEdge).
+
+import { Theme, GlassLight, GlassInset, SkyLayer, RimLight } from "theme.slint";
+import { Sizes } from "sizes.slint";
+import { Absorb } from "presses.slint";
+import { Bars, Motion } from "look.slint";
+import { OutsideEdge } from "outside.slint";
+
+// Layers of a theme's gradients over whatever this fills, the lowest first, as the theme writes
+// them in CSS (gradient.rs): drawn over the whole of it, or, for a circle of light, in a box
+// round its point (x, y as shares of this) that reaches this one's farthest corner from there,
+// as CSS's circle does. The window's sky, a theme's page on its tile.
+export component Layers inherits Rectangle {
+    in property <[SkyLayer]> layers;
+    for layer in root.layers: Rectangle {
+        property <length> half-width: max(layer.x, 1 - layer.x) * root.width;
+        property <length> half-height: max(layer.y, 1 - layer.y) * root.height;
+        x: layer.round ? layer.x * root.width - self.half-width : 0;
+        y: layer.round ? layer.y * root.height - self.half-height : 0;
+        width: layer.round ? 2 * self.half-width : root.width;
+        height: layer.round ? 2 * self.half-height : root.height;
+        background: layer.brush;
+    }
+}
+
+// The finish of glass on anything rounded: its grain, its layers of light and its inset
+// shadows, cut to its corners (PaneLight and markGlowOf on the phone). Filling what it is put
+// in, under what is written on that.
+export component Finish inherits Rectangle {
+    // Its corner. Given here and bound inside, not set from outside as `border-radius`: Slint's
+    // clip is rounded only by a radius bound where the clip is (square corners).
+    in property <length> radius;
+    in property <float> grain;
+    border-radius: root.radius;
+    in property <[GlassLight]> lights;
+    in property <[GlassInset]> insets;
+    clip: true;
+    // Fine noise, as the phone lays it over glass (Grain): the texture at its own size, repeated.
+    if root.grain > 0: Image {
+        width: parent.width;
+        height: parent.height;
+        source: @image-url("textures/grain.png");
+        horizontal-tiling: repeat;
+        vertical-tiling: repeat;
+        opacity: root.grain;
+    }
+    for light in root.lights: Rectangle {
+        x: light.side == 4 ? parent.width - light.depth : 0;
+        y: light.side == 2 ? parent.height - light.depth : 0;
+        width: light.side == 3 || light.side == 4 ? light.depth : parent.width;
+        height: light.side == 1 || light.side == 2 ? light.depth : parent.height;
+        background: light.brush;
+    }
+    for inset in root.insets: Rectangle {
+        border-radius: root.border-radius;
+        inner-shadow-offset-x: inset.x;
+        inner-shadow-offset-y: inset.y;
+        inner-shadow-blur: inset.blur;
+        inner-shadow-spread: inset.spread;
+        inner-shadow-color: inset.colour;
+    }
+}
+
+// What marks the chosen one among a few (controlMark): the theme's `selected` fill, lit as its
+// glass lights it. Under what is written on the chosen one, filling it.
+export component Mark inherits Rectangle {
+    background: Theme.selected;
+    Finish {
+        radius: root.border-radius;
+        lights: Theme.mark-lights;
+        insets: Theme.mark-insets;
+    }
+}
+
+// A pane floating over the pages. On a glass theme, what passes under it is bent as through
+// a lens (glass-magnify) and blurred, then veiled with the theme's tint, with the theme's
+// edge and a sheen along its top; on a flat theme, the bar's own colour and a line. Held still
+// (Motion), glass without its blur or lens, under the bar's thicker wash, which reads over
+// anything sharp behind it (the phone's still Frost, barWashOf).
+//
+// One that `docks` (the columns, a page's bar, the bar along the foot) is a frame round the
+// pages where the bars do not float (Bars.floats): square, against the window's edges, in the
+// bar's own colour whatever the theme, with no line along the side that meets the pages. Its
+// parts are one frame: on glass the same frost, further out of focus, no light of their own.
+export enum PaneSide { top, bottom, left, right }
+
+export component Pane inherits Rectangle {
+    in property <bool> docks;
+    // A part of the window's frame (the columns, the page's bar): no glass of its own, the frame's
+    // one glass under it (frame.slint `FrameGlass`), so that the parts never meet as panes do.
+    in property <bool> framed;
+    in property <PaneSide> inner: PaneSide.bottom;
+    // Its edge drawn by whoever holds it (OutsideEdge outside): a pane that clips what is in it
+    // would clip the edge drawn outside it too (the player column's left had none).
+    in property <bool> edge-drawn: true;
+    out property <bool> docked: root.docks && !Bars.floats;
+    // Glass whether it floats or stands against the window's edges (the three
+    // columns read as flat see-through glass; a glass theme's frame is frosted as its panes are).
+    property <bool> glassy: Theme.glass;
+    property <bool> blurs: root.glassy && !root.framed && !Motion.still;
+    border-radius: root.docked ? 0px : Theme.radius-pane;
+    // The frame's film thicker than a pane's ("more film").
+    background: root.framed ? transparent : !root.glassy ? Theme.bar : Motion.still ? Theme.bar-wash
+        : root.docked ? Theme.frosted-wash.mix(Theme.bar-wash, Sizes.frame-film) : Theme.frosted-wash;
+    border-width: root.docked ? 0px : Sizes.hairline;
+    border-color: Theme.pane-edge;
+    // The frame round the pages, more out of focus than a pane over them ("more
+    // blur there"), so that what passes behind the three of it reads as one surface.
+    backdrop-blur: !root.blurs ? 0px : root.docked ? Theme.blur * Sizes.frame-blur : Theme.blur;
+    // No bending in the frame: each part bent what was behind it about its own edges, and where
+    // two met the picture broke ("they still stand apart").
+    // A lens only where it floats: every part of the lens off in the frame, not its strength alone.
+    // Each docked pane bent what was behind it about its own edges by the lens's other parts (its
+    // sideways draw, its fisheye, its zoom) though nothing was blurred, and the frame's three parts
+    // read as three ("each bends what is behind it its own way").
+    property <bool> lensed: root.blurs && !root.docked;
+    backdrop-lens-strength: root.lensed ? Theme.lens-strength : 0;
+    backdrop-lens-across: root.lensed ? Theme.lens-across : 0;
+    backdrop-lens-fish: root.lensed ? Theme.lens-fish : 0;
+    backdrop-lens-zoom: root.lensed ? Theme.lens-zoom : 0;
+    backdrop-lens-width: Theme.lens-width;
+    // Set apart from the page outside its edge, the theme's way (OutsideEdge): all round a pane
+    // that floats; a part of the frame only along the side that meets the page, a column's from
+    // under the page's bar, never where the frame's parts meet.
+    if root.edge-drawn: OutsideEdge {
+        width: root.width;
+        height: root.height;
+        radius: root.border-radius;
+        side: !root.docked ? 0 : root.inner == PaneSide.top ? 1 : root.inner == PaneSide.bottom ? 2 : root.inner == PaneSide.left ? 3 : 4;
+        start: root.docked && (root.inner == PaneSide.left || root.inner == PaneSide.right) ? Bars.room - Bars.top-out : 0px;
+    }
+    // Nothing under a pane is pressed through it.
+    Absorb { }
+    // The grain and the light of the glass, inside its edge and rounded to match, as the
+    // phone lays them over its panes (Bent's Grain, PaneLight).
+    // Docked, the frame's three parts one whole ("they stand apart; they should be
+    // one"): its grain, which runs on from one to the next, and none of the light each would catch
+    // on its own, which showed where one ended.
+    if !root.framed && (!root.docked || root.glassy): Finish {
+        x: root.docked ? 0px : Sizes.hairline;
+        y: root.docked ? 0px : Sizes.hairline;
+        width: parent.width - (root.docked ? 0px : 2 * Sizes.hairline);
+        height: parent.height - (root.docked ? 0px : 2 * Sizes.hairline);
+        radius: root.docked ? 0px : max(0px, Theme.radius-pane - Sizes.hairline);
+        grain: Theme.glass ? Theme.grain : 0;
+        lights: root.docked ? [] : Theme.pane-lights;
+        insets: root.docked ? [] : Theme.pane-insets;
+    }
+    // The glints the theme's glass catches along its rim, seen through the edge alone, the edge
+    // drawn again over them as it is over the phone's (paneRim: the rim is the pane's background,
+    // its border over it). Each an ellipse round its point, shaped as React Native shapes it:
+    // as wide and tall as the pane's farthest sides from the point, its reach along the longer.
+    if !root.docked && Theme.glass: Rectangle {
+        for rim in Theme.rims: Rectangle {
+            property <length> far-x: max(rim.x, 1 - rim.x) * root.width;
+            property <length> far-y: max(rim.y, 1 - rim.y) * root.height;
+            property <length> longer: max(self.far-x, self.far-y, Sizes.hairline);
+            border-radius: root.border-radius;
+            border-width: Sizes.hairline;
+            border-color: @radial-gradient(ellipse rim.reach * self.far-x / self.longer rim.reach * self.far-y / self.longer at rim.x * root.width rim.y * root.height, rim.from 0%, rim.to 100%);
+        }
+        if Theme.rims.length > 0: Rectangle {
+            border-radius: root.border-radius;
+            border-width: Sizes.hairline;
+            border-color: Theme.pane-edge;
+        }
+    }
+    // No line along the side that meets the pages, on any theme (the line between
+    // the bar and the columns went last): the frame is one, a flat one in one colour the pages are
+    // not.
+    @children
+}
+
+// A bar along the foot (the phone's BarPane, "the same as the bars along the foot,
+// one kind"): the bar of what is playing and the strip of what a phone plays over it. Floating,
+// a pane clear of the window's edges, which its user places as the bar of what is playing is
+// (app.slint: `edge` in from the sides and the foot); otherwise a strip across the foot, its line
+// along the top.
+export component FootPane inherits Pane {
+    docks: true;
+    inner: PaneSide.top;
+}
+
+// A card on a page: one step up from it, never touching the next (24 between). Cut to its
+// corners, as the phone's card of rows is (useRows().card), so that no row in it has to know
+// whether it is the first or the last: a row's wash stays inside the card.
+//
+// Where the theme draws an outline, the rest of what it gives a surface with it (the phone's
+// `outlined`, `finished`): the light along its top and the shade it gathers, lifted off the page
+// or pressed into it, a stripe down its side where the theme has one (a flat theme's depth,
+// withDepth; a glass theme's finishOf), under what is on it.
+export component Card inherits Rectangle {
+    border-radius: Theme.radius-card;
+    clip: true;
+    background: Theme.surface;
+    border-width: Theme.outline.alpha > 0 ? Sizes.hairline : 0px;
+    border-color: Theme.outline;
+    if Theme.outline.alpha > 0: Finish {
+        x: 0;
+        y: 0;
+        width: parent.width;
+        height: parent.height;
+        radius: root.border-radius;
+        lights: Theme.card-lights;
+        insets: Theme.card-insets;
+    }
+    @children
+}
+
+// Behind the panes along the top: the page's colour from the top of the window, going to
+// nothing a little below them, so that what scrolls up under them is dimmed, not hidden, and
+// they are read over the page (TopFade on the phone, half as strong as it was). Its
+// height is where the panes end; it reaches a step past that.
+export component TopFade inherits Rectangle {
+    background: @linear-gradient(180deg, Theme.bg.with-alpha(0.46) 0%, Theme.bg.with-alpha(0.4) 55%, Theme.bg.with-alpha(0) 100%);
+}
+
+// The same at the foot, behind the bar of what is playing, to the colour the page is there
+// (FootFade).
+export component FootFade inherits Rectangle {
+    background: @linear-gradient(0deg, Theme.page-foot.with-alpha(0.46) 0%, Theme.page-foot.with-alpha(0.4) 55%, Theme.page-foot.with-alpha(0) 100%);
+}

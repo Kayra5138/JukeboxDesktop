@@ -1,0 +1,382 @@
+// The podcasts followed, the window's half (crates/app/src/tapes/feeds.rs fills it): the page of
+// them over the Tapes view, opened from the button beside the bar of what is playing (the phone's
+// Add tapes, its podcasts: PodcastsPane.tsx), the shows followed and a search of Apple's
+// directory or a feed's own address; and one show's page (the phone's podcast.tsx): what it is,
+// whether it is followed and how, and its episodes, each fetched as a tape into its folder of
+// the Tapes folder or, once here, played.
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { ListView } from "scrolls.slint";
+import { Page, PageNote, SectionLabel } from "page.slint";
+import { Button, ButtonKind, Chip, Pressable, SearchField } from "controls.slint";
+import { Note, NoteTone, Row, RowCard, Rule, SwitchRow } from "rows.slint";
+import { NumberStepper } from "stepper.slint";
+import { MediaRow, RowAction, Song } from "media-row.slint";
+
+export struct PodcastsWords {
+    title: string,
+    intro: string,
+    placeholder: string,
+    search: string,
+    show-title: string,
+    follow: string,
+    unfollow: string,
+    without-following: string,
+    auto-download: string,
+    fetch-next: string,
+}
+
+// A show in a list of them: one followed, or found in the directory.
+export struct FoundShow {
+    title: string,
+    line: string,
+    cover: image,
+}
+
+// A line of a show's page, top to bottom (podcast.tsx's MediaPage): its head (0), the label over
+// its episodes with the order and the times to choose between (1), an episode (2), or a line
+// saying why there are none (3).
+export struct ShowLine {
+    kind: int,
+    song: Song,
+    playing: bool,
+    actions: [RowAction],
+    text: string,
+}
+
+export global Podcasts {
+    in property <PodcastsWords> words;
+    // The page of them, over the Tapes view.
+    in-out property <bool> page;
+    in property <bool> searching;
+    in property <string> note;
+    in property <bool> note-bad;
+    // Over the rows: Your podcasts, or Podcasts once something is searched for; and what is said
+    // where there are none.
+    in property <string> heading;
+    in property <string> empty;
+    in property <[FoundShow]> shows;
+    callback search(string);
+    callback open(int);
+
+    // One show's page.
+    in-out property <bool> show-open;
+    in property <string> show-title;
+    in property <string> show-line;
+    in property <string> show-about;
+    in property <image> show-cover;
+    in property <bool> followed;
+    in property <bool> following-busy;
+    in property <bool> auto-download;
+    in property <int> keep: 3;
+    in property <string> keep-note;
+    in property <bool> fetch-next;
+    in property <int> next-count: 3;
+    in property <string> next-note;
+    in property <int> least: 1;
+    in property <int> most: 10;
+    in property <string> episodes-label;
+    in property <string> order-said;
+    in property <[string]> times;
+    in property <int> time;
+    in property <[ShowLine]> lines;
+    callback follow();
+    callback set-auto-download(bool);
+    callback set-keep(int);
+    callback set-fetch-next(bool);
+    callback set-next-count(int);
+    callback flip-order();
+    callback choose-time(int);
+    // An episode pressed (played, where it is here), or its download pressed.
+    callback press(int);
+    callback fetch(int);
+    callback close-show();
+}
+
+// A show as a row of the page (PodcastsPane's row): its picture, its name in two lines at most,
+// who it is by.
+component ShowRow inherits Pressable {
+    in property <FoundShow> show;
+    ripples: true;
+    border-radius: Theme.radius-control;
+    accessible-label: root.show.title;
+    accessible-role: button;
+    HorizontalLayout {
+        padding-top: Measures.space-s;
+        padding-bottom: Measures.space-s;
+        spacing: Measures.space-m;
+        Rectangle {
+            width: Sizes.podcast-cover;
+            height: Sizes.podcast-cover;
+            border-radius: Theme.radius-cover;
+            background: Theme.surface-raised;
+            clip: true;
+            Image {
+                width: parent.width;
+                height: parent.height;
+                source: root.show.cover;
+                image-fit: cover;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: Measures.space-xxs;
+            Text {
+                text: root.show.title;
+                color: Theme.text;
+                font-size: Measures.type-body;
+                font-weight: 500;
+                wrap: word-wrap;
+                overflow: elide;
+                max-height: 2 * Measures.leading-body;
+            }
+            if root.show.line != "": Text {
+                text: root.show.line;
+                color: Theme.text-muted;
+                font-size: Measures.type-hint;
+                overflow: elide;
+            }
+        }
+    }
+}
+
+// The page of the podcasts (the phone's Add tapes, its podcasts): what it is for, the search,
+// the shows followed or found.
+export component PodcastsPage inherits ListView {
+    in property <length> room-bottom;
+    hides-bar: true;
+    tab: 0;
+    for n[i] in Podcasts.shows.length + 1: VerticalLayout {
+        padding-left: Measures.page-side;
+        padding-right: Measures.page-side;
+        padding-top: i == 0 ? Page.top : 0;
+        padding-bottom: i == Podcasts.shows.length ? root.room-bottom : 0;
+        if i == 0: VerticalLayout {
+            spacing: Measures.space-m;
+            Text {
+                text: Podcasts.words.intro;
+                color: Theme.text-muted;
+                font-size: Measures.type-small;
+                wrap: word-wrap;
+            }
+            search := SearchField {
+                hint: Podcasts.words.placeholder;
+                go: Podcasts.words.search;
+                busy: Podcasts.searching;
+                accepted => {
+                    Podcasts.search(self.text);
+                }
+                edited(text) => {
+                    if text == "" {
+                        Podcasts.search("");
+                    }
+                }
+            }
+            if Podcasts.note != "": Note {
+                text: Podcasts.note;
+                tone: Podcasts.note-bad ? NoteTone.bad : NoteTone.muted;
+            }
+            if Podcasts.heading != "": HorizontalLayout {
+                padding-top: Measures.space-s;
+                SectionLabel {
+                    text: Podcasts.heading;
+                }
+            }
+            if Podcasts.shows.length == 0 && Podcasts.empty != "": PageNote {
+                text: Podcasts.empty;
+                font-size: Measures.type-hint;
+                color: Theme.text-muted;
+            }
+        }
+        if i > 0: ShowRow {
+            show: Podcasts.shows[i - 1];
+            clicked => {
+                Podcasts.open(i - 1);
+            }
+        }
+    }
+}
+
+// A setting of the show's beside a number (podcast.tsx's switch, NumberStepper and note).
+component StepRow inherits Row {
+    in property <int> value;
+    callback chose(int);
+    VerticalLayout {
+        alignment: center;
+        NumberStepper {
+            value: root.value;
+            minimum: Podcasts.least;
+            maximum: Podcasts.most;
+            name: root.title;
+            chose(count) => {
+                root.chose(count);
+            }
+        }
+    }
+}
+
+// The head of a show's page (MediaHead as podcast.tsx fills it): its picture beside its name,
+// who it is by and how many episodes; what it says of itself; Follow or Stop following; and, once
+// followed, how it fetches by itself.
+component ShowHead inherits VerticalLayout {
+    padding-left: Measures.page-side;
+    padding-right: Measures.page-side;
+    padding-bottom: Measures.space-l;
+    spacing: Measures.space-l;
+    HorizontalLayout {
+        spacing: Measures.space-l;
+        Rectangle {
+            width: Measures.head-cover;
+            height: Measures.head-cover;
+            border-radius: Theme.radius-cover;
+            background: Theme.surface-raised;
+            clip: true;
+            Image {
+                width: parent.width;
+                height: parent.height;
+                source: Podcasts.show-cover;
+                image-fit: cover;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: Measures.space-xs;
+            Text {
+                text: Podcasts.show-title;
+                color: Theme.text;
+                font-size: Measures.type-head;
+                font-weight: 600;
+                wrap: word-wrap;
+                overflow: elide;
+                max-height: 3 * Measures.line-head;
+                accessible-role: text;
+            }
+            Text {
+                text: Podcasts.show-line;
+                color: Theme.text-secondary;
+                font-size: Measures.type-small;
+                wrap: word-wrap;
+            }
+        }
+    }
+    if Podcasts.show-about != "": Text {
+        text: Podcasts.show-about;
+        color: Theme.text-muted;
+        font-size: Measures.type-small;
+        wrap: word-wrap;
+        overflow: elide;
+        max-height: 3 * Measures.leading-small;
+    }
+    HorizontalLayout {
+        alignment: start;
+        Button {
+            label: Podcasts.followed ? Podcasts.words.unfollow : Podcasts.words.follow;
+            kind: Podcasts.followed ? ButtonKind.secondary : ButtonKind.primary;
+            busy: Podcasts.following-busy;
+            clicked => {
+                Podcasts.follow();
+            }
+        }
+    }
+    if !Podcasts.followed && Podcasts.lines.length > 2: Text {
+        text: Podcasts.words.without-following;
+        color: Theme.text-muted;
+        font-size: Measures.type-hint;
+        wrap: word-wrap;
+    }
+    if Podcasts.followed: RowCard {
+        SwitchRow {
+            title: Podcasts.words.auto-download;
+            checked: Podcasts.auto-download;
+            toggled(on) => {
+                Podcasts.set-auto-download(on);
+            }
+        }
+        if Podcasts.auto-download: StepRow {
+            title: "";
+            hint: Podcasts.keep-note;
+            value: Podcasts.keep;
+            chose(count) => {
+                Podcasts.set-keep(count);
+            }
+        }
+        Rule { }
+        SwitchRow {
+            title: Podcasts.words.fetch-next;
+            hint: Podcasts.fetch-next ? "" : Podcasts.next-note;
+            checked: Podcasts.fetch-next;
+            toggled(on) => {
+                Podcasts.set-fetch-next(on);
+            }
+        }
+        if Podcasts.fetch-next: StepRow {
+            title: "";
+            hint: Podcasts.next-note;
+            value: Podcasts.next-count;
+            chose(count) => {
+                Podcasts.set-next-count(count);
+            }
+        }
+    }
+}
+
+// One show's page: its head, then its episodes, newest or oldest first, of the time chosen.
+export component ShowPage inherits ListView {
+    in property <length> room-bottom;
+    hides-bar: true;
+    tab: 0;
+    for line[i] in Podcasts.lines: VerticalLayout {
+        padding-top: i == 0 ? Page.top : 0;
+        padding-bottom: i == Podcasts.lines.length - 1 ? root.room-bottom : 0;
+        if line.kind == 0: ShowHead { }
+        if line.kind == 1: VerticalLayout {
+            padding-left: Measures.page-side;
+            padding-right: Measures.page-side;
+            padding-bottom: Measures.space-s;
+            spacing: Measures.space-s;
+            SectionLabel {
+                text: Podcasts.episodes-label;
+            }
+            // Which end first, a press turning it over; then the latest weeks and months, then
+            // each year it has episodes in.
+            FlexboxLayout {
+                spacing: Measures.space-s;
+                Button {
+                    label: Podcasts.order-said;
+                    kind: ButtonKind.secondary;
+                    pill: true;
+                    clicked => {
+                        Podcasts.flip-order();
+                    }
+                }
+                for time[t] in Podcasts.times: Chip {
+                    label: time;
+                    on: t == Podcasts.time;
+                    clicked => {
+                        Podcasts.choose-time(t);
+                    }
+                }
+            }
+        }
+        if line.kind == 2: MediaRow {
+            song: line.song;
+            playing: line.playing;
+            actions: line.actions;
+            play => {
+                Podcasts.press(i);
+            }
+            action(a) => {
+                Podcasts.fetch(i);
+            }
+        }
+        if line.kind == 3: HorizontalLayout {
+            padding-left: Measures.page-side;
+            padding-right: Measures.page-side;
+            PageNote {
+                text: line.text;
+            }
+        }
+    }
+}

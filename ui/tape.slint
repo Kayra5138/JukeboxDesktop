@@ -1,0 +1,70 @@
+// What the player shows of a tape (src/playing.rs fills it): whether what plays is one, its
+// speed as its button says it and as the button is read aloud, and the press that steps it on;
+// and the places marked in it (the phone's marks: tapes/marks.ts, filled by
+// crates/app/src/tapes/marks.rs): where they are along its bar, the button that marks the place
+// it is at and the one that opens its marks.
+
+// A mark as a row says it (TimedRow): where it is, its note or what stands for none, when it
+// was made, and its cross read aloud.
+export struct MarkRow {
+    at: string,
+    text: string,
+    empty: bool,
+    detail: string,
+    remove-said: string,
+}
+
+// A tape over its marks on the page of them (MarksPage's TapeHeading): its cover, its name and
+// whose it is with how many marks; and its marks.
+export struct MarkedTape {
+    title: string,
+    line: string,
+    cover: image,
+    marks: [MarkRow],
+}
+
+export global Tape {
+    in property <bool> playing;
+    in property <string> speed: "1×";
+    in property <string> speed-said;
+    callback next-speed();
+    // Where along the tape playing its marks are, each a share of its length (0–1).
+    in property <[float]> marks;
+    // The buttons' names: Mark this place, and its marks with how many there are.
+    in property <string> mark-said;
+    in property <string> marks-said;
+    callback mark-here();
+    callback show-marks();
+    // The Tapes view's button to the tapes' settings (Settings › Tapes).
+    in property <string> settings-said;
+    callback open-settings();
+}
+
+// The tape's marks on a card in the player (MarksSheet), and every mark on a page of their own
+// (MarksPage), and the words of both.
+export global TapeMarks {
+    // The card: open, its rows, what it says with none.
+    in-out property <bool> open;
+    in property <[MarkRow]> rows;
+    // The page: open over the Tapes view, its tapes, each with its marks.
+    in-out property <bool> page;
+    in property <[MarkedTape]> tapes;
+    // Whether there is any mark at all: the Tapes view's button to the page only then.
+    in property <bool> any;
+    in property <string> heading;
+    in property <string> screen;
+    in property <string> none;
+    in property <string> none-anywhere;
+    in property <string> how-to;
+    in property <string> all;
+    in property <string> edit-said;
+    // A mark of the card's pressed, held, crossed out; and every mark of every tape.
+    callback go(int);
+    callback edit(int);
+    callback remove(int);
+    callback show-all();
+    // A mark of the page's, by its tape and its place among the tape's marks.
+    callback play-at(int, int);
+    callback edit-at(int, int);
+    callback remove-at(int, int);
+}

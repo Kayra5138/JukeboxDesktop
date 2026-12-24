@@ -1,0 +1,4185 @@
+{
+  "day": 86400000,
+  "many": 20,
+  "first": 6,
+  "now": 1796916600000,
+  "lookKey": "library:tracksLook",
+  "looks": [
+    "list",
+    "shelves"
+  ],
+  "asLook": [
+    [
+      null,
+      "list"
+    ],
+    [
+      "",
+      "list"
+    ],
+    [
+      "list",
+      "list"
+    ],
+    [
+      "shelves",
+      "shelves"
+    ],
+    [
+      "Shelves",
+      "list"
+    ],
+    [
+      "rack",
+      "list"
+    ],
+    [
+      "nonsense",
+      "list"
+    ]
+  ],
+  "nextLook": [
+    [
+      "list",
+      "shelves"
+    ],
+    [
+      "shelves",
+      "list"
+    ]
+  ],
+  "genres": [
+    [
+      null,
+      null
+    ],
+    [
+      "",
+      null
+    ],
+    [
+      "  rock ",
+      "Rock"
+    ],
+    [
+      "Rock",
+      "Rock"
+    ],
+    [
+      "ROCK",
+      "Rock"
+    ],
+    [
+      "hip hop",
+      "Hip hop"
+    ],
+    [
+      "électro",
+      "Électro"
+    ],
+    [
+      "jazz",
+      "Jazz"
+    ],
+    [
+      "Jazz",
+      "Jazz"
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      "ıslık",
+      "Islık"
+    ],
+    [
+      "pop",
+      "Pop"
+    ],
+    [
+      "  a",
+      "A"
+    ],
+    [
+      "ß",
+      "SS"
+    ],
+    [
+      "ǆemal",
+      "Ǆemal"
+    ],
+    [
+      "  ",
+      null
+    ]
+  ],
+  "tagged": [
+    [
+      null,
+      [
+        "Folk"
+      ],
+      "Folk"
+    ],
+    [
+      null,
+      [
+        "  "
+      ],
+      null
+    ],
+    [
+      "",
+      [
+        "Folk"
+      ],
+      null
+    ],
+    [
+      null,
+      [],
+      null
+    ]
+  ],
+  "libraries": {
+    "many": {
+      "tracks": [
+        {
+          "id": "s0",
+          "title": "Song 0",
+          "artist": "Sertab Erener",
+          "addedAt": 1700000000000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": null
+        },
+        {
+          "id": "s1",
+          "title": "Song 1",
+          "artist": "Tarkan & Sezen Aksu",
+          "addedAt": 1700079200000,
+          "genre": "Rock",
+          "tags": [],
+          "durationSec": 157.4
+        },
+        {
+          "id": "s2",
+          "title": "Song 2",
+          "artist": "Sertab Erener feat. Ozan",
+          "addedAt": 1700158400000,
+          "genre": "électro",
+          "tags": [],
+          "durationSec": 194.4
+        },
+        {
+          "id": "s3",
+          "title": "Song 3",
+          "artist": "Barış Manço",
+          "addedAt": null,
+          "genre": null,
+          "tags": [],
+          "durationSec": 231.4
+        },
+        {
+          "id": "s4",
+          "title": "Song 4",
+          "artist": "Aurora",
+          "addedAt": 1700126000000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": 268.4
+        },
+        {
+          "id": "s5",
+          "title": "Song 5",
+          "artist": "Cem Karaca",
+          "addedAt": 1700014400000,
+          "genre": "Rock",
+          "tags": [],
+          "durationSec": 305.4
+        },
+        {
+          "id": "s6",
+          "title": "Song 6",
+          "artist": null,
+          "addedAt": 1700093600000,
+          "genre": "électro",
+          "tags": [],
+          "durationSec": 342.4
+        },
+        {
+          "id": "s7",
+          "title": "Song 7",
+          "artist": "Sertab Erener",
+          "addedAt": 1700172800000,
+          "genre": null,
+          "tags": [],
+          "durationSec": 379.4
+        },
+        {
+          "id": "s8",
+          "title": "Song 8",
+          "artist": "Barış Manço",
+          "addedAt": 1700061200000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": 416.4
+        },
+        {
+          "id": "s9",
+          "title": "Song 9",
+          "artist": "AURORA",
+          "addedAt": 1700140400000,
+          "genre": "Rock",
+          "tags": [
+            "  "
+          ],
+          "durationSec": 153.4
+        },
+        {
+          "id": "s10",
+          "title": "Song 10",
+          "artist": "Nirvana",
+          "addedAt": 1700028800000,
+          "genre": "électro",
+          "tags": [],
+          "durationSec": 190.4
+        },
+        {
+          "id": "s11",
+          "title": "Song 11",
+          "artist": "Aurora",
+          "addedAt": 1700108000000,
+          "genre": null,
+          "tags": [],
+          "durationSec": 227.4
+        },
+        {
+          "id": "s12",
+          "title": "Song 12",
+          "artist": "Sertab Erener",
+          "addedAt": 1700187200000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": 264.4
+        },
+        {
+          "id": "s13",
+          "title": "Song 13",
+          "artist": "Tarkan & Sezen Aksu",
+          "addedAt": 1700075600000,
+          "genre": "Rock",
+          "tags": [],
+          "durationSec": null
+        },
+        {
+          "id": "s14",
+          "title": "Song 14",
+          "artist": "Sertab Erener feat. Ozan",
+          "addedAt": null,
+          "genre": "électro",
+          "tags": [],
+          "durationSec": 338.4
+        },
+        {
+          "id": "s15",
+          "title": "Song 15",
+          "artist": "Barış Manço",
+          "addedAt": 1700043200000,
+          "genre": null,
+          "tags": [],
+          "durationSec": 375.4
+        },
+        {
+          "id": "s16",
+          "title": "Song 16",
+          "artist": "Aurora",
+          "addedAt": 1700122400000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": 412.4
+        },
+        {
+          "id": "s17",
+          "title": "Song 17",
+          "artist": "Cem Karaca",
+          "addedAt": 1700010800000,
+          "genre": "Rock",
+          "tags": [],
+          "durationSec": 149.4
+        },
+        {
+          "id": "s18",
+          "title": "Song 18",
+          "artist": null,
+          "addedAt": 1700090000000,
+          "genre": "électro",
+          "tags": [
+            "  "
+          ],
+          "durationSec": 186.4
+        },
+        {
+          "id": "s19",
+          "title": "Song 19",
+          "artist": "Sertab Erener",
+          "addedAt": 1700169200000,
+          "genre": null,
+          "tags": [],
+          "durationSec": 223.4
+        },
+        {
+          "id": "s20",
+          "title": "Song 20",
+          "artist": "Barış Manço",
+          "addedAt": 1700057600000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": 260.4
+        },
+        {
+          "id": "s21",
+          "title": "Song 21",
+          "artist": "AURORA",
+          "addedAt": 1700136800000,
+          "genre": "Rock",
+          "tags": [],
+          "durationSec": 297.4
+        },
+        {
+          "id": "s22",
+          "title": "Song 22",
+          "artist": "Nirvana",
+          "addedAt": 1700025200000,
+          "genre": "électro",
+          "tags": [],
+          "durationSec": 334.4
+        },
+        {
+          "id": "s23",
+          "title": "Song 23",
+          "artist": "Aurora",
+          "addedAt": 1700104400000,
+          "genre": null,
+          "tags": [],
+          "durationSec": 371.4
+        },
+        {
+          "id": "s24",
+          "title": "Song 24",
+          "artist": "Sertab Erener",
+          "addedAt": 1700183600000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": 408.4
+        },
+        {
+          "id": "s25",
+          "title": "Song 25",
+          "artist": "Tarkan & Sezen Aksu",
+          "addedAt": null,
+          "genre": "Rock",
+          "tags": [],
+          "durationSec": 145.4
+        },
+        {
+          "id": "s26",
+          "title": "Song 26",
+          "artist": "Sertab Erener feat. Ozan",
+          "addedAt": 1700151200000,
+          "genre": "électro",
+          "tags": [],
+          "durationSec": null
+        },
+        {
+          "id": "s27",
+          "title": "Song 27",
+          "artist": "Barış Manço",
+          "addedAt": 1700039600000,
+          "genre": null,
+          "tags": [
+            "  "
+          ],
+          "durationSec": 219.4
+        },
+        {
+          "id": "s28",
+          "title": "Song 28",
+          "artist": "Aurora",
+          "addedAt": 1700118800000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": 256.4
+        },
+        {
+          "id": "s29",
+          "title": "Song 29",
+          "artist": "Cem Karaca",
+          "addedAt": 1700007200000,
+          "genre": "Rock",
+          "tags": [],
+          "durationSec": 293.4
+        },
+        {
+          "id": "s30",
+          "title": "Song 30",
+          "artist": null,
+          "addedAt": 1700086400000,
+          "genre": "électro",
+          "tags": [],
+          "durationSec": 330.4
+        },
+        {
+          "id": "s31",
+          "title": "Song 31",
+          "artist": "Sertab Erener",
+          "addedAt": 1700165600000,
+          "genre": null,
+          "tags": [],
+          "durationSec": 367.4
+        },
+        {
+          "id": "s32",
+          "title": "Song 32",
+          "artist": "Barış Manço",
+          "addedAt": 1700054000000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": 404.4
+        },
+        {
+          "id": "s33",
+          "title": "Song 33",
+          "artist": "AURORA",
+          "addedAt": 1700133200000,
+          "genre": "Rock",
+          "tags": [],
+          "durationSec": 141.4
+        },
+        {
+          "id": "s34",
+          "title": "Song 34",
+          "artist": "Nirvana",
+          "addedAt": 1700021600000,
+          "genre": "électro",
+          "tags": [],
+          "durationSec": 178.4
+        },
+        {
+          "id": "s35",
+          "title": "Song 35",
+          "artist": "Aurora",
+          "addedAt": 1700100800000,
+          "genre": null,
+          "tags": [],
+          "durationSec": 215.4
+        },
+        {
+          "id": "s36",
+          "title": "Song 36",
+          "artist": "Sertab Erener",
+          "addedAt": null,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": 252.4
+        },
+        {
+          "id": "s37",
+          "title": "Song 37",
+          "artist": "Tarkan & Sezen Aksu",
+          "addedAt": 1700068400000,
+          "genre": "Rock",
+          "tags": [],
+          "durationSec": 289.4
+        },
+        {
+          "id": "s38",
+          "title": "Song 38",
+          "artist": "Sertab Erener feat. Ozan",
+          "addedAt": 1700147600000,
+          "genre": "électro",
+          "tags": [],
+          "durationSec": 326.4
+        },
+        {
+          "id": "s39",
+          "title": "Song 39",
+          "artist": "Barış Manço",
+          "addedAt": 1700036000000,
+          "genre": null,
+          "tags": [],
+          "durationSec": null
+        },
+        {
+          "id": "s40",
+          "title": "Song 40",
+          "artist": "Aurora",
+          "addedAt": 1700115200000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": 400.4
+        },
+        {
+          "id": "s41",
+          "title": "Song 41",
+          "artist": "Cem Karaca",
+          "addedAt": 1700003600000,
+          "genre": "Rock",
+          "tags": [],
+          "durationSec": 137.4
+        },
+        {
+          "id": "s42",
+          "title": "Song 42",
+          "artist": null,
+          "addedAt": 1700082800000,
+          "genre": "électro",
+          "tags": [],
+          "durationSec": 174.4
+        },
+        {
+          "id": "s43",
+          "title": "Song 43",
+          "artist": "Sertab Erener",
+          "addedAt": 1700162000000,
+          "genre": null,
+          "tags": [],
+          "durationSec": 211.4
+        },
+        {
+          "id": "s44",
+          "title": "Song 44",
+          "artist": "Barış Manço",
+          "addedAt": 1700050400000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": 248.4
+        },
+        {
+          "id": "s45",
+          "title": "Song 45",
+          "artist": "AURORA",
+          "addedAt": 1700129600000,
+          "genre": "Rock",
+          "tags": [
+            "  "
+          ],
+          "durationSec": 285.4
+        },
+        {
+          "id": "s46",
+          "title": "Song 46",
+          "artist": "Nirvana",
+          "addedAt": 1700018000000,
+          "genre": "électro",
+          "tags": [],
+          "durationSec": 322.4
+        },
+        {
+          "id": "s47",
+          "title": "Song 47",
+          "artist": "Aurora",
+          "addedAt": null,
+          "genre": null,
+          "tags": [],
+          "durationSec": 359.4
+        },
+        {
+          "id": "s48",
+          "title": "Song 48",
+          "artist": "Sertab Erener",
+          "addedAt": 1700176400000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": 396.4
+        },
+        {
+          "id": "s49",
+          "title": "Song 49",
+          "artist": "Tarkan & Sezen Aksu",
+          "addedAt": 1700064800000,
+          "genre": "Rock",
+          "tags": [],
+          "durationSec": 133.4
+        },
+        {
+          "id": "s50",
+          "title": "Song 50",
+          "artist": "Sertab Erener feat. Ozan",
+          "addedAt": 1700144000000,
+          "genre": "électro",
+          "tags": [],
+          "durationSec": 170.4
+        },
+        {
+          "id": "s51",
+          "title": "Song 51",
+          "artist": "Barış Manço",
+          "addedAt": 1700032400000,
+          "genre": null,
+          "tags": [],
+          "durationSec": 207.4
+        },
+        {
+          "id": "s52",
+          "title": "Song 52",
+          "artist": "Aurora",
+          "addedAt": 1700111600000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": null
+        },
+        {
+          "id": "s53",
+          "title": "Song 53",
+          "artist": "Cem Karaca",
+          "addedAt": 1700000000000,
+          "genre": "Rock",
+          "tags": [],
+          "durationSec": 281.4
+        },
+        {
+          "id": "s54",
+          "title": "Song 54",
+          "artist": null,
+          "addedAt": 1700079200000,
+          "genre": "électro",
+          "tags": [
+            "  "
+          ],
+          "durationSec": 318.4
+        },
+        {
+          "id": "s55",
+          "title": "Song 55",
+          "artist": "Sertab Erener",
+          "addedAt": 1700158400000,
+          "genre": null,
+          "tags": [],
+          "durationSec": 355.4
+        },
+        {
+          "id": "s56",
+          "title": "Song 56",
+          "artist": "Barış Manço",
+          "addedAt": 1700046800000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": 392.4
+        },
+        {
+          "id": "s57",
+          "title": "Song 57",
+          "artist": "AURORA",
+          "addedAt": 1700126000000,
+          "genre": "Rock",
+          "tags": [],
+          "durationSec": 129.4
+        },
+        {
+          "id": "s58",
+          "title": "Song 58",
+          "artist": "Nirvana",
+          "addedAt": null,
+          "genre": "électro",
+          "tags": [],
+          "durationSec": 166.4
+        },
+        {
+          "id": "s59",
+          "title": "Song 59",
+          "artist": "Aurora",
+          "addedAt": 1700093600000,
+          "genre": null,
+          "tags": [],
+          "durationSec": 203.4
+        },
+        {
+          "id": "s60",
+          "title": "Song 60",
+          "artist": "Sertab Erener",
+          "addedAt": 1700172800000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": 240.4
+        },
+        {
+          "id": "s61",
+          "title": "Song 61",
+          "artist": "Tarkan & Sezen Aksu",
+          "addedAt": 1700061200000,
+          "genre": "Rock",
+          "tags": [],
+          "durationSec": 277.4
+        },
+        {
+          "id": "s62",
+          "title": "Song 62",
+          "artist": "Sertab Erener feat. Ozan",
+          "addedAt": 1700140400000,
+          "genre": "électro",
+          "tags": [],
+          "durationSec": 314.4
+        },
+        {
+          "id": "s63",
+          "title": "Song 63",
+          "artist": "Barış Manço",
+          "addedAt": 1700028800000,
+          "genre": null,
+          "tags": [
+            "  "
+          ],
+          "durationSec": 351.4
+        }
+      ],
+      "counts": [
+        [
+          "s0",
+          1
+        ],
+        [
+          "s2",
+          6
+        ],
+        [
+          "s3",
+          5
+        ],
+        [
+          "s5",
+          3
+        ],
+        [
+          "s6",
+          2
+        ],
+        [
+          "s8",
+          7
+        ],
+        [
+          "s9",
+          6
+        ],
+        [
+          "s11",
+          4
+        ],
+        [
+          "s12",
+          3
+        ],
+        [
+          "s14",
+          1
+        ],
+        [
+          "s15",
+          7
+        ],
+        [
+          "s17",
+          5
+        ],
+        [
+          "s18",
+          4
+        ],
+        [
+          "s20",
+          2
+        ],
+        [
+          "s21",
+          1
+        ],
+        [
+          "s23",
+          6
+        ],
+        [
+          "s24",
+          5
+        ],
+        [
+          "s26",
+          3
+        ],
+        [
+          "s27",
+          2
+        ],
+        [
+          "s29",
+          7
+        ],
+        [
+          "s30",
+          6
+        ],
+        [
+          "s32",
+          4
+        ],
+        [
+          "s33",
+          3
+        ],
+        [
+          "s35",
+          1
+        ],
+        [
+          "s36",
+          7
+        ],
+        [
+          "s38",
+          5
+        ],
+        [
+          "s39",
+          4
+        ],
+        [
+          "s41",
+          2
+        ],
+        [
+          "s42",
+          1
+        ],
+        [
+          "s44",
+          6
+        ],
+        [
+          "s45",
+          5
+        ],
+        [
+          "s47",
+          3
+        ],
+        [
+          "s48",
+          2
+        ],
+        [
+          "s50",
+          7
+        ],
+        [
+          "s51",
+          6
+        ],
+        [
+          "s53",
+          4
+        ],
+        [
+          "s54",
+          3
+        ],
+        [
+          "s56",
+          1
+        ],
+        [
+          "s57",
+          7
+        ],
+        [
+          "s59",
+          5
+        ],
+        [
+          "s60",
+          4
+        ],
+        [
+          "s62",
+          2
+        ],
+        [
+          "s63",
+          1
+        ],
+        [
+          "gone",
+          40
+        ]
+      ],
+      "played": [
+        [
+          "s0",
+          1796916599000
+        ],
+        [
+          "s2",
+          1793978999000
+        ],
+        [
+          "s3",
+          1792510199000
+        ],
+        [
+          "s5",
+          1789572599000
+        ],
+        [
+          "s6",
+          1788103799000
+        ],
+        [
+          "s8",
+          1795534199000
+        ],
+        [
+          "s9",
+          1794065399000
+        ],
+        [
+          "s11",
+          1791127799000
+        ],
+        [
+          "s12",
+          1789658999000
+        ],
+        [
+          "s14",
+          1786721399000
+        ],
+        [
+          "s15",
+          1795620599000
+        ],
+        [
+          "s17",
+          1792682999000
+        ],
+        [
+          "s18",
+          1791214199000
+        ],
+        [
+          "s20",
+          1788276599000
+        ],
+        [
+          "s21",
+          1786807799000
+        ],
+        [
+          "s23",
+          1794238199000
+        ],
+        [
+          "s24",
+          1792769399000
+        ],
+        [
+          "s26",
+          1789831799000
+        ],
+        [
+          "s27",
+          1788362999000
+        ],
+        [
+          "s29",
+          1795793399000
+        ],
+        [
+          "s30",
+          1794324599000
+        ],
+        [
+          "s32",
+          1791386999000
+        ],
+        [
+          "s33",
+          1789918199000
+        ],
+        [
+          "s35",
+          1786980599000
+        ],
+        [
+          "s36",
+          1795879799000
+        ],
+        [
+          "s38",
+          1792942199000
+        ],
+        [
+          "s39",
+          1791473399000
+        ],
+        [
+          "s41",
+          1788535799000
+        ],
+        [
+          "s42",
+          1787066999000
+        ],
+        [
+          "s44",
+          1794497399000
+        ],
+        [
+          "s45",
+          1793028599000
+        ],
+        [
+          "s47",
+          1790090999000
+        ],
+        [
+          "s48",
+          1788622199000
+        ],
+        [
+          "s50",
+          1796052599000
+        ],
+        [
+          "s51",
+          1794583799000
+        ],
+        [
+          "s53",
+          1791646199000
+        ],
+        [
+          "s54",
+          1790177399000
+        ],
+        [
+          "s56",
+          1787239799000
+        ],
+        [
+          "s57",
+          1796138999000
+        ],
+        [
+          "s59",
+          1793201399000
+        ],
+        [
+          "s60",
+          1791732599000
+        ],
+        [
+          "s62",
+          1788794999000
+        ],
+        [
+          "s63",
+          1787326199000
+        ]
+      ],
+      "recent": [
+        [
+          "s0",
+          1
+        ],
+        [
+          "s2",
+          3
+        ],
+        [
+          "s6",
+          3
+        ],
+        [
+          "s8",
+          1
+        ],
+        [
+          "s12",
+          1
+        ],
+        [
+          "s14",
+          3
+        ],
+        [
+          "s18",
+          3
+        ],
+        [
+          "s20",
+          1
+        ],
+        [
+          "s24",
+          1
+        ],
+        [
+          "s26",
+          3
+        ],
+        [
+          "s30",
+          3
+        ],
+        [
+          "s32",
+          1
+        ],
+        [
+          "s36",
+          1
+        ],
+        [
+          "s38",
+          3
+        ],
+        [
+          "s42",
+          3
+        ],
+        [
+          "s44",
+          1
+        ],
+        [
+          "s48",
+          1
+        ],
+        [
+          "s50",
+          3
+        ],
+        [
+          "s54",
+          3
+        ],
+        [
+          "s56",
+          1
+        ],
+        [
+          "s60",
+          1
+        ],
+        [
+          "s62",
+          3
+        ],
+        [
+          "gone",
+          9
+        ]
+      ],
+      "atHour": [
+        [
+          "s0",
+          0
+        ],
+        [
+          "s2",
+          1
+        ],
+        [
+          "s3",
+          4
+        ],
+        [
+          "s5",
+          0
+        ],
+        [
+          "s8",
+          4
+        ],
+        [
+          "s9",
+          2
+        ],
+        [
+          "s12",
+          1
+        ],
+        [
+          "s14",
+          2
+        ],
+        [
+          "s15",
+          0
+        ],
+        [
+          "s17",
+          1
+        ],
+        [
+          "s18",
+          4
+        ],
+        [
+          "s20",
+          0
+        ],
+        [
+          "s23",
+          4
+        ],
+        [
+          "s24",
+          2
+        ],
+        [
+          "s27",
+          1
+        ],
+        [
+          "s29",
+          2
+        ],
+        [
+          "s30",
+          0
+        ],
+        [
+          "s32",
+          1
+        ],
+        [
+          "s33",
+          4
+        ],
+        [
+          "s35",
+          0
+        ],
+        [
+          "s38",
+          4
+        ],
+        [
+          "s39",
+          2
+        ],
+        [
+          "s42",
+          1
+        ],
+        [
+          "s44",
+          2
+        ],
+        [
+          "s45",
+          0
+        ],
+        [
+          "s47",
+          1
+        ],
+        [
+          "s48",
+          4
+        ],
+        [
+          "s50",
+          0
+        ],
+        [
+          "s53",
+          4
+        ],
+        [
+          "s54",
+          2
+        ],
+        [
+          "s57",
+          1
+        ],
+        [
+          "s59",
+          2
+        ],
+        [
+          "s60",
+          0
+        ],
+        [
+          "s62",
+          1
+        ],
+        [
+          "s63",
+          4
+        ],
+        [
+          "gone",
+          9
+        ]
+      ]
+    },
+    "few": {
+      "tracks": [
+        {
+          "id": "s0",
+          "title": "Song 0",
+          "artist": "Sertab Erener",
+          "addedAt": 1700000000000,
+          "genre": null,
+          "tags": [
+            "Folk",
+            "chill"
+          ],
+          "durationSec": null
+        },
+        {
+          "id": "s1",
+          "title": "Song 1",
+          "artist": "Tarkan & Sezen Aksu",
+          "addedAt": 1700079200000,
+          "genre": "Rock",
+          "tags": [],
+          "durationSec": 157.4
+        },
+        {
+          "id": "s2",
+          "title": "Song 2",
+          "artist": "Sertab Erener feat. Ozan",
+          "addedAt": 1700158400000,
+          "genre": "électro",
+          "tags": [],
+          "durationSec": 194.4
+        }
+      ],
+      "counts": [
+        [
+          "s0",
+          1
+        ],
+        [
+          "s2",
+          6
+        ],
+        [
+          "gone",
+          40
+        ]
+      ],
+      "played": [
+        [
+          "s0",
+          1796916599000
+        ],
+        [
+          "s2",
+          1793978999000
+        ]
+      ],
+      "recent": [
+        [
+          "s0",
+          1
+        ],
+        [
+          "s2",
+          3
+        ],
+        [
+          "gone",
+          9
+        ]
+      ],
+      "atHour": [
+        [
+          "s0",
+          0
+        ],
+        [
+          "s2",
+          1
+        ],
+        [
+          "gone",
+          9
+        ]
+      ]
+    },
+    "none": {
+      "tracks": [],
+      "counts": [
+        [
+          "gone",
+          40
+        ]
+      ],
+      "played": [],
+      "recent": [
+        [
+          "gone",
+          9
+        ]
+      ],
+      "atHour": [
+        [
+          "gone",
+          9
+        ]
+      ]
+    }
+  },
+  "shelves": [
+    {
+      "library": "many",
+      "hour": 9,
+      "listens": true,
+      "seed": 20261204,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s12",
+            "s24",
+            "s48",
+            "s7",
+            "s60",
+            "s19",
+            "s31",
+            "s43",
+            "s2",
+            "s55",
+            "s26",
+            "s38",
+            "s50",
+            "s9",
+            "s62",
+            "s21",
+            "s33",
+            "s45",
+            "s4",
+            "s57"
+          ]
+        },
+        {
+          "key": "hour",
+          "name": "Around 09:00",
+          "ids": [
+            "s3",
+            "s8",
+            "s18",
+            "s23",
+            "s33",
+            "s38",
+            "s48",
+            "s53",
+            "s63",
+            "s9",
+            "s14",
+            "s24",
+            "s29",
+            "s39",
+            "s44",
+            "s54",
+            "s59",
+            "s2",
+            "s12",
+            "s17"
+          ]
+        },
+        {
+          "key": "repeat",
+          "name": "On repeat this month",
+          "ids": [
+            "s2",
+            "s6",
+            "s14",
+            "s18",
+            "s26",
+            "s30",
+            "s38",
+            "s42",
+            "s50",
+            "s54",
+            "s62",
+            "s0",
+            "s8",
+            "s12",
+            "s20",
+            "s24",
+            "s32",
+            "s36",
+            "s44",
+            "s48"
+          ]
+        },
+        {
+          "key": "while",
+          "name": "Not heard in a while",
+          "ids": [
+            "s11",
+            "s18",
+            "s32",
+            "s39",
+            "s53",
+            "s60",
+            "s5",
+            "s12",
+            "s26",
+            "s33",
+            "s47",
+            "s54",
+            "s6",
+            "s20",
+            "s27",
+            "s41",
+            "s48",
+            "s62",
+            "s14",
+            "s21"
+          ]
+        },
+        {
+          "key": "never",
+          "name": "Never played",
+          "ids": [
+            "s40",
+            "s1",
+            "s16",
+            "s58",
+            "s43",
+            "s13",
+            "s28",
+            "s22",
+            "s31",
+            "s61",
+            "s52",
+            "s55",
+            "s34",
+            "s49",
+            "s10",
+            "s19",
+            "s4",
+            "s37",
+            "s7",
+            "s25"
+          ]
+        },
+        {
+          "key": "genre:Folk",
+          "name": "Folk",
+          "ids": [
+            "s8",
+            "s40",
+            "s0",
+            "s56",
+            "s60",
+            "s4",
+            "s20",
+            "s48",
+            "s28",
+            "s36",
+            "s32",
+            "s16",
+            "s12",
+            "s44",
+            "s24",
+            "s52"
+          ]
+        },
+        {
+          "key": "genre:Rock",
+          "name": "Rock",
+          "ids": [
+            "s49",
+            "s21",
+            "s41",
+            "s25",
+            "s9",
+            "s37",
+            "s53",
+            "s33",
+            "s13",
+            "s17",
+            "s45",
+            "s61",
+            "s5",
+            "s1",
+            "s57",
+            "s29"
+          ]
+        },
+        {
+          "key": "genre:Électro",
+          "name": "Électro",
+          "ids": [
+            "s62",
+            "s22",
+            "s2",
+            "s6",
+            "s50",
+            "s54",
+            "s10",
+            "s26",
+            "s46",
+            "s42",
+            "s14",
+            "s34",
+            "s30",
+            "s38",
+            "s58",
+            "s18"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "many",
+      "hour": 9,
+      "listens": true,
+      "seed": 7,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s12",
+            "s24",
+            "s48",
+            "s7",
+            "s60",
+            "s19",
+            "s31",
+            "s43",
+            "s2",
+            "s55",
+            "s26",
+            "s38",
+            "s50",
+            "s9",
+            "s62",
+            "s21",
+            "s33",
+            "s45",
+            "s4",
+            "s57"
+          ]
+        },
+        {
+          "key": "hour",
+          "name": "Around 09:00",
+          "ids": [
+            "s3",
+            "s8",
+            "s18",
+            "s23",
+            "s33",
+            "s38",
+            "s48",
+            "s53",
+            "s63",
+            "s9",
+            "s14",
+            "s24",
+            "s29",
+            "s39",
+            "s44",
+            "s54",
+            "s59",
+            "s2",
+            "s12",
+            "s17"
+          ]
+        },
+        {
+          "key": "repeat",
+          "name": "On repeat this month",
+          "ids": [
+            "s2",
+            "s6",
+            "s14",
+            "s18",
+            "s26",
+            "s30",
+            "s38",
+            "s42",
+            "s50",
+            "s54",
+            "s62",
+            "s0",
+            "s8",
+            "s12",
+            "s20",
+            "s24",
+            "s32",
+            "s36",
+            "s44",
+            "s48"
+          ]
+        },
+        {
+          "key": "while",
+          "name": "Not heard in a while",
+          "ids": [
+            "s11",
+            "s18",
+            "s32",
+            "s39",
+            "s53",
+            "s60",
+            "s5",
+            "s12",
+            "s26",
+            "s33",
+            "s47",
+            "s54",
+            "s6",
+            "s20",
+            "s27",
+            "s41",
+            "s48",
+            "s62",
+            "s14",
+            "s21"
+          ]
+        },
+        {
+          "key": "never",
+          "name": "Never played",
+          "ids": [
+            "s55",
+            "s13",
+            "s22",
+            "s7",
+            "s37",
+            "s52",
+            "s61",
+            "s46",
+            "s28",
+            "s31",
+            "s25",
+            "s34",
+            "s19",
+            "s4",
+            "s1",
+            "s10",
+            "s43",
+            "s49",
+            "s40",
+            "s58"
+          ]
+        },
+        {
+          "key": "genre:Folk",
+          "name": "Folk",
+          "ids": [
+            "s8",
+            "s12",
+            "s28",
+            "s44",
+            "s24",
+            "s52",
+            "s32",
+            "s60",
+            "s4",
+            "s20",
+            "s48",
+            "s16",
+            "s56",
+            "s0",
+            "s40",
+            "s36"
+          ]
+        },
+        {
+          "key": "genre:Rock",
+          "name": "Rock",
+          "ids": [
+            "s1",
+            "s17",
+            "s57",
+            "s13",
+            "s41",
+            "s21",
+            "s37",
+            "s5",
+            "s33",
+            "s49",
+            "s29",
+            "s45",
+            "s25",
+            "s53",
+            "s61",
+            "s9"
+          ]
+        },
+        {
+          "key": "genre:Électro",
+          "name": "Électro",
+          "ids": [
+            "s58",
+            "s42",
+            "s50",
+            "s34",
+            "s54",
+            "s62",
+            "s10",
+            "s6",
+            "s26",
+            "s22",
+            "s30",
+            "s2",
+            "s46",
+            "s14",
+            "s18",
+            "s38"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "many",
+      "hour": 9,
+      "listens": true,
+      "seed": 99991,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s12",
+            "s24",
+            "s48",
+            "s7",
+            "s60",
+            "s19",
+            "s31",
+            "s43",
+            "s2",
+            "s55",
+            "s26",
+            "s38",
+            "s50",
+            "s9",
+            "s62",
+            "s21",
+            "s33",
+            "s45",
+            "s4",
+            "s57"
+          ]
+        },
+        {
+          "key": "hour",
+          "name": "Around 09:00",
+          "ids": [
+            "s3",
+            "s8",
+            "s18",
+            "s23",
+            "s33",
+            "s38",
+            "s48",
+            "s53",
+            "s63",
+            "s9",
+            "s14",
+            "s24",
+            "s29",
+            "s39",
+            "s44",
+            "s54",
+            "s59",
+            "s2",
+            "s12",
+            "s17"
+          ]
+        },
+        {
+          "key": "repeat",
+          "name": "On repeat this month",
+          "ids": [
+            "s2",
+            "s6",
+            "s14",
+            "s18",
+            "s26",
+            "s30",
+            "s38",
+            "s42",
+            "s50",
+            "s54",
+            "s62",
+            "s0",
+            "s8",
+            "s12",
+            "s20",
+            "s24",
+            "s32",
+            "s36",
+            "s44",
+            "s48"
+          ]
+        },
+        {
+          "key": "while",
+          "name": "Not heard in a while",
+          "ids": [
+            "s11",
+            "s18",
+            "s32",
+            "s39",
+            "s53",
+            "s60",
+            "s5",
+            "s12",
+            "s26",
+            "s33",
+            "s47",
+            "s54",
+            "s6",
+            "s20",
+            "s27",
+            "s41",
+            "s48",
+            "s62",
+            "s14",
+            "s21"
+          ]
+        },
+        {
+          "key": "never",
+          "name": "Never played",
+          "ids": [
+            "s22",
+            "s7",
+            "s16",
+            "s25",
+            "s55",
+            "s34",
+            "s40",
+            "s13",
+            "s58",
+            "s43",
+            "s49",
+            "s4",
+            "s31",
+            "s46",
+            "s61",
+            "s28",
+            "s19",
+            "s1",
+            "s10",
+            "s52"
+          ]
+        },
+        {
+          "key": "genre:Folk",
+          "name": "Folk",
+          "ids": [
+            "s52",
+            "s36",
+            "s16",
+            "s8",
+            "s0",
+            "s4",
+            "s48",
+            "s56",
+            "s20",
+            "s60",
+            "s40",
+            "s12",
+            "s44",
+            "s28",
+            "s24",
+            "s32"
+          ]
+        },
+        {
+          "key": "genre:Rock",
+          "name": "Rock",
+          "ids": [
+            "s9",
+            "s41",
+            "s1",
+            "s21",
+            "s13",
+            "s57",
+            "s29",
+            "s25",
+            "s5",
+            "s45",
+            "s37",
+            "s53",
+            "s33",
+            "s49",
+            "s17",
+            "s61"
+          ]
+        },
+        {
+          "key": "genre:Électro",
+          "name": "Électro",
+          "ids": [
+            "s46",
+            "s26",
+            "s42",
+            "s22",
+            "s38",
+            "s54",
+            "s14",
+            "s58",
+            "s6",
+            "s50",
+            "s34",
+            "s30",
+            "s2",
+            "s10",
+            "s18",
+            "s62"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "many",
+      "hour": 0,
+      "listens": true,
+      "seed": 20261204,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s12",
+            "s24",
+            "s48",
+            "s7",
+            "s60",
+            "s19",
+            "s31",
+            "s43",
+            "s2",
+            "s55",
+            "s26",
+            "s38",
+            "s50",
+            "s9",
+            "s62",
+            "s21",
+            "s33",
+            "s45",
+            "s4",
+            "s57"
+          ]
+        },
+        {
+          "key": "hour",
+          "name": "Around 00:00",
+          "ids": [
+            "s3",
+            "s8",
+            "s18",
+            "s23",
+            "s33",
+            "s38",
+            "s48",
+            "s53",
+            "s63",
+            "s9",
+            "s14",
+            "s24",
+            "s29",
+            "s39",
+            "s44",
+            "s54",
+            "s59",
+            "s2",
+            "s12",
+            "s17"
+          ]
+        },
+        {
+          "key": "repeat",
+          "name": "On repeat this month",
+          "ids": [
+            "s2",
+            "s6",
+            "s14",
+            "s18",
+            "s26",
+            "s30",
+            "s38",
+            "s42",
+            "s50",
+            "s54",
+            "s62",
+            "s0",
+            "s8",
+            "s12",
+            "s20",
+            "s24",
+            "s32",
+            "s36",
+            "s44",
+            "s48"
+          ]
+        },
+        {
+          "key": "while",
+          "name": "Not heard in a while",
+          "ids": [
+            "s11",
+            "s18",
+            "s32",
+            "s39",
+            "s53",
+            "s60",
+            "s5",
+            "s12",
+            "s26",
+            "s33",
+            "s47",
+            "s54",
+            "s6",
+            "s20",
+            "s27",
+            "s41",
+            "s48",
+            "s62",
+            "s14",
+            "s21"
+          ]
+        },
+        {
+          "key": "never",
+          "name": "Never played",
+          "ids": [
+            "s40",
+            "s1",
+            "s16",
+            "s58",
+            "s43",
+            "s13",
+            "s28",
+            "s22",
+            "s31",
+            "s61",
+            "s52",
+            "s55",
+            "s34",
+            "s49",
+            "s10",
+            "s19",
+            "s4",
+            "s37",
+            "s7",
+            "s25"
+          ]
+        },
+        {
+          "key": "genre:Folk",
+          "name": "Folk",
+          "ids": [
+            "s8",
+            "s40",
+            "s0",
+            "s56",
+            "s60",
+            "s4",
+            "s20",
+            "s48",
+            "s28",
+            "s36",
+            "s32",
+            "s16",
+            "s12",
+            "s44",
+            "s24",
+            "s52"
+          ]
+        },
+        {
+          "key": "genre:Rock",
+          "name": "Rock",
+          "ids": [
+            "s49",
+            "s21",
+            "s41",
+            "s25",
+            "s9",
+            "s37",
+            "s53",
+            "s33",
+            "s13",
+            "s17",
+            "s45",
+            "s61",
+            "s5",
+            "s1",
+            "s57",
+            "s29"
+          ]
+        },
+        {
+          "key": "genre:Électro",
+          "name": "Électro",
+          "ids": [
+            "s62",
+            "s22",
+            "s2",
+            "s6",
+            "s50",
+            "s54",
+            "s10",
+            "s26",
+            "s46",
+            "s42",
+            "s14",
+            "s34",
+            "s30",
+            "s38",
+            "s58",
+            "s18"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "many",
+      "hour": 0,
+      "listens": true,
+      "seed": 7,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s12",
+            "s24",
+            "s48",
+            "s7",
+            "s60",
+            "s19",
+            "s31",
+            "s43",
+            "s2",
+            "s55",
+            "s26",
+            "s38",
+            "s50",
+            "s9",
+            "s62",
+            "s21",
+            "s33",
+            "s45",
+            "s4",
+            "s57"
+          ]
+        },
+        {
+          "key": "hour",
+          "name": "Around 00:00",
+          "ids": [
+            "s3",
+            "s8",
+            "s18",
+            "s23",
+            "s33",
+            "s38",
+            "s48",
+            "s53",
+            "s63",
+            "s9",
+            "s14",
+            "s24",
+            "s29",
+            "s39",
+            "s44",
+            "s54",
+            "s59",
+            "s2",
+            "s12",
+            "s17"
+          ]
+        },
+        {
+          "key": "repeat",
+          "name": "On repeat this month",
+          "ids": [
+            "s2",
+            "s6",
+            "s14",
+            "s18",
+            "s26",
+            "s30",
+            "s38",
+            "s42",
+            "s50",
+            "s54",
+            "s62",
+            "s0",
+            "s8",
+            "s12",
+            "s20",
+            "s24",
+            "s32",
+            "s36",
+            "s44",
+            "s48"
+          ]
+        },
+        {
+          "key": "while",
+          "name": "Not heard in a while",
+          "ids": [
+            "s11",
+            "s18",
+            "s32",
+            "s39",
+            "s53",
+            "s60",
+            "s5",
+            "s12",
+            "s26",
+            "s33",
+            "s47",
+            "s54",
+            "s6",
+            "s20",
+            "s27",
+            "s41",
+            "s48",
+            "s62",
+            "s14",
+            "s21"
+          ]
+        },
+        {
+          "key": "never",
+          "name": "Never played",
+          "ids": [
+            "s55",
+            "s13",
+            "s22",
+            "s7",
+            "s37",
+            "s52",
+            "s61",
+            "s46",
+            "s28",
+            "s31",
+            "s25",
+            "s34",
+            "s19",
+            "s4",
+            "s1",
+            "s10",
+            "s43",
+            "s49",
+            "s40",
+            "s58"
+          ]
+        },
+        {
+          "key": "genre:Folk",
+          "name": "Folk",
+          "ids": [
+            "s8",
+            "s12",
+            "s28",
+            "s44",
+            "s24",
+            "s52",
+            "s32",
+            "s60",
+            "s4",
+            "s20",
+            "s48",
+            "s16",
+            "s56",
+            "s0",
+            "s40",
+            "s36"
+          ]
+        },
+        {
+          "key": "genre:Rock",
+          "name": "Rock",
+          "ids": [
+            "s1",
+            "s17",
+            "s57",
+            "s13",
+            "s41",
+            "s21",
+            "s37",
+            "s5",
+            "s33",
+            "s49",
+            "s29",
+            "s45",
+            "s25",
+            "s53",
+            "s61",
+            "s9"
+          ]
+        },
+        {
+          "key": "genre:Électro",
+          "name": "Électro",
+          "ids": [
+            "s58",
+            "s42",
+            "s50",
+            "s34",
+            "s54",
+            "s62",
+            "s10",
+            "s6",
+            "s26",
+            "s22",
+            "s30",
+            "s2",
+            "s46",
+            "s14",
+            "s18",
+            "s38"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "many",
+      "hour": 0,
+      "listens": true,
+      "seed": 99991,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s12",
+            "s24",
+            "s48",
+            "s7",
+            "s60",
+            "s19",
+            "s31",
+            "s43",
+            "s2",
+            "s55",
+            "s26",
+            "s38",
+            "s50",
+            "s9",
+            "s62",
+            "s21",
+            "s33",
+            "s45",
+            "s4",
+            "s57"
+          ]
+        },
+        {
+          "key": "hour",
+          "name": "Around 00:00",
+          "ids": [
+            "s3",
+            "s8",
+            "s18",
+            "s23",
+            "s33",
+            "s38",
+            "s48",
+            "s53",
+            "s63",
+            "s9",
+            "s14",
+            "s24",
+            "s29",
+            "s39",
+            "s44",
+            "s54",
+            "s59",
+            "s2",
+            "s12",
+            "s17"
+          ]
+        },
+        {
+          "key": "repeat",
+          "name": "On repeat this month",
+          "ids": [
+            "s2",
+            "s6",
+            "s14",
+            "s18",
+            "s26",
+            "s30",
+            "s38",
+            "s42",
+            "s50",
+            "s54",
+            "s62",
+            "s0",
+            "s8",
+            "s12",
+            "s20",
+            "s24",
+            "s32",
+            "s36",
+            "s44",
+            "s48"
+          ]
+        },
+        {
+          "key": "while",
+          "name": "Not heard in a while",
+          "ids": [
+            "s11",
+            "s18",
+            "s32",
+            "s39",
+            "s53",
+            "s60",
+            "s5",
+            "s12",
+            "s26",
+            "s33",
+            "s47",
+            "s54",
+            "s6",
+            "s20",
+            "s27",
+            "s41",
+            "s48",
+            "s62",
+            "s14",
+            "s21"
+          ]
+        },
+        {
+          "key": "never",
+          "name": "Never played",
+          "ids": [
+            "s22",
+            "s7",
+            "s16",
+            "s25",
+            "s55",
+            "s34",
+            "s40",
+            "s13",
+            "s58",
+            "s43",
+            "s49",
+            "s4",
+            "s31",
+            "s46",
+            "s61",
+            "s28",
+            "s19",
+            "s1",
+            "s10",
+            "s52"
+          ]
+        },
+        {
+          "key": "genre:Folk",
+          "name": "Folk",
+          "ids": [
+            "s52",
+            "s36",
+            "s16",
+            "s8",
+            "s0",
+            "s4",
+            "s48",
+            "s56",
+            "s20",
+            "s60",
+            "s40",
+            "s12",
+            "s44",
+            "s28",
+            "s24",
+            "s32"
+          ]
+        },
+        {
+          "key": "genre:Rock",
+          "name": "Rock",
+          "ids": [
+            "s9",
+            "s41",
+            "s1",
+            "s21",
+            "s13",
+            "s57",
+            "s29",
+            "s25",
+            "s5",
+            "s45",
+            "s37",
+            "s53",
+            "s33",
+            "s49",
+            "s17",
+            "s61"
+          ]
+        },
+        {
+          "key": "genre:Électro",
+          "name": "Électro",
+          "ids": [
+            "s46",
+            "s26",
+            "s42",
+            "s22",
+            "s38",
+            "s54",
+            "s14",
+            "s58",
+            "s6",
+            "s50",
+            "s34",
+            "s30",
+            "s2",
+            "s10",
+            "s18",
+            "s62"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "many",
+      "hour": 23,
+      "listens": false,
+      "seed": 20261204,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s12",
+            "s24",
+            "s48",
+            "s7",
+            "s60",
+            "s19",
+            "s31",
+            "s43",
+            "s2",
+            "s55",
+            "s26",
+            "s38",
+            "s50",
+            "s9",
+            "s62",
+            "s21",
+            "s33",
+            "s45",
+            "s4",
+            "s57"
+          ]
+        },
+        {
+          "key": "while",
+          "name": "Not heard in a while",
+          "ids": [
+            "s11",
+            "s18",
+            "s32",
+            "s39",
+            "s53",
+            "s60",
+            "s5",
+            "s12",
+            "s26",
+            "s33",
+            "s47",
+            "s54",
+            "s6",
+            "s20",
+            "s27",
+            "s41",
+            "s48",
+            "s62",
+            "s14",
+            "s21"
+          ]
+        },
+        {
+          "key": "never",
+          "name": "Never played",
+          "ids": [
+            "s40",
+            "s1",
+            "s16",
+            "s58",
+            "s43",
+            "s13",
+            "s28",
+            "s22",
+            "s31",
+            "s61",
+            "s52",
+            "s55",
+            "s34",
+            "s49",
+            "s10",
+            "s19",
+            "s4",
+            "s37",
+            "s7",
+            "s25"
+          ]
+        },
+        {
+          "key": "genre:Folk",
+          "name": "Folk",
+          "ids": [
+            "s8",
+            "s40",
+            "s0",
+            "s56",
+            "s60",
+            "s4",
+            "s20",
+            "s48",
+            "s28",
+            "s36",
+            "s32",
+            "s16",
+            "s12",
+            "s44",
+            "s24",
+            "s52"
+          ]
+        },
+        {
+          "key": "genre:Rock",
+          "name": "Rock",
+          "ids": [
+            "s49",
+            "s21",
+            "s41",
+            "s25",
+            "s9",
+            "s37",
+            "s53",
+            "s33",
+            "s13",
+            "s17",
+            "s45",
+            "s61",
+            "s5",
+            "s1",
+            "s57",
+            "s29"
+          ]
+        },
+        {
+          "key": "genre:Électro",
+          "name": "Électro",
+          "ids": [
+            "s62",
+            "s22",
+            "s2",
+            "s6",
+            "s50",
+            "s54",
+            "s10",
+            "s26",
+            "s46",
+            "s42",
+            "s14",
+            "s34",
+            "s30",
+            "s38",
+            "s58",
+            "s18"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "many",
+      "hour": 23,
+      "listens": false,
+      "seed": 7,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s12",
+            "s24",
+            "s48",
+            "s7",
+            "s60",
+            "s19",
+            "s31",
+            "s43",
+            "s2",
+            "s55",
+            "s26",
+            "s38",
+            "s50",
+            "s9",
+            "s62",
+            "s21",
+            "s33",
+            "s45",
+            "s4",
+            "s57"
+          ]
+        },
+        {
+          "key": "while",
+          "name": "Not heard in a while",
+          "ids": [
+            "s11",
+            "s18",
+            "s32",
+            "s39",
+            "s53",
+            "s60",
+            "s5",
+            "s12",
+            "s26",
+            "s33",
+            "s47",
+            "s54",
+            "s6",
+            "s20",
+            "s27",
+            "s41",
+            "s48",
+            "s62",
+            "s14",
+            "s21"
+          ]
+        },
+        {
+          "key": "never",
+          "name": "Never played",
+          "ids": [
+            "s55",
+            "s13",
+            "s22",
+            "s7",
+            "s37",
+            "s52",
+            "s61",
+            "s46",
+            "s28",
+            "s31",
+            "s25",
+            "s34",
+            "s19",
+            "s4",
+            "s1",
+            "s10",
+            "s43",
+            "s49",
+            "s40",
+            "s58"
+          ]
+        },
+        {
+          "key": "genre:Folk",
+          "name": "Folk",
+          "ids": [
+            "s8",
+            "s12",
+            "s28",
+            "s44",
+            "s24",
+            "s52",
+            "s32",
+            "s60",
+            "s4",
+            "s20",
+            "s48",
+            "s16",
+            "s56",
+            "s0",
+            "s40",
+            "s36"
+          ]
+        },
+        {
+          "key": "genre:Rock",
+          "name": "Rock",
+          "ids": [
+            "s1",
+            "s17",
+            "s57",
+            "s13",
+            "s41",
+            "s21",
+            "s37",
+            "s5",
+            "s33",
+            "s49",
+            "s29",
+            "s45",
+            "s25",
+            "s53",
+            "s61",
+            "s9"
+          ]
+        },
+        {
+          "key": "genre:Électro",
+          "name": "Électro",
+          "ids": [
+            "s58",
+            "s42",
+            "s50",
+            "s34",
+            "s54",
+            "s62",
+            "s10",
+            "s6",
+            "s26",
+            "s22",
+            "s30",
+            "s2",
+            "s46",
+            "s14",
+            "s18",
+            "s38"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "many",
+      "hour": 23,
+      "listens": false,
+      "seed": 99991,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s12",
+            "s24",
+            "s48",
+            "s7",
+            "s60",
+            "s19",
+            "s31",
+            "s43",
+            "s2",
+            "s55",
+            "s26",
+            "s38",
+            "s50",
+            "s9",
+            "s62",
+            "s21",
+            "s33",
+            "s45",
+            "s4",
+            "s57"
+          ]
+        },
+        {
+          "key": "while",
+          "name": "Not heard in a while",
+          "ids": [
+            "s11",
+            "s18",
+            "s32",
+            "s39",
+            "s53",
+            "s60",
+            "s5",
+            "s12",
+            "s26",
+            "s33",
+            "s47",
+            "s54",
+            "s6",
+            "s20",
+            "s27",
+            "s41",
+            "s48",
+            "s62",
+            "s14",
+            "s21"
+          ]
+        },
+        {
+          "key": "never",
+          "name": "Never played",
+          "ids": [
+            "s22",
+            "s7",
+            "s16",
+            "s25",
+            "s55",
+            "s34",
+            "s40",
+            "s13",
+            "s58",
+            "s43",
+            "s49",
+            "s4",
+            "s31",
+            "s46",
+            "s61",
+            "s28",
+            "s19",
+            "s1",
+            "s10",
+            "s52"
+          ]
+        },
+        {
+          "key": "genre:Folk",
+          "name": "Folk",
+          "ids": [
+            "s52",
+            "s36",
+            "s16",
+            "s8",
+            "s0",
+            "s4",
+            "s48",
+            "s56",
+            "s20",
+            "s60",
+            "s40",
+            "s12",
+            "s44",
+            "s28",
+            "s24",
+            "s32"
+          ]
+        },
+        {
+          "key": "genre:Rock",
+          "name": "Rock",
+          "ids": [
+            "s9",
+            "s41",
+            "s1",
+            "s21",
+            "s13",
+            "s57",
+            "s29",
+            "s25",
+            "s5",
+            "s45",
+            "s37",
+            "s53",
+            "s33",
+            "s49",
+            "s17",
+            "s61"
+          ]
+        },
+        {
+          "key": "genre:Électro",
+          "name": "Électro",
+          "ids": [
+            "s46",
+            "s26",
+            "s42",
+            "s22",
+            "s38",
+            "s54",
+            "s14",
+            "s58",
+            "s6",
+            "s50",
+            "s34",
+            "s30",
+            "s2",
+            "s10",
+            "s18",
+            "s62"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "few",
+      "hour": 9,
+      "listens": true,
+      "seed": 20261204,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s2",
+            "s1",
+            "s0"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "few",
+      "hour": 9,
+      "listens": true,
+      "seed": 7,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s2",
+            "s1",
+            "s0"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "few",
+      "hour": 9,
+      "listens": true,
+      "seed": 99991,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s2",
+            "s1",
+            "s0"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "few",
+      "hour": 0,
+      "listens": true,
+      "seed": 20261204,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s2",
+            "s1",
+            "s0"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "few",
+      "hour": 0,
+      "listens": true,
+      "seed": 7,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s2",
+            "s1",
+            "s0"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "few",
+      "hour": 0,
+      "listens": true,
+      "seed": 99991,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s2",
+            "s1",
+            "s0"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "few",
+      "hour": 23,
+      "listens": false,
+      "seed": 20261204,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s2",
+            "s1",
+            "s0"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "few",
+      "hour": 23,
+      "listens": false,
+      "seed": 7,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s2",
+            "s1",
+            "s0"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "few",
+      "hour": 23,
+      "listens": false,
+      "seed": 99991,
+      "shelves": [
+        {
+          "key": "new",
+          "name": "Recently added",
+          "ids": [
+            "s2",
+            "s1",
+            "s0"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "none",
+      "hour": 9,
+      "listens": true,
+      "seed": 20261204,
+      "shelves": []
+    },
+    {
+      "library": "none",
+      "hour": 9,
+      "listens": true,
+      "seed": 7,
+      "shelves": []
+    },
+    {
+      "library": "none",
+      "hour": 9,
+      "listens": true,
+      "seed": 99991,
+      "shelves": []
+    },
+    {
+      "library": "none",
+      "hour": 0,
+      "listens": true,
+      "seed": 20261204,
+      "shelves": []
+    },
+    {
+      "library": "none",
+      "hour": 0,
+      "listens": true,
+      "seed": 7,
+      "shelves": []
+    },
+    {
+      "library": "none",
+      "hour": 0,
+      "listens": true,
+      "seed": 99991,
+      "shelves": []
+    },
+    {
+      "library": "none",
+      "hour": 23,
+      "listens": false,
+      "seed": 20261204,
+      "shelves": []
+    },
+    {
+      "library": "none",
+      "hour": 23,
+      "listens": false,
+      "seed": 7,
+      "shelves": []
+    },
+    {
+      "library": "none",
+      "hour": 23,
+      "listens": false,
+      "seed": 99991,
+      "shelves": []
+    }
+  ],
+  "zone": "Europe/Berlin",
+  "plays": [
+    [
+      "p0",
+      1793491205000
+    ],
+    [
+      "p1",
+      1793581865999
+    ],
+    [
+      "p2",
+      1793672526998
+    ],
+    [
+      "p3",
+      1793763185000
+    ],
+    [
+      "p4",
+      1793853845999
+    ],
+    [
+      "p5",
+      1793944506998
+    ],
+    [
+      "p6",
+      1794031565000
+    ],
+    [
+      "p0",
+      1794122225999
+    ],
+    [
+      "p1",
+      1794212886998
+    ],
+    [
+      "p2",
+      1794303545000
+    ],
+    [
+      "p3",
+      1794394205999
+    ],
+    [
+      "p4",
+      1794481266998
+    ],
+    [
+      "p5",
+      1794571925000
+    ],
+    [
+      "p6",
+      1794662585999
+    ],
+    [
+      "p0",
+      1794753246998
+    ],
+    [
+      "p1",
+      1794843905000
+    ],
+    [
+      "p2",
+      1794934565999
+    ],
+    [
+      "p3",
+      1795021626998
+    ],
+    [
+      "p4",
+      1795112285000
+    ],
+    [
+      "p5",
+      1795202945999
+    ],
+    [
+      "p6",
+      1795293606998
+    ],
+    [
+      "p0",
+      1795384265000
+    ],
+    [
+      "p1",
+      1795471325999
+    ],
+    [
+      "p2",
+      1795561986998
+    ],
+    [
+      "p3",
+      1795566245000
+    ],
+    [
+      "p4",
+      1795656905999
+    ],
+    [
+      "p5",
+      1795747566998
+    ],
+    [
+      "p6",
+      1795838225000
+    ],
+    [
+      "p0",
+      1793506085999
+    ],
+    [
+      "p1",
+      1793596746998
+    ],
+    [
+      "p2",
+      1793687405000
+    ],
+    [
+      "p3",
+      1793778065999
+    ],
+    [
+      "p4",
+      1793868726998
+    ],
+    [
+      "p5",
+      1793955785000
+    ],
+    [
+      "p6",
+      1794046445999
+    ],
+    [
+      "p0",
+      1794137106998
+    ],
+    [
+      "p1",
+      1794227765000
+    ],
+    [
+      "p2",
+      1794318425999
+    ],
+    [
+      "p3",
+      1794409086998
+    ],
+    [
+      "p4",
+      1794496145000
+    ],
+    [
+      "p5",
+      1794586805999
+    ],
+    [
+      "p6",
+      1794677466998
+    ],
+    [
+      "p0",
+      1794768125000
+    ],
+    [
+      "p1",
+      1794858785999
+    ],
+    [
+      "p2",
+      1794945846998
+    ],
+    [
+      "p3",
+      1795036505000
+    ],
+    [
+      "p4",
+      1795127165999
+    ],
+    [
+      "p5",
+      1795217826998
+    ],
+    [
+      "p6",
+      1795222085000
+    ],
+    [
+      "p0",
+      1795312745999
+    ],
+    [
+      "p1",
+      1795399806998
+    ],
+    [
+      "p2",
+      1795490465000
+    ],
+    [
+      "p3",
+      1795581125999
+    ],
+    [
+      "p4",
+      1795671786998
+    ],
+    [
+      "p5",
+      1795762445000
+    ],
+    [
+      "p6",
+      1795849505999
+    ],
+    [
+      "p0",
+      1793520966998
+    ],
+    [
+      "p1",
+      1793611625000
+    ],
+    [
+      "p2",
+      1793702285999
+    ],
+    [
+      "p3",
+      1793792946998
+    ],
+    [
+      "p4",
+      1793880005000
+    ],
+    [
+      "p5",
+      1793970665999
+    ],
+    [
+      "p6",
+      1794061326998
+    ],
+    [
+      "p0",
+      1794151985000
+    ],
+    [
+      "p1",
+      1794242645999
+    ],
+    [
+      "p2",
+      1794333306998
+    ],
+    [
+      "p3",
+      1794420365000
+    ],
+    [
+      "p4",
+      1794511025999
+    ],
+    [
+      "p5",
+      1794601686998
+    ],
+    [
+      "p6",
+      1794692345000
+    ],
+    [
+      "p0",
+      1794783005999
+    ],
+    [
+      "p1",
+      1794870066998
+    ],
+    [
+      "p2",
+      1794874325000
+    ],
+    [
+      "p3",
+      1794964985999
+    ],
+    [
+      "p4",
+      1795055646998
+    ],
+    [
+      "p5",
+      1795146305000
+    ],
+    [
+      "p6",
+      1795236965999
+    ],
+    [
+      "p0",
+      1795324026998
+    ],
+    [
+      "p1",
+      1795414685000
+    ],
+    [
+      "p2",
+      1795505345999
+    ],
+    [
+      "p3",
+      1795596006998
+    ],
+    [
+      "p4",
+      1795686665000
+    ],
+    [
+      "p5",
+      1795773725999
+    ],
+    [
+      "p6",
+      1795864386998
+    ],
+    [
+      "p0",
+      1793535845000
+    ],
+    [
+      "p1",
+      1793626505999
+    ],
+    [
+      "p2",
+      1793717166998
+    ],
+    [
+      "p3",
+      1793807825000
+    ],
+    [
+      "p4",
+      1793894885999
+    ],
+    [
+      "p5",
+      1793985546998
+    ],
+    [
+      "d0",
+      1792888200000
+    ],
+    [
+      "d1",
+      1792891800000
+    ],
+    [
+      "d2",
+      1792895400000
+    ],
+    [
+      "d3",
+      1792899000000
+    ],
+    [
+      "d0",
+      1774744200000
+    ],
+    [
+      "d1",
+      1774747800000
+    ],
+    [
+      "d2",
+      1774751400000
+    ],
+    [
+      "d3",
+      1774755000000
+    ]
+  ],
+  "since": 1794700800000,
+  "listens": [
+    {
+      "hour": 0,
+      "recent": [
+        [
+          "p0",
+          6
+        ],
+        [
+          "p1",
+          6
+        ],
+        [
+          "p2",
+          6
+        ],
+        [
+          "p3",
+          6
+        ],
+        [
+          "p4",
+          6
+        ],
+        [
+          "p5",
+          6
+        ],
+        [
+          "p6",
+          6
+        ]
+      ],
+      "atHour": [
+        [
+          "d0",
+          1
+        ],
+        [
+          "p0",
+          2
+        ],
+        [
+          "p1",
+          2
+        ],
+        [
+          "p2",
+          2
+        ],
+        [
+          "p3",
+          1
+        ],
+        [
+          "p4",
+          1
+        ],
+        [
+          "p5",
+          1
+        ],
+        [
+          "p6",
+          1
+        ]
+      ]
+    },
+    {
+      "hour": 1,
+      "recent": [
+        [
+          "p0",
+          6
+        ],
+        [
+          "p1",
+          6
+        ],
+        [
+          "p2",
+          6
+        ],
+        [
+          "p3",
+          6
+        ],
+        [
+          "p4",
+          6
+        ],
+        [
+          "p5",
+          6
+        ],
+        [
+          "p6",
+          6
+        ]
+      ],
+      "atHour": [
+        [
+          "d0",
+          2
+        ],
+        [
+          "d1",
+          1
+        ],
+        [
+          "p0",
+          2
+        ],
+        [
+          "p1",
+          2
+        ],
+        [
+          "p2",
+          2
+        ],
+        [
+          "p3",
+          2
+        ],
+        [
+          "p4",
+          1
+        ],
+        [
+          "p5",
+          1
+        ],
+        [
+          "p6",
+          1
+        ]
+      ]
+    },
+    {
+      "hour": 2,
+      "recent": [
+        [
+          "p0",
+          6
+        ],
+        [
+          "p1",
+          6
+        ],
+        [
+          "p2",
+          6
+        ],
+        [
+          "p3",
+          6
+        ],
+        [
+          "p4",
+          6
+        ],
+        [
+          "p5",
+          6
+        ],
+        [
+          "p6",
+          6
+        ]
+      ],
+      "atHour": [
+        [
+          "d0",
+          2
+        ],
+        [
+          "d1",
+          2
+        ],
+        [
+          "d2",
+          1
+        ],
+        [
+          "p0",
+          2
+        ],
+        [
+          "p1",
+          2
+        ],
+        [
+          "p2",
+          2
+        ],
+        [
+          "p3",
+          2
+        ],
+        [
+          "p4",
+          2
+        ],
+        [
+          "p5",
+          1
+        ],
+        [
+          "p6",
+          1
+        ]
+      ]
+    },
+    {
+      "hour": 9,
+      "recent": [
+        [
+          "p0",
+          6
+        ],
+        [
+          "p1",
+          6
+        ],
+        [
+          "p2",
+          6
+        ],
+        [
+          "p3",
+          6
+        ],
+        [
+          "p4",
+          6
+        ],
+        [
+          "p5",
+          6
+        ],
+        [
+          "p6",
+          6
+        ]
+      ],
+      "atHour": [
+        [
+          "p0",
+          2
+        ],
+        [
+          "p1",
+          2
+        ],
+        [
+          "p2",
+          2
+        ],
+        [
+          "p3",
+          2
+        ],
+        [
+          "p4",
+          2
+        ],
+        [
+          "p5",
+          1
+        ],
+        [
+          "p6",
+          1
+        ]
+      ]
+    },
+    {
+      "hour": 12,
+      "recent": [
+        [
+          "p0",
+          6
+        ],
+        [
+          "p1",
+          6
+        ],
+        [
+          "p2",
+          6
+        ],
+        [
+          "p3",
+          6
+        ],
+        [
+          "p4",
+          6
+        ],
+        [
+          "p5",
+          6
+        ],
+        [
+          "p6",
+          6
+        ]
+      ],
+      "atHour": [
+        [
+          "p0",
+          2
+        ],
+        [
+          "p1",
+          1
+        ],
+        [
+          "p2",
+          1
+        ],
+        [
+          "p3",
+          2
+        ],
+        [
+          "p4",
+          2
+        ],
+        [
+          "p5",
+          2
+        ],
+        [
+          "p6",
+          2
+        ]
+      ]
+    },
+    {
+      "hour": 23,
+      "recent": [
+        [
+          "p0",
+          6
+        ],
+        [
+          "p1",
+          6
+        ],
+        [
+          "p2",
+          6
+        ],
+        [
+          "p3",
+          6
+        ],
+        [
+          "p4",
+          6
+        ],
+        [
+          "p5",
+          6
+        ],
+        [
+          "p6",
+          6
+        ]
+      ],
+      "atHour": [
+        [
+          "p0",
+          2
+        ],
+        [
+          "p1",
+          2
+        ],
+        [
+          "p2",
+          1
+        ],
+        [
+          "p3",
+          1
+        ],
+        [
+          "p4",
+          1
+        ],
+        [
+          "p5",
+          1
+        ],
+        [
+          "p6",
+          1
+        ]
+      ]
+    }
+  ]
+}

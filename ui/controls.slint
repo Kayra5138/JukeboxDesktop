@@ -1,0 +1,877 @@
+// The parts every page is made of. Each kind of thing is drawn here once, and everywhere it
+// appears it is this one: change it here and it changes everywhere.
+
+import { Words } from "words.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Mark } from "glass.slint";
+
+// Pressable and Absorb live in presses.slint, the only file with presses of their own.
+export { Pressable, Absorb } from "presses.slint";
+import { Pressable, Panning } from "presses.slint";
+
+// Writing on glass-magnify, with the glow of the page's colour round it that keeps it read
+// over what the lens magnifies under it (lensHalo on the phone): a soft box behind the words,
+// as Slint draws no shadow round letters. Nothing round it where the theme has
+// no glass-magnify. As tall and as wide as its words, in a layout as a Text is.
+// `fitted`: made smaller to fit the room it is given, never cut (the phone's FittedText on a
+// line, its tab bar's names: İstatistikler, Einstellungen): laid out unseen at its own size,
+// and drawn at the share of that size the room comes to, a hair less so that rounding never
+// leaves the last letter a pixel short.
+export component HaloText {
+    in property <string> text;
+    in property <brush> color: Theme.text;
+    in property <length> font-size: Measures.type-body;
+    in property <int> font-weight: 400;
+    in property <TextHorizontalAlignment> horizontal-alignment: left;
+    in property <TextOverflow> overflow: elide;
+    in property <bool> fitted;
+    // A shade of its own behind the words in every theme, not only where the theme has a halo:
+    // words over pictures with nothing under them (the phone's text shadow, the rack's name).
+    in property <color> shade: transparent;
+    in property <length> shade-blur;
+    property <color> halo: root.shade.alpha > 0 ? root.shade : Theme.halo-colour;
+    property <length> halo-blur: root.shade.alpha > 0 ? root.shade-blur : Theme.halo-blur;
+    property <length> drawn-size: root.fitted && natural.preferred-width > 0 ? root.font-size * min(1, 0.97 * root.width / natural.preferred-width) : root.font-size;
+    // Measured at its own size, whatever it is drawn at: a fitted line keeps the height it has
+    // at its own size, and the layout's question is never asked of the drawn words.
+    min-width: root.fitted ? 0 : natural.min-width;
+    preferred-width: natural.preferred-width;
+    min-height: natural.min-height;
+    preferred-height: natural.preferred-height;
+    natural := Text {
+        x: 0;
+        y: 0;
+        visible: false;
+        text: root.text;
+        font-size: root.font-size;
+        font-weight: root.font-weight;
+    }
+    if root.halo.alpha > 0: Rectangle {
+        // Round the words where they are, not the whole of the room given to them.
+        width: min(words.preferred-width, root.width);
+        x: root.horizontal-alignment == TextHorizontalAlignment.center ? (root.width - self.width) / 2
+            : root.horizontal-alignment == TextHorizontalAlignment.right ? root.width - self.width : 0;
+        height: root.height;
+        border-radius: root.height / 2;
+        // A shadow is cast only by something filled: a fill too faint to see, the glow its shadow.
+        background: root.halo.transparentize(0.99);
+        drop-shadow-color: root.halo;
+        drop-shadow-blur: root.halo-blur;
+    }
+    // Placed, so that what it is drawn at is never asked of the layout (§5, placed layers).
+    words := Text {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        text: root.text;
+        color: root.color;
+        font-size: root.drawn-size;
+        font-weight: root.font-weight;
+        horizontal-alignment: root.horizontal-alignment;
+        vertical-alignment: center;
+        overflow: root.overflow;
+    }
+}
+
+// One of the app's own icons (ui/icons, the phone's assets/icons), in the colour asked for.
+export component Icon inherits Image {
+    in property <color> ink: Theme.text;
+    width: Measures.icon;
+    height: Measures.icon;
+    colorize: root.ink;
+}
+
+// Stats' icon, as the phone draws it rather than from a file: three bars, the middle tallest.
+export component BarsIcon inherits Rectangle {
+    in property <color> ink: Theme.text;
+    width: Measures.icon;
+    height: Measures.icon;
+    property <length> bar: self.width * 2 / 11;
+    for share[i] in [0.45, 0.9, 0.68]: Rectangle {
+        x: (root.width - 3 * root.bar - 2 * Measures.space-xxs) / 2 + i * (root.bar + Measures.space-xxs);
+        y: root.height * (1 - share);
+        width: root.bar;
+        height: root.height * share;
+        background: root.ink;
+    }
+}
+
+// The lyrics' icon, as the phone draws it (LyricsIcon): lines of writing, shortening the way a
+// verse does, rounded at their ends and set to the left, as writing is.
+export component LyricsIcon inherits Rectangle {
+    in property <color> ink: Theme.text;
+    width: Measures.icon;
+    height: Measures.icon;
+    // A tenth of its size; the phone's least, 1.6, is only reached below 16, smaller than drawn here.
+    property <length> stroke: self.width * 0.1;
+    for share[i] in [0.86, 0.62, 0.78, 0.5]: Rectangle {
+        x: root.width * (1 - 0.86) / 2;
+        y: root.height / 2 + (i - 1.5) * root.height * 0.24 - root.stroke / 2;
+        width: root.width * share;
+        height: root.stroke;
+        border-radius: root.stroke / 2;
+        background: root.ink;
+    }
+}
+
+// A turning mark, while something is waited for (Busy): an arc going round, in the colour asked.
+export component Busy inherits Rectangle {
+    in property <color> ink: Theme.text-faint;
+    width: Measures.icon;
+    height: Measures.icon;
+    Path {
+        width: root.width;
+        height: root.height;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        stroke: root.ink;
+        stroke-width: Sizes.busy-stroke;
+        commands: "M12 3 A9 9 0 1 1 3 12";
+        transform-rotation: mod(animation-tick() / 1ms, 1000) * 0.36deg;
+    }
+}
+
+// A button on the player's row of choices (the phone's mode buttons): round, its icon in the
+// accent while what it stands for is on, else muted (`rest`: the mini player's are in the colour
+// of writing), ringed in the accent where the theme draws edges. The icon is given as its
+// child, its ink from `ink`.
+export component ModeButton inherits Pressable {
+    in property <bool> on;
+    in property <string> label;
+    in property <color> rest: Theme.text-muted;
+    out property <color> ink: root.on ? Theme.accent : root.rest;
+    ripples: true;
+    width: Measures.touch-normal;
+    height: Measures.touch-normal;
+    border-radius: Measures.round;
+    border-width: Theme.outline.alpha > 0 ? Sizes.hairline : 0px;
+    border-color: root.on ? Theme.accent : transparent;
+    accessible-label: root.label;
+    accessible-checkable: true;
+    accessible-checked: root.on;
+    HorizontalLayout {
+        alignment: center;
+        VerticalLayout {
+            alignment: center;
+            @children
+        }
+    }
+}
+
+// The face of every control over a list (controlFace): one height, one corner, one fill, and
+// the chosen one's fill.
+export global ControlLook {
+    // The bar's controls at the desktop's bar height (Sizes.bar-control); a tray of choices keeps
+    // the phone's (`tray-height`), in the bar and on a page alike.
+    out property <length> height: Sizes.bar-control;
+    out property <length> tray-height: Measures.control-height;
+    out property <length> radius: Theme.radius-control;
+    out property <brush> fill: Theme.surface-raised;
+    // What sits inside a control, a step in from its edge and rounded to match (controlInner).
+    out property <length> inner-radius: max(0px, Theme.radius-control - Measures.control-inset);
+}
+
+// A control that holds something other than a press, a field: the face alone.
+export component ControlFace inherits Rectangle {
+    height: ControlLook.height;
+    border-radius: ControlLook.radius;
+    background: ControlLook.fill;
+    @children
+}
+
+// A control that is a sign and nothing else, with no box round it (ControlIcon): a square as
+// tall as the row, so that every one stands in the same room. A drawn `mark` (a path in a 24
+// square, as MarkButton's) in place of the icon where the app has none for it: the way back, the
+// box that starts choosing. While what it turns on is on, marked as the chosen one in a tray is
+// (`on`).
+export component ControlIcon inherits Pressable {
+    in property <image> icon;
+    in property <string> mark;
+    in property <string> label;
+    in property <bool> on;
+    // Words beside the icon, where the icon alone would not say enough (the library's Shuffle
+    // all): the control grows to hold them, the icon at its start.
+    in property <string> text;
+    height: ControlLook.height;
+    width: root.text == "" ? ControlLook.height : 2 * Measures.space-s + Measures.icon + Measures.space-xs + said.preferred-width;
+    border-radius: ControlLook.radius;
+    accessible-label: root.label;
+    accessible-checked: root.on;
+    // Only measured, for the width: what is drawn is the row below.
+    said := Text {
+        text: root.text;
+        font-size: Measures.type-small;
+        visible: false;
+    }
+    // On, its mark and words in the colour that stands on the chosen fill (onSelected), never their
+    // own: grey on the light fill they were all but gone (choosing's button).
+    property <color> ink: root.on ? Theme.on-selected : Theme.text-secondary;
+    if root.on: Mark {
+        border-radius: ControlLook.radius;
+    }
+    if root.mark == "" && root.text == "": Icon {
+        source: root.icon;
+        ink: root.ink;
+    }
+    if root.text != "": HorizontalLayout {
+        padding-left: Measures.space-s;
+        padding-right: Measures.space-s;
+        spacing: Measures.space-xs;
+        Icon {
+            source: root.icon;
+            ink: root.ink;
+            y: (parent.height - self.height) / 2;
+        }
+        Text {
+            text: root.text;
+            color: root.ink;
+            font-size: Measures.type-small;
+            vertical-alignment: center;
+        }
+    }
+    if root.mark != "": Path {
+        width: Measures.icon;
+        height: Measures.icon;
+        fill: root.ink;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        commands: root.mark;
+    }
+}
+
+// What a list is put in order by, as a sign (OrderIcon): by name the alphabet's two ends, the
+// others the phone's icons. [by] is the phone's word for it: name, added, played, count, plays,
+// new, and the lists' length and manual (an order of somebody's own).
+export component OrderIcon {
+    in property <string> by;
+    in property <color> ink: Theme.text;
+    width: Sizes.value-sign;
+    height: Sizes.value-sign;
+    if root.by == "name": Text {
+        text: "A–Z";
+        color: root.ink;
+        font-size: Measures.type-label;
+        font-weight: 800;
+        letter-spacing: Sizes.order-name-tracking;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    if root.by != "name": Icon {
+        width: root.width;
+        height: root.height;
+        ink: root.ink;
+        source: root.by == "added" ? @image-url("icons/calendar-add.svg")
+            : root.by == "played" ? @image-url("icons/history.svg")
+            : root.by == "count" ? @image-url("icons/count.svg")
+            : root.by == "plays" ? @image-url("icons/plays.svg")
+            : root.by == "length" ? @image-url("icons/hourglass.svg")
+            : root.by == "manual" ? @image-url("icons/grip.svg")
+            : @image-url("icons/sparkle.svg");
+    }
+}
+
+// A button that shows what something is set to under a small grey sign of what it sets
+// (LabelButton with a `mark`): the library's order, the sort sign over the order's own sign;
+// pressing it steps to the next. Square and as tall as the controls beside it, so that nothing
+// beside it moves as it changes (signs, not words).
+export component LabelButton inherits Pressable {
+    in property <image> mark;
+    // The value, as an order's sign (OrderIcon's `by`).
+    in property <string> order;
+    in property <string> label;
+    // A drawn sign alone in place of the small sign and the value (a path in a 24 square, as
+    // MarkButton's): the Lists tab's plus, which makes a list.
+    in property <string> sign;
+    height: ControlLook.height;
+    width: ControlLook.height;
+    border-radius: ControlLook.radius;
+    background: ControlLook.fill;
+    accessible-label: root.label;
+    if root.sign != "": Path {
+        width: Measures.icon;
+        height: Measures.icon;
+        fill: Theme.text;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        commands: root.sign;
+    }
+    if root.sign == "": VerticalLayout {
+        alignment: center;
+        spacing: Sizes.label-mark-gap;
+        HorizontalLayout {
+            alignment: center;
+            Icon {
+                source: root.mark;
+                ink: Theme.text-faint;
+                width: Sizes.label-mark;
+                height: Sizes.label-mark;
+            }
+        }
+        HorizontalLayout {
+            alignment: center;
+            OrderIcon {
+                by: root.order;
+            }
+        }
+    }
+}
+
+// A round button with a mark on it: play, pause, skip (Button `mark`). `filled`, on the face of
+// any other button of the theme (Button `secondary`): a page's Play and Shuffle.
+export component MarkButton inherits Pressable {
+    ripples: true;
+    in property <string> label;
+    in property <string> mark;
+    in property <length> mark-size: Measures.icon;
+    in property <bool> filled;
+    // What starts the music (the phone's Button `go`: Play at a page's head): the theme's own fill
+    // and sign where it has them (controlGo).
+    in property <bool> go;
+    width: Measures.touch-normal;
+    height: Measures.touch-normal;
+    border-radius: Measures.round;
+    background: root.go ? Theme.go-fill : root.filled ? ControlLook.fill : transparent;
+    accessible-label: root.label;
+    Path {
+        width: root.mark-size;
+        height: root.mark-size;
+        fill: root.go ? Theme.go-ink : Theme.text;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        commands: root.mark;
+    }
+}
+
+// A round button that is one of the app's icons (the player's jumps, a page's Shuffle): as
+// MarkButton, with an icon in place of a drawn mark, `filled` as it is.
+export component IconButton inherits Pressable {
+    ripples: true;
+    in property <string> label;
+    in property <image> icon;
+    in property <length> icon-size: Measures.icon;
+    in property <color> ink: Theme.text;
+    in property <bool> filled;
+    width: Measures.touch-normal;
+    height: Measures.touch-normal;
+    border-radius: Measures.round;
+    background: root.filled ? ControlLook.fill : transparent;
+    accessible-label: root.label;
+    Icon {
+        source: root.icon;
+        ink: root.ink;
+        width: root.icon-size;
+        height: root.icon-size;
+    }
+}
+
+// A round button that is a word where the others are marks: a tape's speed in the player, in a
+// ring (the phone's tapeChip), as wide as the word needs and never narrower than round.
+export component WordButton inherits Pressable {
+    ripples: true;
+    in property <string> label;
+    in property <string> word;
+    min-width: Measures.touch-normal;
+    height: Measures.touch-normal;
+    border-radius: Measures.round;
+    border-width: 2 * Sizes.hairline;
+    border-color: Theme.border-strong;
+    accessible-label: root.label;
+    HorizontalLayout {
+        padding-left: Measures.space-s;
+        padding-right: Measures.space-s;
+        Text {
+            text: root.word;
+            color: Theme.text;
+            font-size: Measures.type-small;
+            font-weight: 600;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+}
+
+// What a labelled button is for (Button's kinds): the thing the card or page is for, filled;
+// anything else to do there, on a control's face; what cannot be taken back, in red.
+export enum ButtonKind { primary, secondary, danger }
+
+// A button with words on it, the app's small one (Button `small` on the phone: a card's answers):
+// a finger's small height, the control's corner, its kind's fill and words, and the theme's rim
+// for a control where it draws one (outlinedControl), in the kind's colour. `large` is the
+// phone's normal size, a finger's height and the body's words (a page's Look up and Save);
+// while `busy` a turning mark stands before the words and it cannot be pressed again.
+export component Button inherits Pressable {
+    in property <string> label;
+    in property <ButtonKind> kind: ButtonKind.primary;
+    in property <bool> large;
+    in property <bool> busy;
+    // A drawn mark before its words, in their colour (the phone's Button `mark`: Back in a card).
+    in property <string> mark;
+    // Round at its ends (the phone's `shape="pill"`: the shift of a song's words).
+    in property <bool> pill;
+    out property <color> ink: root.kind == ButtonKind.primary ? Theme.on-primary : root.kind == ButtonKind.danger ? Theme.danger : Theme.text;
+    enabled: !root.busy;
+    // Busy is not off: faded only where it cannot be pressed for another reason.
+    dims: !root.busy;
+    min-height: root.large ? Measures.touch-normal : Measures.touch-small;
+    border-radius: root.pill ? Theme.radius-pill : Theme.radius-control;
+    background: root.kind == ButtonKind.primary ? Theme.primary : root.kind == ButtonKind.danger ? Theme.danger-soft : Theme.surface-raised;
+    border-width: Theme.outline.alpha > 0 ? Sizes.hairline : 0px;
+    border-color: root.kind == ButtonKind.primary ? Theme.primary : root.kind == ButtonKind.danger ? Theme.danger : Theme.outline;
+    accessible-label: root.label;
+    HorizontalLayout {
+        padding-left: root.large ? Measures.space-l : Measures.space-m;
+        padding-right: root.large ? Measures.space-l : Measures.space-m;
+        padding-top: root.large ? Measures.space-s : Measures.space-xs;
+        padding-bottom: root.large ? Measures.space-s : Measures.space-xs;
+        spacing: Measures.space-s;
+        alignment: center;
+        if root.busy: VerticalLayout {
+            alignment: center;
+            Busy {
+                ink: root.ink;
+                width: Measures.icon-small;
+                height: Measures.icon-small;
+            }
+        }
+        if root.mark != "": VerticalLayout {
+            alignment: center;
+            Path {
+                width: Measures.icon-small;
+                height: Measures.icon-small;
+                fill: root.ink;
+                viewbox-width: 24;
+                viewbox-height: 24;
+                commands: root.mark;
+            }
+        }
+        Text {
+            text: root.label;
+            color: root.ink;
+            font-size: root.large ? Measures.type-body : Measures.type-small;
+            font-weight: root.kind == ButtonKind.secondary ? 500 : 600;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+}
+
+// The three dots at the end of a row that open the menu its other button opens (MoreButton):
+// drawn, not a character, as wide as any mark at a row's end and a finger's small height.
+export component MoreButton inherits Pressable {
+    in property <string> label;
+    width: Measures.touch-row;
+    height: Measures.touch-small;
+    border-radius: Measures.round;
+    accessible-label: root.label;
+    VerticalLayout {
+        alignment: center;
+        spacing: Measures.space-xxs;
+        for dot in 3: HorizontalLayout {
+            alignment: center;
+            Rectangle {
+                width: Sizes.more-dot;
+                height: Sizes.more-dot;
+                border-radius: Sizes.more-dot / 2;
+                background: Theme.text-muted;
+            }
+        }
+    }
+}
+
+// Seconds as the player writes them: 3:07, 1:02:45; "–:––" while unknown.
+export global Clock {
+    public pure function of(seconds: float) -> string {
+        if seconds <= 0 && seconds != 0 {
+            return "–:––";
+        }
+        let whole = floor(max(0, seconds));
+        let hours = floor(whole / 3600);
+        let minutes = floor(mod(whole, 3600) / 60);
+        let secs = mod(whole, 60);
+        let two-secs = (secs < 10 ? "0" : "") + secs;
+        if hours > 0 {
+            return hours + ":" + (minutes < 10 ? "0" : "") + minutes + ":" + two-secs;
+        }
+        return minutes + ":" + two-secs;
+    }
+}
+
+// How far through the song is, along a line that is pressed or dragged to go elsewhere in it
+// (the player's Scrubber): a thin track, filled in the colour of writing, no knob; the song
+// goes where the pointer is let go, the line following the pointer while it is held. The times
+// under it, gone and whole, and between them whatever is given it (Scrubber's `middle`: the
+// sleep timer's countdown), in the middle whatever the times' widths.
+export component SeekBar inherits VerticalLayout {
+    in property <float> position;
+    in property <float> duration;
+    // Places marked along it, each a share of the length (a tape's marks): a short upright
+    // stroke in the accent at each.
+    in property <[float]> marks;
+    callback seek(float);
+    // The time under the pointer while the bar is held, before the song is moved there; below
+    // nought otherwise.
+    out property <float> held-at: bar.pressed && root.duration > 0 ? root.shown * root.duration : -1;
+    spacing: Measures.space-xs;
+    property <float> shown: bar.pressed && root.duration > 0
+        ? clamp(bar.pointer-x / bar.width, 0, 1)
+        : (root.duration > 0 ? clamp(root.position / root.duration, 0, 1) : 0);
+    bar := Pressable {
+        // No ripple: the bar the song is moved along.
+        ripples: false;
+        height: Sizes.seek-catch;
+        drags: true;
+        accessible-role: slider;
+        accessible-label: Words.say.position;
+        accessible-value: Clock.of(root.position);
+        clicked => {
+            if root.duration > 0 {
+                root.seek(clamp(self.pointer-x / self.width, 0, 1) * root.duration);
+            }
+        }
+        Rectangle {
+            y: (parent.height - self.height) / 2;
+            height: Measures.progress;
+            border-radius: Measures.progress / 2;
+            background: Theme.border-strong;
+            Rectangle {
+                x: 0;
+                width: parent.width * root.shown;
+                border-radius: parent.border-radius;
+                background: Theme.text;
+            }
+        }
+        for at in root.marks: Rectangle {
+            x: parent.width * clamp(at, 0, 1) - self.width / 2;
+            y: (parent.height - self.height) / 2;
+            width: Sizes.seek-mark-width;
+            height: Sizes.seek-mark-height;
+            border-radius: Sizes.seek-mark-width / 2;
+            background: Theme.accent;
+        }
+    }
+    // The times at its two ends, out of any layout: their widths change as they are written.
+    Rectangle {
+        height: max(Measures.line-label, middle.preferred-height);
+        Text {
+            x: 0;
+            y: 0;
+            text: Clock.of(bar.pressed ? root.shown * root.duration : root.position);
+            color: Theme.text-faint;
+            font-size: Measures.type-label;
+        }
+        Text {
+            x: parent.width - self.width;
+            y: 0;
+            text: Clock.of(root.duration);
+            color: Theme.text-faint;
+            font-size: Measures.type-label;
+        }
+        middle := HorizontalLayout {
+            x: 0;
+            y: 0;
+            width: parent.width;
+            alignment: center;
+            @children
+        }
+    }
+}
+
+// The marks MarkButton draws, in a 24 square.
+export global Marks {
+    out property <string> play: "M6 4 L20 12 L6 20 Z";
+    out property <string> pause: "M6 4 H10 V20 H6 Z M14 4 H18 V20 H14 Z";
+    out property <string> next: "M4 5 L15 12 L4 19 Z M16 5 H19 V19 H16 Z";
+    out property <string> previous: "M20 5 L9 12 L20 19 Z M5 5 H8 V19 H5 Z";
+    // A chevron pointing down: the player closed, the way it came.
+    out property <string> down: "M4 8.5 L5.5 7 L12 13.5 L18.5 7 L20 8.5 L12 16.5 Z";
+    // The same pointing up, onwards (a row that opens more: Chevron) and back (a page left).
+    out property <string> up: "M4 15.5 L5.5 17 L12 10.5 L18.5 17 L20 15.5 L12 7.5 Z";
+    out property <string> onwards: "M8.5 4 L7 5.5 L13.5 12 L7 18.5 L8.5 20 L16.5 12 Z";
+    // A chevron pointing left: the way back, to where a page was opened from.
+    out property <string> back: "M15.5 4 L17 5.5 L10.5 12 L17 18.5 L15.5 20 L7.5 12 Z";
+    // A plus and a tick, which the phone draws rather than takes from a file (PlusIcon, TickIcon).
+    out property <string> plus: "M11 3.4 H13 V11 H20.6 V13 H13 V20.6 H11 V13 H3.4 V11 H11 Z";
+    out property <string> tick: "M4.5 12.5 L6 11 L9.5 14.5 L18 6 L19.5 7.5 L9.5 17.5 Z";
+    // A cross: what was typed cleared.
+    out property <string> cross: "M6.4 5 L12 10.6 L17.6 5 L19 6.4 L13.4 12 L19 17.6 L17.6 19 L12 13.4 L6.4 19 L5 17.6 L10.6 12 L5 6.4 Z";
+    // An "i" in a ring: more about this (InfoIcon, Ringed: the ring 0.92 of the square, every
+    // stroke 0.09 of it, the dot 0.21 above the middle and the bar 0.09 below; the ring's inside
+    // drawn the other way round, so that it is left open).
+    out property <string> info: "M0.96 12 A11.04 11.04 0 1 0 23.04 12 A11.04 11.04 0 1 0 0.96 12 Z M3.12 12 A8.88 8.88 0 1 1 20.88 12 A8.88 8.88 0 1 1 3.12 12 Z M10.758 6.96 A1.242 1.242 0 1 0 13.242 6.96 A1.242 1.242 0 1 0 10.758 6.96 Z M10.92 10.56 H13.08 V17.76 H10.92 Z";
+    // A bar across: taken away (MinusIcon: 0.72 of the square long, its stroke a tenth of it).
+    out property <string> minus: "M3.36 10.8 H20.64 V13.2 H3.36 Z";
+    // Set aside: a tray (its floor and two sides) with a song in it; and brought back, the song
+    // lifted out above it (AsideIcon, BroughtBackIcon: their bars at the phone's shares of 24).
+    out property <string> aside: "M2.88 18 H21.12 V20.4 H2.88 Z M2.64 11.52 H5.04 V19.68 H2.64 Z M18.96 11.52 H21.36 V19.68 H18.96 Z M6.96 12.72 H17.04 V15.12 H6.96 Z";
+    out property <string> brought-back: "M2.88 18 H21.12 V20.4 H2.88 Z M2.64 11.52 H5.04 V19.68 H2.64 Z M18.96 11.52 H21.36 V19.68 H18.96 Z M6.96 3.6 H17.04 V6 H6.96 Z";
+    // A ticked box, the sign for turning a list into something to choose from (SelectIcon): a box
+    // 0.82 of the square, its corner 0.16 of it, round a tick of two bars, every stroke 0.09 of
+    // it; the box's inside drawn the other way round, so that it is left open.
+    out property <string> select: "M6 2.16 H18 A3.84 3.84 0 0 1 21.84 6 V18 A3.84 3.84 0 0 1 18 21.84 H6 A3.84 3.84 0 0 1 2.16 18 V6 A3.84 3.84 0 0 1 6 2.16 Z M6 4.32 A1.68 1.68 0 0 0 4.32 6 V18 A1.68 1.68 0 0 0 6 19.68 H18 A1.68 1.68 0 0 0 19.68 18 V6 A1.68 1.68 0 0 0 18 4.32 Z M5.98 11.83 L10.73 16.58 L12.26 15.05 L7.51 10.3 Z M10.3 16.19 L18.11 8.38 L16.58 6.85 L8.77 14.66 Z";
+}
+
+// Words that are pressed, with no box round them (the phone's TextButton): in the accent, in
+// the colour of writing (`plain`) or in red (`danger`), at the small size or the body's, given
+// a finger's room round them (TEXT_SLOP) that the pointer's wash fills.
+export enum TextTone { accent, plain, danger }
+
+export component TextButton inherits Pressable {
+    in property <string> label;
+    in property <TextTone> tone: TextTone.accent;
+    in property <bool> body;
+    in property <bool> strong;
+    // At least this wide, its words in the middle: a figure that changes, kept from moving what
+    // is beside it (the shift of a song's words).
+    in property <length> least;
+    border-radius: Theme.radius-control;
+    accessible-label: root.label;
+    width: max(root.least, words.preferred-width + 2 * Measures.space-s);
+    height: max(Measures.touch-normal, words.preferred-height + 2 * Measures.space-xs);
+    words := Text {
+        text: root.label;
+        color: root.tone == TextTone.accent ? Theme.accent : root.tone == TextTone.danger ? Theme.danger : Theme.text-secondary;
+        font-size: root.body ? Measures.type-body : Measures.type-small;
+        font-weight: root.strong ? 600 : 500;
+    }
+}
+
+// A search field on a bar: a magnifier and a short hint (SearchField).
+export component SearchField inherits ControlFace {
+    in property <string> hint;
+    // What the box is read out as, where that says more than the short hint in it
+    // ("Search tracks" in it, what it looks through said).
+    in property <string> said: root.hint;
+    in-out property <string> text <=> input.text;
+    callback edited(string);
+    // Into the box, each time this is one more where it is the box asked for (`focus-here`):
+    // its tab pressed again, Ctrl+F (crates/app/src/tabs.rs, Tabs.box-asked and box-tab).
+    in property <int> focus-asked;
+    in property <bool> focus-here: true;
+    // What is in it chosen as it is gone into, to be typed over (Ctrl+F, as a browser's); else
+    // the cursor at its end, after a letter typed into it from the page (`Tabs.box-typed`).
+    in property <bool> focus-chooses: true;
+    changed focus-asked => {
+        if root.focus-here {
+            input.focus();
+            if root.focus-chooses {
+                input.select-all();
+            } else {
+                input.set-selection-offsets(2147483647, 2147483647);
+            }
+        }
+    }
+    // A box searched with a button rather than as it is typed in (the phone's SearchField `go`):
+    // the button's word, beside the box while there is something in it; Enter is the same.
+    in property <string> go;
+    // While what the button asked for is being found: a turning mark in its place.
+    in property <bool> busy;
+    callback accepted();
+    // Never narrower than its hint can be read in (a bar too narrow for all it holds
+    // narrows the box first, down to its hint, before anything else gives way).
+    min-width: 2 * Measures.space-m + Measures.icon + Measures.space-s + least.preferred-width;
+    // Only measured, for the least width: what is drawn is the row below.
+    least := Text {
+        text: root.hint;
+        font-size: Measures.type-body;
+        visible: false;
+    }
+    HorizontalLayout {
+        padding-left: Measures.space-m;
+        padding-right: Measures.space-m;
+        spacing: Measures.space-s;
+        Icon {
+            source: @image-url("icons/search.svg");
+            ink: Theme.text-muted;
+            y: (parent.height - self.height) / 2;
+        }
+        Rectangle {
+            input := TextInput {
+                width: 100%;
+                color: Theme.text;
+                font-size: Measures.type-body;
+                vertical-alignment: center;
+                single-line: true;
+                accessible-label: root.said;
+                edited => {
+                    root.edited(self.text);
+                }
+                accepted => {
+                    root.accepted();
+                }
+            }
+            if input.text == "": HaloText {
+                x: 0;
+                text: root.hint;
+                color: Theme.text-faint;
+                font-size: Measures.type-body;
+            }
+        }
+        // What was typed cleared, once there is some (the phone's ×).
+        if input.text != "": MarkButton {
+            label: Words.say.clear-search;
+            mark: Marks.cross;
+            mark-size: Measures.icon-small;
+            width: ControlLook.height - 2 * Measures.control-inset;
+            height: self.width;
+            y: (parent.height - self.height) / 2;
+            clicked => {
+                input.text = "";
+                root.edited("");
+            }
+        }
+        if root.busy: Busy {
+            y: (parent.height - self.height) / 2;
+        }
+        if root.go != "" && input.text != "" && !root.busy: TextButton {
+            label: root.go;
+            strong: true;
+            height: ControlLook.height - 2 * Measures.control-inset;
+            y: (parent.height - self.height) / 2;
+            clicked => {
+                root.accepted();
+            }
+        }
+    }
+}
+
+// The choices of a Segmented side by side, the chosen one marked.
+component Segments inherits HorizontalLayout {
+    in property <[string]> options;
+    in property <int> chosen;
+    in property <bool> enabled: true;
+    callback picked(int);
+    padding: Measures.control-inset;
+    spacing: Measures.control-inset;
+    for option[i] in root.options: Pressable {
+        enabled: root.enabled;
+        border-radius: ControlLook.inner-radius;
+        // Never narrower than its word with room either side: seven steps of roundness,
+        // "Very round" among them, ran into each other at the least width alone.
+        min-width: max(Sizes.segment-least, word.preferred-width + 2 * Measures.space-m);
+        accessible-role: tab;
+        accessible-label: option;
+        accessible-checked: i == root.chosen;
+        clicked => {
+            root.picked(i);
+        }
+        if i == root.chosen: Mark {
+            border-radius: ControlLook.inner-radius;
+        }
+        word := HaloText {
+            text: option;
+            color: i == root.chosen ? Theme.on-selected : Theme.text-muted;
+            font-size: Measures.type-small;
+            font-weight: i == root.chosen ? 600 : 400;
+            horizontal-alignment: center;
+        }
+    }
+}
+
+// One of a few choices side by side, the chosen one marked (Segmented). `scrolls`: where they do
+// not all fit they run on sideways at their size, rather than each made smaller (Segmented
+// `scrolls`); the tray is then as wide as it is given, down to two
+// of them.
+export component Segmented inherits ControlFace {
+    in property <[string]> options;
+    height: ControlLook.tray-height;
+    in-out property <int> chosen;
+    in property <bool> scrolls;
+    // Off, it shows what is chosen and cannot be changed, faded (the phone's `disabled`).
+    in property <bool> enabled: true;
+    callback picked(int);
+    preferred-width: row.preferred-width;
+    min-width: root.scrolls ? 2 * Sizes.segment-least + 3 * Measures.control-inset : row.min-width;
+    clip: root.scrolls;
+    border-radius: ControlLook.radius;
+    // Laid out whole, as wide as it would be, in a flickable that moves only where it scrolls;
+    // placed, so that its scrolled width is not taken for the tray's own.
+    Flickable {
+        x: 0;
+        y: 0;
+        interactive: root.scrolls;
+        mouse-drag-pan-enabled: Panning.allowed;
+        content-width: max(self.width, row.preferred-width);
+        row := Segments {
+            width: parent.content-width;
+            height: parent.height;
+            options: root.options;
+            chosen: root.chosen;
+            enabled: root.enabled;
+            picked(i) => {
+                root.chosen = i;
+                root.picked(i);
+            }
+        }
+    }
+}
+
+
+// One of a row of choices that wrap onto the next line where they do not fit (the phone's
+// effect chips in EffectsPage.tsx, Chip): a pill on the surface with its edge, its word muted;
+// the one on marked as the chosen one in a tray is (`Mark`), its word in the marked colour.
+// Two kinds of choice can share a row: `toggles` for one pressed again to go back off. With a
+// `count`, how many it holds beside its word, smaller and fainter, and closer room round both
+// (the Tapes view's filter, LibraryScreen's tapeFilter).
+export component Chip inherits Pressable {
+    in property <string> label;
+    in property <string> count;
+    in property <bool> on;
+    in property <bool> toggles;
+    border-radius: Theme.radius-pill;
+    ripples: true;
+    // On the chosen one's fill, the ripple in its words' colour: the pressed colour is lost on it.
+    ripple-ink: root.on ? Theme.on-selected.with-alpha(0.24) : Theme.pressed;
+    accessible-label: root.count == "" ? root.label : root.label + ", " + root.count;
+    accessible-checked: root.on;
+    accessible-checkable: root.toggles;
+    height: words.preferred-height + 2 * Measures.space-s;
+    width: row.preferred-width;
+    Rectangle {
+        border-radius: Theme.radius-pill;
+        background: Theme.surface;
+        border-width: Theme.outline.alpha > 0 ? Sizes.hairline : 0px;
+        border-color: Theme.outline;
+    }
+    if root.on: Mark {
+        border-radius: Theme.radius-pill;
+    }
+    row := HorizontalLayout {
+        padding-left: root.count == "" ? Measures.space-l : Measures.space-m;
+        padding-right: root.count == "" ? Measures.space-l : Measures.space-m;
+        spacing: Measures.space-xs;
+        alignment: center;
+        words := Text {
+            text: root.label;
+            color: root.on ? Theme.on-selected : Theme.text-muted;
+            font-size: Measures.type-small;
+            font-weight: root.on ? 600 : 500;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+        if root.count != "": Text {
+            text: root.count;
+            color: root.on ? Theme.on-selected : Theme.text-faint;
+            opacity: root.on ? 0.75 : 1;
+            font-size: Measures.type-hint;
+            vertical-alignment: center;
+        }
+    }
+}
+
+// How far something has got, 0 to 1, along a thin line (the phone's ProgressBar): the track in
+// the strong border's colour, filled in the accent.
+export component ProgressLine inherits Rectangle {
+    in property <float> value;
+    height: Measures.progress;
+    border-radius: Measures.progress / 2;
+    background: Theme.border-strong;
+    Rectangle {
+        x: 0;
+        width: parent.width * clamp(root.value, 0, 1);
+        border-radius: parent.border-radius;
+        background: Theme.accent;
+    }
+}

@@ -1,0 +1,4201 @@
+{
+  "editor": {
+    "limitStart": 50,
+    "fresh": [
+      {
+        "field": "tag",
+        "op": "is",
+        "text": "",
+        "value": 0,
+        "to": 0
+      },
+      {
+        "field": "artist",
+        "op": "is",
+        "text": "",
+        "value": 0,
+        "to": 0
+      },
+      {
+        "field": "albumArtist",
+        "op": "is",
+        "text": "",
+        "value": 0,
+        "to": 0
+      },
+      {
+        "field": "album",
+        "op": "is",
+        "text": "",
+        "value": 0,
+        "to": 0
+      },
+      {
+        "field": "genre",
+        "op": "is",
+        "text": "",
+        "value": 0,
+        "to": 0
+      },
+      {
+        "field": "title",
+        "op": "is",
+        "text": "",
+        "value": 0,
+        "to": 0
+      },
+      {
+        "field": "year",
+        "op": "more",
+        "text": "",
+        "value": 2000,
+        "to": 2000
+      },
+      {
+        "field": "added",
+        "op": "within",
+        "text": "",
+        "value": 30,
+        "to": 30
+      },
+      {
+        "field": "plays",
+        "op": "more",
+        "text": "",
+        "value": 5,
+        "to": 5
+      },
+      {
+        "field": "lastPlayed",
+        "op": "within",
+        "text": "",
+        "value": 30,
+        "to": 30
+      },
+      {
+        "field": "skips",
+        "op": "more",
+        "text": "",
+        "value": 2,
+        "to": 2
+      },
+      {
+        "field": "length",
+        "op": "more",
+        "text": "",
+        "value": 5,
+        "to": 5
+      }
+    ],
+    "changed": [
+      [
+        {
+          "field": "artist",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        },
+        "tag",
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "artist",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        },
+        "artist",
+        {
+          "field": "artist",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "artist",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        },
+        "albumArtist",
+        {
+          "field": "albumArtist",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "artist",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        },
+        "album",
+        {
+          "field": "album",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "artist",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        },
+        "genre",
+        {
+          "field": "genre",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "artist",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        },
+        "title",
+        {
+          "field": "title",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "artist",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        },
+        "year",
+        {
+          "field": "year",
+          "op": "more",
+          "text": "  Barış ",
+          "value": 2000,
+          "to": 2000
+        }
+      ],
+      [
+        {
+          "field": "artist",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        },
+        "added",
+        {
+          "field": "added",
+          "op": "within",
+          "text": "  Barış ",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "artist",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        },
+        "plays",
+        {
+          "field": "plays",
+          "op": "more",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "artist",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        },
+        "lastPlayed",
+        {
+          "field": "lastPlayed",
+          "op": "within",
+          "text": "  Barış ",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "artist",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        },
+        "skips",
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "artist",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        },
+        "length",
+        {
+          "field": "length",
+          "op": "more",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        },
+        "tag",
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        },
+        "artist",
+        {
+          "field": "artist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        },
+        "albumArtist",
+        {
+          "field": "albumArtist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        },
+        "album",
+        {
+          "field": "album",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        },
+        "genre",
+        {
+          "field": "genre",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        },
+        "title",
+        {
+          "field": "title",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        },
+        "year",
+        {
+          "field": "year",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        },
+        "added",
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        },
+        "plays",
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        },
+        "lastPlayed",
+        {
+          "field": "lastPlayed",
+          "op": "within",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        },
+        "skips",
+        {
+          "field": "skips",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        },
+        "length",
+        {
+          "field": "length",
+          "op": "between",
+          "text": "",
+          "value": 5,
+          "to": 5
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "tag",
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "artist",
+        {
+          "field": "artist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "albumArtist",
+        {
+          "field": "albumArtist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "album",
+        {
+          "field": "album",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "genre",
+        {
+          "field": "genre",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "title",
+        {
+          "field": "title",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "year",
+        {
+          "field": "year",
+          "op": "less",
+          "text": "",
+          "value": 2000,
+          "to": 2000
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "added",
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "plays",
+        {
+          "field": "plays",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "lastPlayed",
+        {
+          "field": "lastPlayed",
+          "op": "within",
+          "text": "",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "skips",
+        {
+          "field": "skips",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "length",
+        {
+          "field": "length",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "length",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        },
+        "tag",
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "length",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        },
+        "artist",
+        {
+          "field": "artist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "length",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        },
+        "albumArtist",
+        {
+          "field": "albumArtist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "length",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        },
+        "album",
+        {
+          "field": "album",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "length",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        },
+        "genre",
+        {
+          "field": "genre",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "length",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        },
+        "title",
+        {
+          "field": "title",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "length",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        },
+        "year",
+        {
+          "field": "year",
+          "op": "between",
+          "text": "",
+          "value": 2000,
+          "to": 2000
+        }
+      ],
+      [
+        {
+          "field": "length",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        },
+        "added",
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 3,
+          "to": 4
+        }
+      ],
+      [
+        {
+          "field": "length",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        },
+        "plays",
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        }
+      ],
+      [
+        {
+          "field": "length",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        },
+        "lastPlayed",
+        {
+          "field": "lastPlayed",
+          "op": "within",
+          "text": "",
+          "value": 3,
+          "to": 4
+        }
+      ],
+      [
+        {
+          "field": "length",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        },
+        "skips",
+        {
+          "field": "skips",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        }
+      ],
+      [
+        {
+          "field": "length",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        },
+        "length",
+        {
+          "field": "length",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        }
+      ],
+      [
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "tag",
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "artist",
+        {
+          "field": "artist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "albumArtist",
+        {
+          "field": "albumArtist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "album",
+        {
+          "field": "album",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "genre",
+        {
+          "field": "genre",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "title",
+        {
+          "field": "title",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "year",
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 2000,
+          "to": 2000
+        }
+      ],
+      [
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "added",
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "plays",
+        {
+          "field": "plays",
+          "op": "more",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "lastPlayed",
+        {
+          "field": "lastPlayed",
+          "op": "within",
+          "text": "",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "skips",
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "length",
+        {
+          "field": "length",
+          "op": "more",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "lastPlayed",
+          "op": "never",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "tag",
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "lastPlayed",
+          "op": "never",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "artist",
+        {
+          "field": "artist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "lastPlayed",
+          "op": "never",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "albumArtist",
+        {
+          "field": "albumArtist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "lastPlayed",
+          "op": "never",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "album",
+        {
+          "field": "album",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "lastPlayed",
+          "op": "never",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "genre",
+        {
+          "field": "genre",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "lastPlayed",
+          "op": "never",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "title",
+        {
+          "field": "title",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "lastPlayed",
+          "op": "never",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "year",
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 2000,
+          "to": 2000
+        }
+      ],
+      [
+        {
+          "field": "lastPlayed",
+          "op": "never",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "added",
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "lastPlayed",
+          "op": "never",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "plays",
+        {
+          "field": "plays",
+          "op": "more",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "lastPlayed",
+          "op": "never",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "lastPlayed",
+        {
+          "field": "lastPlayed",
+          "op": "never",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "lastPlayed",
+          "op": "never",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "skips",
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "lastPlayed",
+          "op": "never",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "length",
+        {
+          "field": "length",
+          "op": "more",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        },
+        "tag",
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        },
+        "artist",
+        {
+          "field": "artist",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        },
+        "albumArtist",
+        {
+          "field": "albumArtist",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        },
+        "album",
+        {
+          "field": "album",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        },
+        "genre",
+        {
+          "field": "genre",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        },
+        "title",
+        {
+          "field": "title",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        },
+        "year",
+        {
+          "field": "year",
+          "op": "more",
+          "text": "!!",
+          "value": 2000,
+          "to": 2000
+        }
+      ],
+      [
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        },
+        "added",
+        {
+          "field": "added",
+          "op": "within",
+          "text": "!!",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        },
+        "plays",
+        {
+          "field": "plays",
+          "op": "more",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        },
+        "lastPlayed",
+        {
+          "field": "lastPlayed",
+          "op": "within",
+          "text": "!!",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        },
+        "skips",
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        },
+        "length",
+        {
+          "field": "length",
+          "op": "more",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "title",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        },
+        "tag",
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "title",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        },
+        "artist",
+        {
+          "field": "artist",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "title",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        },
+        "albumArtist",
+        {
+          "field": "albumArtist",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "title",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        },
+        "album",
+        {
+          "field": "album",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "title",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        },
+        "genre",
+        {
+          "field": "genre",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "title",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        },
+        "title",
+        {
+          "field": "title",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "title",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        },
+        "year",
+        {
+          "field": "year",
+          "op": "more",
+          "text": "?",
+          "value": 2000,
+          "to": 2000
+        }
+      ],
+      [
+        {
+          "field": "title",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        },
+        "added",
+        {
+          "field": "added",
+          "op": "within",
+          "text": "?",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "title",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        },
+        "plays",
+        {
+          "field": "plays",
+          "op": "more",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "title",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        },
+        "lastPlayed",
+        {
+          "field": "lastPlayed",
+          "op": "within",
+          "text": "?",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "title",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        },
+        "skips",
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "title",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        },
+        "length",
+        {
+          "field": "length",
+          "op": "more",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 1990.5,
+          "to": 1990.5
+        },
+        "tag",
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 1990.5,
+          "to": 1990.5
+        },
+        "artist",
+        {
+          "field": "artist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 1990.5,
+          "to": 1990.5
+        },
+        "albumArtist",
+        {
+          "field": "albumArtist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 1990.5,
+          "to": 1990.5
+        },
+        "album",
+        {
+          "field": "album",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 1990.5,
+          "to": 1990.5
+        },
+        "genre",
+        {
+          "field": "genre",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 1990.5,
+          "to": 1990.5
+        },
+        "title",
+        {
+          "field": "title",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 1990.5,
+          "to": 1990.5
+        },
+        "year",
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 1990.5,
+          "to": 1990.5
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 1990.5,
+          "to": 1990.5
+        },
+        "added",
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 1990.5,
+          "to": 1990.5
+        },
+        "plays",
+        {
+          "field": "plays",
+          "op": "more",
+          "text": "",
+          "value": 5,
+          "to": 5
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 1990.5,
+          "to": 1990.5
+        },
+        "lastPlayed",
+        {
+          "field": "lastPlayed",
+          "op": "within",
+          "text": "",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 1990.5,
+          "to": 1990.5
+        },
+        "skips",
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 2,
+          "to": 2
+        }
+      ],
+      [
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 1990.5,
+          "to": 1990.5
+        },
+        "length",
+        {
+          "field": "length",
+          "op": "more",
+          "text": "",
+          "value": 5,
+          "to": 5
+        }
+      ],
+      [
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 100001,
+          "to": 100001
+        },
+        "tag",
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 100001,
+          "to": 100001
+        },
+        "artist",
+        {
+          "field": "artist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 100001,
+          "to": 100001
+        },
+        "albumArtist",
+        {
+          "field": "albumArtist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 100001,
+          "to": 100001
+        },
+        "album",
+        {
+          "field": "album",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 100001,
+          "to": 100001
+        },
+        "genre",
+        {
+          "field": "genre",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 100001,
+          "to": 100001
+        },
+        "title",
+        {
+          "field": "title",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 100001,
+          "to": 100001
+        },
+        "year",
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 2000,
+          "to": 2000
+        }
+      ],
+      [
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 100001,
+          "to": 100001
+        },
+        "added",
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 100001,
+          "to": 100001
+        },
+        "plays",
+        {
+          "field": "plays",
+          "op": "more",
+          "text": "",
+          "value": 5,
+          "to": 5
+        }
+      ],
+      [
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 100001,
+          "to": 100001
+        },
+        "lastPlayed",
+        {
+          "field": "lastPlayed",
+          "op": "within",
+          "text": "",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 100001,
+          "to": 100001
+        },
+        "skips",
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 100001,
+          "to": 100001
+        }
+      ],
+      [
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 100001,
+          "to": 100001
+        },
+        "length",
+        {
+          "field": "length",
+          "op": "more",
+          "text": "",
+          "value": 5,
+          "to": 5
+        }
+      ],
+      [
+        {
+          "field": "genre",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        },
+        "tag",
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "genre",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        },
+        "artist",
+        {
+          "field": "artist",
+          "op": "is",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "genre",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        },
+        "albumArtist",
+        {
+          "field": "albumArtist",
+          "op": "is",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "genre",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        },
+        "album",
+        {
+          "field": "album",
+          "op": "is",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "genre",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        },
+        "genre",
+        {
+          "field": "genre",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "genre",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        },
+        "title",
+        {
+          "field": "title",
+          "op": "is",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "genre",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        },
+        "year",
+        {
+          "field": "year",
+          "op": "more",
+          "text": "x",
+          "value": 2000,
+          "to": 2000
+        }
+      ],
+      [
+        {
+          "field": "genre",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        },
+        "added",
+        {
+          "field": "added",
+          "op": "within",
+          "text": "x",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "genre",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        },
+        "plays",
+        {
+          "field": "plays",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "genre",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        },
+        "lastPlayed",
+        {
+          "field": "lastPlayed",
+          "op": "within",
+          "text": "x",
+          "value": 30,
+          "to": 30
+        }
+      ],
+      [
+        {
+          "field": "genre",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        },
+        "skips",
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "genre",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        },
+        "length",
+        {
+          "field": "length",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        },
+        "tag",
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "kept",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        },
+        "artist",
+        {
+          "field": "artist",
+          "op": "is",
+          "text": "kept",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        },
+        "albumArtist",
+        {
+          "field": "albumArtist",
+          "op": "is",
+          "text": "kept",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        },
+        "album",
+        {
+          "field": "album",
+          "op": "is",
+          "text": "kept",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        },
+        "genre",
+        {
+          "field": "genre",
+          "op": "is",
+          "text": "kept",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        },
+        "title",
+        {
+          "field": "title",
+          "op": "is",
+          "text": "kept",
+          "value": 0,
+          "to": 0
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        },
+        "year",
+        {
+          "field": "year",
+          "op": "between",
+          "text": "kept",
+          "value": 2000,
+          "to": 2000
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        },
+        "added",
+        {
+          "field": "added",
+          "op": "within",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        },
+        "plays",
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        },
+        "lastPlayed",
+        {
+          "field": "lastPlayed",
+          "op": "within",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        },
+        "skips",
+        {
+          "field": "skips",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        }
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        },
+        "length",
+        {
+          "field": "length",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        }
+      ]
+    ],
+    "problems": [
+      [
+        {
+          "field": "artist",
+          "op": "contains",
+          "text": "  Barış ",
+          "value": 0,
+          "to": 0
+        },
+        null
+      ],
+      [
+        {
+          "field": "year",
+          "op": "between",
+          "text": "",
+          "value": 1990,
+          "to": 1980
+        },
+        "range"
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "less",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "value"
+      ],
+      [
+        {
+          "field": "length",
+          "op": "between",
+          "text": "",
+          "value": 3,
+          "to": 4
+        },
+        null
+      ],
+      [
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "value"
+      ],
+      [
+        {
+          "field": "lastPlayed",
+          "op": "never",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        null
+      ],
+      [
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "!!",
+          "value": 0,
+          "to": 0
+        },
+        null
+      ],
+      [
+        {
+          "field": "title",
+          "op": "is",
+          "text": "?",
+          "value": 0,
+          "to": 0
+        },
+        "text"
+      ],
+      [
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 1990.5,
+          "to": 1990.5
+        },
+        "value"
+      ],
+      [
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 100001,
+          "to": 100001
+        },
+        "value"
+      ],
+      [
+        {
+          "field": "genre",
+          "op": "more",
+          "text": "x",
+          "value": 0,
+          "to": 0
+        },
+        "op"
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "between",
+          "text": "kept",
+          "value": 2,
+          "to": 9
+        },
+        null
+      ],
+      [
+        {
+          "field": "tag",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "text"
+      ],
+      [
+        {
+          "field": "artist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "text"
+      ],
+      [
+        {
+          "field": "albumArtist",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "text"
+      ],
+      [
+        {
+          "field": "album",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "text"
+      ],
+      [
+        {
+          "field": "genre",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "text"
+      ],
+      [
+        {
+          "field": "title",
+          "op": "is",
+          "text": "",
+          "value": 0,
+          "to": 0
+        },
+        "text"
+      ],
+      [
+        {
+          "field": "year",
+          "op": "more",
+          "text": "",
+          "value": 2000,
+          "to": 2000
+        },
+        null
+      ],
+      [
+        {
+          "field": "added",
+          "op": "within",
+          "text": "",
+          "value": 30,
+          "to": 30
+        },
+        null
+      ],
+      [
+        {
+          "field": "plays",
+          "op": "more",
+          "text": "",
+          "value": 5,
+          "to": 5
+        },
+        null
+      ],
+      [
+        {
+          "field": "lastPlayed",
+          "op": "within",
+          "text": "",
+          "value": 30,
+          "to": 30
+        },
+        null
+      ],
+      [
+        {
+          "field": "skips",
+          "op": "more",
+          "text": "",
+          "value": 2,
+          "to": 2
+        },
+        null
+      ],
+      [
+        {
+          "field": "length",
+          "op": "more",
+          "text": "",
+          "value": 5,
+          "to": 5
+        },
+        null
+      ]
+    ],
+    "written": [
+      [
+        {
+          "match": "all",
+          "rules": [],
+          "limit": null,
+          "order": "title"
+        },
+        "{\"v\":1,\"match\":\"all\",\"rules\":[],\"limit\":null,\"order\":\"title\"}"
+      ],
+      [
+        {
+          "match": "any",
+          "rules": [
+            {
+              "field": "artist",
+              "op": "contains",
+              "text": "  Barış ",
+              "value": 0,
+              "to": 0
+            },
+            {
+              "field": "year",
+              "op": "between",
+              "text": "",
+              "value": 1990,
+              "to": 1980
+            },
+            {
+              "field": "plays",
+              "op": "less",
+              "text": "",
+              "value": 0,
+              "to": 0
+            },
+            {
+              "field": "length",
+              "op": "between",
+              "text": "",
+              "value": 3,
+              "to": 4
+            }
+          ],
+          "limit": 50,
+          "order": "random"
+        },
+        "{\"v\":1,\"match\":\"any\",\"rules\":[{\"field\":\"artist\",\"op\":\"contains\",\"text\":\"Barış\",\"value\":0,\"to\":0},{\"field\":\"year\",\"op\":\"between\",\"text\":\"\",\"value\":1990,\"to\":1980},{\"field\":\"plays\",\"op\":\"less\",\"text\":\"\",\"value\":0,\"to\":0},{\"field\":\"length\",\"op\":\"between\",\"text\":\"\",\"value\":3,\"to\":4}],\"limit\":50,\"order\":\"random\"}"
+      ],
+      [
+        {
+          "match": "all",
+          "rules": [
+            {
+              "field": "tag",
+              "op": "is",
+              "text": " Çok güzel \"şarkı\" \\ ",
+              "value": 0,
+              "to": 0
+            },
+            {
+              "field": "lastPlayed",
+              "op": "never",
+              "text": "",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": 10000,
+          "order": "mostPlayed"
+        },
+        "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"tag\",\"op\":\"is\",\"text\":\"Çok güzel \\\"şarkı\\\" \\\\\",\"value\":0,\"to\":0},{\"field\":\"lastPlayed\",\"op\":\"never\",\"text\":\"\",\"value\":0,\"to\":0}],\"limit\":10000,\"order\":\"mostPlayed\"}"
+      ]
+    ]
+  },
+  "lists": [
+    {
+      "id": 1,
+      "name": "Road trip",
+      "createdAt": 300,
+      "position": 2,
+      "songs": 40,
+      "seconds": 9000
+    },
+    {
+      "id": 2,
+      "name": "chill",
+      "createdAt": 100,
+      "position": null,
+      "songs": 12,
+      "seconds": null
+    },
+    {
+      "id": 3,
+      "name": "Çalışırken",
+      "createdAt": 200,
+      "position": 0,
+      "songs": 40,
+      "seconds": 12000
+    },
+    {
+      "id": 4,
+      "name": "Akşam",
+      "createdAt": 400,
+      "position": null,
+      "songs": 5,
+      "seconds": 900
+    },
+    {
+      "id": 5,
+      "name": "İstanbul",
+      "createdAt": 400,
+      "position": 1,
+      "songs": 5,
+      "seconds": 900
+    },
+    {
+      "id": 6,
+      "name": "istanbul",
+      "createdAt": 50,
+      "position": 1,
+      "songs": 0,
+      "seconds": null
+    },
+    {
+      "id": 7,
+      "name": "  zz top ",
+      "createdAt": 50,
+      "position": null,
+      "songs": 0,
+      "seconds": 0
+    },
+    {
+      "id": 8,
+      "name": "Ünlü",
+      "createdAt": 999,
+      "position": 7,
+      "songs": 3,
+      "seconds": 600
+    }
+  ],
+  "orders": {
+    "played": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "name": [
+      4,
+      2,
+      3,
+      5,
+      6,
+      1,
+      8,
+      7
+    ],
+    "made": [
+      8,
+      4,
+      5,
+      1,
+      3,
+      2,
+      6,
+      7
+    ],
+    "songs": [
+      3,
+      1,
+      2,
+      4,
+      5,
+      8,
+      6,
+      7
+    ],
+    "length": [
+      3,
+      1,
+      4,
+      5,
+      8,
+      7,
+      2,
+      6
+    ],
+    "manual": [
+      3,
+      5,
+      6,
+      1,
+      8,
+      2,
+      4,
+      7
+    ]
+  },
+  "next": {
+    "played": "name",
+    "name": "made",
+    "made": "songs",
+    "songs": "length",
+    "length": "manual",
+    "manual": "played"
+  },
+  "smart": {
+    "now": 1793275200000,
+    "library": [
+      {
+        "id": "1",
+        "title": "Alpha",
+        "artist": "Barış Manço",
+        "album": "Sözüm Meclisten Dışarı",
+        "albumArtist": null,
+        "genre": "Anadolu Rock",
+        "year": 1981,
+        "tags": [
+          "anadolu rock",
+          "Turkish"
+        ],
+        "addedAt": 1793102400000,
+        "durationSec": 250
+      },
+      {
+        "id": "2",
+        "title": "bravo",
+        "artist": "Cem Karaca",
+        "album": null,
+        "albumArtist": "Various Artists",
+        "genre": null,
+        "year": 1975,
+        "tags": [
+          "ANADOLU ROCK"
+        ],
+        "addedAt": 1789819200000,
+        "durationSec": 420
+      },
+      {
+        "id": "3",
+        "title": "Charlie",
+        "artist": "Nirvana",
+        "album": "Nevermind",
+        "albumArtist": null,
+        "genre": "Grunge",
+        "year": 1991,
+        "tags": [
+          "grunge"
+        ],
+        "addedAt": 1758715200000,
+        "durationSec": 150
+      },
+      {
+        "id": "4",
+        "title": "Delta",
+        "artist": "Nirvana feat. Someone",
+        "album": null,
+        "albumArtist": null,
+        "genre": null,
+        "year": 1993,
+        "tags": [],
+        "addedAt": null,
+        "durationSec": 0
+      },
+      {
+        "id": "5",
+        "title": "Şımarık",
+        "artist": "Tarkan",
+        "album": "Ölürüm Sana",
+        "albumArtist": null,
+        "genre": "Pop",
+        "year": 1997,
+        "tags": [
+          "pop",
+          "İstanbul"
+        ],
+        "addedAt": 1792411200000,
+        "durationSec": 239
+      },
+      {
+        "id": "6",
+        "title": "ılık",
+        "artist": "İz",
+        "album": null,
+        "albumArtist": null,
+        "genre": "pop",
+        "year": 2020,
+        "tags": [],
+        "addedAt": 1793275199999,
+        "durationSec": 60
+      },
+      {
+        "id": "7",
+        "title": "Alpha",
+        "artist": "Another",
+        "album": null,
+        "albumArtist": null,
+        "genre": null,
+        "year": 1981,
+        "tags": [
+          "turkish"
+        ],
+        "addedAt": 1790683200000,
+        "durationSec": 299.5
+      }
+    ],
+    "stats": {
+      "plays": [
+        [
+          "1",
+          12
+        ],
+        [
+          "2",
+          3
+        ],
+        [
+          "3",
+          7
+        ],
+        [
+          "5",
+          7
+        ],
+        [
+          "7",
+          1
+        ]
+      ],
+      "lastPlayed": [
+        [
+          "1",
+          1793188800000
+        ],
+        [
+          "2",
+          1784635200000
+        ],
+        [
+          "3",
+          1792411200000
+        ],
+        [
+          "5",
+          1790683200000
+        ],
+        [
+          "7",
+          1790596800000
+        ]
+      ],
+      "skips": [
+        [
+          "3",
+          4
+        ],
+        [
+          "2",
+          1
+        ],
+        [
+          "6",
+          2
+        ]
+      ]
+    },
+    "seed": 20261204,
+    "asked": [
+      {
+        "json": null,
+        "read": {
+          "match": "all",
+          "rules": [],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "7",
+          "2",
+          "3",
+          "4",
+          "6",
+          "5"
+        ],
+        "matches": 7
+      },
+      {
+        "json": "not json",
+        "read": {
+          "match": "all",
+          "rules": [],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "7",
+          "2",
+          "3",
+          "4",
+          "6",
+          "5"
+        ],
+        "matches": 7
+      },
+      {
+        "json": "[1, 2]",
+        "read": {
+          "match": "all",
+          "rules": [],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "7",
+          "2",
+          "3",
+          "4",
+          "6",
+          "5"
+        ],
+        "matches": 7
+      },
+      {
+        "json": "\"text\"",
+        "read": {
+          "match": "all",
+          "rules": [],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "7",
+          "2",
+          "3",
+          "4",
+          "6",
+          "5"
+        ],
+        "matches": 7
+      },
+      {
+        "json": "{}",
+        "read": {
+          "match": "all",
+          "rules": [],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "7",
+          "2",
+          "3",
+          "4",
+          "6",
+          "5"
+        ],
+        "matches": 7
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "7",
+          "2",
+          "3",
+          "4",
+          "6",
+          "5"
+        ],
+        "matches": 7
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"tag\",\"op\":\"is\",\"text\":\"Anadolu Rock\",\"value\":0,\"to\":0}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "tag",
+              "op": "is",
+              "text": "Anadolu Rock",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "2"
+        ],
+        "matches": 2
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"tag\",\"op\":\"isNot\",\"text\":\"anadolu rock\",\"value\":0,\"to\":0}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "tag",
+              "op": "isNot",
+              "text": "anadolu rock",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "7",
+          "3",
+          "4",
+          "6",
+          "5"
+        ],
+        "matches": 5
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"tag\",\"op\":\"is\",\"text\":\"istanbul\",\"value\":0,\"to\":0}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "tag",
+              "op": "is",
+              "text": "istanbul",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "5"
+        ],
+        "matches": 1
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"artist\",\"op\":\"is\",\"text\":\"baris manco\",\"value\":0,\"to\":0}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "artist",
+              "op": "is",
+              "text": "baris manco",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1"
+        ],
+        "matches": 1
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"artist\",\"op\":\"contains\",\"text\":\"nirvana\",\"value\":0,\"to\":0}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "artist",
+              "op": "contains",
+              "text": "nirvana",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "3",
+          "4"
+        ],
+        "matches": 2
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"artist\",\"op\":\"notContains\",\"text\":\"nirvana\",\"value\":0,\"to\":0}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "artist",
+              "op": "notContains",
+              "text": "nirvana",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "7",
+          "2",
+          "6",
+          "5"
+        ],
+        "matches": 5
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"artist\",\"op\":\"isNot\",\"text\":\"iz\",\"value\":0,\"to\":0}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "artist",
+              "op": "isNot",
+              "text": "iz",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "7",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "matches": 6
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"album\",\"op\":\"contains\",\"text\":\"MECLİS\",\"value\":0,\"to\":0}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "album",
+              "op": "contains",
+              "text": "MECLİS",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1"
+        ],
+        "matches": 1
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"genre\",\"op\":\"isNot\",\"text\":\"grunge\",\"value\":0,\"to\":0}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "genre",
+              "op": "isNot",
+              "text": "grunge",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "7",
+          "2",
+          "4",
+          "6",
+          "5"
+        ],
+        "matches": 6
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"albumArtist\",\"op\":\"is\",\"text\":\"various artists\",\"value\":0,\"to\":0}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "albumArtist",
+              "op": "is",
+              "text": "various artists",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "2"
+        ],
+        "matches": 1
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"albumArtist\",\"op\":\"notContains\",\"text\":\"various\",\"value\":0,\"to\":0}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "albumArtist",
+              "op": "notContains",
+              "text": "various",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "7",
+          "3",
+          "4",
+          "6",
+          "5"
+        ],
+        "matches": 6
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"title\",\"op\":\"is\",\"text\":\"ILIK\",\"value\":0,\"to\":0}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "title",
+              "op": "is",
+              "text": "ILIK",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "6"
+        ],
+        "matches": 1
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"year\",\"op\":\"less\",\"text\":\"\",\"value\":1980,\"to\":1980}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "year",
+              "op": "less",
+              "text": "",
+              "value": 1980,
+              "to": 1980
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "2"
+        ],
+        "matches": 1
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"year\",\"op\":\"more\",\"text\":\"\",\"value\":1990,\"to\":1990}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "year",
+              "op": "more",
+              "text": "",
+              "value": 1990,
+              "to": 1990
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "3",
+          "4",
+          "6",
+          "5"
+        ],
+        "matches": 4
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"year\",\"op\":\"between\",\"text\":\"\",\"value\":1981,\"to\":1991}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "year",
+              "op": "between",
+              "text": "",
+              "value": 1981,
+              "to": 1991
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "7",
+          "3"
+        ],
+        "matches": 3
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"added\",\"op\":\"within\",\"text\":\"\",\"value\":30,\"to\":30}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "added",
+              "op": "within",
+              "text": "",
+              "value": 30,
+              "to": 30
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "7",
+          "6",
+          "5"
+        ],
+        "matches": 4
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"added\",\"op\":\"before\",\"text\":\"\",\"value\":30,\"to\":30}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "added",
+              "op": "before",
+              "text": "",
+              "value": 30,
+              "to": 30
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "2",
+          "3"
+        ],
+        "matches": 2
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"plays\",\"op\":\"more\",\"text\":\"\",\"value\":5,\"to\":5}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "plays",
+              "op": "more",
+              "text": "",
+              "value": 5,
+              "to": 5
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "3",
+          "5"
+        ],
+        "matches": 3
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"plays\",\"op\":\"less\",\"text\":\"\",\"value\":5,\"to\":5}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "plays",
+              "op": "less",
+              "text": "",
+              "value": 5,
+              "to": 5
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "7",
+          "2",
+          "4",
+          "6"
+        ],
+        "matches": 4
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"skips\",\"op\":\"more\",\"text\":\"\",\"value\":1,\"to\":1}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "skips",
+              "op": "more",
+              "text": "",
+              "value": 1,
+              "to": 1
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "3",
+          "6"
+        ],
+        "matches": 2
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"plays\",\"op\":\"between\",\"text\":\"\",\"value\":3,\"to\":7}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "plays",
+              "op": "between",
+              "text": "",
+              "value": 3,
+              "to": 7
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "2",
+          "3",
+          "5"
+        ],
+        "matches": 3
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"lastPlayed\",\"op\":\"within\",\"text\":\"\",\"value\":7,\"to\":7}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "lastPlayed",
+              "op": "within",
+              "text": "",
+              "value": 7,
+              "to": 7
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1"
+        ],
+        "matches": 1
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"lastPlayed\",\"op\":\"before\",\"text\":\"\",\"value\":30,\"to\":30}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "lastPlayed",
+              "op": "before",
+              "text": "",
+              "value": 30,
+              "to": 30
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "7",
+          "2"
+        ],
+        "matches": 2
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"lastPlayed\",\"op\":\"never\",\"text\":\"\",\"value\":0,\"to\":0}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "lastPlayed",
+              "op": "never",
+              "text": "",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "4",
+          "6"
+        ],
+        "matches": 2
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"length\",\"op\":\"more\",\"text\":\"\",\"value\":5,\"to\":5}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "length",
+              "op": "more",
+              "text": "",
+              "value": 5,
+              "to": 5
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "2"
+        ],
+        "matches": 1
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"length\",\"op\":\"less\",\"text\":\"\",\"value\":3,\"to\":3}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "length",
+              "op": "less",
+              "text": "",
+              "value": 3,
+              "to": 3
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "3",
+          "6"
+        ],
+        "matches": 2
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"length\",\"op\":\"between\",\"text\":\"\",\"value\":3,\"to\":4}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "length",
+              "op": "between",
+              "text": "",
+              "value": 3,
+              "to": 4
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "7",
+          "5"
+        ],
+        "matches": 3
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"tag\",\"op\":\"is\",\"text\":\"anadolu rock\",\"value\":0,\"to\":0},{\"field\":\"plays\",\"op\":\"more\",\"text\":\"\",\"value\":5,\"to\":5}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "tag",
+              "op": "is",
+              "text": "anadolu rock",
+              "value": 0,
+              "to": 0
+            },
+            {
+              "field": "plays",
+              "op": "more",
+              "text": "",
+              "value": 5,
+              "to": 5
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1"
+        ],
+        "matches": 1
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"any\",\"rules\":[{\"field\":\"tag\",\"op\":\"is\",\"text\":\"anadolu rock\",\"value\":0,\"to\":0},{\"field\":\"plays\",\"op\":\"more\",\"text\":\"\",\"value\":5,\"to\":5}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "any",
+          "rules": [
+            {
+              "field": "tag",
+              "op": "is",
+              "text": "anadolu rock",
+              "value": 0,
+              "to": 0
+            },
+            {
+              "field": "plays",
+              "op": "more",
+              "text": "",
+              "value": 5,
+              "to": 5
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "matches": 4
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"artist\",\"op\":\"is\",\"text\":\"  \",\"value\":0,\"to\":0},{\"field\":\"plays\",\"op\":\"more\",\"text\":\"\",\"value\":5,\"to\":5}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "plays",
+              "op": "more",
+              "text": "",
+              "value": 5,
+              "to": 5
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "3",
+          "5"
+        ],
+        "matches": 3
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"year\",\"op\":\"between\",\"text\":\"\",\"value\":1990,\"to\":1980}],\"limit\":null,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "1",
+          "7",
+          "2",
+          "3",
+          "4",
+          "6",
+          "5"
+        ],
+        "matches": 7
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[],\"limit\":null,\"order\":\"mostPlayed\"}",
+        "read": {
+          "match": "all",
+          "rules": [],
+          "limit": null,
+          "order": "mostPlayed"
+        },
+        "ids": [
+          "1",
+          "3",
+          "5",
+          "2",
+          "7",
+          "4",
+          "6"
+        ],
+        "matches": 7
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[],\"limit\":null,\"order\":\"leastPlayed\"}",
+        "read": {
+          "match": "all",
+          "rules": [],
+          "limit": null,
+          "order": "leastPlayed"
+        },
+        "ids": [
+          "4",
+          "6",
+          "7",
+          "2",
+          "3",
+          "5",
+          "1"
+        ],
+        "matches": 7
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[],\"limit\":null,\"order\":\"newest\"}",
+        "read": {
+          "match": "all",
+          "rules": [],
+          "limit": null,
+          "order": "newest"
+        },
+        "ids": [
+          "6",
+          "1",
+          "5",
+          "7",
+          "2",
+          "3",
+          "4"
+        ],
+        "matches": 7
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[],\"limit\":null,\"order\":\"oldest\"}",
+        "read": {
+          "match": "all",
+          "rules": [],
+          "limit": null,
+          "order": "oldest"
+        },
+        "ids": [
+          "3",
+          "2",
+          "7",
+          "5",
+          "1",
+          "6",
+          "4"
+        ],
+        "matches": 7
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[],\"limit\":2,\"order\":\"mostPlayed\"}",
+        "read": {
+          "match": "all",
+          "rules": [],
+          "limit": 2,
+          "order": "mostPlayed"
+        },
+        "ids": [
+          "1",
+          "3"
+        ],
+        "matches": 7
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[],\"limit\":null,\"order\":\"random\"}",
+        "read": {
+          "match": "all",
+          "rules": [],
+          "limit": null,
+          "order": "random"
+        },
+        "ids": [
+          "2",
+          "1",
+          "3",
+          "7",
+          "6",
+          "5",
+          "4"
+        ],
+        "matches": 7
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[],\"limit\":3,\"order\":\"random\"}",
+        "read": {
+          "match": "all",
+          "rules": [],
+          "limit": 3,
+          "order": "random"
+        },
+        "ids": [
+          "2",
+          "1",
+          "3"
+        ],
+        "matches": 7
+      },
+      {
+        "json": "{\"v\":1,\"match\":\"all\",\"rules\":[{\"field\":\"plays\",\"op\":\"more\",\"text\":\"\",\"value\":0,\"to\":0}],\"limit\":1,\"order\":\"title\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "plays",
+              "op": "more",
+              "text": "",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": 1,
+          "order": "title"
+        },
+        "ids": [
+          "1"
+        ],
+        "matches": 5
+      },
+      {
+        "json": "{\"match\":\"sometimes\",\"limit\":-4,\"order\":\"loudest\",\"rules\":[{\"field\":\"mood\",\"op\":\"is\",\"text\":\"happy\"},{\"field\":\"plays\",\"op\":\"more\"},{\"field\":\"genre\",\"op\":\"is\",\"text\":\"jazz\"},null,\"x\"]}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "genre",
+              "op": "is",
+              "text": "jazz",
+              "value": 0,
+              "to": 0
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [],
+        "matches": 0
+      },
+      {
+        "json": "{\"match\":\"any\",\"limit\":2.5,\"rules\":[{\"field\":\"lastPlayed\",\"op\":\"never\"},{\"field\":\"year\",\"op\":\"between\",\"value\":1990},{\"field\":\"plays\",\"op\":\"less\",\"value\":0},{\"field\":\"added\",\"op\":\"within\",\"value\":1.5},{\"field\":\"artist\",\"op\":\"is\",\"text\":\"!!\"},{\"field\":\"artist\",\"op\":\"more\",\"text\":\"x\"}]}",
+        "read": {
+          "match": "any",
+          "rules": [
+            {
+              "field": "lastPlayed",
+              "op": "never",
+              "text": "",
+              "value": 30,
+              "to": 30
+            },
+            {
+              "field": "year",
+              "op": "between",
+              "text": "",
+              "value": 1990,
+              "to": 1990
+            }
+          ],
+          "limit": null,
+          "order": "title"
+        },
+        "ids": [
+          "4",
+          "6"
+        ],
+        "matches": 2
+      },
+      {
+        "json": "{\"rules\":[{\"field\":\"plays\",\"op\":\"more\",\"value\":5,\"to\":\"x\"},{\"field\":\"title\",\"op\":\"contains\",\"text\":7}],\"limit\":10000,\"order\":\"oldest\"}",
+        "read": {
+          "match": "all",
+          "rules": [
+            {
+              "field": "plays",
+              "op": "more",
+              "text": "",
+              "value": 5,
+              "to": 5
+            }
+          ],
+          "limit": 10000,
+          "order": "oldest"
+        },
+        "ids": [
+          "3",
+          "5",
+          "1"
+        ],
+        "matches": 3
+      }
+    ]
+  }
+}

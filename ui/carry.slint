@@ -1,0 +1,54 @@
+// A song carried by Ctrl and a drag from its row (drag and drop; the drag
+// alone scrolls, as a finger does): a pill with its name under the pointer while it goes, and let
+// go over the player down the right it goes to the end of the queue, over a list in the tree into
+// that list (crates/app/src/carry.rs). What it is let go over says so itself (`released`, one
+// more at each letting go, heard by each place it can go: `dropped`), so that nothing has to
+// watch where things are in the window.
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+
+export global Carry {
+    // Ctrl is down: a song's row is dragged to carry it rather than to scroll.
+    in-out property <bool> control;
+    in-out property <bool> on;
+    in property <string> title;
+    // Where the pointer is, in the window.
+    in-out property <length> x;
+    in-out property <length> y;
+    // One more at each letting go: each place it can go looks whether it is under the pointer.
+    in-out property <int> released;
+    // Let go of: told by the row it was carried from.
+    callback let-go();
+    // Let go of over [string]: "queue", or "list:<n>" for the tree's list at place n.
+    callback dropped(string);
+    // Whether a box from [x], [y], [width] by [height] in the window is under the pointer.
+    pure public function over(x: length, y: length, width: length, height: length) -> bool {
+        return self.on && self.x >= x && self.x < x + width && self.y >= y && self.y < y + height;
+    }
+}
+
+// The pill under the pointer while a song is carried.
+export component CarryGhost inherits Rectangle {
+    if Carry.on: Rectangle {
+        x: Carry.x - root.absolute-position.x + Measures.space-m;
+        y: Carry.y - root.absolute-position.y + Measures.space-m;
+        width: min(name.preferred-width + 2 * Measures.space-m, Sizes.downloads-card);
+        height: Measures.control-height;
+        border-radius: self.height / 2;
+        background: Theme.accent;
+        drop-shadow-blur: Measures.space-m;
+        drop-shadow-color: Theme.outside-shade;
+        name := Text {
+            x: Measures.space-m;
+            width: parent.width - 2 * Measures.space-m;
+            text: Carry.title;
+            color: Theme.on-selected;
+            font-size: Measures.type-small;
+            font-weight: 600;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+    }
+}

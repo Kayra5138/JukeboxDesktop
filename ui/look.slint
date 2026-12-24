@@ -1,0 +1,66 @@
+// How the app is set to look and move in Settings › Look (src/look), read wherever it changes
+// something: whether the decoration holds still, whether the bars float, how far the bar along
+// the top is out of the way, and when a long list shows its scroll bar. Each is the phone's
+// setting under its key; src/look fills these from the shared database and as they are set.
+
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+
+// "Hold the decoration still" (the phone's motion.ts, ui:reduceMotion): every animation of the
+// app put where it goes at once (`animate` durations nought), the record on the bar of what is
+// playing upright, the words of a song put in place, and glass without its blur under a film
+// thick enough to read on (Frosted.tsx's still `Frost`).
+export global Motion {
+    in-out property <bool> still;
+}
+
+// Whether the window is in sight: false while it is put away in the tray (tray::went_away), until
+// it is brought back. What moves by itself and is not the music (the bar's running name) stops
+// meanwhile, rather than waking the app to move what nobody sees.
+export global InSight {
+    in-out property <bool> window: true;
+}
+
+// The bars round the pages (the phone's floatingBars.ts; the desktop is always sideways, where
+// one floating is all three): on panes clear of the window's edges, or a frame round the pages,
+// in the bar's own colour with a line along the side that meets them, not laid over them.
+export global Bars {
+    in-out property <bool> floats: true;
+    // The bar along the top of a page (Page.bar-height) and the room it takes from the window's
+    // top, which is how far it goes to be out of the way.
+    // Two rows where the window is too narrow for the tabs and a page's controls in one (PageBar).
+    in-out property <bool> two-rows;
+    out property <length> bar-height: (self.two-rows ? 2 * Sizes.bar-control + Measures.space-s : Sizes.bar-control) + 2 * Measures.space-s;
+    out property <length> room: Measures.page-top + self.bar-height;
+    // How far the bar along the top of a page is out of the way (the phone's topHide.ts `barOut`:
+    // nought, all there, to its room, all gone), and whether it is going there by itself, after
+    // a list came to rest or was pulled back quickly, rather than with the list point for point.
+    in-out property <length> top-out;
+    in-out property <bool> gliding;
+    // Each step of a page's list going up and down: where it is, how tall its content is and its
+    // frame (src/look/hide.rs). Only the lists of a page (`hides-bar`), never a row going sideways.
+    callback scrolled(length, length, length);
+    // The bar all there again at once: a tab, a page or a view opened (bringBarBack).
+    callback bring-back();
+    // The tabs by the window's number for each (`AppWindow.tab`), in the order the tree down the
+    // left has them, which Ctrl+1 to Ctrl+5 follow: the Library, the Lists, Search and Discover,
+    // and at its foot Stats and Settings. Every one of them, always: the phone's order and the
+    // tabs it takes off are its own (the settings cleaned).
+    in-out property <[int]> tabs: [0, 1, 4, 2, 3];
+}
+
+// When the bar beside a long list is there (the phone's scrollBar.ts, ui:scrollBar): always,
+// while it moves, or never.
+export enum ScrollBarShown { always, moving, never }
+
+// `moving` while a list moves and for a moment after (FastScroller's 1500 ms): told by every
+// list as it scrolls (`stir`), let go by the window's timer (app.slint), the one there is.
+export global ScrollBars {
+    in-out property <ScrollBarShown> shown: ScrollBarShown.always;
+    in-out property <bool> moving;
+    in-out property <int> stirred;
+    public function stir() {
+        self.moving = true;
+        self.stirred += 1;
+    }
+}

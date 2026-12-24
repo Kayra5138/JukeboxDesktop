@@ -1,0 +1,27 @@
+// The library's shuffle button (the phone's Shuffle all, LibraryScreen's metaActions and
+// components/ShuffleSettings.tsx), filled by src/shuffle_all.rs from lists/shuffle_source.rs:
+// clicked, everything shuffled the way the player shuffles a queue, or the list chosen for it;
+// held or asked with the other button, a menu of everything it can play, for once, and at its
+// foot a way to change what it plays; and its two rows under Settings › Library.
+
+export global ShuffleAll {
+    // Whether there is anything to shuffle: more than one song (music.length > 1).
+    in property <bool> ready;
+    // What it says beside its icon (the name of what it plays, words of one's own, or nothing),
+    // and what it does in words, for a screen reader.
+    in property <string> said;
+    in property <string> spoken;
+    callback pressed();
+    // Held, or pressed with the other button: the menu at the pointer, in the window.
+    callback asked(length, length);
+    // Settings › Library: the section's name, what it plays and what it says, their rows' names
+    // and the note under the first.
+    in property <string> section;
+    in property <string> plays-title;
+    in property <string> plays;
+    in property <string> plays-note;
+    in property <string> says-title;
+    in property <string> says;
+    callback choose-source();
+    callback choose-label();
+}

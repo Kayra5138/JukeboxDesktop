@@ -1,0 +1,402 @@
+{
+  "key": "player:coverMotion",
+  "motions": [
+    "none",
+    "spectrum",
+    "ripple",
+    "breathe",
+    "punch",
+    "scope",
+    "spectrogram",
+    "sparks",
+    "aurora"
+  ],
+  "analyzer": {
+    "SIZE": 2048,
+    "HOP": 512,
+    "BASE_RATE": 44100,
+    "BANDS": 40,
+    "WAVE": 128,
+    "WAVE_STEP": 3,
+    "WAVE_SPAN": 256,
+    "LEVEL_SPAN": 1024,
+    "QUIET_DB": -42,
+    "LOUD_DB": -8,
+    "KEPT": 384,
+    "MOST_AHEAD_US": 200000,
+    "TO_SCREEN_US": 40000,
+    "STALE_US": 150000,
+    "LOWEST_HZ": 40,
+    "HIGHEST_HZ": 16000,
+    "FLOOR_DB": -56,
+    "RANGE_DB": 54,
+    "LIFT_DB": 1.5
+  },
+  "view": {
+    "PRESENCE_IN_S": 0.45,
+    "PRESENCE_OUT_S": 0.6,
+    "RISE": 50,
+    "FALL": 1.4,
+    "LINE_FOLLOW": 60,
+    "MIN_FRAME_NS": 14000000,
+    "SCOPE_GAIN": 1.7,
+    "SEAM": 6,
+    "GROW": 0.05,
+    "GLOW_GROW": 0.06,
+    "BREATH_BASE_S": 2,
+    "BREATH_GAIN": 3.2,
+    "BREATH_FLOOR": 0.35,
+    "BREATH_RISE": 14,
+    "BREATH_FALL_S": 0.35,
+    "PUNCH_GROW": 0.06,
+    "PUNCH_FALL": 0.12,
+    "GLOW_DP": 11,
+    "RING_LINE_DP": 2.5,
+    "BASS_BANDS": 7,
+    "BEAT_OVER": 0.09,
+    "BEAT_LEAST": 0.3,
+    "BEAT_GAP_NS": 260000000,
+    "MOST_RINGS": 6,
+    "RING_NS": 650000000,
+    "RING_REACH_DP": 22
+  },
+  "extras": {
+    "COLUMNS": 96,
+    "RINGS": 4,
+    "STEP_SECONDS": 0.03125,
+    "MOST": 220,
+    "CLOUDS": 4
+  },
+  "numbers": {
+    "EDGE_ROOM": 22,
+    "BREATH_ROOM": 10,
+    "PUNCH_ROOM": 10,
+    "GLASS_STRENGTH": 0.55,
+    "CASSETTE_INSET": 0.18,
+    "UNDER_CASSETTE": [
+      0.84,
+      0.99
+    ],
+    "RECORD_BLACK": "#111113",
+    "DARK_GROUND": 0.6,
+    "SCOPE_LIGHT": 0.8,
+    "SCOPE_DARK": 0.38,
+    "SCOPE_CHROMA": 0.13,
+    "GREY": 0.03
+  },
+  "shapes": {
+    "spectrum": {
+      "cover": {
+        "mode": "bars",
+        "room": [
+          0.6,
+          1
+        ],
+        "shade": true,
+        "corner": -1
+      },
+      "record": {
+        "mode": "ring",
+        "ring": [
+          0.47,
+          0.98
+        ]
+      },
+      "cassette": {
+        "mode": "bars",
+        "room": [
+          0.84,
+          0.99
+        ]
+      }
+    },
+    "ripple": {
+      "cover": {
+        "mode": "ripple",
+        "corner": -1
+      },
+      "record": {
+        "mode": "ripple"
+      },
+      "cassette": {
+        "mode": "ripple",
+        "inset": [
+          0,
+          0.18
+        ],
+        "corner": 15.36
+      }
+    },
+    "punch": {
+      "cover": {
+        "mode": "punch"
+      },
+      "record": {
+        "mode": "punch"
+      },
+      "cassette": {
+        "mode": "punch"
+      }
+    },
+    "scope": {
+      "cover": {
+        "mode": "scope",
+        "room": [
+          0.3,
+          0.7
+        ]
+      },
+      "record": {
+        "mode": "scope",
+        "ring": [
+          0.5,
+          0.96
+        ]
+      },
+      "cassette": {
+        "mode": "scope",
+        "room": [
+          0.84,
+          0.99
+        ]
+      }
+    },
+    "spectrogram": {
+      "cover": {
+        "mode": "spectrogram",
+        "room": [
+          0.68,
+          1
+        ],
+        "corner": -1
+      },
+      "record": {
+        "mode": "spectrogram",
+        "ring": [
+          0.46,
+          0.97
+        ]
+      },
+      "cassette": {
+        "mode": "spectrogram",
+        "room": [
+          0.84,
+          0.99
+        ]
+      }
+    }
+  },
+  "roomTaken": {
+    "none": 0,
+    "spectrum": 0,
+    "ripple": 44,
+    "breathe": 20,
+    "punch": 20,
+    "scope": 0,
+    "spectrogram": 0,
+    "sparks": 0,
+    "aurora": 0
+  },
+  "motionColourOf": [
+    [
+      "#ff3366",
+      "#111113",
+      "#ff9ea8"
+    ],
+    [
+      "#ff3366",
+      "#f5f5f5",
+      "#7f002a"
+    ],
+    [
+      "#ff3366",
+      "#202024",
+      "#ff9ea8"
+    ],
+    [
+      "#ff3366",
+      null,
+      "#ff9ea8"
+    ],
+    [
+      "#ff3366",
+      "#ff3366",
+      "#7f002a"
+    ],
+    [
+      "#203040",
+      "#111113",
+      "#87c3ff"
+    ],
+    [
+      "#203040",
+      "#f5f5f5",
+      "#004478"
+    ],
+    [
+      "#203040",
+      "#202024",
+      "#87c3ff"
+    ],
+    [
+      "#203040",
+      null,
+      "#87c3ff"
+    ],
+    [
+      "#203040",
+      "#ff3366",
+      "#004478"
+    ],
+    [
+      "#808080",
+      "#111113",
+      "#bebebe"
+    ],
+    [
+      "#808080",
+      "#f5f5f5",
+      "#424242"
+    ],
+    [
+      "#808080",
+      "#202024",
+      "#bebebe"
+    ],
+    [
+      "#808080",
+      null,
+      "#bebebe"
+    ],
+    [
+      "#808080",
+      "#ff3366",
+      "#424242"
+    ],
+    [
+      "#f0e0c0",
+      "#111113",
+      "#e4b650"
+    ],
+    [
+      "#f0e0c0",
+      "#f5f5f5",
+      "#563e00"
+    ],
+    [
+      "#f0e0c0",
+      "#202024",
+      "#e4b650"
+    ],
+    [
+      "#f0e0c0",
+      null,
+      "#e4b650"
+    ],
+    [
+      "#f0e0c0",
+      "#ff3366",
+      "#563e00"
+    ],
+    [
+      "#123456",
+      "#111113",
+      "#8bc2ff"
+    ],
+    [
+      "#123456",
+      "#f5f5f5",
+      "#00437b"
+    ],
+    [
+      "#123456",
+      "#202024",
+      "#8bc2ff"
+    ],
+    [
+      "#123456",
+      null,
+      "#8bc2ff"
+    ],
+    [
+      "#123456",
+      "#ff3366",
+      "#00437b"
+    ],
+    [
+      "#7a7a78",
+      "#111113",
+      "#bebebc"
+    ],
+    [
+      "#7a7a78",
+      "#f5f5f5",
+      "#424241"
+    ],
+    [
+      "#7a7a78",
+      "#202024",
+      "#bebebc"
+    ],
+    [
+      "#7a7a78",
+      null,
+      "#bebebc"
+    ],
+    [
+      "#7a7a78",
+      "#ff3366",
+      "#424241"
+    ],
+    [
+      "#00ff88",
+      "#111113",
+      "#00e278"
+    ],
+    [
+      "#00ff88",
+      "#f5f5f5",
+      "#005126"
+    ],
+    [
+      "#00ff88",
+      "#202024",
+      "#00e278"
+    ],
+    [
+      "#00ff88",
+      null,
+      "#00e278"
+    ],
+    [
+      "#00ff88",
+      "#ff3366",
+      "#005126"
+    ],
+    [
+      null,
+      "#111113",
+      "#bebebe"
+    ],
+    [
+      null,
+      "#f5f5f5",
+      "#424242"
+    ],
+    [
+      null,
+      "#202024",
+      "#bebebe"
+    ],
+    [
+      null,
+      null,
+      "#bebebe"
+    ],
+    [
+      null,
+      "#ff3366",
+      "#424242"
+    ]
+  ]
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Never run: cargo-packager writes its own AppRun over this one when it makes the AppImage.
+# This one is there first only for its mode, 0755, which a file keeps when another is copied
+# over it. cargo-packager (0.11.8) keeps its AppRun as 0764, so its copy in the AppImage could
+# be run by its owner alone, and appimagetool now refuses to pack one like that.
+exit 1

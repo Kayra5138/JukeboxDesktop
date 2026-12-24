@@ -1,0 +1,636 @@
+{
+  "reconcile": [
+    {
+      "name": "in source order",
+      "items": [
+        {
+          "videoId": "a"
+        },
+        {
+          "videoId": "b"
+        }
+      ],
+      "current": [],
+      "jobs": [
+        {
+          "id": "b",
+          "video": {
+            "id": "b",
+            "title": "b",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": "2",
+          "status": "done",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        },
+        {
+          "id": "a",
+          "video": {
+            "id": "a",
+            "title": "a",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": "1",
+          "status": "done",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        }
+      ],
+      "result": {
+        "order": [
+          "1",
+          "2"
+        ],
+        "receipts": [
+          {
+            "videoId": "a",
+            "trackId": "1"
+          },
+          {
+            "videoId": "b",
+            "trackId": "2"
+          }
+        ],
+        "changed": true
+      }
+    },
+    {
+      "name": "late, first part",
+      "items": [
+        {
+          "videoId": "a"
+        },
+        {
+          "videoId": "b"
+        }
+      ],
+      "current": [],
+      "jobs": [
+        {
+          "id": "a",
+          "video": {
+            "id": "a",
+            "title": "a",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": null,
+          "status": "downloading",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        },
+        {
+          "id": "b",
+          "video": {
+            "id": "b",
+            "title": "b",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": "2",
+          "status": "done",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        }
+      ],
+      "result": {
+        "order": [
+          "2"
+        ],
+        "receipts": [
+          {
+            "videoId": "a"
+          },
+          {
+            "videoId": "b",
+            "trackId": "2"
+          }
+        ],
+        "changed": true
+      }
+    },
+    {
+      "name": "late, before what came",
+      "items": [
+        {
+          "videoId": "a"
+        },
+        {
+          "videoId": "b",
+          "trackId": "2"
+        }
+      ],
+      "current": [
+        "2"
+      ],
+      "jobs": [
+        {
+          "id": "a",
+          "video": {
+            "id": "a",
+            "title": "a",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": "1",
+          "status": "done",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        },
+        {
+          "id": "b",
+          "video": {
+            "id": "b",
+            "title": "b",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": "2",
+          "status": "done",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        }
+      ],
+      "result": {
+        "order": [
+          "1",
+          "2"
+        ],
+        "receipts": [
+          {
+            "videoId": "a",
+            "trackId": "1"
+          },
+          {
+            "videoId": "b",
+            "trackId": "2"
+          }
+        ],
+        "changed": true
+      }
+    },
+    {
+      "name": "once",
+      "items": [
+        {
+          "videoId": "a"
+        }
+      ],
+      "current": [],
+      "jobs": [
+        {
+          "id": "a",
+          "video": {
+            "id": "a",
+            "title": "a",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": "1",
+          "status": "done",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        }
+      ],
+      "result": {
+        "order": [
+          "1"
+        ],
+        "receipts": [
+          {
+            "videoId": "a",
+            "trackId": "1"
+          }
+        ],
+        "changed": true
+      }
+    },
+    {
+      "name": "read again",
+      "items": [
+        {
+          "videoId": "a",
+          "trackId": "1"
+        }
+      ],
+      "current": [
+        "1"
+      ],
+      "jobs": [
+        {
+          "id": "a",
+          "video": {
+            "id": "a",
+            "title": "a",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": "1",
+          "status": "done",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        }
+      ],
+      "result": {
+        "order": [
+          "1"
+        ],
+        "receipts": [
+          {
+            "videoId": "a",
+            "trackId": "1"
+          }
+        ],
+        "changed": false
+      }
+    },
+    {
+      "name": "taken out stays out",
+      "items": [
+        {
+          "videoId": "a",
+          "trackId": "1"
+        }
+      ],
+      "current": [],
+      "jobs": [
+        {
+          "id": "a",
+          "video": {
+            "id": "a",
+            "title": "a",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": "1",
+          "status": "done",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        }
+      ],
+      "result": {
+        "order": [],
+        "receipts": [
+          {
+            "videoId": "a",
+            "trackId": "1"
+          }
+        ],
+        "changed": false
+      }
+    },
+    {
+      "name": "failed waits",
+      "items": [
+        {
+          "videoId": "a"
+        },
+        {
+          "videoId": "b"
+        }
+      ],
+      "current": [
+        "manual",
+        "1"
+      ],
+      "jobs": [
+        {
+          "id": "a",
+          "video": {
+            "id": "a",
+            "title": "a",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": "1",
+          "status": "done",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        },
+        {
+          "id": "b",
+          "video": {
+            "id": "b",
+            "title": "b",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": null,
+          "status": "failed",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        }
+      ],
+      "result": {
+        "order": [
+          "manual",
+          "1"
+        ],
+        "receipts": [
+          {
+            "videoId": "a",
+            "trackId": "1"
+          },
+          {
+            "videoId": "b"
+          }
+        ],
+        "changed": true
+      }
+    },
+    {
+      "name": "retried comes",
+      "items": [
+        {
+          "videoId": "a",
+          "trackId": "1"
+        },
+        {
+          "videoId": "b"
+        }
+      ],
+      "current": [
+        "manual",
+        "1"
+      ],
+      "jobs": [
+        {
+          "id": "a",
+          "video": {
+            "id": "a",
+            "title": "a",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": "1",
+          "status": "done",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        },
+        {
+          "id": "b",
+          "video": {
+            "id": "b",
+            "title": "b",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": "2",
+          "status": "done",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        }
+      ],
+      "result": {
+        "order": [
+          "manual",
+          "1",
+          "2"
+        ],
+        "receipts": [
+          {
+            "videoId": "a",
+            "trackId": "1"
+          },
+          {
+            "videoId": "b",
+            "trackId": "2"
+          }
+        ],
+        "changed": true
+      }
+    },
+    {
+      "name": "middle one late",
+      "items": [
+        {
+          "videoId": "a"
+        },
+        {
+          "videoId": "b"
+        },
+        {
+          "videoId": "c",
+          "trackId": "3"
+        }
+      ],
+      "current": [
+        "3"
+      ],
+      "jobs": [
+        {
+          "id": "a",
+          "video": {
+            "id": "a",
+            "title": "a",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": "1",
+          "status": "done",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        },
+        {
+          "id": "b",
+          "video": {
+            "id": "b",
+            "title": "b",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": "2",
+          "status": "done",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        },
+        {
+          "id": "c",
+          "video": {
+            "id": "c",
+            "title": "c",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": "3",
+          "status": "done",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        }
+      ],
+      "result": {
+        "order": [
+          "1",
+          "2",
+          "3"
+        ],
+        "receipts": [
+          {
+            "videoId": "a",
+            "trackId": "1"
+          },
+          {
+            "videoId": "b",
+            "trackId": "2"
+          },
+          {
+            "videoId": "c",
+            "trackId": "3"
+          }
+        ],
+        "changed": true
+      }
+    },
+    {
+      "name": "another file now",
+      "items": [
+        {
+          "videoId": "a",
+          "trackId": "1"
+        }
+      ],
+      "current": [
+        "1"
+      ],
+      "jobs": [
+        {
+          "id": "a",
+          "video": {
+            "id": "a",
+            "title": "a",
+            "url": "",
+            "channel": "",
+            "thumbnail": null,
+            "duration": null
+          },
+          "trackId": "9",
+          "status": "done",
+          "format": "mp3",
+          "folder": "Music",
+          "progress": 100,
+          "error": null,
+          "described": false
+        }
+      ],
+      "result": {
+        "order": [
+          "1",
+          "9"
+        ],
+        "receipts": [
+          {
+            "videoId": "a",
+            "trackId": "9"
+          }
+        ],
+        "changed": true
+      }
+    },
+    {
+      "name": "nothing in",
+      "items": [
+        {
+          "videoId": "a"
+        }
+      ],
+      "current": [
+        "x"
+      ],
+      "jobs": [],
+      "result": {
+        "order": [
+          "x"
+        ],
+        "receipts": [
+          {
+            "videoId": "a"
+          }
+        ],
+        "changed": false
+      }
+    }
+  ]
+}

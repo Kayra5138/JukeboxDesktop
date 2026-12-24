@@ -1,0 +1,812 @@
+// The pages of Settings › Listening › Sound that shape the music (src/sound/shaping.rs): the
+// Equalizer, the phone's EqualizerPage.tsx with its curve (ResponseCurve.tsx) and its bands
+// (BandEditor.tsx), with its curves kept under names of one's own (saved, renamed, taken away)
+// and a correction brought in from AutoEQ's text (ImportSheet.tsx, `AutoEqImport`); and the
+// Effects, the phone's EffectsPage.tsx, Nightcore and Slowed among them. What the desktop cannot
+// do yet is left off rather than drawn as controls that do nothing: a number typed exactly, and
+// the phone's bass boost, surround and loudness, which are Android's own effects.
+
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { Sizes } from "../sizes.slint";
+import { Card } from "../glass.slint";
+import { SectionLabel, PageScroll } from "../page.slint";
+import { ButtonKind, Chip, Pressable, Segmented, TextButton, TextTone } from "../controls.slint";
+import { Chevron, Note, NoteTone, RowCard, RowHint, Section, Switch, Turned } from "../rows.slint";
+import { Slider } from "../slider.slint";
+import { CardAnswers } from "../cards.slint";
+import { TextBox } from "../field.slint";
+import { Settings } from "settings-pages.slint";
+
+// The words these pages say, the phone's own in the language in use (src/words).
+export struct ShapingWords {
+    equalizer: string,
+    equalizer-note: string,
+    effects: string,
+    effects-note: string,
+    loudness: string,
+    loudness-note: string,
+    eq-title: string,
+    attached: string,
+    saved: string,
+    presets: string,
+    bands: string,
+    no-bands: string,
+    add-band: string,
+    full: string,
+    preamp: string,
+    automatic: string,
+    by-hand: string,
+    reset-all: string,
+    types: [string],
+    frequency: string,
+    gain: string,
+    width-q: string,
+    corner-q: string,
+    peak-hint: string,
+    shelf-hint: string,
+    remove-this: string,
+    fx-title: string,
+    how-much: string,
+    voice-note: string,
+    stereo: string,
+    width: string,
+    balance: string,
+    swap: string,
+    swap-note: string,
+    room: string,
+    reverb: string,
+    reverb-note: string,
+    headphones: string,
+    crossfeed: string,
+    crossfeed-note: string,
+    rotation: string,
+    depth: string,
+    turn-takes: string,
+    rotation-note: string,
+    level: string,
+    fx-preamp: string,
+    level-note: string,
+    // The curves kept under names, and a correction brought in from AutoEQ.
+    save-as: string,
+    rename-as: string,
+    import-auto-eq: string,
+    auto-eq-about: string,
+    auto-eq-text: string,
+    choose-file: string,
+    cancel: string,
+    import: string,
+}
+
+// One band as its line says it and its sliders hold it: its kind (0 peak, 1 low shelf, 2 high
+// shelf), its figures written, and where its frequency and width are along their log scales.
+export struct BandLine {
+    kind: int,
+    kind-name: string,
+    hz: string,
+    gain: string,
+    said: string,
+    position: float,
+    gain-db: float,
+    q-log: float,
+}
+
+// A line across or down the curve's box, a share of the way along, the stronger ones drawn so.
+export struct CurveRule {
+    at: float,
+    strong: bool,
+}
+
+// A band's dot on the curve, as shares of the box: across, and down from the top.
+export struct CurveDot {
+    x: float,
+    y: float,
+}
+
+// A named place along the bottom of the curve: 100, 1k, 10k.
+export struct CurveName {
+    at: float,
+    name: string,
+}
+
+export struct EffectChip {
+    label: string,
+    on: bool,
+    toggles: bool,
+}
+
+// The equalizer and the effects as the page shows them, and the ways to change them. A slider
+// says which it is by `kind` (a band's: "hz", "gain", "q"; "preamp"; the effects' fields) and
+// is answered with its steps and its words by the same; `moved` reaches the player and, `done`,
+// keeps it.
+export global Shaping {
+    in property <ShapingWords> words;
+    // Settings › Sound: whether songs are evened out.
+    in-out property <bool> even;
+    // The equalizer: on or off, whether it is shaping something now, the curve's line and its
+    // area as path commands in a box a thousand across and a thousand down, how far either side
+    // of nought it reaches, its rules, its dots and its names.
+    in-out property <bool> eq-on;
+    in property <bool> attached;
+    in property <string> curve-line;
+    in property <string> curve-area;
+    in property <string> span-top;
+    in property <string> span-bottom;
+    in property <[CurveRule]> across;
+    in property <[CurveRule]> down;
+    in property <[CurveDot]> dots;
+    in property <[CurveName]> names;
+    // The presets by name, which the curve is (-1 for none), whether it is one of the listener's
+    // own, and the delete waiting for a second press.
+    in property <[string]> presets;
+    in property <int> preset: -1;
+    in property <bool> preset-mine;
+    in property <bool> armed;
+    in property <string> delete-label;
+    // A line about the last thing done to the curves kept, where it needs saying.
+    in property <string> said;
+    // The text of a correction being brought in, and why the last one could not be.
+    in-out property <string> import-text;
+    in property <string> import-problem;
+    in property <[BandLine]> bands;
+    // The band open, while the page has something unfolded.
+    in-out property <int> open;
+    in property <bool> full;
+    in property <bool> automatic: true;
+    in property <float> preamp;
+    in property <string> preamp-note;
+    // The effects: the chips and what the one on does, and every amount.
+    in property <[EffectChip]> chips;
+    in property <string> chip-hint;
+    in property <bool> voiced;
+    in property <float> voice-mix;
+    in property <float> width: 1;
+    in property <float> balance;
+    in-out property <bool> swap;
+    in property <float> reverb;
+    in property <float> crossfeed;
+    in property <float> rotate;
+    in property <float> rotate-seconds: 12;
+    in property <float> fx-preamp;
+
+    pure callback snap(string, float) -> float;
+    pure callback nudged(string, float, int) -> float;
+    pure callback format(string, float, string) -> string;
+    callback read();
+    callback switch-even(bool);
+    callback switch-eq(bool);
+    callback choose-preset(int);
+    callback delete-preset();
+    // Asks for a name to keep the curve under; asks for a new name for the one of one's own.
+    callback save-preset();
+    callback rename-preset();
+    // The page that brings a correction in, opened from the page in the player's card or not;
+    // its text changed, a file chosen for it, brought in, or let go of.
+    callback open-import(bool);
+    callback import-edited();
+    callback choose-file();
+    // The file chosen: whether it was read, its text and its name (from Rust's dialog, on the
+    // window's thread).
+    callback picked(bool, string, string);
+    callback import();
+    callback cancel-import();
+    callback add-band();
+    callback remove-band(int);
+    callback band-kind(int, int);
+    callback moved(string, int, float, bool);
+    callback choose-automatic(bool);
+    callback reset-eq();
+    callback chip(int);
+    callback switch-swap(bool);
+}
+
+// A slider of these pages, its steps, its words and where it goes answered by its kind.
+component Amount inherits Slider {
+    in property <string> kind;
+    in property <int> band: -1;
+    snap(value) => {
+        return Shaping.snap(root.kind, value);
+    }
+    nudged(value, by) => {
+        return Shaping.nudged(root.kind, value, by);
+    }
+    format(value, language) => {
+        return Shaping.format(root.kind, value, language);
+    }
+    dragged(value) => {
+        Shaping.moved(root.kind, root.band, value, false);
+    }
+    settled(value) => {
+        Shaping.moved(root.kind, root.band, value, true);
+    }
+}
+
+// A card of amounts with what they do under them (the phone's card on the effects page).
+component AmountCard inherits Card {
+    in property <string> note;
+    VerticalLayout {
+        padding: Measures.space-l;
+        spacing: Measures.space-xs;
+        @children
+        if root.note != "": RowHint {
+            text: root.note;
+            color: Theme.text-faint;
+            font-size: Measures.type-hint;
+        }
+    }
+}
+
+// What the bands add up to, from 20 Hz to 20 kHz on a log scale (ResponseCurve): rules every
+// six decibels and at the round frequencies, the area under the line shaded in the accent, the
+// line, each band's dot where the curve is at its frequency, and the scale's words.
+export component Curve inherits Rectangle {
+    border-radius: Theme.radius-control;
+    clip: true;
+    background: Theme.surface;
+    border-width: Theme.outline.alpha > 0 ? Sizes.hairline : 0px;
+    border-color: Theme.outline;
+    height: Sizes.curve-height;
+    accessible-role: image;
+    for rule in Shaping.across: Rectangle {
+        x: 0;
+        y: rule.at * root.height;
+        width: root.width;
+        height: rule.strong ? Sizes.curve-nought : Sizes.hairline;
+        background: rule.strong ? Theme.border-strong : Theme.border;
+    }
+    for rule in Shaping.down: Rectangle {
+        x: rule.at * root.width;
+        y: 0;
+        width: Sizes.hairline;
+        height: root.height;
+        background: rule.strong ? Theme.border-strong : Theme.border;
+    }
+    Path {
+        x: 0;
+        y: 0;
+        viewbox-width: 1000;
+        viewbox-height: 1000;
+        // Stretched to the box, the scale across and the scale down each its own.
+        fit: fill;
+        fill: Theme.accent.transparentize(0.82);
+        commands: Shaping.curve-area;
+    }
+    Path {
+        x: 0;
+        y: 0;
+        viewbox-width: 1000;
+        viewbox-height: 1000;
+        // Stretched to the box, the scale across and the scale down each its own.
+        fit: fill;
+        stroke: Theme.accent;
+        stroke-width: Sizes.curve-line;
+        commands: Shaping.curve-line;
+    }
+    for dot in Shaping.dots: Rectangle {
+        x: dot.x * root.width - Sizes.curve-dot / 2;
+        y: dot.y * root.height - Sizes.curve-dot / 2;
+        width: Sizes.curve-dot;
+        height: Sizes.curve-dot;
+        border-radius: Sizes.curve-dot / 2;
+        border-width: Sizes.curve-dot-edge;
+        border-color: Theme.accent;
+        background: Theme.bg;
+    }
+    Text {
+        x: Sizes.curve-label-in;
+        y: Sizes.curve-label-up;
+        text: Shaping.span-top;
+        color: Theme.text-faint;
+        font-size: Sizes.type-curve-label;
+    }
+    Text {
+        x: Sizes.curve-label-in;
+        y: root.height - self.height - Sizes.curve-label-up;
+        text: Shaping.span-bottom;
+        color: Theme.text-faint;
+        font-size: Sizes.type-curve-label;
+    }
+    for name in Shaping.names: Text {
+        x: name.at * root.width + Sizes.curve-label-up;
+        y: root.height - self.height - Sizes.curve-label-up;
+        text: name.name;
+        color: Theme.text-faint;
+        font-size: Sizes.type-curve-label;
+    }
+}
+
+// One band (BandEditor): a line saying what it is, pressed to open it; open, its kind, its
+// frequency, gain and width on sliders, what the width means for its kind, and the way to take
+// it out.
+component Band inherits Rectangle {
+    in property <BandLine> band;
+    in property <int> index;
+    in property <bool> enabled: true;
+    // One band open at a time, and Back folds it before it leaves (Settings.unfolded, the
+    // phone's useBack on the page).
+    property <bool> open: Settings.unfolded && Shaping.open == root.index;
+    border-radius: Theme.radius-control;
+    background: root.open ? Theme.surface-raised : Theme.surface;
+    border-width: Theme.outline.alpha > 0 ? Sizes.hairline : 0px;
+    border-color: Theme.outline;
+    VerticalLayout {
+        Pressable {
+            // No ripple: a band of the curve, dragged.
+            ripples: false;
+            border-radius: Theme.radius-control;
+            enabled: root.enabled;
+            dims: false;
+            accessible-label: root.band.said;
+            accessible-expandable: true;
+            accessible-expanded: root.open;
+            height: max(Measures.touch-normal, line.preferred-height);
+            clicked => {
+                Shaping.open = root.open ? -1 : root.index;
+                Settings.unfolded = !root.open && Shaping.open == root.index;
+            }
+            line := HorizontalLayout {
+                padding-left: Measures.space-m;
+                padding-right: Measures.space-m;
+                spacing: Measures.space-s;
+                Text {
+                    width: Sizes.band-number;
+                    text: root.index + 1;
+                    color: Theme.text-faint;
+                    font-size: Measures.type-hint;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+                Text {
+                    horizontal-stretch: 1;
+                    text: root.band.kind-name;
+                    color: Theme.text;
+                    font-size: Measures.type-small;
+                    vertical-alignment: center;
+                    overflow: elide;
+                }
+                Text {
+                    text: root.band.hz;
+                    color: Theme.text-secondary;
+                    font-size: Measures.type-small;
+                    vertical-alignment: center;
+                }
+                Text {
+                    width: Sizes.band-gain;
+                    text: root.band.gain;
+                    color: root.band.gain-db != 0 ? Theme.accent : Theme.text-secondary;
+                    font-size: Measures.type-small;
+                    horizontal-alignment: right;
+                    vertical-alignment: center;
+                }
+                Chevron {
+                    turned: root.open ? Turned.up : Turned.down;
+                }
+            }
+        }
+        if root.open: VerticalLayout {
+            padding-left: Measures.space-m;
+            padding-right: Measures.space-m;
+            padding-bottom: Measures.space-m;
+            spacing: Measures.space-l;
+            HorizontalLayout {
+                alignment: start;
+                Segmented {
+                    options: Shaping.words.types;
+                    chosen: root.band.kind;
+                    picked(kind) => {
+                        Shaping.band-kind(root.index, kind);
+                    }
+                }
+            }
+            Amount {
+                kind: "hz";
+                band: root.index;
+                enabled: root.enabled;
+                dims: false;
+                label: Shaping.words.frequency;
+                value: root.band.position;
+            }
+            Amount {
+                kind: "gain";
+                band: root.index;
+                enabled: root.enabled;
+                dims: false;
+                label: Shaping.words.gain;
+                value: root.band.gain-db;
+                minimum: -20;
+                maximum: 20;
+                centred: true;
+            }
+            Amount {
+                kind: "q";
+                band: root.index;
+                enabled: root.enabled;
+                dims: false;
+                label: root.band.kind == 0 ? Shaping.words.width-q : Shaping.words.corner-q;
+                value: root.band.q-log;
+                minimum: -1;
+            }
+            RowHint {
+                text: root.band.kind == 0 ? Shaping.words.peak-hint : Shaping.words.shelf-hint;
+                color: Theme.text-faint;
+                font-size: Measures.type-hint;
+            }
+            HorizontalLayout {
+                alignment: start;
+                TextButton {
+                    label: Shaping.words.remove-this;
+                    tone: TextTone.danger;
+                    clicked => {
+                        Shaping.remove-band(root.index);
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Sound › Equalizer (equalizer): the switch; under it, faded and out of reach while it is off
+// but still there to come back to, the curve, the presets, the bands and the preamp; and, never
+// faded, the way back to flat.
+export component EqualizerSettings inherits PageScroll {
+    property <bool> off: !Shaping.eq-on;
+    init => {
+        Shaping.read();
+    }
+    HorizontalLayout {
+        spacing: Measures.space-l;
+        VerticalLayout {
+            spacing: Measures.space-xxs;
+            horizontal-stretch: 1;
+            alignment: center;
+            Text {
+                text: Shaping.words.eq-title;
+                color: Theme.text;
+                font-size: Measures.type-heading;
+                font-weight: 600;
+            }
+            RowHint {
+                text: Shaping.attached ? Shaping.words.attached : Shaping.words.saved;
+                color: Theme.text-faint;
+                font-size: Measures.type-hint;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            Switch {
+                checked <=> Shaping.eq-on;
+                label: Shaping.words.eq-title;
+                toggled(on) => {
+                    Shaping.switch-eq(on);
+                }
+            }
+        }
+    }
+    Rectangle {
+        opacity: root.off ? Measures.disabled : 1;
+        VerticalLayout {
+            spacing: Measures.card-gap;
+            Curve { }
+            Section {
+                label: Shaping.words.presets;
+                Segmented {
+                    scrolls: true;
+                    options: Shaping.presets;
+                    chosen: Shaping.preset;
+                    picked(at) => {
+                        // The band open belonged to the curve that has just gone.
+                        Settings.unfolded = false;
+                        Shaping.choose-preset(at);
+                    }
+                }
+                // Wrapping, so that four of them are two lines in a narrow card rather than a row
+                // running off its side (EqualizerPage's actions).
+                FlexboxLayout {
+                    spacing: Measures.space-xxs;
+                    TextButton {
+                        label: Shaping.words.save-as;
+                        enabled: !root.off;
+                        clicked => {
+                            Shaping.save-preset();
+                        }
+                    }
+                    if Shaping.preset-mine: TextButton {
+                        label: Shaping.words.rename-as;
+                        enabled: !root.off;
+                        clicked => {
+                            Shaping.rename-preset();
+                        }
+                    }
+                    // Asked twice, in the same place: the second press is the confirmation. The
+                    // curve stays in force either way; only the name it was kept under goes.
+                    if Shaping.preset-mine: TextButton {
+                        label: Shaping.delete-label;
+                        tone: TextTone.danger;
+                        enabled: !root.off;
+                        clicked => {
+                            Shaping.delete-preset();
+                        }
+                    }
+                    TextButton {
+                        label: Shaping.words.import-auto-eq;
+                        enabled: !root.off;
+                        clicked => {
+                            Shaping.open-import(root.in-card);
+                        }
+                    }
+                }
+                if Shaping.said != "": Note {
+                    text: Shaping.said;
+                }
+            }
+            Section {
+                label: Shaping.words.bands;
+                for band[i] in Shaping.bands: Band {
+                    band: band;
+                    index: i;
+                    enabled: !root.off;
+                }
+                if Shaping.bands.length == 0: RowHint {
+                    text: Shaping.words.no-bands;
+                    color: Theme.text-faint;
+                    font-size: Measures.type-hint;
+                }
+                if !Shaping.full: HorizontalLayout {
+                    alignment: start;
+                    TextButton {
+                        label: Shaping.words.add-band;
+                        body: true;
+                        enabled: !root.off;
+                        clicked => {
+                            Shaping.add-band();
+                        }
+                    }
+                }
+                if Shaping.full: RowHint {
+                    text: Shaping.words.full;
+                    color: Theme.text-faint;
+                    font-size: Measures.type-hint;
+                }
+            }
+            Section {
+                label: Shaping.words.preamp;
+                VerticalLayout {
+                    spacing: Measures.space-l;
+                    HorizontalLayout {
+                        alignment: start;
+                        Segmented {
+                            options: [Shaping.words.automatic, Shaping.words.by-hand];
+                            chosen: Shaping.automatic ? 0 : 1;
+                            picked(at) => {
+                                Shaping.choose-automatic(at == 0);
+                            }
+                        }
+                    }
+                    if !Shaping.automatic: Amount {
+                        kind: "preamp";
+                        label: Shaping.words.preamp;
+                        value: Shaping.preamp;
+                        minimum: -20;
+                        maximum: 12;
+                        centred: true;
+                        enabled: !root.off;
+                        dims: false;
+                    }
+                    RowHint {
+                        text: Shaping.preamp-note;
+                        color: Theme.text-faint;
+                        font-size: Measures.type-hint;
+                    }
+                }
+            }
+        }
+    }
+    HorizontalLayout {
+        alignment: center;
+        TextButton {
+            label: Shaping.words.reset-all;
+            body: true;
+            clicked => {
+                Settings.unfolded = false;
+                Shaping.reset-eq();
+            }
+        }
+    }
+}
+
+// Sound › Effects (effects): the presets and voices in one row of chips, what the one on does,
+// how much of a voice, and the stereo image, the room, crossfeed, rotation and the level.
+export component EffectsSettings inherits PageScroll {
+    init => {
+        Shaping.read();
+    }
+    Section {
+        label: Shaping.words.fx-title;
+        FlexboxLayout {
+            spacing: Measures.space-s;
+            for chip[i] in Shaping.chips: Chip {
+                label: chip.label;
+                on: chip.on;
+                toggles: chip.toggles;
+                clicked => {
+                    Shaping.chip(i);
+                }
+            }
+        }
+        HorizontalLayout {
+            padding-left: Measures.space-xs;
+            RowHint {
+                text: Shaping.chip-hint;
+                color: Theme.text-faint;
+                font-size: Measures.type-hint;
+            }
+        }
+        if Shaping.voiced: AmountCard {
+            note: Shaping.words.voice-note;
+            Amount {
+                kind: "mix";
+                label: Shaping.words.how-much;
+                value: Shaping.voice-mix;
+            }
+        }
+    }
+    Section {
+        label: Shaping.words.stereo;
+        AmountCard {
+            Amount {
+                kind: "width";
+                label: Shaping.words.width;
+                value: Shaping.width;
+                maximum: 2;
+                centred: true;
+                centre: 1;
+            }
+            Amount {
+                kind: "balance";
+                label: Shaping.words.balance;
+                value: Shaping.balance;
+                minimum: -1;
+                centred: true;
+            }
+            HorizontalLayout {
+                padding-top: Measures.space-xs;
+                spacing: Measures.space-m;
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    alignment: center;
+                    Text {
+                        text: Shaping.words.swap;
+                        color: Theme.text;
+                        font-size: Measures.type-body;
+                    }
+                    RowHint {
+                        text: Shaping.words.swap-note;
+                        font-size: Measures.type-hint;
+                    }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    Switch {
+                        checked <=> Shaping.swap;
+                        label: Shaping.words.swap;
+                        toggled(on) => {
+                            Shaping.switch-swap(on);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Section {
+        label: Shaping.words.room;
+        AmountCard {
+            note: Shaping.words.reverb-note;
+            Amount {
+                kind: "reverb";
+                label: Shaping.words.reverb;
+                value: Shaping.reverb;
+            }
+        }
+    }
+    Section {
+        label: Shaping.words.headphones;
+        AmountCard {
+            note: Shaping.words.crossfeed-note;
+            Amount {
+                kind: "crossfeed";
+                label: Shaping.words.crossfeed;
+                value: Shaping.crossfeed;
+            }
+        }
+    }
+    Section {
+        label: Shaping.words.rotation;
+        AmountCard {
+            note: Shaping.words.rotation-note;
+            Amount {
+                kind: "rotate";
+                label: Shaping.words.depth;
+                value: Shaping.rotate;
+            }
+            Amount {
+                kind: "seconds";
+                label: Shaping.words.turn-takes;
+                value: Shaping.rotate-seconds;
+                minimum: 2;
+                maximum: 40;
+            }
+        }
+    }
+    Section {
+        label: Shaping.words.level;
+        AmountCard {
+            note: Shaping.words.level-note;
+            Amount {
+                kind: "fx-preamp";
+                label: Shaping.words.fx-preamp;
+                value: Shaping.fx-preamp;
+                minimum: -12;
+                maximum: 6;
+                centred: true;
+            }
+        }
+    }
+}
+
+// Brings in a headphone correction as text (the phone's ImportSheet, a page of its own opened
+// from the equalizer's): what to paste, the box it is pasted into, why the last could not be read,
+// a file chosen in its place, and Cancel and Import; nothing is changed until the text is read and
+// found to hold filters (src/sound/shaping.rs, audio::autoeq).
+export component AutoEqImport inherits PageScroll {
+    RowCard {
+        VerticalLayout {
+            padding: Measures.space-l;
+            spacing: Measures.space-m;
+            RowHint {
+                text: Shaping.words.auto-eq-about;
+                color: Theme.text-muted;
+                font-size: Measures.type-hint;
+            }
+            Rectangle {
+                height: Sizes.correction-box;
+                TextBox {
+                    x: 0;
+                    y: 0;
+                    width: parent.width;
+                    height: parent.height;
+                    text <=> Shaping.import-text;
+                    label: Shaping.words.auto-eq-text;
+                    edited => {
+                        Shaping.import-edited();
+                    }
+                }
+            }
+            if Shaping.import-problem != "": Note {
+                text: Shaping.import-problem;
+                tone: NoteTone.bad;
+            }
+            HorizontalLayout {
+                alignment: start;
+                TextButton {
+                    label: Shaping.words.choose-file;
+                    clicked => {
+                        Shaping.choose-file();
+                    }
+                }
+            }
+            CardAnswers {
+                answers: [
+                    { label: Shaping.words.cancel, quiet: true },
+                    { label: Shaping.words.import, kind: ButtonKind.primary, off: Shaping.import-text == "" },
+                ];
+                answered(at) => {
+                    if at == 0 {
+                        Shaping.cancel-import();
+                    } else {
+                        Shaping.import();
+                    }
+                }
+            }
+        }
+    }
+}

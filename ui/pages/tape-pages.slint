@@ -1,0 +1,149 @@
+// Settings › Tapes (settings-tapes, the phone's TapeSettings.tsx), as far as the desktop does
+// what it sets (crates/app/src/tapes/pages.rs): whether a tape goes back a little on being played
+// again, whether the parts of a video SponsorBlock's listeners marked are passed over, how far its
+// two jump buttons go, and, apart at the foot as the phone has it, the clearer
+// voice; and, for the podcasts followed, how long a heard episode is kept. Fetching on Wi-Fi only
+// is the phone's, a computer knowing no metered connection, and the list of them as a file is
+// not the desktop's yet; nor silences passed over, which its player does not do.
+
+import { PageScroll } from "../page.slint";
+import { Row, RowCard, Rule, Section, SwitchRow } from "../rows.slint";
+import { NumberStepper } from "../stepper.slint";
+
+export struct TapeSettingsWords {
+    smart-rewind: string,
+    smart-rewind-note: string,
+    skip-sponsors: string,
+    skip-sponsors-note: string,
+    back: string,
+    forward: string,
+    jump-note: string,
+    experimental: string,
+    voice-clarity: string,
+    voice-clarity-note: string,
+    podcasts: string,
+    delete-played: string,
+}
+
+export global TapeSettings {
+    in property <TapeSettingsWords> words;
+    in-out property <bool> smart-rewind: true;
+    in-out property <bool> voice-clarity;
+    in-out property <bool> skip-sponsors: true;
+    in-out property <int> back: 15;
+    in-out property <int> forward: 30;
+    in property <int> least: 1;
+    in property <int> most: 120;
+    callback set-smart-rewind(bool);
+    callback set-voice-clarity(bool);
+    callback set-skip-sponsors(bool);
+    callback set-back(int);
+    callback set-forward(int);
+    // Episodes of the shows followed deleted some days after they were heard to the end
+    // (podcasts:deletePlayedDays): whether, after how many days, and what that does.
+    in-out property <bool> delete-played;
+    in property <int> delete-days: 7;
+    in property <string> delete-note;
+    callback set-delete-played(bool);
+    callback set-delete-days(int);
+}
+
+// One of the two jumps: its name and its stepper on a line, what both do under the second.
+component JumpRow inherits Row {
+    in property <int> value;
+    callback chose(int);
+    VerticalLayout {
+        alignment: center;
+        NumberStepper {
+            value: root.value;
+            minimum: TapeSettings.least;
+            maximum: TapeSettings.most;
+            name: root.title;
+            chose(seconds) => {
+                root.chose(seconds);
+            }
+        }
+    }
+}
+
+export component TapeSettingsPage inherits PageScroll {
+    RowCard {
+        SwitchRow {
+            title: TapeSettings.words.smart-rewind;
+            hint: TapeSettings.words.smart-rewind-note;
+            checked: TapeSettings.smart-rewind;
+            toggled(on) => {
+                TapeSettings.set-smart-rewind(on);
+            }
+        }
+        Rule { }
+        SwitchRow {
+            title: TapeSettings.words.skip-sponsors;
+            hint: TapeSettings.words.skip-sponsors-note;
+            checked: TapeSettings.skip-sponsors;
+            toggled(on) => {
+                TapeSettings.set-skip-sponsors(on);
+            }
+        }
+        Rule { }
+        JumpRow {
+            title: TapeSettings.words.back;
+            value: TapeSettings.back;
+            chose(seconds) => {
+                TapeSettings.set-back(seconds);
+            }
+        }
+        Rule { }
+        JumpRow {
+            title: TapeSettings.words.forward;
+            hint: TapeSettings.words.jump-note;
+            value: TapeSettings.forward;
+            chose(seconds) => {
+                TapeSettings.set-forward(seconds);
+            }
+        }
+    }
+    // The podcasts followed: what is kept of them once heard.
+    Section {
+        label: TapeSettings.words.podcasts;
+        RowCard {
+            SwitchRow {
+                title: TapeSettings.words.delete-played;
+                hint: TapeSettings.delete-played ? "" : TapeSettings.delete-note;
+                checked: TapeSettings.delete-played;
+                toggled(on) => {
+                    TapeSettings.set-delete-played(on);
+                }
+            }
+            if TapeSettings.delete-played: Row {
+                hint: TapeSettings.delete-note;
+                VerticalLayout {
+                    alignment: center;
+                    NumberStepper {
+                        value: TapeSettings.delete-days;
+                        minimum: 1;
+                        maximum: 30;
+                        name: TapeSettings.words.delete-played;
+                        chose(days) => {
+                            TapeSettings.set-delete-days(days);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    // Still being worked on, so at the foot of the page and off until turned on.
+    Section {
+        label: TapeSettings.words.experimental;
+        RowCard {
+            SwitchRow {
+                title: TapeSettings.words.voice-clarity;
+                hint: TapeSettings.words.voice-clarity-note;
+                checked: TapeSettings.voice-clarity;
+                toggled(on) => {
+                    TapeSettings.set-voice-clarity(on);
+                }
+            }
+        }
+    }
+}

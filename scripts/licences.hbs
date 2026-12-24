@@ -1,0 +1,21 @@
+Jukebox Desktop: the licences of the crates built into it
+
+Written by scripts/licences.sh (cargo-about) from Cargo.lock; not to be edited. What else the
+app carries (photographs, a typeface, code ported by hand) is in THIRD_PARTY_NOTICES.md.
+
+{{#each overview}}
+  {{{count}}}  {{{name}}}
+{{/each}}
+
+{{#each licenses}}
+================================================================================
+{{{name}}}
+
+Used by:
+{{#each used_by}}
+  {{{crate.name}}} {{{crate.version}}}{{#if crate.repository}}  {{{crate.repository}}}{{/if}}
+{{/each}}
+--------------------------------------------------------------------------------
+{{{text}}}
+
+{{/each}}

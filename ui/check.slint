@@ -1,0 +1,43 @@
+// A tick box, or a round choice of one among several: the one the app has (the phone's
+// Check.tsx). `box`: one of many that may be chosen together, `mixed` where it stands for
+// several and only some of them are chosen; `radio`: the one of a few that is chosen. Only the
+// mark: what is pressed to tick it is the row it is in, which says what it is (CheckRow).
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Strokes } from "strokes.slint";
+
+export enum CheckShape { box, radio }
+
+export component Check inherits Rectangle {
+    in property <bool> on;
+    in property <bool> mixed;
+    in property <CheckShape> shape: CheckShape.box;
+    property <bool> filled: root.on || root.mixed;
+    property <bool> round: root.shape == CheckShape.radio;
+    width: Measures.check;
+    height: Measures.check;
+    border-width: Sizes.check-edge;
+    border-radius: root.round ? Measures.check / 2 : Theme.radius-check;
+    // Filled in the accent once ticked; a round one only ringed in it, its dot inside.
+    border-color: root.filled ? Theme.accent : Theme.text-muted;
+    background: root.filled && !root.round ? Theme.accent : transparent;
+    if root.round && root.on: Rectangle {
+        width: Measures.check / 2;
+        height: self.width;
+        border-radius: self.width / 2;
+        background: Theme.accent;
+    }
+    if !root.round && root.mixed && !root.on: Rectangle {
+        width: Measures.check / 2;
+        height: Sizes.check-dash;
+        border-radius: self.height / 2;
+        background: Theme.on-accent;
+    }
+    // A tick, the first of the marks drawn from bars.
+    if !root.round && root.on: Strokes {
+        size: Sizes.check-tick;
+        ink: Theme.on-accent;
+    }
+}

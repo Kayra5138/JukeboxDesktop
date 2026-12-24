@@ -1,0 +1,149 @@
+// The Folders view's second look, the library's folders as a tree (the phone's FolderTree.tsx):
+// every folder on one page, each laid open where it is with a click, the folders inside it
+// and then its songs under it, a step further in; a few of its covers on its row and how much is
+// in it all told. Held, or asked with the other button (the phone's long press), a folder opens
+// on its own page. A song plays at a click with the rest of its folder after it, and has its menu.
+// Its lines from src/sections.rs (folder_tree.rs works them out).
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { ListView } from "scrolls.slint";
+import { Pressable } from "controls.slint";
+import { Chevron, Turned } from "rows.slint";
+import { MediaRow, Song } from "media-row.slint";
+import { Page } from "page.slint";
+import { SongMenu } from "menus.slint";
+
+// A line of the tree: a folder, laid open or not, or a song of an open one, at its depth. A
+// folder's `song` is its name and how much is in it; a song's is the song as a row draws it, its
+// `id` telling the one playing.
+export struct TreeRow {
+    folder: bool,
+    depth: int,
+    open: bool,
+    id: string,
+    song: Song,
+    covers: [image],
+}
+
+export global FolderTree {
+    in property <[TreeRow]> lines;
+    // The song playing, by its id.
+    in property <string> playing;
+    // A folder's row laid open or shut; a song's played, its folder's other songs after it.
+    callback pressed(int);
+    // A folder's own page.
+    callback held(int);
+}
+
+// A folder's row (FolderTree's renderLine): the mark that says whether it is open, its name (a
+// folder at the top in bold), how many songs and folders are under it, and a few of its covers.
+component FolderLine inherits Pressable {
+    in property <TreeRow> line;
+    callback opened;
+    callback paged;
+    holds: true;
+    border-radius: Theme.radius-control;
+    accessible-role: button;
+    accessible-expandable: true;
+    accessible-expanded: root.line.open;
+    accessible-label: root.line.song.title + ", " + root.line.song.artist;
+    clicked => {
+        root.opened();
+    }
+    held => {
+        root.paged();
+    }
+    asked(x, y) => {
+        root.paged();
+    }
+    HorizontalLayout {
+        padding-left: Measures.space-l + root.line.depth * Measures.space-l;
+        padding-right: Measures.space-l;
+        padding-top: Measures.space-s;
+        padding-bottom: Measures.space-s;
+        spacing: Measures.space-s;
+        Chevron {
+            turned: root.line.open ? Turned.down : Turned.none;
+        }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: center;
+            Text {
+                text: root.line.song.title;
+                color: Theme.text;
+                font-size: Measures.type-body;
+                font-weight: root.line.depth == 0 ? 700 : 400;
+                height: Measures.line-body;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+            Text {
+                text: root.line.song.artist;
+                color: Theme.text-muted;
+                font-size: Measures.type-small;
+                height: Measures.line-small;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+        }
+        HorizontalLayout {
+            alignment: end;
+            spacing: Measures.space-xxs;
+            for cover in root.line.covers: Rectangle {
+                width: Sizes.whole(Measures.row-cover / 2);
+                height: self.width;
+                y: (parent.height - self.height) / 2;
+                border-radius: Theme.radius-cover;
+                clip: true;
+                Image {
+                    width: parent.width;
+                    height: parent.height;
+                    source: cover;
+                }
+            }
+        }
+    }
+}
+
+// The tree as the view's list, under the page's bar and over the mini player.
+export component FolderTreeList inherits ListView {
+    in property <length> room-bottom;
+    hides-bar: true;
+    tab: 0;
+    for line[i] in FolderTree.lines: VerticalLayout {
+        padding-top: i == 0 ? Page.top : 0;
+        padding-bottom: i == FolderTree.lines.length - 1 ? root.room-bottom : 0;
+        if line.folder: FolderLine {
+            line: line;
+            opened => {
+                FolderTree.pressed(i);
+            }
+            paged => {
+                FolderTree.held(i);
+            }
+        }
+        // A song a step further in than its folder (TrackRow, indented by its depth).
+        if !line.folder: HorizontalLayout {
+            padding-left: line.depth * Measures.space-l;
+            MediaRow {
+                song: line.song;
+                playing: line.id == FolderTree.playing;
+                menu: true;
+                play => {
+                    FolderTree.pressed(i);
+                }
+                ask-menu(x, y) => {
+                    SongMenu.ask("tree", i, x, y);
+                }
+                queue-asked => {
+                    SongMenu.queue("tree", i);
+                }
+                carry-asked => {
+                    SongMenu.carry("tree", i);
+                }
+            }
+        }
+    }
+}

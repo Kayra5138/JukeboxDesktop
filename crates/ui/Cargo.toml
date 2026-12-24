@@ -1,0 +1,31 @@
+# The window as Slint makes it from ui/app.slint (build.rs): its components, structs and
+# globals, some 60 MB of Rust, built apart so that a change to the app's Rust does not
+# build it again, and at the lighter optimisation the workspace gives it in release.
+[package]
+name = "jukebox-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+# No tests of its own: `cargo test` would otherwise build all of the generated code once more as a
+# test program with nothing in it (189 s and 7.6 GB). The window's tests are crates/app's.
+[lib]
+test = false
+doctest = false
+
+[dependencies]
+slint.workspace = true
+
+[build-dependencies]
+# JPEG read when Slint's compiler takes the themes' photographs (ui/backdrops) into the program,
+# as from the start: the compiler's own image reader is built without it.
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+serde_json.workspace = true
+slint-build.workspace = true
+
+[features]
+# Hot reload of the .slint files while the app runs. Build with SLINT_LIVE_PREVIEW=1 as well,
+# see docs/BUILDING.md; never part of a release build.
+hot = ["slint/live-preview"]

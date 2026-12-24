@@ -1,0 +1,162 @@
+// Settings › Listening › What plays next and Mini player, as far as the desktop does them
+// (src/next/pages.rs): what a click on a song plays and on which pages, what keeps the queue
+// going and with how many at a time; and how the bar of what is playing shows the song, its
+// cover and its buttons. Choices of more than a few open a card (OptionCard); the words and the
+// keys are the phone's.
+
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { PageScroll } from "../page.slint";
+import { Aside, LinkRow, OrderButtons, Row, RowCard, RowHint, RowTitle, Rule, Section, SegmentedRow, Switch, SwitchRow } from "../rows.slint";
+import { NumberStepper } from "../stepper.slint";
+
+// The words these pages say (data/next-words.json).
+export struct NextWords {
+    tap-title: string,
+    tap-note: string,
+    everywhere-title: string,
+    everywhere-note: string,
+    autoplay-title: string,
+    autoplay-note: string,
+    sizes-title: string,
+    sizes-library: string,
+    sizes-fresh: string,
+    sizes-note: string,
+    swipe-title: string,
+    swipe-note: string,
+}
+
+// The two pages as they stand, and what is asked of them.
+export global Next {
+    in property <NextWords> words;
+    in property <string> tap-value;
+    // The rest of the list is what a click plays: whether that holds on pages too means nothing.
+    in property <bool> tap-list;
+    in-out property <bool> everywhere;
+    in property <string> autoplay-value;
+    in-out property <int> sizes;
+    in property <int> sizes-least;
+    in property <int> sizes-most;
+    in-out property <int> fresh-sizes;
+    in property <int> fresh-least;
+    in property <int> fresh-most;
+    // What turning the wheel over the player does, as chosen (the phone's pulling its bar
+    // sideways).
+    in property <string> swipe-value;
+    callback choose-tap();
+    callback set-everywhere(bool);
+    callback choose-autoplay();
+    callback set-sizes(int);
+    callback set-fresh-sizes(int);
+    callback choose-swipe();
+}
+
+// Listening › What plays next (settings-queue): one card, as the phone's.
+export component QueueSettings inherits PageScroll {
+    RowCard {
+        LinkRow {
+            title: Next.words.tap-title;
+            value: Next.tap-value;
+            hint: Next.words.tap-note;
+            clicked => {
+                Next.choose-tap();
+            }
+        }
+        if !Next.tap-list: Rule { }
+        if !Next.tap-list: SwitchRow {
+            title: Next.words.everywhere-title;
+            hint: Next.words.everywhere-note;
+            checked: Next.everywhere;
+            toggled(on) => {
+                Next.set-everywhere(on);
+            }
+        }
+        Rule { }
+        LinkRow {
+            title: Next.words.autoplay-title;
+            value: Next.autoplay-value;
+            hint: Next.words.autoplay-note;
+            clicked => {
+                Next.choose-autoplay();
+            }
+        }
+        Rule { }
+        // How many at a time (AutoplaySizes): the library's, and new songs from Discover.
+        VerticalLayout {
+            padding-left: Measures.row-horizontal;
+            padding-right: Measures.row-horizontal;
+            padding-top: Measures.row-vertical;
+            padding-bottom: Measures.row-vertical;
+            spacing: Measures.space-s;
+            RowTitle {
+                text: Next.words.sizes-title;
+            }
+            HorizontalLayout {
+                spacing: Measures.space-m;
+                Text {
+                    text: Next.words.sizes-library;
+                    color: Theme.text-secondary;
+                    font-size: Measures.type-small;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                    wrap: word-wrap;
+                }
+                HorizontalLayout {
+                    horizontal-stretch: 0;
+                    NumberStepper {
+                        value: Next.sizes;
+                        minimum: Next.sizes-least;
+                        maximum: Next.sizes-most;
+                        name: Next.words.sizes-library;
+                        chose(count) => {
+                            Next.set-sizes(count);
+                        }
+                    }
+                }
+            }
+            HorizontalLayout {
+                spacing: Measures.space-m;
+                Text {
+                    text: Next.words.sizes-fresh;
+                    color: Theme.text-secondary;
+                    font-size: Measures.type-small;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                    wrap: word-wrap;
+                }
+                HorizontalLayout {
+                    horizontal-stretch: 0;
+                    NumberStepper {
+                        value: Next.fresh-sizes;
+                        minimum: Next.fresh-least;
+                        maximum: Next.fresh-most;
+                        name: Next.words.sizes-fresh;
+                        chose(count) => {
+                            Next.set-fresh-sizes(count);
+                        }
+                    }
+                }
+            }
+            RowHint {
+                text: Next.words.sizes-note;
+            }
+        }
+    }
+}
+
+// Listening › Mini player (settings-miniplayer): what turning the wheel over the player down the
+// right does (the settings cleaned). The phone's other rows (what the bar shows, its
+// buttons, what holding its song opens) are not drawn: the window has no bar of what is playing,
+// its player being the column down the right, with all of its buttons and its whole cover.
+export component MiniPlayerSettings inherits PageScroll {
+    RowCard {
+        LinkRow {
+            title: Next.words.swipe-title;
+            value: Next.swipe-value;
+            hint: Next.words.swipe-note;
+            clicked => {
+                Next.choose-swipe();
+            }
+        }
+    }
+}

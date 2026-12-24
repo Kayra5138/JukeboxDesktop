@@ -1,0 +1,503 @@
+// The desktop's own measures: what measures.ts has no word for, because the phone has no
+// window, no rail of its own size or no mouse. Every length the app draws with comes from
+// here, from `Measures` (the phone's) or from `Theme` (the corners); none is written in place
+// (tests/ui_rules.rs holds every .slint file to that).
+
+export global Sizes {
+    // How many shelf covers stand across a full screen's row (ten).
+    out property <int> shelf-across: 10;
+    // The finest line there is: an edge, a rule. One pixel of the screen, as the phone's
+    // StyleSheet.hairlineWidth is one of its own, not one of the app's measures, which on a
+    // screen drawn at twice its size would be two (the panes' edges stood out hard).
+    // Only the window knows how big that is: AppWindow sets it, and again if it changes.
+    in-out property <length> hairline: 1px;
+    // The pairing QR in Settings › Sync (the desktop's own: the phone scans it, it draws none):
+    // big enough for a phone's camera at arm's length, its modules drawn whole (pixelated).
+    out property <length> pair-code: 232px;
+    // The ring round the one chosen among pictures: a theme, later a cover.
+    out property <length> ring: 2px;
+    // The stripe down a chosen row's left (Chosen, "B").
+    out property <length> chosen-stripe: 3px;
+
+    // Unmaximized, as large as three columns want with a page 1200 across between them
+    // (larger, and opened filling the screen).
+    out property <length> window-width: 1800px;
+    out property <length> window-height: 1000px;
+    // At its narrowest the window keeps its three columns: the tree down to its
+    // icons, the player at its least, and a page as wide as a phone on its side.
+    out property <length> window-least-width: 840px;
+    out property <length> window-least-height: 480px;
+
+    // A tab's icon, as the phone's tab bar draws them (TabBar).
+    out property <length> tab-icon: 22px;
+    // The bar of what is playing along the foot.
+    out property <length> mini-height: 72px;
+    // The least room the song's names on it keep before its buttons move off the middle to
+    // give them more: a short name whole, about a dozen letters of a long one (the phone has no
+    // such room to share, its four buttons at the end of the bar).
+    out property <length> mini-name-least: 160px;
+    // The phone's mark on the strip of what the phone plays, where the bar's cover is (ThereStrip's
+    // ComputerIcon): over the song's cover 22, white, its shadow a blurred copy of
+    // it 1 down (SHADOW_UNDER; the blur is in icons/phone-shadow.svg); alone 26, in the ink.
+    out property <length> handoff-mark: 26px;
+    out property <length> handoff-mark-on-cover: 22px;
+    out property <length> handoff-mark-drop: 1px;
+    // A row of something to be played, at the phone's font scale (mediaRowHeight: normal, compact).
+    out property <length> media-row: 68px;
+    out property <length> media-row-compact: 56px;
+    // Three lines, a download and how it stands (mediaRowHeight 'tall': 28 + 52).
+    out property <length> media-row-tall: 80px;
+    // Two lines of a name in times its size (a line is about 1.36 of it, measures.ts lineFor).
+    out property <float> two-lines: 2.75;
+    // The song table (SongTable, the desktop's list of songs): a row of one line
+    // and the cover in it (52 and 40: at 34 and 24 the covers could not be made out), the
+    // heads over the columns, the room between two columns, and the width under which its
+    // columns fold back into the row of two lines.
+    out property <length> table-row: 52px;
+    out property <length> table-cover: 40px;
+    out property <length> table-head: 30px;
+    out property <length> table-gap: 12px;
+    out property <length> table-least: 560px;
+    // A record with its songs beside it (Albums): its cover, a song's row, and the
+    // least a record takes for its cover and its name under it.
+    out property <length> group-cover: 128px;
+    out property <length> group-row: 36px;
+    out property <length> group-least: 184px;
+    // The room for a song's number on its record, two figures.
+    out property <length> group-number: 22px;
+    // The artists' map (ArtistMap.tsx): a line between two who share a song, at its thinnest; the
+    // ring round the one chosen and the lasso's; the least a circle is drawn at with its cover in it.
+    out property <length> map-line: 1.4px;
+    out property <length> map-ring: 2.5px;
+    out property <length> map-face: 10px;
+    // The small capitals of a section's label stand apart this much (rows.tsx).
+    out property <length> label-tracking: 0.8px;
+    // A theme drawn small to be chosen (ThemeTile and Sample in the phone's ThemePicker.tsx):
+    // its width, its sample's height, the corners of the ring, the sample and its card at the
+    // middle step of roundness (atStep), the room round the card and inside it, its lines of
+    // writing and its dot of colour, and the line its name is written on.
+    out property <length> tile-width: 86px;
+    out property <length> tile-sample: 50px;
+    out property <length> tile-ring-corner: 12px;
+    out property <length> tile-sample-corner: 8px;
+    out property <length> tile-card-corner: 5px;
+    out property <length> tile-page-room: 6px;
+    out property <length> tile-card-across: 5px;
+    out property <length> tile-card-down: 6px;
+    out property <length> tile-line: 3px;
+    out property <length> tile-dot: 9px;
+    out property <length> tile-name-line: 16px;
+    out property <length> tile-name-in: 3px;
+    // The player (PlayerSheet on the phone): its skip and play marks, the room between its
+    // buttons, the line along the foot of the mini player (NowPlayingBar: two, not PROGRESS),
+    // the room above and below the seek bar a finger is caught in (SCRUB_SLOP and its padding),
+    // the widest the songs to come are listed in, and the button that closes it.
+    out property <length> transport-skip: 24px;
+    out property <length> transport-play: 32px;
+    out property <length> transport-gap: 18px;
+    // The heart let go from the player's heart button (Heart.tsx's Rising): the most it rises
+    // (min(340, a third and a bit of the screen), the screen's share given by the player), and
+    // how far it sways out to one side, back and out again at its widest drift (54, 34, 70).
+    out property <length> heart-reach: 340px;
+    out property <length> heart-sway-out: 54px;
+    out property <length> heart-sway-back: 34px;
+    out property <length> heart-sway-end: 70px;
+    // How far one of the shower over the window drifts up as it glitters.
+    out property <length> heart-glitter-rise: 46px;
+    // A word off the lyrics button: how far to one side it goes at the most (PlayerFun.tsx's 130),
+    // and how far above and below the window a falling line starts and ends (40).
+    out property <length> word-drift: 130px;
+    out property <length> word-fall-past: 40px;
+    // The phone's point, for what is given in them (a shake's nudge, -14 to 11, a word's size),
+    // and how far the cover is thrown at shuffle's height (PlayerSheet.tsx: out by 70, up by 50).
+    out property <length> fun-point: 1px;
+    out property <length> cover-thrown-x: 70px;
+    out property <length> cover-thrown-y: 50px;
+    // How far each letter of a waving name rises and falls (WaveTitle's 7).
+    out property <length> wave-height: 7px;
+    // A groove of the record a cover becomes (two hairlines on the phone).
+    out property <length> groove: 2px;
+    out property <length> mini-progress: 2px;
+    // A name longer than its room running along (RunningText.tsx): it rests at its start
+    // (REST_MS), runs a point every this long (RUN_SPEED, forty points a second), and comes
+    // round again a gap behind itself (GAP, SPACE.xl twice); data/mini.json holds the three
+    // (src/mini's test).
+    out property <duration> running-rest: 4000ms;
+    out property <duration> running-point: 25ms;
+    out property <length> running-gap: 48px;
+    // One of the app's points (the phone's dp), for how many of them a length is.
+    out property <length> point: 1px;
+    // The library's Shuffle all over the bar of what is playing (LibraryScreen's metaActions):
+    // its icon (ShuffleIcon size 15), and the most a list's name on it takes (shuffleNamed
+    // maxWidth 160), the rest cut short.
+    out property <length> shuffle-all-icon: 15px;
+    out property <length> shuffle-all-name: 160px;
+    out property <length> seek-catch: 21px;
+    // A tape over its marks on the page of them (MarksPage: its picture 44 square, and its marks
+    // under its name, 72 in from the edge: 56 more than a TimedRow's own 16).
+    out property <length> marked-cover: 44px;
+    // A podcast's picture in the list of them (PodcastsPane's `cover`: 56 square).
+    out property <length> podcast-cover: 56px;
+    // The bookcase's own (TapeShelves.tsx): the room above a shelf's tallest thing a ribbon or a
+    // note stands up into (HEADROOM, SPACE.l), the plank (PLANK, SPACE.s), the gilt band of a
+    // spine (SPACE.xxs + 1), a book's lean (LEAN_DEGREES 7), a note's tilt (6deg).
+    out property <length> shelf-headroom: 16px;
+    out property <length> shelf-plank: 8px;
+    out property <length> shelf-band: 3px;
+    out property <length> marked-indent: 56px;
+    // A place marked in a tape, along its bar (PlayerSheet's `mark`: 3 wide, 11 tall, in the accent).
+    out property <length> seek-mark-width: 3px;
+    out property <length> seek-mark-height: 11px;
+    out property <length> up-next-width: 400px;
+    // The whole player in three columns, what comes next down the left and the words or the
+    // artist down the right, from this wide; narrower, the two it had, and each
+    // side column a share of the width at the most.
+    out property <length> player-three: 1180px;
+    out property <float> player-side-share: 0.27;
+    out property <length> player-cover-most: 560px;
+    // The dots under the recap's cards that say which is showing (ReportViewer's DOT).
+    out property <length> recap-dot: 6px;
+    // The player's cover's corner at the middle step (coverAtStep(c.radius, 10)), and how far
+    // out of focus the cover behind it is (CoverPage's blurRadius 25).
+    out property <length> player-cover-corner: 10px;
+    // The rack's (CoverFlow.tsx): a sleeve's corner at the middle step (coverAtStep(c.radius, 5)),
+    // the playing mark beside the name of the record in front (PlayingMark size 13), and how far
+    // the name stands off the floor (CAPTION_LIFT).
+    out property <length> rack-corner: 5px;
+    out property <length> rack-playing: 13px;
+    out property <length> rack-caption-lift: 18px;
+    // The phone's text shadow under the rack's name (textShadowRadius 6).
+    out property <length> rack-shade: 6px;
+    out property <length> player-cover-blur: 25px;
+    // The narrowest one of a few choices side by side may be.
+    out property <length> segment-least: 64px;
+    // A switch as the phone's is drawn (Android's SwitchCompat, which React Native's Switch is):
+    // its track 34 by 14 and its thumb 20 across, standing over the track's ends.
+    out property <length> switch-track-width: 34px;
+    out property <length> switch-track-height: 14px;
+    out property <length> switch-thumb: 20px;
+    // The mark at the end of a row that opens more (Chevron): the phone writes it as "›" at 20
+    // points; drawn here, a box this size holds a mark that tall.
+    out property <length> chevron: 16px;
+    // A LabelButton's small sign over its value, the value as a sign, and the room between them
+    // (LabelButton.tsx: MARK, VALUE_SIGN and `pictured`'s gap); the alphabet's two ends in
+    // OrderIcon drawn close (its letterSpacing).
+    out property <length> label-mark: 12px;
+    out property <length> value-sign: 18px;
+    out property <length> label-mark-gap: 2px;
+    out property <length> order-name-tracking: -0.3px;
+    // A card floating over a page (CardFrame, MenuSheet.tsx). A menu as wide as the phone's card
+    // is upright on a Galaxy S24, 412 less SPACE.l each side: opened at the pointer, the 480 it
+    // may grow to on a phone on its side (CARD_WIDEST) is a question's width, not a menu's. Its
+    // picture (MENU_ART), the room at the sides of its top (HEADER_SIDE), the marks across the
+    // top and down the list (MenuQuick's 24, MenuEntry's 22).
+    out property <length> menu-width: 380px;
+    out property <length> menu-art: 48px;
+    out property <length> menu-side: 20px;
+    out property <length> menu-quick-icon: 24px;
+    out property <length> menu-entry-icon: 22px;
+    // The three dots at the end of a row that open its menu (MoreButton): each 4 across.
+    out property <length> more-dot: 4px;
+    // The player's words (LyricsView): a timed line's height (LINE_HEIGHT), which is also how far
+    // below the top the line sung is held (SUNG_AT); the button back to the song in the corner
+    // over them, its icon and its room from the corner; the stroke of the turning mark shown while
+    // they are looked for (Busy, as Android's small spinner draws it).
+    out property <length> lyrics-line: 34px;
+    // A tall view of the words keeps more of what was sung over the line sung (the
+    // desktop has the room the phone has not): from this tall, the line sung a share of the way
+    // down rather than a line down.
+    out property <length> lyrics-roomy: 360px;
+    out property <float> lyrics-above-share: 0.3;
+    out property <length> lyrics-follow-icon: 18px;
+    out property <length> lyrics-follow-inset: 6px;
+    out property <length> busy-stroke: 2px;
+
+    // A slider as the phone's is drawn (Slider in Fader.tsx): its thumb 22 across with an edge
+    // of the page's colour 3 wide lifting it off the rail, its rail 6 high, the height a
+    // pointer is caught in (the thumb and 14 more), the mark at the value it rests at 14 high,
+    // and how far a press may stray and still have been a press on a place (TAP_SLOP; every
+    // Pressable's too, past it a drag and not a click).
+    out property <length> slider-thumb: 22px;
+    out property <length> slider-thumb-edge: 3px;
+    out property <length> slider-rail: 6px;
+    out property <length> slider-catch: 36px;
+    out property <length> slider-rest-mark: 14px;
+    out property <length> tap-slop: 6px;
+    // The anchor of the middle button's autoscroll (Autoscroll, scrolls.slint): as wide as the room
+    // the pointer has round it before anything moves, Firefox's 12 either way (autoscroll::REST in
+    // the patched Flickable), a little more, so that the pointer resting on the mark moves nothing.
+    out property <length> autoscroll-mark: 28px;
+    // A tick box's edge, its tick (CHECK - 4, TickIcon) and the dash of one ticked in part (Check).
+    out property <length> check-edge: 1.5px;
+    out property <length> check-tick: 16px;
+    out property <length> check-dash: 2px;
+    // The thinnest stroke of the marks the phone draws from bars (strokeOf in Icons.tsx).
+    out property <length> stroke-least: 1.8px;
+    // The ring of an "i" and of a warning is never thinner than this (Ringed's `Math.max(1.6, …)`).
+    out property <length> ring-least: 1.6px;
+    // The mark at the end of a Discover row, and the width of its ring (DiscoverRow's MARK 18,
+    // ProgressRing's `width={2}`).
+    out property <length> discover-mark: 18px;
+    // The tick and the bars are drawn a little smaller in the same room (MARK - 3, MARK - 4: the
+    // three); the play of the one that will start sits in its ring at six (PlayIcon size 6).
+    out property <length> discover-mark-less: 3px;
+    out property <length> discover-chosen: 6px;
+    out property <length> ring-width: 2px;
+    // A number chosen a step at a time (NumberStepper): its round buttons, the least width of
+    // the number between them, and their marks.
+    out property <length> stepper-button: 40px;
+    out property <length> stepper-value: 64px;
+    out property <length> stepper-mark: 18px;
+    // The Lists tab (PlaylistsScreen): held sideways the phone lays its rows two to a line where
+    // each has this much (its cell's minWidth), and so does the desktop.
+    out property <length> list-cell-least: 240px;
+    // The pin on a pinned list's art, the least it may be (ListArt's PIN_LEAST).
+    out property <length> pin-least: 18px;
+    // [size] to the nearest whole unit, as the phone rounds what it works out (Math.round).
+    public pure function whole(size: length) -> length {
+        return round(size / 1px) * 1px;
+    }
+    // Stats (ListeningScreen.tsx): the one figure a period is summed up by, larger than any
+    // writing (HEADLINE), and the line it stands on; the toggle's letters a little apart.
+    out property <length> type-headline: 40px;
+    out property <length> headline-line: 48px;
+    out property <length> metric-tracking: 1px;
+    // Its chart (BarChart.tsx): the plot's height (PLOT_HEIGHT), the gap between columns
+    // (COLUMN_GAP), a column's corner, the room a name under them is given (LABEL_WIDTH), how far
+    // under the plot the names stand and how large they are, the readout's figure and the room
+    // under it.
+    out property <length> chart-plot: 132px;
+    out property <length> chart-gap: 2px;
+    out property <length> chart-bar-corner: 3px;
+    out property <length> chart-label-width: 32px;
+    out property <length> chart-label-top: 7px;
+    out property <length> type-chart-label: 10px;
+    out property <length> type-readout: 19px;
+    out property <length> chart-readout-room: 10px;
+
+    // The equalizer's curve (ResponseCurve.tsx): its height on its page (CURVE.page), its line
+    // (LINE), the dot of a band on it with its ring (DOT), and the small words of its scale and
+    // where they stand in from its edges; one band's line (BandEditor.tsx): its number's room
+    // and its gain's, so that the figures above and below line up.
+    out property <length> curve-height: 156px;
+    out property <length> curve-line: 2px;
+    // The line at nought, a whole unit where the others are hairlines (nought).
+    out property <length> curve-nought: 1px;
+    out property <length> curve-dot: 8px;
+    out property <length> curve-dot-edge: 2px;
+    out property <length> type-curve-label: 9.5px;
+    out property <length> curve-label-in: 6px;
+    out property <length> curve-label-up: 4px;
+    out property <length> band-number: 18px;
+    out property <length> band-gain: 68px;
+    // The box a headphone correction is pasted into (ImportSheet.tsx CORRECTION_BOX): about six
+    // lines, scrolling inside itself past that, so that Cancel and Import stay in sight with it.
+    out property <length> correction-box: 132px;
+    // A song's details (components/details): the cover beside its name (GeneralTab's 124, its
+    // corner the covers' step of 10), the
+    // room between a box's name and the box (useShared().field, 6) and between Look up and Save
+    // (actions, 10); the page's form no wider than two cards side by side would be.
+    out property <length> details-cover: 124px;
+    out property <length> details-cover-corner: 10px;
+    out property <length> field-gap: 6px;
+    out property <length> look-up-gap: 10px;
+    // The Lyrics tab's box of words (LyricsTab.tsx `words`): its height, 270, the room down its
+    // right kept for the cross over its corner (44), the cross itself (`clear`: 30, 8 in from
+    // the corner), and the shift's figure at least as wide as its widest (`offset`, 74).
+    out property <length> lyrics-box: 270px;
+    out property <length> lyrics-box-room: 44px;
+    out property <length> lyrics-box-clear: 30px;
+    out property <length> lyrics-box-clear-in: 8px;
+    out property <length> lyrics-shift: 74px;
+    // The handle a list's row is dragged by, the phone's "≡" (QueueList.tsx `grip`).
+    out property <length> type-grip: 18px;
+    // Where a row dragged would land, a line across the list: the desktop's, as the phone moves
+    // the rows themselves out of its way.
+    out property <length> landing-line: 2px;
+    // The moon of the sleep timer's countdown between the player's two times (SleepCountdown's
+    // MoonIcon, 13).
+    out property <length> sleep-moon: 13px;
+    // The hole in the middle of the mini player's record and the line round it (the phone's
+    // NowPlayingBar `hole`: 7, an edge of 1.5).
+    out property <length> record-hole: 7px;
+    out property <length> record-hole-edge: 1.5px;
+    // A place earlier or later beside a row (OrderButtons: 34 by 32, its arrow 18).
+    out property <length> order-button-width: 34px;
+    out property <length> order-button-height: 32px;
+    out property <length> type-order-arrow: 18px;
+
+    // Settings › Look (src/look). How long a press is held still before it is the phone's long
+    // press (React Native's delayLongPress, 500): a theme's tile held shows the whole app in it.
+    out property <duration> hold: 500ms;
+    // How long a queue button says it has done its work, its sign a tick (PlayButtons'
+    // QUEUED_FOR_MS).
+    out property <duration> queued-for: 1800ms;
+    // The least corner of a song's cover drawn on its own (TrackCover: coverCorner's least 3, its
+    // share 0.06 of the side): a shelf's.
+    out property <length> track-cover-least: 3px;
+    // How long the bar beside a list stays after it stops, where it shows only while moving
+    // (FastScroller's 1500).
+    out property <duration> scroll-bar-stays: 1500ms;
+    // How long the bar along the top takes to come back or go the rest of the way (topHide.ts
+    // MOVE_MS), and how long after the last step a list is taken to rest (REST_MS, in Rust).
+    out property <duration> bar-glide: 180ms;
+    // A knob let go short of the end goes back this fast (SlideToRefresh's spring, speed 16).
+    out property <duration> slide-back: 220ms;
+    // The marks over a theme's tile (ThemeTile): the sides at its foot in a pill of the accent
+    // (sun and moon of 12, 6 in from the corner, 4 across and 2 down inside, 2 apart), the tick
+    // box at its top right (18), the Custom theme's pencil at its top left (26 round, 14).
+    out property <length> tile-mark-in: 6px;
+    out property <length> tile-side-icon: 12px;
+    out property <length> tile-side-across: 4px;
+    out property <length> tile-side-down: 2px;
+    out property <length> tile-side-gap: 2px;
+    out property <length> tile-tick: 18px;
+    out property <length> tile-tick-edge: 1.5px;
+    out property <length> tile-edit: 26px;
+    out property <length> tile-edit-icon: 14px;
+    // The fold of the shelves beside their name (ThemeShelves `fold`: 32).
+    out property <length> shelves-fold: 32px;
+    // The Custom theme's page (theme.tsx, ColourEditor, TrackSlider): a colour's swatch (30), a
+    // suggested colour with the room for its ring (30, 2 round it), the code's box (120), and the
+    // sliders over a strip of their colours (a thumb of 26 on a track of 14, 14 of room).
+    out property <length> swatch: 30px;
+    out property <length> swatch-room: 2px;
+    out property <length> hex-box: 120px;
+    out property <length> colour-thumb: 26px;
+    out property <length> colour-track: 14px;
+    out property <length> colour-catch: 40px;
+    // The picture of the app in the Custom theme's colours (ThemePreview's shapes): its page's
+    // room (14 across, 12 down, 10 between), the card's (10, its corner 12), the cover (38, its
+    // corner 7, its note 12), the switch (34 by 18, its thumb 18), the button and chip (14 and 11
+    // across, 6 down, corners 9), the slider (16, a rail of 4, a knob of 14 and its edge 2), the
+    // bar (34, a mark 40 by 22 with its corner 11, dots of 10), and its words (17, 14, 12).
+    out property <length> preview-across: 14px;
+    out property <length> preview-down: 12px;
+    out property <length> preview-gap: 10px;
+    out property <length> preview-card-room: 10px;
+    out property <length> preview-card-corner: 12px;
+    out property <length> preview-cover: 38px;
+    out property <length> preview-cover-corner: 7px;
+    out property <length> preview-note: 12px;
+    out property <length> preview-switch-width: 34px;
+    out property <length> preview-switch: 18px;
+    out property <length> preview-button-across: 14px;
+    out property <length> preview-chip-across: 11px;
+    out property <length> preview-button-down: 6px;
+    out property <length> preview-button-corner: 9px;
+    out property <length> preview-slider: 16px;
+    out property <length> preview-rail: 4px;
+    out property <length> preview-knob: 14px;
+    out property <length> preview-knob-edge: 2px;
+    out property <length> preview-bar: 34px;
+    out property <length> preview-tab-width: 40px;
+    out property <length> preview-tab-height: 22px;
+    out property <length> preview-tab-corner: 11px;
+    out property <length> preview-dot: 10px;
+    out property <length> type-preview-heading: 17px;
+    out property <length> type-preview-title: 14px;
+    out property <length> type-preview-line: 12px;
+
+    // A row pulled sideways (the phone's SwipeRow): how far sideways before it is a pull at all
+    // (CLAIM, a thumb's width), and how much more sideways than up or down (STRAIGHTNESS, 1.8, in
+    // the row's own arithmetic); how far for letting go to mean yes (TRIGGER), past which it goes
+    // stiff, to the most it moves (MAX, TRIGGER + 46), at the stiffness past it (0.28); and how
+    // long it takes going back (the phone's spring, speed 18, settling in about a quarter second).
+    out property <length> swipe-claim: 20px;
+    out property <length> swipe-trigger: 112px;
+    out property <length> swipe-most: 158px;
+    out property <duration> swipe-back: 250ms;
+    // Its words a touch apart (SwipeRow's label, letterSpacing 0.2).
+    out property <length> swipe-letters: 0.2px;
+    // A list pulled past its edge while something is dragged near it (the phone's autoScroll.ts):
+    // how deep the pull reaches in from each edge (EDGE), and how far it scrolls a frame at the
+    // very edge (FASTEST, a frame being 16 ms).
+    out property <length> edge-pull: 76px;
+    out property <length> edge-pull-fastest: 14px;
+    out property <duration> edge-pull-frame: 16ms;
+    // The tabs along the top (tabs.slint): how long a tab's views take to open out or close and
+    // the mark to slide to what is chosen, on a curve quick at first and settling softly
+    // (slower, and snappy rather than even); and their icons, larger than a bar's.
+    out property <duration> tab-slide: 420ms;
+    out property <length> tab-strip-icon: 36px;
+    // A control on a page's bar (the search box, the order, the icons, the tabs): taller than the
+    // phone's 40, which read small on a desktop's screen ("the bar is small"); the
+    // tabs' views and the bar's trays keep the phone's height inside it.
+    out property <length> bar-control: 48px;
+    // The view chosen filled inside the open tab's capsule, this far in from its edge.
+    out property <length> tab-mark-inset: 3px;
+    // Where a page's bar is too narrow for the tabs and its own controls in one row:
+    // its search box narrowed to its hint, the tabs running on sideways down to the open
+    // one's icon and two of its views; under that, the tabs a row of their own over the page's
+    // controls. The same width on every page, the widest page's own controls (the library's:
+    // search, order, choosing, look, shuffle), so that the pages do not move as the tabs change.
+    out property <length> tab-strip-least: 180px;
+    out property <length> bar-own-least: 384px;
+    // A key's cap on the card of shortcuts (keys.slint): as tall as a line of small type with
+    // room round it, and at least as wide.
+    out property <length> key-cap: 26px;
+    // The floating downloads button (the phone's DownloadsButton): a finger's width across, its
+    // ring as thick as the phone's, the count on its shoulder, its card as wide as the phone's.
+    out property <length> downloads-button: 48px;
+    out property <length> downloads-ring: 3px;
+    out property <length> downloads-badge: 18px;
+    out property <length> downloads-card: 288px;
+    // The three columns: the tree down the left, the page in the middle, the
+    // player down the right. How wide each side starts, how narrow and how wide it may be dragged,
+    // and how wide the page between them stays at least: where the window leaves less, the tree
+    // goes down to its icons, then the player to its least. Under `nav-words` the tree is icons.
+    // Both sides wider from the start ("more room by default").
+    out property <length> nav-width: 300px;
+    out property <length> nav-least: 72px;
+    out property <length> nav-words: 160px;
+    out property <length> nav-most: 480px;
+    out property <length> player-column: 440px;
+    out property <length> player-column-least: 280px;
+    out property <length> player-column-most: 640px;
+    out property <length> middle-least: 480px;
+    // A row of the tree: a tab as tall as a control, its views a little lower; the views stand in
+    // as far as the tab's name does.
+    // Larger than a row's (the tabs' names and icons larger): the tab's name 18,
+    // a step over the phone's heading.
+    out property <length> nav-row: 48px;
+    out property <length> nav-view-row: 36px;
+    out property <length> nav-icon: 28px;
+    out property <length> type-nav: 18px;
+    // The line where a shelf going round meets its own beginning.
+    out property <length> shelf-seam: 3px;
+    // How long the rack takes to grow to the whole page and the record's tale to go, and back.
+    out property <duration> rack-unfold: 280ms;
+    // The record told under the rack (larger): its name, whoever it is by, and its
+    // buttons.
+    out property <length> type-rack-name: 32px;
+    out property <length> type-rack-by: 22px;
+    out property <length> play-large: 64px;
+    out property <length> play-large-sign: 30px;
+    // The line between two columns is taken by the pointer this far either side of it.
+    out property <length> column-grip: 8px;
+    // The artist's picture on the player column's Artist tab: a podium's second step (ReportCards
+    // STEPS[2], 86), a little larger in a column.
+    out property <length> artist-picture: 96px;
+    // A record opened from the rack: how long its sleeve takes to come down where the page has
+    // its cover, and how far it swings about on the way, in degrees (cover-flight.slint).
+    out property <duration> cover-flight: 460ms;
+    out property <float> cover-flight-turn: 35;
+    // How much further out of focus the frame round the pages is than a pane over them.
+    out property <float> frame-blur: 3;
+    // The frame's film, between a pane's (one) and the thick one held still (nought).
+    out property <float> frame-film: 0.5;
+    // The icons at the foot of the tree down the left (downloads, Stats, Settings): larger than a
+    // row's, each in a button a finger's width ("bigger").
+    out property <length> foot-icon: 28px;
+    out property <length> foot-button: 48px;
+    // The Play and Shuffle along a way in's right in the tree down the left.
+    out property <length> quick-button: 36px;
+    // The player down the right as the window is made shorter (columns.slint, the mini mode): the
+    // room its names, seek bar and buttons take under its cover, the least what comes next is
+    // shown at, the least its cover is drawn at before it is a pill, and the least the window is.
+    out property <length> player-compact-least: 150px;
+    out property <length> player-tabs-least: 160px;
+    out property <length> player-cover-least: 96px;
+    out property <length> mini-least-width: 280px;
+    out property <length> mini-least-height: 72px;
+}

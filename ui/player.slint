@@ -1,0 +1,596 @@
+// The player, opened from the mini player over everything, bars and all (PlayerSheet on the
+// phone, laid out as the phone lays it out on its side): the cover, its names, the seek bar
+// and the buttons down the one side, the songs to come down the other. Over the app out of
+// focus where the theme is glass, under its cover out of focus where the theme has one.
+
+import { SideButton } from "player-side.slint";
+import { Words } from "words.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Absorb } from "presses.slint";
+import { Icon, MarkButton, Marks, SeekBar, ModeButton, Segmented, WordButton } from "controls.slint";
+import { ArtistNow, ArtistView } from "columns.slint";
+import { Tape } from "tape.slint";
+import { Lyrics, LyricsView } from "lyrics.slint";
+import { Translate } from "translate.slint";
+import { ByOnStacked, Song } from "media-row.slint";
+import { SectionLabel } from "page.slint";
+import { Heart } from "menus.slint";
+import { Going, Sleep, SleepCountdown } from "next.slint";
+import { Panel, PlayerPanel } from "player-panel.slint";
+import { QueueList } from "queue.slint";
+import { JumpButton, ShuffleButton, RepeatButton, LyricsButton, HeartButton } from "transport.slint";
+import { Motion } from "look.slint";
+import { Fun, VinylFace } from "fun.slint";
+import { Moment, Curves } from "moments.slint";
+import { CoverFace, Face } from "face.slint";
+import { Spectrum, SpectrumFace, SpectrumPlace, SpectrumStage } from "spectrum.slint";
+
+// What is behind the player: the app out of focus under a thin wash of the page in a glass
+// theme (the veil), the page itself in any other; over that, the cover out of focus under its
+// wash of the page, where the theme has one (CoverPage), at half strength in glass.
+component PlayerGround inherits Rectangle {
+    in property <image> cover;
+    background: Theme.glass ? Theme.bg.with-alpha(0.3) : Theme.bg;
+    backdrop-blur: Theme.glass ? Theme.veil : 0px;
+    if Theme.cover-wash > 0: Rectangle {
+        opacity: Theme.glass ? 0.5 : 1;
+        Image {
+            width: parent.width;
+            height: parent.height;
+            source: root.cover;
+            image-fit: ImageFit.cover;
+        }
+        Rectangle {
+            backdrop-blur: Sizes.player-cover-blur;
+            background: Theme.bg.with-alpha(Theme.cover-wash);
+        }
+    }
+}
+
+export component Player inherits Rectangle {
+    in property <bool> open;
+    in property <Song> song;
+    in property <image> cover;
+    in property <bool> playing;
+    in property <float> position;
+    in property <float> duration;
+    callback close;
+    callback toggle;
+    callback next;
+    callback previous;
+    callback jump(bool);
+    callback seek(float);
+    // Where the player down the right has its cover (columns.slint): what moves with the music is
+    // drawn there while this is closed, here while it is open (one Spectrum, at one place).
+    in property <SpectrumPlace> column-place;
+
+    // Whether words take the place of what comes next: a song's, or a tape's captions where it
+    // has some (the phone's lyricsShown).
+    property <bool> words-shown: Lyrics.shown && (!Tape.playing || Translate.captions);
+    // Wide enough for three columns (as the window is): what comes next down the
+    // left, the song in the middle, its words or its artist down the right, chosen on a tray.
+    property <bool> three: root.width >= Sizes.player-three;
+    property <length> side-width: min(Sizes.up-next-width, root.width * Sizes.player-side-share);
+    // The right column's choice: the artist, else the words; the words asked for by their button
+    // brought back.
+    in-out property <bool> artist-shown;
+    changed words-shown => {
+        if root.words-shown {
+            root.artist-shown = false;
+        }
+    }
+    // The words wanted while they are shown down the right, whatever the column shows.
+    property <bool> beside: root.open && root.three && !root.artist-shown;
+    changed beside => {
+        Lyrics.beside = self.beside;
+        Lyrics.show(Lyrics.shown);
+    }
+    // The artist asked for while their tab is open here, as the song changes.
+    property <string> artist-key: root.open && root.three && root.artist-shown ? root.song.title + root.song.artist + root.song.length : "";
+    changed artist-key => {
+        if root.artist-key != "" {
+            ArtistNow.asked(root.artist-key);
+        }
+    }
+
+    // Up from below as it opens, down again as it closes (260 ms on the phone).
+    y: root.open ? 0 : root.height;
+    animate y { duration: Motion.still ? 0ms : 260ms; easing: ease-in-out; }
+    visible: root.open || self.y < root.height;
+
+    PlayerGround {
+        cover: root.cover;
+    }
+    Absorb { }
+    // A breath's glow and the clouds of the cover's colours, behind everything (SpectrumStage).
+    SpectrumStage {
+        x: 0;
+        y: 0;
+        over: false;
+    }
+
+    // What moves with the music is wanted while a choice is on and a song plays in sight, not
+    // held still (none for a tape: its decoration is its own); told as that
+    // changes, and stepped on at every frame while there is anything of it to draw.
+    // Shown here or down the right, so wanted whether this is open or not.
+    property <bool> music-wanted: Spectrum.motion != 0 && root.playing && !Motion.still && !Tape.playing;
+    changed music-wanted => {
+        Spectrum.want(root.music-wanted, true);
+    }
+    // Where it is drawn: here while open, down the right while not.
+    property <SpectrumPlace> drawn-place: root.open ? root.music-place : root.column-place;
+    init => {
+        Spectrum.want(root.music-wanted, true);
+        Spectrum.placed(root.drawn-place);
+    }
+    property <SpectrumPlace> music-place: {
+        x: song-row.x + song-column.x + cover-room.x + music-face.x,
+        y: song-row.y + song-column.y + cover-room.y + music-face.y,
+        size: cover-room.side,
+        face: cover-room.face,
+        corner: Theme.cover-at-step(Sizes.player-cover-corner),
+    };
+    changed drawn-place => {
+        Spectrum.placed(root.drawn-place);
+    }
+
+    // A run of presses on the player's buttons (Fun, fun.slint): the queue and the whole player
+    // shaken at each press of shuffle, the harder the further into a run (520 ms by itself, 700
+    // in a run, out of a quadratic), the queue faded a little as its songs change places; at the
+    // height of a run the cover and the name thrown off and back; the name waving while the
+    // lyrics button's run keeps it going, a wave every 650 ms. Only while open.
+    shake := Moment {
+        length: Fun.deal-step == 0 ? 520ms : 700ms;
+    }
+    changed dealt => {
+        if root.open {
+            shake.start();
+        }
+    }
+    property <int> dealt: Fun.dealt;
+    property <float> shaken: Fun.shake-at(Curves.out-quad(shake.at));
+    property <length> queue-x: shake.going ? root.shaken * Fun.queue-shake * Sizes.fun-point : 0px;
+    property <float> queue-fade: shake.going ? Curves.keys3(Curves.out-quad(shake.at), 0.25, 1, 0.45, 1) : 1;
+    property <float> screen-nudge: shake.going ? root.shaken * Fun.screen-shake : 0;
+    thrown-moment := Moment {
+        length: 1600ms;
+    }
+    property <int> scattered: Fun.scattered;
+    changed scattered => {
+        if root.open {
+            thrown-moment.start();
+        }
+    }
+    property <float> thrown: thrown-moment.going ? Fun.thrown-at(thrown-moment.at * 1600) : 0;
+    waver := Moment {
+        length: 60s;
+    }
+    property <bool> waving: Fun.waving && root.open;
+    changed waving => {
+        if root.waving {
+            waver.start();
+        } else {
+            waver.stop();
+        }
+    }
+    property <float> wave: mod(waver.at * 60000, 650) / 650;
+
+    keys := FocusScope {
+        key-pressed(event) => {
+            // Escape puts away the card of settings, or goes back in it, before the player.
+            if event.text == Key.Escape {
+                if !Panel.escape() {
+                    root.close();
+                }
+                return accept;
+            }
+            if event.text == " " {
+                root.toggle();
+                return accept;
+            }
+            reject
+        }
+    }
+    // The keys come to it when it is given the focus: back from a card put away over it.
+    forward-focus: keys;
+    // Takes the keys as it opens, so that Escape closes it.
+    changed open => {
+        if root.open {
+            keys.focus();
+        } else {
+            Panel.open = false;
+        }
+        // Opened or closed, whatever else is as it was (a picture's made-up music plays without
+        // a song; closed, what moves with the music is let go of); and where the cover stands,
+        // told again, since what it told as the window was made went before anyone listened.
+        Spectrum.placed(root.drawn-place);
+        Spectrum.want(root.music-wanted, true);
+    }
+
+    // The whole player shaken and tilted by shuffle and turned round by repeat at the height of a
+    // run (Fun), round its middle.
+    Rectangle {
+        x: root.screen-nudge * Sizes.fun-point;
+        transform-rotation: root.screen-nudge / 50 * 5deg + Fun.screen-round * 360deg;
+        song-row := HorizontalLayout {
+            padding: Measures.page-side;
+            padding-top: Measures.page-top;
+            spacing: Measures.card-gap;
+
+            // What comes next, down the left, where there are three columns.
+            if root.three: Rectangle {
+                width: root.side-width;
+                VerticalLayout {
+                    padding-right: Measures.space-m;
+                    spacing: Measures.space-s;
+                    SectionLabel {
+                        text: Words.say.up-next-heading;
+                        horizontal-alignment: center;
+                    }
+                    // Shaken and faded a little as shuffle deals it again.
+                    Rectangle {
+                        vertical-stretch: 1;
+                        opacity: root.queue-fade;
+                        QueueList {
+                            x: root.queue-x;
+                            width: parent.width;
+                            height: parent.height;
+                            shown: root.open;
+                        }
+                    }
+                }
+                Rectangle {
+                    x: parent.width - self.width;
+                    width: Sizes.hairline;
+                    background: Theme.border;
+                }
+            }
+            // The song: its cover, its names, where it is, and its buttons.
+            song-column := VerticalLayout {
+                horizontal-stretch: 1;
+                spacing: Measures.space-l;
+                HorizontalLayout {
+                    alignment: start;
+                    MarkButton {
+                        label: Words.say.close-player;
+                        mark: Marks.down;
+                        clicked => {
+                            root.close();
+                        }
+                    }
+                }
+                // The cover: as large as the room left for it, square, centred in it; or the record
+                // or the cassette it is the label of, as the Look tab has it (Face; none of a tape's
+                // is a song's, and the other way round).
+                cover-room := Rectangle {
+                    vertical-stretch: 1;
+                    min-height: Measures.head-cover;
+                    // What goes out round it given room inside the box it has (roomTaken).
+                    property <length> side: min(Sizes.player-cover-most, min(self.width, self.height)) - (Spectrum.drawn ? Spectrum.room : 0);
+                    property <int> face: Tape.playing ? (Face.tape-look == 1 ? 2 : 0) : (Face.song-look == 1 ? 1 : 0);
+                    // With what moves with the music behind it and over it (Spectrum).
+                    music-face := SpectrumFace {
+                        // Thrown off up and to the left with the songs, turned and smaller, and back.
+                        x: (parent.width - self.width) / 2 - root.thrown * Sizes.cover-thrown-x;
+                        y: (parent.height - self.height) / 2 - root.thrown * Sizes.cover-thrown-y;
+                        transform-rotation: root.thrown * -28deg;
+                        transform-scale: 1 - 0.28 * root.thrown;
+                        size: cover-room.side;
+                        // Only while open: the player column's stands in its place while not, and the
+                        // one Face read by both, one alive and one not, stopped and started the record
+                        // at every step of the song (it turned in jerks).
+                        if cover-room.face != 0 && root.open: CoverFace {
+                            x: 0;
+                            y: 0;
+                            look: cover-room.face;
+                            size: cover-room.side;
+                            cover: root.cover;
+                            position: root.position;
+                            playing: root.playing;
+                            live: root.open;
+                            song: root.song.title + root.song.artist + root.song.length;
+                            transform-rotation: Fun.vinyl ? Fun.record * 360deg : 0deg;
+                        }
+                        if cover-room.face == 0: plain-cover := Rectangle {
+                            x: 0;
+                            y: 0;
+                            width: cover-room.side;
+                            height: cover-room.side;
+                            // A record while repeat's run spins it: round, grooved, turning.
+                            border-radius: Fun.vinyl ? self.width / 2 : Theme.cover-at-step(Sizes.player-cover-corner);
+                            background: Theme.surface-raised;
+                            clip: true;
+                            transform-rotation: Fun.vinyl ? Fun.record * 360deg : 0deg;
+                            Image {
+                                width: parent.width;
+                                height: parent.height;
+                                source: root.cover;
+                                image-fit: ImageFit.cover;
+                            }
+                            if Fun.vinyl: VinylFace {
+                                size: parent.width;
+                            }
+                        }
+                    }
+                }
+                // Keep at the left of the name and let go at its right, where the song has them.
+                HorizontalLayout {
+                    SideButton {
+                        keeps: true;
+                    }
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        spacing: Measures.space-xs;
+                        // Whole, in the middle, on as many lines as it takes: the player has room for it.
+                        // Waving letter by letter while the lyrics button's run keeps it going, each a
+                        // step behind the one before (WaveTitle); thrown with the songs at
+                        // shuffle's height.
+                        if !root.waving: Text {
+                            text: root.song.title;
+                            color: Theme.text;
+                            font-size: Measures.type-heading;
+                            font-weight: 600;
+                            horizontal-alignment: center;
+                            wrap: word-wrap;
+                            transform-rotation: root.thrown * 16deg;
+                        }
+                        if root.waving: HorizontalLayout {
+                            alignment: center;
+                            for letter[at] in Fun.wave-letters: Rectangle {
+                                min-width: drawn.preferred-width;
+                                min-height: drawn.preferred-height;
+                                property <float> phase: mod(root.wave + mod(at, 4) * 0.25, 1);
+                                drawn := Text {
+                                    y: Curves.keys5(parent.phase, 0.25, 0.5, 0.75, 0, -1, 0, 1, 0) * Sizes.wave-height;
+                                    text: letter;
+                                    color: Theme.text;
+                                    font-size: Measures.type-heading;
+                                    font-weight: 600;
+                                }
+                            }
+                        }
+                        ByOnStacked {
+                            song: root.song;
+                        }
+                    }
+                    SideButton {
+                        keeps: false;
+                }
+                }
+                SeekBar {
+                    position: root.position;
+                    duration: root.duration;
+                    marks: Tape.playing ? Tape.marks : [];
+                    // A record turned with the hand while the bar is held (useSongTurn's scrub).
+                    changed held-at => {
+                        Face.scrubbed(self.held-at);
+                    }
+                    seek(at) => {
+                        root.seek(at);
+                    }
+                    // The sleep timer counting down between the two times, where one is set.
+                    if Sleep.running: SleepCountdown {
+                        clicked => {
+                            Panel.show(1);
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    alignment: center;
+                    spacing: Sizes.transport-gap;
+                    MarkButton {
+                        label: Words.say.previous;
+                        mark: Marks.previous;
+                        mark-size: Sizes.transport-skip;
+                        clicked => {
+                            root.previous();
+                        }
+                    }
+                    JumpButton {
+                        size: Sizes.transport-skip;
+                        clicked => {
+                            root.jump(false);
+                        }
+                    }
+                    MarkButton {
+                        label: root.playing ? Words.say.pause : Words.say.play;
+                        mark: root.playing ? Marks.pause : Marks.play;
+                        mark-size: Sizes.transport-play;
+                        clicked => {
+                            root.toggle();
+                        }
+                    }
+                    JumpButton {
+                        forward: true;
+                        size: Sizes.transport-skip;
+                        clicked => {
+                            root.jump(true);
+                        }
+                    }
+                    MarkButton {
+                        label: Words.say.next;
+                        mark: Marks.next;
+                        mark-size: Sizes.transport-skip;
+                        clicked => {
+                            root.next();
+                        }
+                    }
+                }
+                // The choices under the buttons (the phone's options): the words, in place of the
+                // songs to come.
+                HorizontalLayout {
+                    alignment: center;
+                    spacing: Measures.space-m;
+                    // A tape's speed, stepped on at a press (the phone's tape options begin with it).
+                    if Tape.playing: WordButton {
+                        word: Tape.speed;
+                        label: Tape.speed-said;
+                        clicked => {
+                            Tape.next-speed();
+                        }
+                    }
+                    // The music's own begin with the queue shuffled again at each press and the
+                    // repeat, round from off to all to one; a tape's have neither.
+                    if !Tape.playing: ShuffleButton { }
+                    if !Tape.playing: RepeatButton { }
+                    // The player's settings, at how it sounds (the phone's gear, after the repeat).
+                    if !Tape.playing: settings-button := ModeButton {
+                        label: Panel.settings-said;
+                        on: Panel.open;
+                        clicked => {
+                            Panel.show(0);
+                        }
+                        Icon {
+                            source: @image-url("icons/settings.svg");
+                            ink: settings-button.ink;
+                        }
+                    }
+                    // A tape's moon, after its speed: the player's settings at the sleep timer; lit
+                    // while a timer is set.
+                    if Tape.playing: sleep-button := ModeButton {
+                        label: Panel.sleep-said;
+                        on: Sleep.running;
+                        clicked => {
+                            Panel.show(1);
+                        }
+                        Icon {
+                            source: @image-url("icons/moon.svg");
+                            ink: sleep-button.ink;
+                        }
+                    }
+                    // A tape's place marked where it is at the press, a note of what is there asked
+                    // for (the phone's mark button, after the moon).
+                    if Tape.playing: mark-button := ModeButton {
+                        label: Tape.mark-said;
+                        clicked => {
+                            Tape.mark-here();
+                        }
+                        Icon {
+                            source: @image-url("icons/mark-add.svg");
+                            ink: mark-button.ink;
+                        }
+                    }
+                    // A tape's captions where its words would be, where it has some to have (a
+                    // video it was fetched from, or some kept), as the phone's transcript button.
+                    if !Tape.playing || Translate.captions: LyricsButton {
+                        label: Tape.playing ? Translate.captions-said : Words.say.lyrics;
+                        shown: Lyrics.shown;
+                        show(shown) => {
+                            Lyrics.show(shown);
+                        }
+                    }
+                    // The tape's marks on a card, lit where it has some (the phone's marks button).
+                    if Tape.playing: marks-button := ModeButton {
+                        label: Tape.marks-said;
+                        on: Tape.marks.length > 0;
+                        clicked => {
+                            Tape.show-marks();
+                        }
+                        Icon {
+                            source: @image-url("icons/marks.svg");
+                            ink: marks-button.ink;
+                        }
+                    }
+                    // A tape's gear, last of its buttons as on the phone.
+                    if Tape.playing: tape-settings-button := ModeButton {
+                        label: Panel.settings-said;
+                        on: Panel.open;
+                        clicked => {
+                            Panel.show(0);
+                        }
+                        Icon {
+                            source: @image-url("icons/settings.svg");
+                            ink: tape-settings-button.ink;
+                        }
+                    }
+                    // The song playing into a list in two presses, not through its menu; and its
+                    // heart, full where it is one of the favorites.
+                    if Heart.list-shown: list-button := ModeButton {
+                        label: Heart.list-said;
+                        clicked => {
+                            Heart.to-list(self.absolute-position.x + self.width / 2, self.absolute-position.y + self.height / 2);
+                        }
+                        Icon {
+                            source: @image-url("icons/list-add.svg");
+                            ink: list-button.ink;
+                        }
+                    }
+                    if Heart.shown: HeartButton {
+                        reach: min(Sizes.heart-reach, root.height * 0.36);
+                    }
+                }
+            }
+
+            // The songs to come, a line between them and the song; over them, where it is open, the
+            // card of the player's settings in the column's place (panelPlace's `side`), what it
+            // leaves of the column out of focus behind it.
+            Rectangle {
+                width: root.three ? root.side-width : min(Sizes.up-next-width, parent.width * 0.4);
+                Rectangle {
+                    x: 0;
+                    width: Sizes.hairline;
+                    background: Theme.border;
+                }
+                // Three columns: the words or the artist, chosen on a tray.
+                if root.three: VerticalLayout {
+                    padding-left: Measures.space-m;
+                    spacing: Measures.space-s;
+                    Segmented {
+                        options: [Tape.playing ? Translate.captions-said : Words.say.lyrics, ArtistNow.heading];
+                        chosen: root.artist-shown ? 1 : 0;
+                        picked(i) => {
+                            root.artist-shown = i == 1;
+                        }
+                    }
+                    if !root.artist-shown: LyricsView {
+                        vertical-stretch: 1;
+                        position: root.position;
+                        none-text: Tape.playing ? Translate.captions-none : Words.say.no-lyrics;
+                    }
+                    if root.artist-shown: ArtistView {
+                        vertical-stretch: 1;
+                    }
+                }
+                if !root.three: VerticalLayout {
+                    padding-left: Measures.space-m;
+                    spacing: Measures.space-s;
+                    SectionLabel {
+                        text: !root.words-shown ? Words.say.up-next-heading : Tape.playing ? Translate.captions-heading : Words.say.lyrics-heading;
+                        horizontal-alignment: center;
+                    }
+                    // The words take the songs' place: the cover keeps its own, and the reading gets
+                    // the taller column, as on the phone on its side.
+                    if root.words-shown: LyricsView {
+                        vertical-stretch: 1;
+                        position: root.position;
+                        none-text: Tape.playing ? Translate.captions-none : Words.say.no-lyrics;
+                    }
+                    if !root.words-shown: Rectangle {
+                        vertical-stretch: 1;
+                        opacity: root.queue-fade;
+                        QueueList {
+                            x: root.queue-x;
+                            width: parent.width;
+                            height: parent.height;
+                            shown: root.open;
+                        }
+                    }
+                }
+                if Panel.open: PlayerPanel {
+                    x: Measures.page-side;
+                    y: 0;
+                    width: parent.width - Measures.page-side;
+                    height: parent.height;
+                }
+            }
+        }
+    }
+    // The sparks over the whole player.
+    SpectrumStage {
+        x: 0;
+        y: 0;
+        over: true;
+    }
+}

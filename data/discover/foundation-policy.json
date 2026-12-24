@@ -1,0 +1,922 @@
+{
+  "settings": [
+    [
+      {
+        "count": 50000,
+        "refreshDays": -1,
+        "ready": 400,
+        "wifiOnly": 0
+      },
+      {
+        "count": 20,
+        "refreshDays": 0,
+        "ready": 3,
+        "wifiOnly": true
+      },
+      true,
+      "any"
+    ],
+    [
+      "nonsense",
+      {
+        "count": 20,
+        "refreshDays": 0,
+        "ready": 3,
+        "wifiOnly": true
+      },
+      true,
+      "any"
+    ],
+    [
+      [
+        1,
+        2
+      ],
+      {
+        "count": 20,
+        "refreshDays": 0,
+        "ready": 3,
+        "wifiOnly": true
+      },
+      true,
+      "any"
+    ],
+    [
+      null,
+      {
+        "count": 20,
+        "refreshDays": 0,
+        "ready": 3,
+        "wifiOnly": true
+      },
+      true,
+      "any"
+    ],
+    [
+      {},
+      {
+        "count": 20,
+        "refreshDays": 0,
+        "ready": 3,
+        "wifiOnly": true
+      },
+      true,
+      "any"
+    ],
+    [
+      {
+        "count": 30,
+        "refreshDays": 7,
+        "ready": 0,
+        "wifiOnly": false
+      },
+      {
+        "count": 30,
+        "refreshDays": 7,
+        "ready": 0,
+        "wifiOnly": false
+      },
+      true,
+      "any"
+    ],
+    [
+      {
+        "count": 20,
+        "refreshDays": 0,
+        "autoDownload": true,
+        "wifiOnly": true
+      },
+      {
+        "count": 20,
+        "refreshDays": 0,
+        "wifiOnly": true,
+        "ready": 10
+      },
+      true,
+      "any"
+    ],
+    [
+      {
+        "count": 20,
+        "refreshDays": 0,
+        "autoDownload": false,
+        "wifiOnly": false
+      },
+      {
+        "count": 20,
+        "refreshDays": 0,
+        "wifiOnly": false,
+        "ready": 3
+      },
+      true,
+      "any"
+    ],
+    [
+      {
+        "autoDownload": true,
+        "ready": 5
+      },
+      {
+        "ready": 5,
+        "count": 20,
+        "refreshDays": 0,
+        "wifiOnly": true
+      },
+      true,
+      "any"
+    ],
+    [
+      {
+        "ready": 5,
+        "popularity": "deep"
+      },
+      {
+        "ready": 5,
+        "popularity": "deep",
+        "count": 20,
+        "refreshDays": 0,
+        "wifiOnly": true
+      },
+      true,
+      "deep"
+    ],
+    [
+      {
+        "count": "25",
+        "refreshDays": " 7 ",
+        "ready": "",
+        "wifiOnly": "yes"
+      },
+      {
+        "count": 25,
+        "refreshDays": 7,
+        "ready": 3,
+        "wifiOnly": true
+      },
+      true,
+      "any"
+    ],
+    [
+      {
+        "count": 12.5,
+        "refreshDays": "0x1e",
+        "ready": "1e1",
+        "preview": false,
+        "other": {
+          "kept": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "count": 20,
+        "refreshDays": 30,
+        "ready": 10,
+        "other": {
+          "kept": [
+            1,
+            2
+          ]
+        },
+        "preview": false,
+        "wifiOnly": true
+      },
+      false,
+      "any"
+    ],
+    [
+      {
+        "preview": true,
+        "count": 10,
+        "refreshDays": 30,
+        "ready": 10
+      },
+      {
+        "count": 10,
+        "refreshDays": 30,
+        "ready": 10,
+        "wifiOnly": true
+      },
+      true,
+      "any"
+    ],
+    [
+      {
+        "preview": "no",
+        "count": 9,
+        "refreshDays": 31,
+        "ready": 0
+      },
+      {
+        "count": 20,
+        "refreshDays": 0,
+        "ready": 0,
+        "wifiOnly": true
+      },
+      true,
+      "any"
+    ],
+    [
+      7,
+      {
+        "count": 20,
+        "refreshDays": 0,
+        "ready": 3,
+        "wifiOnly": true
+      },
+      true,
+      "any"
+    ]
+  ],
+  "popularity": [
+    [
+      {
+        "popularity": "deep"
+      },
+      "deep"
+    ],
+    [
+      {
+        "popularity": "known"
+      },
+      "known"
+    ],
+    [
+      {
+        "popularity": "obscure"
+      },
+      "any"
+    ],
+    [
+      {},
+      "any"
+    ],
+    [
+      null,
+      "any"
+    ],
+    [
+      {
+        "popularity": "any"
+      },
+      "any"
+    ],
+    [
+      "deep",
+      "any"
+    ],
+    [
+      {
+        "popularity": 3
+      },
+      "any"
+    ]
+  ],
+  "keys": [
+    [
+      "Numb (2011 Remaster)",
+      "Linkin Park",
+      "linkin park|numb 2011 remaster"
+    ],
+    [
+      "Song",
+      null,
+      "|song"
+    ],
+    [
+      "Şımarık!",
+      "TARKAN",
+      "tarkan|simarik"
+    ],
+    [
+      "",
+      "",
+      "|"
+    ],
+    [
+      "Comforting Sounds (feat. Somebody)",
+      "Mew",
+      "mew|comforting sounds feat somebody"
+    ]
+  ],
+  "mixes": [
+    [
+      [
+        [
+          [
+            "j-pop",
+            "rock"
+          ],
+          300
+        ],
+        [
+          [
+            "rock",
+            "j-pop",
+            "anime"
+          ],
+          200
+        ],
+        [
+          [
+            "hip hop"
+          ],
+          400
+        ],
+        [
+          [
+            "video game music",
+            "electronic"
+          ],
+          250
+        ],
+        [
+          [
+            "rock"
+          ],
+          50
+        ],
+        [
+          [
+            "ignored"
+          ],
+          0
+        ]
+      ],
+      {
+        "tags": [
+          "rock",
+          "j-pop",
+          "hip hop",
+          "electronic"
+        ],
+        "weights": [
+          [
+            "rock",
+            1
+          ],
+          [
+            "j-pop",
+            0.9090909090909091
+          ],
+          [
+            "hip hop",
+            0.7272727272727273
+          ],
+          [
+            "electronic",
+            0.45454545454545453
+          ],
+          [
+            "video game music",
+            0.45454545454545453
+          ],
+          [
+            "anime",
+            0.36363636363636365
+          ]
+        ],
+        "pairs": [
+          [
+            "j-pop",
+            "rock"
+          ],
+          [
+            "electronic",
+            "video game music"
+          ],
+          [
+            "anime",
+            "j-pop"
+          ]
+        ]
+      }
+    ],
+    [
+      [
+        [
+          [
+            "a",
+            "b",
+            "a"
+          ],
+          1
+        ],
+        [
+          [
+            "b",
+            "a"
+          ],
+          1
+        ]
+      ],
+      {
+        "tags": [
+          "a",
+          "b"
+        ],
+        "weights": [
+          [
+            "a",
+            1
+          ],
+          [
+            "b",
+            1
+          ]
+        ],
+        "pairs": [
+          [
+            "a",
+            "b"
+          ]
+        ]
+      }
+    ],
+    [
+      [
+        [
+          [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          1
+        ]
+      ],
+      {
+        "tags": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "weights": [
+          [
+            "1",
+            1
+          ],
+          [
+            "2",
+            1
+          ],
+          [
+            "3",
+            1
+          ],
+          [
+            "4",
+            1
+          ]
+        ],
+        "pairs": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "1",
+            "3"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ]
+      }
+    ],
+    [
+      [],
+      {
+        "tags": [],
+        "weights": [],
+        "pairs": []
+      }
+    ],
+    [
+      [
+        [
+          [
+            "z",
+            "y"
+          ],
+          1
+        ],
+        [
+          [
+            "y",
+            "x"
+          ],
+          1
+        ],
+        [
+          [
+            "x",
+            "z"
+          ],
+          1
+        ],
+        [
+          [
+            "w"
+          ],
+          -3
+        ]
+      ],
+      {
+        "tags": [
+          "x",
+          "y",
+          "z"
+        ],
+        "weights": [
+          [
+            "x",
+            1
+          ],
+          [
+            "y",
+            1
+          ],
+          [
+            "z",
+            1
+          ]
+        ],
+        "pairs": [
+          [
+            "x",
+            "y"
+          ],
+          [
+            "x",
+            "z"
+          ],
+          [
+            "y",
+            "z"
+          ]
+        ]
+      }
+    ]
+  ],
+  "fits": [
+    [
+      [
+        "rock",
+        "j-pop",
+        "jazz"
+      ],
+      [
+        [
+          "rock",
+          1
+        ],
+        [
+          "j-pop",
+          0.5
+        ],
+        [
+          "anime",
+          0.25
+        ]
+      ],
+      1.5
+    ],
+    [
+      [
+        "rock",
+        "rock"
+      ],
+      [
+        [
+          "rock",
+          1
+        ],
+        [
+          "j-pop",
+          0.5
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        "jazz"
+      ],
+      [
+        [
+          "rock",
+          1
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      [
+        [
+          "a",
+          1
+        ],
+        [
+          "b",
+          1
+        ],
+        [
+          "c",
+          1
+        ],
+        [
+          "d",
+          1
+        ]
+      ],
+      3
+    ]
+  ],
+  "profiles": [
+    {
+      "input": {
+        "plays": [
+          {
+            "artist": "Recent",
+            "track_id": "Recent",
+            "started_at": 34473600000,
+            "seconds_played": 200,
+            "completed": 0
+          },
+          {
+            "artist": "Old",
+            "track_id": "Old",
+            "started_at": 32400000000,
+            "seconds_played": 200,
+            "completed": 0
+          },
+          {
+            "artist": "Outside",
+            "track_id": "Outside",
+            "started_at": 31881600000,
+            "seconds_played": 200,
+            "completed": 0
+          },
+          {
+            "artist": "Complete",
+            "track_id": "Complete",
+            "started_at": 34473600000,
+            "seconds_played": 200,
+            "completed": 1
+          },
+          {
+            "artist": "Skipped",
+            "track_id": "Skipped",
+            "started_at": 34473600000,
+            "seconds_played": 200,
+            "completed": 0
+          }
+        ],
+        "skips": [
+          {
+            "artist": "Skipped",
+            "started_at": 34560000000,
+            "seconds_played": 5,
+            "duration_sec": 200
+          }
+        ],
+        "tags": [
+          [
+            "Recent",
+            [
+              "rock"
+            ]
+          ]
+        ]
+      },
+      "artists": [
+        {
+          "name": "Complete",
+          "score": 237.9237882526549
+        },
+        {
+          "name": "Recent",
+          "score": 190.33903060212393
+        },
+        {
+          "name": "Skipped",
+          "score": 100.33903060212393
+        },
+        {
+          "name": "Old",
+          "score": 58.006469308008135
+        }
+      ],
+      "mix": {
+        "tags": [
+          "rock"
+        ],
+        "weights": [
+          [
+            "rock",
+            1
+          ]
+        ],
+        "pairs": []
+      }
+    },
+    {
+      "input": {
+        "plays": [
+          {
+            "artist": "A & B",
+            "track_id": "t1",
+            "started_at": 34516800000,
+            "seconds_played": 900,
+            "completed": 1
+          },
+          {
+            "artist": "a",
+            "track_id": "t2",
+            "started_at": 33436800000,
+            "seconds_played": -5,
+            "completed": 0
+          },
+          {
+            "artist": null,
+            "track_id": "t3",
+            "started_at": 34387200000,
+            "seconds_played": 100,
+            "completed": 0
+          },
+          {
+            "artist": "C",
+            "track_id": "t4",
+            "started_at": 34646400000,
+            "seconds_played": 100,
+            "completed": 0
+          },
+          {
+            "artist": "A",
+            "track_id": "t1",
+            "started_at": 34300800000,
+            "seconds_played": 300,
+            "completed": 0
+          }
+        ],
+        "skips": [
+          {
+            "artist": "A",
+            "started_at": 34473600000,
+            "seconds_played": 1,
+            "duration_sec": null
+          },
+          {
+            "artist": "B",
+            "started_at": 31104000000,
+            "seconds_played": 1,
+            "duration_sec": 100
+          },
+          {
+            "artist": "Nobody",
+            "started_at": 34560000000,
+            "seconds_played": 1,
+            "duration_sec": 100
+          }
+        ],
+        "tags": [
+          [
+            "t1",
+            [
+              "pop",
+              "rock",
+              "pop"
+            ]
+          ],
+          [
+            "t3",
+            [
+              "jazz"
+            ]
+          ]
+        ]
+      },
+      "artists": [
+        {
+          "name": "A",
+          "score": 538.7700233728524
+        },
+        {
+          "name": "B",
+          "score": 365.8307407697149
+        }
+      ],
+      "mix": {
+        "tags": [
+          "pop",
+          "rock",
+          "jazz"
+        ],
+        "weights": [
+          [
+            "pop",
+            1
+          ],
+          [
+            "rock",
+            1
+          ],
+          [
+            "jazz",
+            0.09146383442833546
+          ]
+        ],
+        "pairs": [
+          [
+            "pop",
+            "rock"
+          ]
+        ]
+      }
+    }
+  ],
+  "noMatch": [
+    [
+      "No matching studio recording was found. Another song is taking its place.",
+      true
+    ],
+    [
+      "A matching studio recording could not be found. Tap to retry later.",
+      true
+    ],
+    [
+      "Download stopped. Tap to retry.",
+      false
+    ],
+    [
+      "Waiting for Wi-Fi",
+      false
+    ],
+    [
+      null,
+      false
+    ],
+    [
+      "",
+      false
+    ]
+  ],
+  "wifi": [
+    [
+      "Wi-Fi bekleniyor. Otomatik indirme daha sonra sürecek.",
+      "ERR_DOWNLOAD_WAITING_WIFI",
+      true
+    ],
+    [
+      "İndirme başarısız oldu.",
+      "ERR_YOUTUBE_NETWORK",
+      false
+    ],
+    [
+      "Waiting for Wi-Fi",
+      "ERR_DOWNLOAD_FAILED",
+      false
+    ],
+    [
+      null,
+      "ERR_DOWNLOAD_WAITING_WIFI",
+      false
+    ],
+    [
+      "Waiting for Wi-Fi. Automatic download will resume later.",
+      null,
+      true
+    ],
+    [
+      "Waiting for Wi-Fi. Automatic download will resume later.",
+      null,
+      true
+    ],
+    [
+      "Download failed. Please retry.",
+      null,
+      false
+    ],
+    [
+      null,
+      null,
+      false
+    ],
+    [
+      "Waiting for Wi-Fi",
+      "",
+      true
+    ]
+  ]
+}

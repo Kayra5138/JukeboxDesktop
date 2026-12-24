@@ -1,0 +1,3997 @@
+{
+  "now": 34560000000,
+  "standings": [
+    {
+      "feedback": [
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 34560000000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 0,
+          "excluded": 1,
+          "skipped": 0,
+          "finished": 0,
+          "factor": 0.6,
+          "out": false,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 34560000000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 0,
+          "excluded": 2,
+          "skipped": 0,
+          "finished": 0,
+          "factor": 0.36,
+          "out": false,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 34560000000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 0,
+          "excluded": 3,
+          "skipped": 0,
+          "finished": 0,
+          "factor": 0.21599999999999997,
+          "out": true,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 1,
+          "excluded": 3,
+          "skipped": 0,
+          "finished": 0,
+          "factor": 0.2808,
+          "out": false,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 17280000000
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 17280000000
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 33696000000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 0,
+          "excluded": 1,
+          "skipped": 0,
+          "finished": 0,
+          "factor": 0.6,
+          "out": false,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": null
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": null
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": null
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": null
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": null
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": null
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": null
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": null
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": null
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": null
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": null
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": null
+        }
+      ],
+      "now": 34560000000,
+      "standings": {}
+    },
+    {
+      "feedback": [
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": null
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": null
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": null
+        }
+      ],
+      "now": 34560000000,
+      "standings": {}
+    },
+    {
+      "feedback": [
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": null
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": null
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 34560000000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 0,
+          "excluded": 1,
+          "skipped": 0,
+          "finished": 0,
+          "factor": 0.6,
+          "out": false,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 33696000000
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 33696000000
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 33696000000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 0,
+          "excluded": 3,
+          "skipped": 0,
+          "finished": 0,
+          "factor": 0.21599999999999997,
+          "out": true,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 33696000000
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 33696000000
+        },
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 33696000000
+        }
+      ],
+      "now": 51840000000,
+      "standings": {}
+    },
+    {
+      "feedback": [
+        {
+          "kind": "blocked",
+          "artist": "Band",
+          "at": null
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 0,
+          "excluded": 0,
+          "skipped": 0,
+          "finished": 0,
+          "factor": 1,
+          "out": true,
+          "blocked": true
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "blocked",
+          "artist": "Band",
+          "at": -397440000000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 0,
+          "excluded": 0,
+          "skipped": 0,
+          "finished": 0,
+          "factor": 1,
+          "out": true,
+          "blocked": true
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 1,
+          "excluded": 0,
+          "skipped": 0,
+          "finished": 0,
+          "factor": 1.3,
+          "out": false,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 9,
+          "excluded": 0,
+          "skipped": 0,
+          "finished": 0,
+          "factor": 2.197,
+          "out": false,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "skipped",
+          "artist": "Stranger",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Stranger",
+          "at": 34473600000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "stranger": {
+          "name": "Stranger",
+          "kept": 0,
+          "excluded": 0,
+          "skipped": 2,
+          "finished": 0,
+          "factor": 0.7224999999999999,
+          "out": false,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 0,
+          "excluded": 0,
+          "skipped": 2,
+          "finished": 4,
+          "factor": 1,
+          "out": false,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 0,
+          "excluded": 0,
+          "skipped": 0,
+          "finished": 2,
+          "factor": 1.1,
+          "out": false,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 0,
+          "excluded": 0,
+          "skipped": 30,
+          "finished": 0,
+          "factor": 0.5220062499999999,
+          "out": false,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 30672000000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 30672000000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 30672000000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {}
+    },
+    {
+      "feedback": [
+        {
+          "kind": "excluded",
+          "artist": "Sigur Rós feat. Somebody",
+          "at": 34560000000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "sigur ros": {
+          "name": "Sigur Rós",
+          "kept": 0,
+          "excluded": 1,
+          "skipped": 0,
+          "finished": 0,
+          "factor": 0.6,
+          "out": false,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "blocked",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        },
+        {
+          "kind": "kept",
+          "artist": "Band",
+          "at": 34560000000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 5,
+          "excluded": 0,
+          "skipped": 0,
+          "finished": 0,
+          "factor": 2.197,
+          "out": true,
+          "blocked": true
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "excluded",
+          "artist": "Band",
+          "at": 34646400000
+        },
+        {
+          "kind": "kept",
+          "artist": "  ",
+          "at": 34560000000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34300800000
+        },
+        {
+          "kind": "finished",
+          "artist": "Other",
+          "at": 34387200000
+        },
+        {
+          "kind": "kept",
+          "artist": "Other",
+          "at": 19094400000
+        },
+        {
+          "kind": "kept",
+          "artist": "Other",
+          "at": 18921600000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 0,
+          "excluded": 0,
+          "skipped": 1,
+          "finished": 0,
+          "factor": 0.85,
+          "out": false,
+          "blocked": false
+        },
+        "other": {
+          "name": "Other",
+          "kept": 1,
+          "excluded": 0,
+          "skipped": 0,
+          "finished": 1,
+          "factor": 1.363451502621197,
+          "out": false,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 0,
+          "excluded": 0,
+          "skipped": 3,
+          "finished": 1,
+          "factor": 0.666112087039411,
+          "out": false,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "finished",
+          "artist": "Band",
+          "at": 34473600000
+        },
+        {
+          "kind": "skipped",
+          "artist": "Band",
+          "at": 34473600000
+        }
+      ],
+      "now": 34560000000,
+      "standings": {
+        "band": {
+          "name": "Band",
+          "kept": 0,
+          "excluded": 0,
+          "skipped": 1,
+          "finished": 9,
+          "factor": 1.3959645769144722,
+          "out": false,
+          "blocked": false
+        }
+      }
+    }
+  ],
+  "standingOf": [
+    {
+      "feedback": [
+        {
+          "kind": "excluded",
+          "artist": "Sigur Rós feat. Somebody",
+          "at": 34560000000
+        }
+      ],
+      "now": 34560000000,
+      "credits": [
+        "SIGUR ROS"
+      ],
+      "counted": {
+        "factor": 0.6,
+        "out": false
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "excluded",
+          "artist": "Sigur Rós feat. Somebody",
+          "at": 34560000000
+        }
+      ],
+      "now": 34560000000,
+      "credits": [
+        "Somebody",
+        null
+      ],
+      "counted": {
+        "factor": 1,
+        "out": false
+      }
+    },
+    {
+      "feedback": [
+        {
+          "kind": "excluded",
+          "artist": "A",
+          "at": 34560000000
+        },
+        {
+          "kind": "kept",
+          "artist": "B",
+          "at": 34560000000
+        },
+        {
+          "kind": "excluded",
+          "artist": "C",
+          "at": 34560000000
+        },
+        {
+          "kind": "excluded",
+          "artist": "C",
+          "at": 34560000000
+        },
+        {
+          "kind": "excluded",
+          "artist": "C",
+          "at": 34560000000
+        }
+      ],
+      "now": 34560000000,
+      "credits": [
+        "A",
+        "B",
+        "a",
+        "C feat. A",
+        null,
+        ""
+      ],
+      "counted": {
+        "factor": 0.16848,
+        "out": true
+      }
+    }
+  ],
+  "table": {
+    "start": [
+      {
+        "id": "one",
+        "song_key": "band|one",
+        "title": "one",
+        "artist": "Band",
+        "reason": "blocked",
+        "until_at": null
+      },
+      {
+        "id": "artist:zed",
+        "song_key": "zed|artist:zed",
+        "title": "artist:zed",
+        "artist": "Zed",
+        "reason": "blocked",
+        "until_at": null
+      }
+    ],
+    "ledger": [
+      {
+        "step": [
+          "block",
+          "Sigur Rós feat. Somebody",
+          "mbid-1"
+        ],
+        "rows": [
+          {
+            "id": "one",
+            "song_key": "band|one",
+            "title": "one",
+            "artist": "Band",
+            "reason": "blocked",
+            "until_at": null
+          },
+          {
+            "id": "artist:zed",
+            "song_key": "zed|artist:zed",
+            "title": "artist:zed",
+            "artist": "Zed",
+            "reason": "blocked",
+            "until_at": null
+          },
+          {
+            "id": "artist:sigur ros",
+            "song_key": "artist-mbid:mbid-1",
+            "title": "",
+            "artist": "Sigur Rós",
+            "reason": "artist",
+            "until_at": null
+          }
+        ],
+        "blocked": [
+          {
+            "id": "artist:sigur ros",
+            "artist": "Sigur Rós",
+            "mbid": "mbid-1"
+          }
+        ]
+      },
+      {
+        "step": [
+          "block",
+          "SIGUR ROS",
+          null
+        ],
+        "rows": [
+          {
+            "id": "one",
+            "song_key": "band|one",
+            "title": "one",
+            "artist": "Band",
+            "reason": "blocked",
+            "until_at": null
+          },
+          {
+            "id": "artist:zed",
+            "song_key": "zed|artist:zed",
+            "title": "artist:zed",
+            "artist": "Zed",
+            "reason": "blocked",
+            "until_at": null
+          },
+          {
+            "id": "artist:sigur ros",
+            "song_key": "artist:sigur ros",
+            "title": "",
+            "artist": "SIGUR ROS",
+            "reason": "artist",
+            "until_at": null
+          }
+        ],
+        "blocked": [
+          {
+            "id": "artist:sigur ros",
+            "artist": "SIGUR ROS",
+            "mbid": null
+          }
+        ]
+      },
+      {
+        "step": [
+          "block",
+          "Zed",
+          null
+        ],
+        "rows": [
+          {
+            "id": "one",
+            "song_key": "band|one",
+            "title": "one",
+            "artist": "Band",
+            "reason": "blocked",
+            "until_at": null
+          },
+          {
+            "id": "artist:sigur ros",
+            "song_key": "artist:sigur ros",
+            "title": "",
+            "artist": "SIGUR ROS",
+            "reason": "artist",
+            "until_at": null
+          },
+          {
+            "id": "artist:zed",
+            "song_key": "artist:zed",
+            "title": "",
+            "artist": "Zed",
+            "reason": "artist",
+            "until_at": null
+          }
+        ],
+        "blocked": [
+          {
+            "id": "artist:sigur ros",
+            "artist": "SIGUR ROS",
+            "mbid": null
+          },
+          {
+            "id": "artist:zed",
+            "artist": "Zed",
+            "mbid": null
+          }
+        ]
+      },
+      {
+        "step": [
+          "block",
+          "Abel",
+          "mbid-a"
+        ],
+        "rows": [
+          {
+            "id": "one",
+            "song_key": "band|one",
+            "title": "one",
+            "artist": "Band",
+            "reason": "blocked",
+            "until_at": null
+          },
+          {
+            "id": "artist:sigur ros",
+            "song_key": "artist:sigur ros",
+            "title": "",
+            "artist": "SIGUR ROS",
+            "reason": "artist",
+            "until_at": null
+          },
+          {
+            "id": "artist:zed",
+            "song_key": "artist:zed",
+            "title": "",
+            "artist": "Zed",
+            "reason": "artist",
+            "until_at": null
+          },
+          {
+            "id": "artist:abel",
+            "song_key": "artist-mbid:mbid-a",
+            "title": "",
+            "artist": "Abel",
+            "reason": "artist",
+            "until_at": null
+          }
+        ],
+        "blocked": [
+          {
+            "id": "artist:abel",
+            "artist": "Abel",
+            "mbid": "mbid-a"
+          },
+          {
+            "id": "artist:sigur ros",
+            "artist": "SIGUR ROS",
+            "mbid": null
+          },
+          {
+            "id": "artist:zed",
+            "artist": "Zed",
+            "mbid": null
+          }
+        ]
+      },
+      {
+        "step": [
+          "block",
+          "   ",
+          null
+        ],
+        "rows": [
+          {
+            "id": "one",
+            "song_key": "band|one",
+            "title": "one",
+            "artist": "Band",
+            "reason": "blocked",
+            "until_at": null
+          },
+          {
+            "id": "artist:sigur ros",
+            "song_key": "artist:sigur ros",
+            "title": "",
+            "artist": "SIGUR ROS",
+            "reason": "artist",
+            "until_at": null
+          },
+          {
+            "id": "artist:zed",
+            "song_key": "artist:zed",
+            "title": "",
+            "artist": "Zed",
+            "reason": "artist",
+            "until_at": null
+          },
+          {
+            "id": "artist:abel",
+            "song_key": "artist-mbid:mbid-a",
+            "title": "",
+            "artist": "Abel",
+            "reason": "artist",
+            "until_at": null
+          }
+        ],
+        "blocked": [
+          {
+            "id": "artist:abel",
+            "artist": "Abel",
+            "mbid": "mbid-a"
+          },
+          {
+            "id": "artist:sigur ros",
+            "artist": "SIGUR ROS",
+            "mbid": null
+          },
+          {
+            "id": "artist:zed",
+            "artist": "Zed",
+            "mbid": null
+          }
+        ]
+      },
+      {
+        "step": [
+          "block",
+          "Empty Id",
+          ""
+        ],
+        "rows": [
+          {
+            "id": "one",
+            "song_key": "band|one",
+            "title": "one",
+            "artist": "Band",
+            "reason": "blocked",
+            "until_at": null
+          },
+          {
+            "id": "artist:sigur ros",
+            "song_key": "artist:sigur ros",
+            "title": "",
+            "artist": "SIGUR ROS",
+            "reason": "artist",
+            "until_at": null
+          },
+          {
+            "id": "artist:zed",
+            "song_key": "artist:zed",
+            "title": "",
+            "artist": "Zed",
+            "reason": "artist",
+            "until_at": null
+          },
+          {
+            "id": "artist:abel",
+            "song_key": "artist-mbid:mbid-a",
+            "title": "",
+            "artist": "Abel",
+            "reason": "artist",
+            "until_at": null
+          },
+          {
+            "id": "artist:empty id",
+            "song_key": "artist:empty id",
+            "title": "",
+            "artist": "Empty Id",
+            "reason": "artist",
+            "until_at": null
+          }
+        ],
+        "blocked": [
+          {
+            "id": "artist:abel",
+            "artist": "Abel",
+            "mbid": "mbid-a"
+          },
+          {
+            "id": "artist:empty id",
+            "artist": "Empty Id",
+            "mbid": null
+          },
+          {
+            "id": "artist:sigur ros",
+            "artist": "SIGUR ROS",
+            "mbid": null
+          },
+          {
+            "id": "artist:zed",
+            "artist": "Zed",
+            "mbid": null
+          }
+        ]
+      },
+      {
+        "step": [
+          "unblock",
+          "ABEL",
+          null
+        ],
+        "rows": [
+          {
+            "id": "one",
+            "song_key": "band|one",
+            "title": "one",
+            "artist": "Band",
+            "reason": "blocked",
+            "until_at": null
+          },
+          {
+            "id": "artist:sigur ros",
+            "song_key": "artist:sigur ros",
+            "title": "",
+            "artist": "SIGUR ROS",
+            "reason": "artist",
+            "until_at": null
+          },
+          {
+            "id": "artist:zed",
+            "song_key": "artist:zed",
+            "title": "",
+            "artist": "Zed",
+            "reason": "artist",
+            "until_at": null
+          },
+          {
+            "id": "artist:empty id",
+            "song_key": "artist:empty id",
+            "title": "",
+            "artist": "Empty Id",
+            "reason": "artist",
+            "until_at": null
+          }
+        ],
+        "blocked": [
+          {
+            "id": "artist:empty id",
+            "artist": "Empty Id",
+            "mbid": null
+          },
+          {
+            "id": "artist:sigur ros",
+            "artist": "SIGUR ROS",
+            "mbid": null
+          },
+          {
+            "id": "artist:zed",
+            "artist": "Zed",
+            "mbid": null
+          }
+        ]
+      },
+      {
+        "step": [
+          "unblock",
+          "artist:zed",
+          null
+        ],
+        "rows": [
+          {
+            "id": "one",
+            "song_key": "band|one",
+            "title": "one",
+            "artist": "Band",
+            "reason": "blocked",
+            "until_at": null
+          },
+          {
+            "id": "artist:sigur ros",
+            "song_key": "artist:sigur ros",
+            "title": "",
+            "artist": "SIGUR ROS",
+            "reason": "artist",
+            "until_at": null
+          },
+          {
+            "id": "artist:empty id",
+            "song_key": "artist:empty id",
+            "title": "",
+            "artist": "Empty Id",
+            "reason": "artist",
+            "until_at": null
+          }
+        ],
+        "blocked": [
+          {
+            "id": "artist:empty id",
+            "artist": "Empty Id",
+            "mbid": null
+          },
+          {
+            "id": "artist:sigur ros",
+            "artist": "SIGUR ROS",
+            "mbid": null
+          }
+        ]
+      },
+      {
+        "step": [
+          "unblock",
+          "artist:one",
+          null
+        ],
+        "rows": [
+          {
+            "id": "one",
+            "song_key": "band|one",
+            "title": "one",
+            "artist": "Band",
+            "reason": "blocked",
+            "until_at": null
+          },
+          {
+            "id": "artist:sigur ros",
+            "song_key": "artist:sigur ros",
+            "title": "",
+            "artist": "SIGUR ROS",
+            "reason": "artist",
+            "until_at": null
+          },
+          {
+            "id": "artist:empty id",
+            "song_key": "artist:empty id",
+            "title": "",
+            "artist": "Empty Id",
+            "reason": "artist",
+            "until_at": null
+          }
+        ],
+        "blocked": [
+          {
+            "id": "artist:empty id",
+            "artist": "Empty Id",
+            "mbid": null
+          },
+          {
+            "id": "artist:sigur ros",
+            "artist": "SIGUR ROS",
+            "mbid": null
+          }
+        ]
+      },
+      {
+        "step": [
+          "unblock",
+          "nobody",
+          null
+        ],
+        "rows": [
+          {
+            "id": "one",
+            "song_key": "band|one",
+            "title": "one",
+            "artist": "Band",
+            "reason": "blocked",
+            "until_at": null
+          },
+          {
+            "id": "artist:sigur ros",
+            "song_key": "artist:sigur ros",
+            "title": "",
+            "artist": "SIGUR ROS",
+            "reason": "artist",
+            "until_at": null
+          },
+          {
+            "id": "artist:empty id",
+            "song_key": "artist:empty id",
+            "title": "",
+            "artist": "Empty Id",
+            "reason": "artist",
+            "until_at": null
+          }
+        ],
+        "blocked": [
+          {
+            "id": "artist:empty id",
+            "artist": "Empty Id",
+            "mbid": null
+          },
+          {
+            "id": "artist:sigur ros",
+            "artist": "SIGUR ROS",
+            "mbid": null
+          }
+        ]
+      }
+    ]
+  },
+  "feedbackFrom": {
+    "rows": [
+      {
+        "id": "a",
+        "song_key": "kept|a",
+        "title": "a",
+        "artist": "Kept",
+        "reason": "saved",
+        "until_at": null
+      },
+      {
+        "id": "b",
+        "song_key": "gone|b",
+        "title": "b",
+        "artist": "Gone",
+        "reason": "blocked",
+        "until_at": null
+      },
+      {
+        "id": "c",
+        "song_key": "shown|c",
+        "title": "c",
+        "artist": "Shown",
+        "reason": "expired",
+        "until_at": null
+      },
+      {
+        "id": "d",
+        "song_key": "lost|d",
+        "title": "d",
+        "artist": "Lost",
+        "reason": "unmatched",
+        "until_at": null
+      },
+      {
+        "id": "artist:never",
+        "song_key": "never|artist:never",
+        "title": "",
+        "artist": "Never",
+        "reason": "artist",
+        "until_at": null
+      },
+      {
+        "id": "e",
+        "song_key": "dated|e",
+        "title": "e",
+        "artist": "Dated",
+        "reason": "saved",
+        "until_at": null,
+        "created_at": 5
+      },
+      {
+        "id": "f",
+        "song_key": "|f",
+        "title": "f",
+        "artist": "",
+        "reason": "saved",
+        "until_at": null
+      }
+    ],
+    "said": [
+      {
+        "kind": "kept",
+        "artist": "Kept",
+        "at": null
+      },
+      {
+        "kind": "excluded",
+        "artist": "Gone",
+        "at": null
+      },
+      {
+        "kind": "blocked",
+        "artist": "Never",
+        "at": null
+      },
+      {
+        "kind": "kept",
+        "artist": "Dated",
+        "at": 5
+      }
+    ]
+  },
+  "earlySkips": [
+    [
+      10,
+      200,
+      true
+    ],
+    [
+      40,
+      200,
+      false
+    ],
+    [
+      20,
+      60,
+      false
+    ],
+    [
+      29,
+      null,
+      true
+    ],
+    [
+      31,
+      null,
+      false
+    ],
+    [
+      14,
+      0,
+      true
+    ],
+    [
+      15,
+      60,
+      false
+    ],
+    [
+      0,
+      1,
+      true
+    ]
+  ],
+  "seeds": [
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "Played 0",
+            "score": 1000
+          },
+          {
+            "name": "Played 1",
+            "score": 960
+          },
+          {
+            "name": "Played 2",
+            "score": 920
+          },
+          {
+            "name": "Played 3",
+            "score": 880
+          },
+          {
+            "name": "Played 4",
+            "score": 840
+          },
+          {
+            "name": "Played 5",
+            "score": 800
+          },
+          {
+            "name": "Played 6",
+            "score": 760
+          },
+          {
+            "name": "Played 7",
+            "score": 720
+          },
+          {
+            "name": "Played 8",
+            "score": 680
+          },
+          {
+            "name": "Played 9",
+            "score": 640
+          },
+          {
+            "name": "Played 10",
+            "score": 600
+          },
+          {
+            "name": "Played 11",
+            "score": 560
+          },
+          {
+            "name": "Played 12",
+            "score": 520
+          },
+          {
+            "name": "Played 13",
+            "score": 480
+          },
+          {
+            "name": "Played 14",
+            "score": 440
+          },
+          {
+            "name": "Played 15",
+            "score": 400
+          },
+          {
+            "name": "Played 16",
+            "score": 360
+          },
+          {
+            "name": "Played 17",
+            "score": 320
+          },
+          {
+            "name": "Played 18",
+            "score": 280
+          },
+          {
+            "name": "Played 19",
+            "score": 240
+          }
+        ],
+        "kept": [],
+        "allTime": [],
+        "library": [],
+        "feedback": [],
+        "limit": 6,
+        "edition": 1
+      },
+      "seeds": [
+        {
+          "name": "Played 0",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "Played 1",
+          "weight": 0.9797958971132712,
+          "source": "recent"
+        },
+        {
+          "name": "Played 2",
+          "weight": 0.9591663046625439,
+          "source": "recent"
+        },
+        {
+          "name": "Played 3",
+          "weight": 0.938083151964686,
+          "source": "recent"
+        },
+        {
+          "name": "Played 6",
+          "weight": 0.8717797887081347,
+          "source": "recent"
+        },
+        {
+          "name": "Played 9",
+          "weight": 0.8,
+          "source": "recent"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "Played 0",
+            "score": 1000
+          },
+          {
+            "name": "Played 1",
+            "score": 960
+          },
+          {
+            "name": "Played 2",
+            "score": 920
+          },
+          {
+            "name": "Played 3",
+            "score": 880
+          },
+          {
+            "name": "Played 4",
+            "score": 840
+          },
+          {
+            "name": "Played 5",
+            "score": 800
+          },
+          {
+            "name": "Played 6",
+            "score": 760
+          },
+          {
+            "name": "Played 7",
+            "score": 720
+          },
+          {
+            "name": "Played 8",
+            "score": 680
+          },
+          {
+            "name": "Played 9",
+            "score": 640
+          },
+          {
+            "name": "Played 10",
+            "score": 600
+          },
+          {
+            "name": "Played 11",
+            "score": 560
+          },
+          {
+            "name": "Played 12",
+            "score": 520
+          },
+          {
+            "name": "Played 13",
+            "score": 480
+          },
+          {
+            "name": "Played 14",
+            "score": 440
+          },
+          {
+            "name": "Played 15",
+            "score": 400
+          },
+          {
+            "name": "Played 16",
+            "score": 360
+          },
+          {
+            "name": "Played 17",
+            "score": 320
+          },
+          {
+            "name": "Played 18",
+            "score": 280
+          },
+          {
+            "name": "Played 19",
+            "score": 240
+          }
+        ],
+        "kept": [],
+        "allTime": [],
+        "library": [],
+        "feedback": [],
+        "limit": 6,
+        "edition": 2
+      },
+      "seeds": [
+        {
+          "name": "Played 0",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "Played 1",
+          "weight": 0.9797958971132712,
+          "source": "recent"
+        },
+        {
+          "name": "Played 2",
+          "weight": 0.9591663046625439,
+          "source": "recent"
+        },
+        {
+          "name": "Played 7",
+          "weight": 0.848528137423857,
+          "source": "recent"
+        },
+        {
+          "name": "Played 8",
+          "weight": 0.8246211251235321,
+          "source": "recent"
+        },
+        {
+          "name": "Played 9",
+          "weight": 0.8,
+          "source": "recent"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "Played 0",
+            "score": 1000
+          },
+          {
+            "name": "Played 1",
+            "score": 960
+          },
+          {
+            "name": "Played 2",
+            "score": 920
+          },
+          {
+            "name": "Played 3",
+            "score": 880
+          },
+          {
+            "name": "Played 4",
+            "score": 840
+          },
+          {
+            "name": "Played 5",
+            "score": 800
+          },
+          {
+            "name": "Played 6",
+            "score": 760
+          },
+          {
+            "name": "Played 7",
+            "score": 720
+          },
+          {
+            "name": "Played 8",
+            "score": 680
+          },
+          {
+            "name": "Played 9",
+            "score": 640
+          },
+          {
+            "name": "Played 10",
+            "score": 600
+          },
+          {
+            "name": "Played 11",
+            "score": 560
+          },
+          {
+            "name": "Played 12",
+            "score": 520
+          },
+          {
+            "name": "Played 13",
+            "score": 480
+          },
+          {
+            "name": "Played 14",
+            "score": 440
+          },
+          {
+            "name": "Played 15",
+            "score": 400
+          },
+          {
+            "name": "Played 16",
+            "score": 360
+          },
+          {
+            "name": "Played 17",
+            "score": 320
+          },
+          {
+            "name": "Played 18",
+            "score": 280
+          },
+          {
+            "name": "Played 19",
+            "score": 240
+          }
+        ],
+        "kept": [],
+        "allTime": [],
+        "library": [],
+        "feedback": [],
+        "limit": 6,
+        "edition": 3
+      },
+      "seeds": [
+        {
+          "name": "Played 0",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "Played 1",
+          "weight": 0.9797958971132712,
+          "source": "recent"
+        },
+        {
+          "name": "Played 2",
+          "weight": 0.9591663046625439,
+          "source": "recent"
+        },
+        {
+          "name": "Played 4",
+          "weight": 0.916515138991168,
+          "source": "recent"
+        },
+        {
+          "name": "Played 9",
+          "weight": 0.8,
+          "source": "recent"
+        },
+        {
+          "name": "Played 10",
+          "weight": 0.7745966692414834,
+          "source": "recent"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "Played 0",
+            "score": 1000
+          },
+          {
+            "name": "Played 1",
+            "score": 960
+          },
+          {
+            "name": "Played 2",
+            "score": 920
+          },
+          {
+            "name": "Played 3",
+            "score": 880
+          },
+          {
+            "name": "Played 4",
+            "score": 840
+          },
+          {
+            "name": "Played 5",
+            "score": 800
+          },
+          {
+            "name": "Played 6",
+            "score": 760
+          },
+          {
+            "name": "Played 7",
+            "score": 720
+          },
+          {
+            "name": "Played 8",
+            "score": 680
+          },
+          {
+            "name": "Played 9",
+            "score": 640
+          },
+          {
+            "name": "Played 10",
+            "score": 600
+          },
+          {
+            "name": "Played 11",
+            "score": 560
+          },
+          {
+            "name": "Played 12",
+            "score": 520
+          },
+          {
+            "name": "Played 13",
+            "score": 480
+          },
+          {
+            "name": "Played 14",
+            "score": 440
+          },
+          {
+            "name": "Played 15",
+            "score": 400
+          },
+          {
+            "name": "Played 16",
+            "score": 360
+          },
+          {
+            "name": "Played 17",
+            "score": 320
+          },
+          {
+            "name": "Played 18",
+            "score": 280
+          },
+          {
+            "name": "Played 19",
+            "score": 240
+          }
+        ],
+        "kept": [],
+        "allTime": [],
+        "library": [],
+        "feedback": [],
+        "limit": 6,
+        "edition": 4
+      },
+      "seeds": [
+        {
+          "name": "Played 0",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "Played 1",
+          "weight": 0.9797958971132712,
+          "source": "recent"
+        },
+        {
+          "name": "Played 2",
+          "weight": 0.9591663046625439,
+          "source": "recent"
+        },
+        {
+          "name": "Played 4",
+          "weight": 0.916515138991168,
+          "source": "recent"
+        },
+        {
+          "name": "Played 8",
+          "weight": 0.8246211251235321,
+          "source": "recent"
+        },
+        {
+          "name": "Played 9",
+          "weight": 0.8,
+          "source": "recent"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "Played 0",
+            "score": 1000
+          },
+          {
+            "name": "Played 1",
+            "score": 960
+          },
+          {
+            "name": "Played 2",
+            "score": 920
+          },
+          {
+            "name": "Played 3",
+            "score": 880
+          },
+          {
+            "name": "Played 4",
+            "score": 840
+          },
+          {
+            "name": "Played 5",
+            "score": 800
+          },
+          {
+            "name": "Played 6",
+            "score": 760
+          },
+          {
+            "name": "Played 7",
+            "score": 720
+          },
+          {
+            "name": "Played 8",
+            "score": 680
+          },
+          {
+            "name": "Played 9",
+            "score": 640
+          },
+          {
+            "name": "Played 10",
+            "score": 600
+          },
+          {
+            "name": "Played 11",
+            "score": 560
+          },
+          {
+            "name": "Played 12",
+            "score": 520
+          },
+          {
+            "name": "Played 13",
+            "score": 480
+          },
+          {
+            "name": "Played 14",
+            "score": 440
+          },
+          {
+            "name": "Played 15",
+            "score": 400
+          },
+          {
+            "name": "Played 16",
+            "score": 360
+          },
+          {
+            "name": "Played 17",
+            "score": 320
+          },
+          {
+            "name": "Played 18",
+            "score": 280
+          },
+          {
+            "name": "Played 19",
+            "score": 240
+          }
+        ],
+        "kept": [],
+        "allTime": [],
+        "library": [],
+        "feedback": [],
+        "limit": 6,
+        "edition": 5
+      },
+      "seeds": [
+        {
+          "name": "Played 0",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "Played 1",
+          "weight": 0.9797958971132712,
+          "source": "recent"
+        },
+        {
+          "name": "Played 2",
+          "weight": 0.9591663046625439,
+          "source": "recent"
+        },
+        {
+          "name": "Played 3",
+          "weight": 0.938083151964686,
+          "source": "recent"
+        },
+        {
+          "name": "Played 9",
+          "weight": 0.8,
+          "source": "recent"
+        },
+        {
+          "name": "Played 11",
+          "weight": 0.7483314773547883,
+          "source": "recent"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "Played 0",
+            "score": 1000
+          },
+          {
+            "name": "Played 1",
+            "score": 960
+          },
+          {
+            "name": "Played 2",
+            "score": 920
+          },
+          {
+            "name": "Played 3",
+            "score": 880
+          },
+          {
+            "name": "Played 4",
+            "score": 840
+          },
+          {
+            "name": "Played 5",
+            "score": 800
+          },
+          {
+            "name": "Played 6",
+            "score": 760
+          },
+          {
+            "name": "Played 7",
+            "score": 720
+          },
+          {
+            "name": "Played 8",
+            "score": 680
+          },
+          {
+            "name": "Played 9",
+            "score": 640
+          },
+          {
+            "name": "Played 10",
+            "score": 600
+          },
+          {
+            "name": "Played 11",
+            "score": 560
+          },
+          {
+            "name": "Played 12",
+            "score": 520
+          },
+          {
+            "name": "Played 13",
+            "score": 480
+          },
+          {
+            "name": "Played 14",
+            "score": 440
+          },
+          {
+            "name": "Played 15",
+            "score": 400
+          },
+          {
+            "name": "Played 16",
+            "score": 360
+          },
+          {
+            "name": "Played 17",
+            "score": 320
+          },
+          {
+            "name": "Played 18",
+            "score": 280
+          },
+          {
+            "name": "Played 19",
+            "score": 240
+          }
+        ],
+        "kept": [],
+        "allTime": [],
+        "library": [],
+        "feedback": [],
+        "limit": 6,
+        "edition": 6
+      },
+      "seeds": [
+        {
+          "name": "Played 0",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "Played 1",
+          "weight": 0.9797958971132712,
+          "source": "recent"
+        },
+        {
+          "name": "Played 2",
+          "weight": 0.9591663046625439,
+          "source": "recent"
+        },
+        {
+          "name": "Played 3",
+          "weight": 0.938083151964686,
+          "source": "recent"
+        },
+        {
+          "name": "Played 7",
+          "weight": 0.848528137423857,
+          "source": "recent"
+        },
+        {
+          "name": "Played 8",
+          "weight": 0.8246211251235321,
+          "source": "recent"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "A",
+            "score": 400
+          },
+          {
+            "name": "B",
+            "score": 100
+          }
+        ],
+        "kept": [],
+        "allTime": [],
+        "library": [],
+        "feedback": [],
+        "limit": 6,
+        "edition": 1
+      },
+      "seeds": [
+        {
+          "name": "A",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "B",
+          "weight": 0.5,
+          "source": "recent"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "A",
+            "score": 400
+          },
+          {
+            "name": "B",
+            "score": 100
+          },
+          {
+            "name": "C",
+            "score": 64
+          }
+        ],
+        "kept": [],
+        "allTime": [],
+        "library": [],
+        "feedback": [
+          {
+            "kind": "finished",
+            "artist": "A",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "A",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "A",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "A",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "A",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "A",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "A",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "A",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "C",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "C",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "C",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "C",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "C",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "C",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "C",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "C",
+            "at": 34560000000
+          }
+        ],
+        "limit": 6,
+        "edition": 1
+      },
+      "seeds": [
+        {
+          "name": "A",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "B",
+          "weight": 0.5,
+          "source": "recent"
+        },
+        {
+          "name": "C",
+          "weight": 0.4,
+          "source": "recent"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "A",
+            "score": 100
+          },
+          {
+            "name": "B",
+            "score": 81
+          }
+        ],
+        "kept": [],
+        "allTime": [],
+        "library": [],
+        "feedback": [
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          },
+          {
+            "kind": "finished",
+            "artist": "B",
+            "at": 34560000000
+          }
+        ],
+        "limit": 6,
+        "edition": 1
+      },
+      "seeds": [
+        {
+          "name": "B",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "A",
+          "weight": 0.8888888888888888,
+          "source": "recent"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "This Week",
+            "score": 50
+          }
+        ],
+        "kept": [],
+        "allTime": [
+          {
+            "name": "Old Favourite",
+            "seconds": 9000
+          },
+          {
+            "name": "This Week",
+            "seconds": 100
+          }
+        ],
+        "library": [],
+        "feedback": [],
+        "limit": 6,
+        "edition": 1
+      },
+      "seeds": [
+        {
+          "name": "This Week",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "Old Favourite",
+          "weight": 0.6,
+          "source": "allTime"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [],
+        "kept": [],
+        "allTime": [],
+        "library": [
+          {
+            "name": "Two Tracks",
+            "tracks": 2
+          },
+          {
+            "name": "Forty Tracks",
+            "tracks": 40
+          },
+          {
+            "name": "Ten Tracks",
+            "tracks": 10
+          }
+        ],
+        "feedback": [],
+        "limit": 6,
+        "edition": 1
+      },
+      "seeds": [
+        {
+          "name": "Forty Tracks",
+          "weight": 0.4,
+          "source": "library"
+        },
+        {
+          "name": "Ten Tracks",
+          "weight": 0.2,
+          "source": "library"
+        },
+        {
+          "name": "Two Tracks",
+          "weight": 0.08944271909999159,
+          "source": "library"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "Played 0",
+            "score": 1000
+          },
+          {
+            "name": "Played 1",
+            "score": 960
+          },
+          {
+            "name": "Played 2",
+            "score": 920
+          },
+          {
+            "name": "Played 3",
+            "score": 880
+          },
+          {
+            "name": "Played 4",
+            "score": 840
+          },
+          {
+            "name": "Played 5",
+            "score": 800
+          },
+          {
+            "name": "Played 6",
+            "score": 760
+          },
+          {
+            "name": "Played 7",
+            "score": 720
+          },
+          {
+            "name": "Played 8",
+            "score": 680
+          },
+          {
+            "name": "Played 9",
+            "score": 640
+          },
+          {
+            "name": "Played 10",
+            "score": 600
+          },
+          {
+            "name": "Played 11",
+            "score": 560
+          },
+          {
+            "name": "Played 12",
+            "score": 520
+          },
+          {
+            "name": "Played 13",
+            "score": 480
+          },
+          {
+            "name": "Played 14",
+            "score": 440
+          },
+          {
+            "name": "Played 15",
+            "score": 400
+          },
+          {
+            "name": "Played 16",
+            "score": 360
+          },
+          {
+            "name": "Played 17",
+            "score": 320
+          },
+          {
+            "name": "Played 18",
+            "score": 280
+          },
+          {
+            "name": "Played 19",
+            "score": 240
+          }
+        ],
+        "kept": [],
+        "allTime": [
+          {
+            "name": "Old Favourite",
+            "seconds": 1000000000
+          }
+        ],
+        "library": [],
+        "feedback": [],
+        "limit": 6,
+        "edition": 1
+      },
+      "seeds": [
+        {
+          "name": "Played 0",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "Played 1",
+          "weight": 0.9797958971132712,
+          "source": "recent"
+        },
+        {
+          "name": "Played 2",
+          "weight": 0.9591663046625439,
+          "source": "recent"
+        },
+        {
+          "name": "Played 3",
+          "weight": 0.938083151964686,
+          "source": "recent"
+        },
+        {
+          "name": "Played 6",
+          "weight": 0.8717797887081347,
+          "source": "recent"
+        },
+        {
+          "name": "Played 9",
+          "weight": 0.8,
+          "source": "recent"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "Played 0",
+            "score": 1000
+          },
+          {
+            "name": "Played 1",
+            "score": 960
+          }
+        ],
+        "kept": [
+          "Found Here"
+        ],
+        "allTime": [],
+        "library": [],
+        "feedback": [],
+        "limit": 6,
+        "edition": 1
+      },
+      "seeds": [
+        {
+          "name": "Played 0",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "Played 1",
+          "weight": 0.9797958971132712,
+          "source": "recent"
+        },
+        {
+          "name": "Found Here",
+          "weight": 0.7,
+          "source": "kept"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "Played 0",
+            "score": 1000
+          },
+          {
+            "name": "Played 1",
+            "score": 960
+          },
+          {
+            "name": "Played 2",
+            "score": 920
+          },
+          {
+            "name": "Played 3",
+            "score": 880
+          },
+          {
+            "name": "Played 4",
+            "score": 840
+          },
+          {
+            "name": "Played 5",
+            "score": 800
+          },
+          {
+            "name": "Played 6",
+            "score": 760
+          },
+          {
+            "name": "Played 7",
+            "score": 720
+          },
+          {
+            "name": "Played 8",
+            "score": 680
+          },
+          {
+            "name": "Played 9",
+            "score": 640
+          },
+          {
+            "name": "Played 10",
+            "score": 600
+          },
+          {
+            "name": "Played 11",
+            "score": 560
+          },
+          {
+            "name": "Played 12",
+            "score": 520
+          },
+          {
+            "name": "Played 13",
+            "score": 480
+          },
+          {
+            "name": "Played 14",
+            "score": 440
+          },
+          {
+            "name": "Played 15",
+            "score": 400
+          },
+          {
+            "name": "Played 16",
+            "score": 360
+          },
+          {
+            "name": "Played 17",
+            "score": 320
+          },
+          {
+            "name": "Played 18",
+            "score": 280
+          },
+          {
+            "name": "Played 19",
+            "score": 240
+          }
+        ],
+        "kept": [],
+        "allTime": [],
+        "library": [],
+        "feedback": [
+          {
+            "kind": "excluded",
+            "artist": "Played 0",
+            "at": 34560000000
+          },
+          {
+            "kind": "excluded",
+            "artist": "Played 0",
+            "at": 34560000000
+          },
+          {
+            "kind": "excluded",
+            "artist": "Played 0",
+            "at": 34560000000
+          }
+        ],
+        "limit": 6,
+        "edition": 1
+      },
+      "seeds": [
+        {
+          "name": "Played 1",
+          "weight": 0.9797958971132712,
+          "source": "recent"
+        },
+        {
+          "name": "Played 2",
+          "weight": 0.9591663046625439,
+          "source": "recent"
+        },
+        {
+          "name": "Played 3",
+          "weight": 0.938083151964686,
+          "source": "recent"
+        },
+        {
+          "name": "Played 5",
+          "weight": 0.8944271909999159,
+          "source": "recent"
+        },
+        {
+          "name": "Played 6",
+          "weight": 0.8717797887081347,
+          "source": "recent"
+        },
+        {
+          "name": "Played 9",
+          "weight": 0.8,
+          "source": "recent"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [],
+        "kept": [],
+        "allTime": [],
+        "library": [],
+        "feedback": [],
+        "limit": 6,
+        "edition": 1
+      },
+      "seeds": []
+    },
+    {
+      "input": {
+        "recent": [],
+        "kept": [],
+        "allTime": [],
+        "library": [
+          {
+            "name": "Shelf 0",
+            "tracks": 60
+          },
+          {
+            "name": "Shelf 1",
+            "tracks": 59
+          },
+          {
+            "name": "Shelf 2",
+            "tracks": 58
+          },
+          {
+            "name": "Shelf 3",
+            "tracks": 57
+          },
+          {
+            "name": "Shelf 4",
+            "tracks": 56
+          },
+          {
+            "name": "Shelf 5",
+            "tracks": 55
+          },
+          {
+            "name": "Shelf 6",
+            "tracks": 54
+          },
+          {
+            "name": "Shelf 7",
+            "tracks": 53
+          },
+          {
+            "name": "Shelf 8",
+            "tracks": 52
+          },
+          {
+            "name": "Shelf 9",
+            "tracks": 51
+          },
+          {
+            "name": "Shelf 10",
+            "tracks": 50
+          },
+          {
+            "name": "Shelf 11",
+            "tracks": 49
+          },
+          {
+            "name": "Shelf 12",
+            "tracks": 48
+          },
+          {
+            "name": "Shelf 13",
+            "tracks": 47
+          },
+          {
+            "name": "Shelf 14",
+            "tracks": 46
+          },
+          {
+            "name": "Shelf 15",
+            "tracks": 45
+          },
+          {
+            "name": "Shelf 16",
+            "tracks": 44
+          },
+          {
+            "name": "Shelf 17",
+            "tracks": 43
+          },
+          {
+            "name": "Shelf 18",
+            "tracks": 42
+          },
+          {
+            "name": "Shelf 19",
+            "tracks": 41
+          },
+          {
+            "name": "Shelf 20",
+            "tracks": 40
+          },
+          {
+            "name": "Shelf 21",
+            "tracks": 39
+          },
+          {
+            "name": "Shelf 22",
+            "tracks": 38
+          },
+          {
+            "name": "Shelf 23",
+            "tracks": 37
+          },
+          {
+            "name": "Shelf 24",
+            "tracks": 36
+          },
+          {
+            "name": "Shelf 25",
+            "tracks": 35
+          },
+          {
+            "name": "Shelf 26",
+            "tracks": 34
+          },
+          {
+            "name": "Shelf 27",
+            "tracks": 33
+          },
+          {
+            "name": "Shelf 28",
+            "tracks": 32
+          },
+          {
+            "name": "Shelf 29",
+            "tracks": 31
+          }
+        ],
+        "feedback": [],
+        "limit": 6,
+        "edition": 1
+      },
+      "seeds": [
+        {
+          "name": "Shelf 0",
+          "weight": 0.4,
+          "source": "library"
+        },
+        {
+          "name": "Shelf 1",
+          "weight": 0.39665266081716044,
+          "source": "library"
+        },
+        {
+          "name": "Shelf 2",
+          "weight": 0.39327683210007003,
+          "source": "library"
+        },
+        {
+          "name": "Shelf 5",
+          "weight": 0.38297084310253526,
+          "source": "library"
+        },
+        {
+          "name": "Shelf 9",
+          "weight": 0.36878177829171555,
+          "source": "library"
+        },
+        {
+          "name": "Shelf 10",
+          "weight": 0.36514837167011077,
+          "source": "library"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "First Song",
+            "score": 30
+          }
+        ],
+        "kept": [],
+        "allTime": [],
+        "library": [
+          {
+            "name": "Shelf 0",
+            "tracks": 60
+          },
+          {
+            "name": "Shelf 1",
+            "tracks": 59
+          },
+          {
+            "name": "Shelf 2",
+            "tracks": 58
+          },
+          {
+            "name": "Shelf 3",
+            "tracks": 57
+          },
+          {
+            "name": "Shelf 4",
+            "tracks": 56
+          },
+          {
+            "name": "Shelf 5",
+            "tracks": 55
+          },
+          {
+            "name": "Shelf 6",
+            "tracks": 54
+          },
+          {
+            "name": "Shelf 7",
+            "tracks": 53
+          },
+          {
+            "name": "Shelf 8",
+            "tracks": 52
+          },
+          {
+            "name": "Shelf 9",
+            "tracks": 51
+          },
+          {
+            "name": "Shelf 10",
+            "tracks": 50
+          },
+          {
+            "name": "Shelf 11",
+            "tracks": 49
+          },
+          {
+            "name": "Shelf 12",
+            "tracks": 48
+          },
+          {
+            "name": "Shelf 13",
+            "tracks": 47
+          },
+          {
+            "name": "Shelf 14",
+            "tracks": 46
+          },
+          {
+            "name": "Shelf 15",
+            "tracks": 45
+          },
+          {
+            "name": "Shelf 16",
+            "tracks": 44
+          },
+          {
+            "name": "Shelf 17",
+            "tracks": 43
+          },
+          {
+            "name": "Shelf 18",
+            "tracks": 42
+          },
+          {
+            "name": "Shelf 19",
+            "tracks": 41
+          },
+          {
+            "name": "Shelf 20",
+            "tracks": 40
+          },
+          {
+            "name": "Shelf 21",
+            "tracks": 39
+          },
+          {
+            "name": "Shelf 22",
+            "tracks": 38
+          },
+          {
+            "name": "Shelf 23",
+            "tracks": 37
+          },
+          {
+            "name": "Shelf 24",
+            "tracks": 36
+          },
+          {
+            "name": "Shelf 25",
+            "tracks": 35
+          },
+          {
+            "name": "Shelf 26",
+            "tracks": 34
+          },
+          {
+            "name": "Shelf 27",
+            "tracks": 33
+          },
+          {
+            "name": "Shelf 28",
+            "tracks": 32
+          },
+          {
+            "name": "Shelf 29",
+            "tracks": 31
+          }
+        ],
+        "feedback": [],
+        "limit": 6,
+        "edition": 1
+      },
+      "seeds": [
+        {
+          "name": "First Song",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "Shelf 0",
+          "weight": 0.4,
+          "source": "library"
+        },
+        {
+          "name": "Shelf 1",
+          "weight": 0.39665266081716044,
+          "source": "library"
+        },
+        {
+          "name": "Shelf 5",
+          "weight": 0.38297084310253526,
+          "source": "library"
+        },
+        {
+          "name": "Shelf 9",
+          "weight": 0.36878177829171555,
+          "source": "library"
+        },
+        {
+          "name": "Shelf 10",
+          "weight": 0.36514837167011077,
+          "source": "library"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "Played 0",
+            "score": 100
+          },
+          {
+            "name": "Played 1",
+            "score": 99
+          },
+          {
+            "name": "Played 2",
+            "score": 98
+          },
+          {
+            "name": "Played 3",
+            "score": 97
+          },
+          {
+            "name": "Played 4",
+            "score": 96
+          },
+          {
+            "name": "Played 5",
+            "score": 95
+          },
+          {
+            "name": "Played 6",
+            "score": 94
+          },
+          {
+            "name": "Played 7",
+            "score": 93
+          },
+          {
+            "name": "Played 8",
+            "score": 92
+          },
+          {
+            "name": "Played 9",
+            "score": 91
+          },
+          {
+            "name": "Played 10",
+            "score": 90
+          },
+          {
+            "name": "Played 11",
+            "score": 89
+          }
+        ],
+        "kept": [],
+        "allTime": [],
+        "library": [
+          {
+            "name": "Shelf 0",
+            "tracks": 60
+          },
+          {
+            "name": "Shelf 1",
+            "tracks": 59
+          },
+          {
+            "name": "Shelf 2",
+            "tracks": 58
+          },
+          {
+            "name": "Shelf 3",
+            "tracks": 57
+          },
+          {
+            "name": "Shelf 4",
+            "tracks": 56
+          },
+          {
+            "name": "Shelf 5",
+            "tracks": 55
+          },
+          {
+            "name": "Shelf 6",
+            "tracks": 54
+          },
+          {
+            "name": "Shelf 7",
+            "tracks": 53
+          },
+          {
+            "name": "Shelf 8",
+            "tracks": 52
+          },
+          {
+            "name": "Shelf 9",
+            "tracks": 51
+          },
+          {
+            "name": "Shelf 10",
+            "tracks": 50
+          },
+          {
+            "name": "Shelf 11",
+            "tracks": 49
+          },
+          {
+            "name": "Shelf 12",
+            "tracks": 48
+          },
+          {
+            "name": "Shelf 13",
+            "tracks": 47
+          },
+          {
+            "name": "Shelf 14",
+            "tracks": 46
+          },
+          {
+            "name": "Shelf 15",
+            "tracks": 45
+          },
+          {
+            "name": "Shelf 16",
+            "tracks": 44
+          },
+          {
+            "name": "Shelf 17",
+            "tracks": 43
+          },
+          {
+            "name": "Shelf 18",
+            "tracks": 42
+          },
+          {
+            "name": "Shelf 19",
+            "tracks": 41
+          },
+          {
+            "name": "Shelf 20",
+            "tracks": 40
+          },
+          {
+            "name": "Shelf 21",
+            "tracks": 39
+          },
+          {
+            "name": "Shelf 22",
+            "tracks": 38
+          },
+          {
+            "name": "Shelf 23",
+            "tracks": 37
+          },
+          {
+            "name": "Shelf 24",
+            "tracks": 36
+          },
+          {
+            "name": "Shelf 25",
+            "tracks": 35
+          },
+          {
+            "name": "Shelf 26",
+            "tracks": 34
+          },
+          {
+            "name": "Shelf 27",
+            "tracks": 33
+          },
+          {
+            "name": "Shelf 28",
+            "tracks": 32
+          },
+          {
+            "name": "Shelf 29",
+            "tracks": 31
+          }
+        ],
+        "feedback": [],
+        "limit": 6,
+        "edition": 1
+      },
+      "seeds": [
+        {
+          "name": "Played 0",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "Played 1",
+          "weight": 0.99498743710662,
+          "source": "recent"
+        },
+        {
+          "name": "Played 2",
+          "weight": 0.9899494936611666,
+          "source": "recent"
+        },
+        {
+          "name": "Played 3",
+          "weight": 0.9848857801796105,
+          "source": "recent"
+        },
+        {
+          "name": "Played 6",
+          "weight": 0.9695359714832658,
+          "source": "recent"
+        },
+        {
+          "name": "Played 9",
+          "weight": 0.9539392014169457,
+          "source": "recent"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "Same",
+            "score": 10
+          },
+          {
+            "name": "Also Same",
+            "score": 10
+          },
+          {
+            "name": "Zero",
+            "score": 0
+          },
+          {
+            "name": "",
+            "score": 5
+          }
+        ],
+        "kept": [
+          "same",
+          "New"
+        ],
+        "allTime": [],
+        "library": [],
+        "feedback": [],
+        "limit": 3,
+        "edition": "text"
+      },
+      "seeds": [
+        {
+          "name": "Also Same",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "Same",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "New",
+          "weight": 0.7,
+          "source": "kept"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "Played 0",
+            "score": 1000
+          },
+          {
+            "name": "Played 1",
+            "score": 960
+          },
+          {
+            "name": "Played 2",
+            "score": 920
+          },
+          {
+            "name": "Played 3",
+            "score": 880
+          },
+          {
+            "name": "Played 4",
+            "score": 840
+          },
+          {
+            "name": "Played 5",
+            "score": 800
+          },
+          {
+            "name": "Played 6",
+            "score": 760
+          },
+          {
+            "name": "Played 7",
+            "score": 720
+          },
+          {
+            "name": "Played 8",
+            "score": 680
+          }
+        ],
+        "kept": [],
+        "allTime": [],
+        "library": [],
+        "feedback": [
+          {
+            "kind": "kept",
+            "artist": "Played 3",
+            "at": 34560000000
+          },
+          {
+            "kind": "kept",
+            "artist": "Played 3",
+            "at": 34560000000
+          },
+          {
+            "kind": "kept",
+            "artist": "Played 3",
+            "at": 34560000000
+          },
+          {
+            "kind": "kept",
+            "artist": "Played 3",
+            "at": 34560000000
+          },
+          {
+            "kind": "kept",
+            "artist": "Played 3",
+            "at": 34560000000
+          },
+          {
+            "kind": "skipped",
+            "artist": "Played 1",
+            "at": 34473600000
+          },
+          {
+            "kind": "skipped",
+            "artist": "Played 1",
+            "at": 34473600000
+          },
+          {
+            "kind": "skipped",
+            "artist": "Played 1",
+            "at": 34473600000
+          },
+          {
+            "kind": "skipped",
+            "artist": "Played 1",
+            "at": 34473600000
+          }
+        ],
+        "limit": 7,
+        "edition": "seven"
+      },
+      "seeds": [
+        {
+          "name": "Played 3",
+          "weight": 1,
+          "source": "recent"
+        },
+        {
+          "name": "Played 0",
+          "weight": 0.8528028654224417,
+          "source": "recent"
+        },
+        {
+          "name": "Played 2",
+          "weight": 0.8179797730328722,
+          "source": "recent"
+        },
+        {
+          "name": "Played 4",
+          "weight": 0.7816067367347155,
+          "source": "recent"
+        },
+        {
+          "name": "Played 6",
+          "weight": 0.743456301827668,
+          "source": "recent"
+        },
+        {
+          "name": "Played 7",
+          "weight": 0.7236272269866326,
+          "source": "recent"
+        },
+        {
+          "name": "Played 1",
+          "weight": 0.43617419709227506,
+          "source": "recent"
+        }
+      ]
+    },
+    {
+      "input": {
+        "recent": [
+          {
+            "name": "Lone",
+            "score": 5
+          }
+        ],
+        "kept": [],
+        "allTime": [],
+        "library": [],
+        "feedback": [],
+        "limit": 1,
+        "edition": 1
+      },
+      "seeds": [
+        {
+          "name": "Lone",
+          "weight": 1,
+          "source": "recent"
+        }
+      ]
+    }
+  ],
+  "byArtist": {
+    "rows": [
+      {
+        "artist": "A, B",
+        "seconds": 100
+      },
+      {
+        "artist": "a",
+        "seconds": 50
+      },
+      {
+        "artist": null,
+        "seconds": 10
+      },
+      {
+        "artist": "C, , c",
+        "seconds": 9
+      }
+    ],
+    "totals": [
+      {
+        "name": "A",
+        "amount": 100
+      },
+      {
+        "name": "B",
+        "amount": 50
+      },
+      {
+        "name": "C",
+        "amount": 9
+      }
+    ]
+  },
+  "chance": [
+    [
+      1,
+      "a",
+      0.32244125031866133
+    ],
+    [
+      2,
+      "a",
+      0.028052274137735367
+    ],
+    [
+      1,
+      "b",
+      0.1507722968235612
+    ],
+    [
+      "edition",
+      "recording-0",
+      0.16610666387714446
+    ],
+    [
+      "edition",
+      "recording-1",
+      0.575052794534713
+    ],
+    [
+      1733400000000,
+      "x",
+      0.5926105724647641
+    ],
+    [
+      "",
+      "",
+      0.42342327535152435
+    ],
+    [
+      "é",
+      "😀",
+      0.7339240533765405
+    ],
+    [
+      0.5,
+      "half",
+      0.24286570772528648
+    ]
+  ],
+  "seeded": [
+    [
+      42,
+      [
+        0.11905717919580638,
+        0.9177505918778479,
+        0.6494399022776634,
+        0.17507156264036894,
+        0.0903953486122191
+      ]
+    ],
+    [
+      43,
+      [
+        0.8817311958409846,
+        0.7354076434858143,
+        0.44251995882950723,
+        0.6882264872547239,
+        0.5190736269578338
+      ]
+    ],
+    [
+      "edition",
+      [
+        0.7155227588955313,
+        0.4140643368009478,
+        0.701752744615078,
+        0.10361257893964648,
+        0.3654214725829661
+      ]
+    ],
+    [
+      0,
+      [
+        0.8286894971970469,
+        0.2648061190266162,
+        0.07008830294944346,
+        0.13222682662308216,
+        0.45852089091204107
+      ]
+    ],
+    [
+      "",
+      [
+        0.5130674934480339,
+        0.7119876954238862,
+        0.6376021790783852,
+        0.36772407055832446,
+        0.4099798484239727
+      ]
+    ]
+  ]
+}

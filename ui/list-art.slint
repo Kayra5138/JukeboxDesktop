@@ -1,0 +1,116 @@
+// A list's cover (ListArt, PlaylistCover and MarkedArt on the phone): the picture chosen for it,
+// the song chosen, or its first four in a square; one picture where there are fewer than four
+// to show, as a square with a blank in it reads as a broken one; an empty tile where there is
+// none. Favorites, and each list made from listening, wear their sign over the square, large
+// and in the middle, the square dimmed under it; the sign alone on the accent while there is
+// nothing to show. A pinned list has a pin stuck in its top left corner, leaning across it,
+// its head out past the corner. Which pictures it shows is worked out in
+// src/lists (art_of); this draws them.
+
+import { Words } from "words.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Icon, Marks } from "controls.slint";
+
+export struct ListArtData {
+    // One picture, or four for the square; none for the empty tile.
+    pictures: [image],
+    // The sign over it (ListSigns), -1 for none.
+    sign: int,
+    pinned: bool,
+}
+
+// The signs a list's art wears, by number: Favorites' heart, then the lists made from listening
+// in their order (AUTO_SIGNS in PlaylistsScreen.tsx). Those the phone draws rather than takes
+// from a file are marks (`marks`), the rest icons.
+export global ListSigns {
+    out property <[image]> icons: [
+        @image-url("icons/heart-full.svg"),
+        @image-url("icons/flame.svg"),
+        @image-url("icons/history.svg"),
+        @image-url("icons/sparkle.svg"),
+        @image-url("icons/heart-full.svg"),
+        @image-url("icons/heart-full.svg"),
+        @image-url("icons/clock.svg"),
+        @image-url("icons/sun.svg"),
+        @image-url("icons/sunset.svg"),
+        @image-url("icons/moon.svg"),
+        @image-url("icons/calendar.svg"),
+        @image-url("icons/star.svg"),
+        @image-url("icons/refresh.svg"),
+        @image-url("icons/repeat.svg"),
+        @image-url("icons/hourglass.svg"),
+        @image-url("icons/unplayed.svg"),
+        @image-url("icons/heart-full.svg"),
+        @image-url("icons/one.svg"),
+        @image-url("icons/heart.svg"),
+        @image-url("icons/skip.svg"),
+    ];
+    // Where a sign is a mark: Recently added's plus, Never skipped's tick; Downloaded's arrow,
+    // which the desktop never shows (it downloads nothing yet), the plus's room kept for it.
+    out property <[string]> marks: ["", "", "", "", Marks.plus, Marks.plus, "", "", "", "", "", "", "", "", "", "", Marks.tick, "", "", ""];
+}
+
+export component ListArt inherits Rectangle {
+    in property <ListArtData> art;
+    in property <length> size: Measures.row-cover;
+    width: root.size;
+    height: root.size;
+    property <length> corner: Theme.cover-corner(root.size);
+    property <bool> signed: root.art.sign >= 0;
+    // A fifth more than the row's icon is of the row's cover (MARK_SHARE).
+    property <length> sign-size: Sizes.whole(root.size * Measures.icon / Measures.row-cover * 1.2);
+    property <color> sign-ink: root.art.pictures.length > 0 ? Theme.art-sign : Theme.on-accent;
+    Rectangle {
+        border-radius: root.corner;
+        clip: true;
+        background: root.signed ? Theme.accent : Theme.surface-raised;
+        if root.art.pictures.length == 1: Image {
+            width: parent.width;
+            height: parent.height;
+            source: root.art.pictures[0];
+            image-fit: cover;
+        }
+        if root.art.pictures.length >= 4: Rectangle {
+            for picture[i] in root.art.pictures: Image {
+                x: mod(i, 2) * root.size / 2;
+                y: floor(i / 2) * root.size / 2;
+                width: root.size / 2;
+                height: root.size / 2;
+                source: picture;
+                image-fit: cover;
+            }
+        }
+        if root.signed && root.art.pictures.length > 0: Rectangle {
+            background: Theme.art-veil;
+        }
+        if root.signed && ListSigns.marks[root.art.sign] == "": Icon {
+            source: ListSigns.icons[root.art.sign];
+            ink: root.sign-ink;
+            width: root.sign-size;
+            height: root.sign-size;
+        }
+        if root.signed && ListSigns.marks[root.art.sign] != "": Path {
+            width: root.sign-size;
+            height: root.sign-size;
+            fill: root.sign-ink;
+            viewbox-width: 24;
+            viewbox-height: 24;
+            commands: ListSigns.marks[root.art.sign];
+        }
+    }
+    // In the accent, a pin's colour, which reads on the page round the corner and over a cover.
+    if root.art.pinned: Icon {
+        property <length> pin: max(Sizes.pin-least, Sizes.whole(root.size * 0.42));
+        x: -Sizes.whole(self.pin * 0.3);
+        y: self.x;
+        width: self.pin;
+        height: self.pin;
+        source: @image-url("icons/pin.svg");
+        ink: Theme.accent;
+        transform-rotation: -45deg;
+        accessible-role: image;
+        accessible-label: Words.say.pinned;
+    }
+}

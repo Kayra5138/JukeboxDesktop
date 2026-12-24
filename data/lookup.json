@@ -1,0 +1,3283 @@
+{
+  "songs": [
+    [
+      "a1",
+      "Alpha One",
+      "Ann",
+      "Alpha",
+      "Ann",
+      1,
+      200
+    ],
+    [
+      "a2",
+      "Alpha Two",
+      "Ann",
+      "Alpha",
+      "Ann",
+      2,
+      210
+    ],
+    [
+      "a3",
+      "Alpha Three",
+      "Ann",
+      "Alpha",
+      "Ann",
+      3,
+      220
+    ],
+    [
+      "n1",
+      "Nada 1",
+      "Nil",
+      "Nada",
+      null,
+      1,
+      100
+    ],
+    [
+      "n2",
+      "Nada 2",
+      "Nil",
+      "Nada",
+      null,
+      2,
+      100
+    ],
+    [
+      "n3",
+      "Nada 3",
+      "Nil",
+      "Nada",
+      null,
+      3,
+      100
+    ],
+    [
+      "n4",
+      "Nada 4",
+      "Nil",
+      "Nada",
+      null,
+      4,
+      100
+    ],
+    [
+      "h1",
+      "Held One",
+      "Hal",
+      "Held",
+      null,
+      1,
+      150
+    ],
+    [
+      "h2",
+      "Held Two",
+      "Hal",
+      "Held",
+      null,
+      2,
+      150
+    ],
+    [
+      "h3",
+      "Held Three",
+      "Hal",
+      "Held",
+      null,
+      3,
+      150
+    ],
+    [
+      "p1",
+      "Pictured",
+      "Pia",
+      "Pics",
+      null,
+      1,
+      150
+    ],
+    [
+      "m1",
+      "Edited One",
+      "Ed",
+      "Edited",
+      null,
+      1,
+      150
+    ],
+    [
+      "r1",
+      "Gone One",
+      "Gil",
+      "Gone",
+      null,
+      1,
+      150
+    ],
+    [
+      "w1",
+      "Webbed One",
+      "Wes",
+      "Webbed",
+      null,
+      1,
+      150
+    ],
+    [
+      "x1",
+      "Lost One",
+      "Lou",
+      "Lost",
+      null,
+      1,
+      150
+    ],
+    [
+      "s1",
+      "Single Song",
+      "Sol",
+      null,
+      null,
+      null,
+      180
+    ],
+    [
+      "s2",
+      "Other Song",
+      "Sol",
+      null,
+      null,
+      null,
+      181
+    ],
+    [
+      "t1",
+      "Big One",
+      "Tia",
+      null,
+      null,
+      null,
+      182
+    ],
+    [
+      "t2",
+      "Big Two",
+      "Tia",
+      null,
+      null,
+      null,
+      183
+    ],
+    [
+      "k1",
+      "Refused Song",
+      "Kay",
+      null,
+      null,
+      null,
+      184
+    ],
+    [
+      "c1",
+      "Duet",
+      "Simon & Garfunkel",
+      null,
+      null,
+      null,
+      185
+    ],
+    [
+      "q1",
+      "Bohemian Rhapsody",
+      "Queen",
+      "Greatest Hits",
+      null,
+      1,
+      300
+    ],
+    [
+      "q2",
+      "Killer Queen",
+      "Queen",
+      "Greatest Hits",
+      null,
+      2,
+      180
+    ],
+    [
+      "q3",
+      "Somebody to Love",
+      "Queen",
+      "Greatest Hits",
+      null,
+      3,
+      290
+    ],
+    [
+      "ab1",
+      "Dancing",
+      "ABBA",
+      "Greatest Hits",
+      null,
+      4,
+      230
+    ]
+  ],
+  "rows": [
+    [
+      "n1",
+      "matched",
+      "Nada 1",
+      "Nil",
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "n2",
+      "matched",
+      "Nada 2",
+      "Nil",
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "n3",
+      "matched",
+      "Nada 3",
+      "Nil",
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "n4",
+      "matched",
+      "Nada 4",
+      "Nil",
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "h1",
+      "matched",
+      null,
+      null,
+      null,
+      "file:///kept/held.jpg",
+      null,
+      null
+    ],
+    [
+      "h2",
+      "matched",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "p1",
+      "matched",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "m1",
+      "manual",
+      "Edited One",
+      "Ed",
+      "Edited",
+      null,
+      null,
+      null
+    ],
+    [
+      "r1",
+      "matched",
+      null,
+      null,
+      null,
+      null,
+      5,
+      null
+    ],
+    [
+      "w1",
+      "matched",
+      null,
+      null,
+      null,
+      "https://is1-ssl.mzstatic.com/image/web.jpg",
+      null,
+      null
+    ],
+    [
+      "x1",
+      "not_found",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "q1",
+      "matched",
+      null,
+      null,
+      null,
+      "file:///kept/queen.jpg",
+      null,
+      null
+    ],
+    [
+      "q2",
+      "matched",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "ab1",
+      "matched",
+      null,
+      null,
+      null,
+      null,
+      null,
+      7
+    ]
+  ],
+  "pictures": [
+    "p1"
+  ],
+  "tags": [
+    [
+      "a1",
+      "favourite",
+      0,
+      "manual"
+    ]
+  ],
+  "musicbrainz": {
+    "Alpha One": {
+      "title": "Alpha One",
+      "artist": "Ann",
+      "genres": [
+        "rock"
+      ],
+      "year": 2001,
+      "oneArtist": null,
+      "release": {
+        "groupId": "g-alpha",
+        "title": "Alpha"
+      }
+    },
+    "Alpha Two": {
+      "title": "Alpha Two",
+      "artist": "Ann",
+      "genres": [],
+      "year": 2001,
+      "oneArtist": null,
+      "release": {
+        "groupId": "g-alpha",
+        "title": "Alpha"
+      }
+    },
+    "Held Three": {
+      "title": "Held Three",
+      "artist": "Hal",
+      "genres": [
+        "jazz"
+      ],
+      "year": 1999,
+      "oneArtist": null,
+      "release": null
+    },
+    "Single Song": {
+      "title": "Single Song",
+      "artist": "Sol",
+      "genres": [
+        "pop"
+      ],
+      "year": 2010,
+      "oneArtist": null,
+      "release": {
+        "groupId": "g-single",
+        "title": "Single Rec"
+      }
+    },
+    "Other Song": {
+      "title": "Other Song",
+      "artist": "Sol",
+      "genres": [
+        "pop"
+      ],
+      "year": 2011,
+      "oneArtist": null,
+      "release": {
+        "groupId": "g-single",
+        "title": "Single Rec"
+      }
+    },
+    "Big One": {
+      "title": "Big One",
+      "artist": "Tia",
+      "genres": [
+        "soul"
+      ],
+      "year": 2012,
+      "oneArtist": null,
+      "release": {
+        "groupId": "g-big",
+        "title": "Big Album"
+      }
+    },
+    "Big Two": {
+      "title": "Big Two",
+      "artist": "Tia",
+      "genres": [
+        "soul"
+      ],
+      "year": 2012,
+      "oneArtist": null,
+      "release": {
+        "groupId": "g-big",
+        "title": "Big Album"
+      }
+    },
+    "Refused Song": {
+      "refused": 404
+    },
+    "Duet": {
+      "title": "Duet",
+      "artist": "Simon & Garfunkel",
+      "genres": [
+        "folk"
+      ],
+      "year": 1966,
+      "oneArtist": true,
+      "release": null
+    },
+    "Somebody to Love": {
+      "title": "Somebody to Love",
+      "artist": "Queen",
+      "genres": [
+        "rock"
+      ],
+      "year": 1976,
+      "oneArtist": null,
+      "release": null
+    },
+    "B Four": {
+      "title": "B Four",
+      "artist": "Bea",
+      "genres": [
+        "indie"
+      ],
+      "year": 2020,
+      "oneArtist": null,
+      "release": null
+    }
+  },
+  "apple": {
+    "Alpha One": {
+      "title": "Alpha One",
+      "artist": "Ann",
+      "album": "Alpha",
+      "albumArtist": "x",
+      "genre": "Pop",
+      "year": 2015,
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/alpha.jpg",
+      "trackNumber": 1,
+      "discNumber": 1,
+      "score": 1,
+      "storefront": "TR"
+    },
+    "Alpha Two": {
+      "title": "Alpha Two",
+      "artist": "Ann",
+      "album": "Alpha",
+      "albumArtist": "x",
+      "genre": "Rock",
+      "year": 2015,
+      "artworkUrl": null,
+      "trackNumber": 2,
+      "discNumber": 1,
+      "score": 1,
+      "storefront": "TR"
+    },
+    "Nada 1": {
+      "title": "Nada 1",
+      "artist": "x",
+      "album": "Nada",
+      "albumArtist": "x",
+      "genre": "Pop",
+      "year": 2015,
+      "artworkUrl": null,
+      "trackNumber": 1,
+      "discNumber": 1,
+      "score": 1,
+      "storefront": "TR"
+    },
+    "Nada 2": {
+      "title": "Nada 2",
+      "artist": "x",
+      "album": "Nada",
+      "albumArtist": "x",
+      "genre": "Pop",
+      "year": 2015,
+      "artworkUrl": null,
+      "trackNumber": 1,
+      "discNumber": 1,
+      "score": 1,
+      "storefront": "TR"
+    },
+    "Nada 3": {
+      "title": "Nada 3",
+      "artist": "x",
+      "album": "Nada",
+      "albumArtist": "x",
+      "genre": "Pop",
+      "year": 2015,
+      "artworkUrl": null,
+      "trackNumber": 1,
+      "discNumber": 1,
+      "score": 1,
+      "storefront": "TR"
+    },
+    "Nada 4": {
+      "title": "Nada 4",
+      "artist": "x",
+      "album": "Nada",
+      "albumArtist": "x",
+      "genre": "Pop",
+      "year": 2015,
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/nada.jpg",
+      "trackNumber": 1,
+      "discNumber": 1,
+      "score": 1,
+      "storefront": "TR"
+    },
+    "Edited One": {
+      "title": "Edited One",
+      "artist": "x",
+      "album": "Edited (Deluxe)",
+      "albumArtist": "x",
+      "genre": "Pop",
+      "year": 2015,
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/edited.jpg",
+      "trackNumber": 1,
+      "discNumber": 1,
+      "score": 1,
+      "storefront": "TR"
+    },
+    "Lost One": {
+      "title": "Lost One",
+      "artist": "x",
+      "album": "Lost",
+      "albumArtist": "x",
+      "genre": "Pop",
+      "year": 2015,
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/lost.jpg",
+      "trackNumber": 1,
+      "discNumber": 1,
+      "score": 1,
+      "storefront": "TR"
+    },
+    "Single Song": {
+      "title": "Single Song",
+      "artist": "x",
+      "album": "Single Rec - Single",
+      "albumArtist": "x",
+      "genre": "Pop",
+      "year": 2015,
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/single.jpg",
+      "trackNumber": 1,
+      "discNumber": 1,
+      "score": 1,
+      "storefront": "TR"
+    },
+    "Other Song": {
+      "title": "Other Song",
+      "artist": "x",
+      "album": "Single Rec - Single",
+      "albumArtist": "x",
+      "genre": "Pop",
+      "year": 2015,
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/single.jpg",
+      "trackNumber": 1,
+      "discNumber": 1,
+      "score": 1,
+      "storefront": "TR"
+    },
+    "Big One": {
+      "title": "Big One",
+      "artist": "x",
+      "album": "Big One - Single",
+      "albumArtist": "x",
+      "genre": "Pop",
+      "year": 2015,
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/big-one.jpg",
+      "trackNumber": 1,
+      "discNumber": 1,
+      "score": 1,
+      "storefront": "TR"
+    },
+    "Big Two": {
+      "title": "Big Two",
+      "artist": "x",
+      "album": "Big Two - Single",
+      "albumArtist": "x",
+      "genre": "Pop",
+      "year": 2015,
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/big-two.jpg",
+      "trackNumber": 1,
+      "discNumber": 1,
+      "score": 1,
+      "storefront": "TR"
+    },
+    "Dancing": {
+      "title": "Dancing",
+      "artist": "x",
+      "album": "Greatest Hits",
+      "albumArtist": "x",
+      "genre": "Pop",
+      "year": 2015,
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/abba.jpg",
+      "trackNumber": 1,
+      "discNumber": 1,
+      "score": 1,
+      "storefront": "TR"
+    }
+  },
+  "runs": [
+    {
+      "name": "everything",
+      "ids": null,
+      "mode": "everything",
+      "down": {},
+      "kept": false,
+      "outcome": {
+        "matched": 9,
+        "missed": 2,
+        "coversSaved": 13,
+        "cancelled": false
+      },
+      "last": {
+        "done": 17,
+        "total": 17,
+        "matched": 9,
+        "covers": 13,
+        "throttled": false
+      },
+      "after": {
+        "rows": [
+          {
+            "track_id": "a1",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Alpha One",
+            "artist": "Ann",
+            "album": "Alpha",
+            "album_artist": null,
+            "genre": "rock",
+            "year": 2001,
+            "artwork_url": "file:///kept/alpha.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "a2",
+            "status": "matched",
+            "source": "itunes",
+            "title": "Alpha Two",
+            "artist": "Ann",
+            "album": "Alpha",
+            "album_artist": "x",
+            "genre": "rock",
+            "year": 2001,
+            "artwork_url": "file:///kept/alpha.jpg",
+            "track_number": 2,
+            "disc_number": 1,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "a3",
+            "status": "not_found",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "ab1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 1,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "c1",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Duet",
+            "artist": "Simon & Garfunkel",
+            "album": null,
+            "album_artist": null,
+            "genre": "folk",
+            "year": 1966,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 1,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "h1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/held.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "h2",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/held.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "h3",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Held Three",
+            "artist": "Hal",
+            "album": null,
+            "album_artist": null,
+            "genre": "jazz",
+            "year": 1999,
+            "artwork_url": "file:///kept/held.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "k1",
+            "status": "not_found",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "m1",
+            "status": "manual",
+            "source": null,
+            "title": "Edited One",
+            "artist": "Ed",
+            "album": "Edited",
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/edited.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n1",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 1",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 1,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n2",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 2",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 1,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n3",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 3",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 1,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n4",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 4",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "p1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "q1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/queen.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "q2",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/queen.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "q3",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Somebody to Love",
+            "artist": "Queen",
+            "album": null,
+            "album_artist": null,
+            "genre": "rock",
+            "year": 1976,
+            "artwork_url": "file:///kept/queen.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "r1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": 5,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "s1",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Single Song",
+            "artist": "Sol",
+            "album": "Single Rec - Single",
+            "album_artist": null,
+            "genre": "pop",
+            "year": 2010,
+            "artwork_url": "file:///kept/single.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "s2",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Other Song",
+            "artist": "Sol",
+            "album": "Single Rec - Single",
+            "album_artist": null,
+            "genre": "pop",
+            "year": 2011,
+            "artwork_url": "file:///kept/single.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "t1",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Big One",
+            "artist": "Tia",
+            "album": "Big One - Single",
+            "album_artist": null,
+            "genre": "soul",
+            "year": 2012,
+            "artwork_url": "file:///kept/big-one.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "t2",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Big Two",
+            "artist": "Tia",
+            "album": "Big Two - Single",
+            "album_artist": null,
+            "genre": "soul",
+            "year": 2012,
+            "artwork_url": "file:///kept/big-two.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "w1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/web.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "x1",
+            "status": "not_found",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          }
+        ],
+        "shared": [
+          {
+            "track_id": "a3",
+            "artwork_url": "file:///kept/alpha.jpg"
+          }
+        ],
+        "tags": [
+          {
+            "track_id": "a1",
+            "tag": "favourite",
+            "position": 0,
+            "source": "manual"
+          },
+          {
+            "track_id": "a1",
+            "tag": "rock",
+            "position": 1,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "a2",
+            "tag": "rock",
+            "position": 0,
+            "source": "itunes"
+          },
+          {
+            "track_id": "c1",
+            "tag": "folk",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "h3",
+            "tag": "jazz",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "q3",
+            "tag": "rock",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "s1",
+            "tag": "pop",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "s2",
+            "tag": "pop",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "t1",
+            "tag": "soul",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "t2",
+            "tag": "soul",
+            "position": 0,
+            "source": "musicbrainz"
+          }
+        ],
+        "credits": [
+          {
+            "credit": "simon garfunkel",
+            "one_artist": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "covers",
+      "ids": [
+        "x1",
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "r1",
+        "p1",
+        "m1",
+        "k1"
+      ],
+      "mode": "covers",
+      "down": {},
+      "kept": true,
+      "outcome": {
+        "matched": 0,
+        "missed": 0,
+        "coversSaved": 1,
+        "cancelled": false
+      },
+      "last": {
+        "done": 6,
+        "total": 6,
+        "matched": 0,
+        "covers": 1,
+        "throttled": false
+      },
+      "after": {
+        "rows": [
+          {
+            "track_id": "a1",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Alpha One",
+            "artist": "Ann",
+            "album": "Alpha",
+            "album_artist": null,
+            "genre": "rock",
+            "year": 2001,
+            "artwork_url": "file:///kept/alpha.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "a2",
+            "status": "matched",
+            "source": "itunes",
+            "title": "Alpha Two",
+            "artist": "Ann",
+            "album": "Alpha",
+            "album_artist": "x",
+            "genre": "rock",
+            "year": 2001,
+            "artwork_url": "file:///kept/alpha.jpg",
+            "track_number": 2,
+            "disc_number": 1,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "a3",
+            "status": "not_found",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "ab1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 1,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "c1",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Duet",
+            "artist": "Simon & Garfunkel",
+            "album": null,
+            "album_artist": null,
+            "genre": "folk",
+            "year": 1966,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 1,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "h1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/held.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "h2",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/held.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "h3",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Held Three",
+            "artist": "Hal",
+            "album": null,
+            "album_artist": null,
+            "genre": "jazz",
+            "year": 1999,
+            "artwork_url": "file:///kept/held.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "k1",
+            "status": "not_found",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 1,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "m1",
+            "status": "manual",
+            "source": null,
+            "title": "Edited One",
+            "artist": "Ed",
+            "album": "Edited",
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/edited.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n1",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 1",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 1,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n2",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 2",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 1,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n3",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 3",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 1,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n4",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 4",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "p1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "q1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/queen.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "q2",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/queen.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "q3",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Somebody to Love",
+            "artist": "Queen",
+            "album": null,
+            "album_artist": null,
+            "genre": "rock",
+            "year": 1976,
+            "artwork_url": "file:///kept/queen.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "r1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": 5,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "s1",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Single Song",
+            "artist": "Sol",
+            "album": "Single Rec - Single",
+            "album_artist": null,
+            "genre": "pop",
+            "year": 2010,
+            "artwork_url": "file:///kept/single.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "s2",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Other Song",
+            "artist": "Sol",
+            "album": "Single Rec - Single",
+            "album_artist": null,
+            "genre": "pop",
+            "year": 2011,
+            "artwork_url": "file:///kept/single.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "t1",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Big One",
+            "artist": "Tia",
+            "album": "Big One - Single",
+            "album_artist": null,
+            "genre": "soul",
+            "year": 2012,
+            "artwork_url": "file:///kept/big-one.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "t2",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Big Two",
+            "artist": "Tia",
+            "album": "Big Two - Single",
+            "album_artist": null,
+            "genre": "soul",
+            "year": 2012,
+            "artwork_url": "file:///kept/big-two.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "w1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/web.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "x1",
+            "status": "not_found",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          }
+        ],
+        "shared": [
+          {
+            "track_id": "a3",
+            "artwork_url": "file:///kept/alpha.jpg"
+          },
+          {
+            "track_id": "x1",
+            "artwork_url": "file:///kept/lost.jpg"
+          }
+        ],
+        "tags": [
+          {
+            "track_id": "a1",
+            "tag": "favourite",
+            "position": 0,
+            "source": "manual"
+          },
+          {
+            "track_id": "a1",
+            "tag": "rock",
+            "position": 1,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "a2",
+            "tag": "rock",
+            "position": 0,
+            "source": "itunes"
+          },
+          {
+            "track_id": "c1",
+            "tag": "folk",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "h3",
+            "tag": "jazz",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "q3",
+            "tag": "rock",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "s1",
+            "tag": "pop",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "s2",
+            "tag": "pop",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "t1",
+            "tag": "soul",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "t2",
+            "tag": "soul",
+            "position": 0,
+            "source": "musicbrainz"
+          }
+        ],
+        "credits": [
+          {
+            "credit": "simon garfunkel",
+            "one_artist": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "offline",
+      "ids": null,
+      "mode": "everything",
+      "down": {
+        "musicbrainz": true,
+        "apple": true
+      },
+      "kept": false,
+      "outcome": {
+        "matched": 0,
+        "missed": 0,
+        "coversSaved": 3,
+        "cancelled": false,
+        "stopped": "offline"
+      },
+      "last": {
+        "done": 9,
+        "total": 17,
+        "matched": 0,
+        "covers": 3,
+        "throttled": false,
+        "offline": true
+      },
+      "after": {
+        "rows": [
+          {
+            "track_id": "ab1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 1,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "h1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/held.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "h2",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/held.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "m1",
+            "status": "manual",
+            "source": null,
+            "title": "Edited One",
+            "artist": "Ed",
+            "album": "Edited",
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n1",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 1",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n2",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 2",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n3",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 3",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n4",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 4",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "p1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "q1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/queen.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "q2",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/queen.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "r1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": 5,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "w1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/web.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "x1",
+            "status": "not_found",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          }
+        ],
+        "shared": [],
+        "tags": [
+          {
+            "track_id": "a1",
+            "tag": "favourite",
+            "position": 0,
+            "source": "manual"
+          }
+        ],
+        "credits": []
+      }
+    },
+    {
+      "name": "apple down",
+      "ids": null,
+      "mode": "everything",
+      "down": {
+        "apple": true
+      },
+      "kept": false,
+      "outcome": {
+        "matched": 8,
+        "missed": 1,
+        "coversSaved": 5,
+        "cancelled": false,
+        "unreachable": "apple"
+      },
+      "last": {
+        "done": 17,
+        "total": 17,
+        "matched": 8,
+        "covers": 5,
+        "throttled": false
+      },
+      "after": {
+        "rows": [
+          {
+            "track_id": "a1",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Alpha One",
+            "artist": "Ann",
+            "album": null,
+            "album_artist": null,
+            "genre": "rock",
+            "year": 2001,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "ab1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 1,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "c1",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Duet",
+            "artist": "Simon & Garfunkel",
+            "album": null,
+            "album_artist": null,
+            "genre": "folk",
+            "year": 1966,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "h1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/held.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "h2",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/held.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "h3",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Held Three",
+            "artist": "Hal",
+            "album": null,
+            "album_artist": null,
+            "genre": "jazz",
+            "year": 1999,
+            "artwork_url": "file:///kept/held.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "k1",
+            "status": "not_found",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "m1",
+            "status": "manual",
+            "source": null,
+            "title": "Edited One",
+            "artist": "Ed",
+            "album": "Edited",
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n1",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 1",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n2",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 2",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n3",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 3",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "n4",
+            "status": "matched",
+            "source": null,
+            "title": "Nada 4",
+            "artist": "Nil",
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "p1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "q1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/queen.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "q2",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/queen.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "q3",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Somebody to Love",
+            "artist": "Queen",
+            "album": null,
+            "album_artist": null,
+            "genre": "rock",
+            "year": 1976,
+            "artwork_url": "file:///kept/queen.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "r1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": 5,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "s1",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Single Song",
+            "artist": "Sol",
+            "album": null,
+            "album_artist": null,
+            "genre": "pop",
+            "year": 2010,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "s2",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Other Song",
+            "artist": "Sol",
+            "album": null,
+            "album_artist": null,
+            "genre": "pop",
+            "year": 2011,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "t1",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Big One",
+            "artist": "Tia",
+            "album": null,
+            "album_artist": null,
+            "genre": "soul",
+            "year": 2012,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "t2",
+            "status": "matched",
+            "source": "musicbrainz",
+            "title": "Big Two",
+            "artist": "Tia",
+            "album": null,
+            "album_artist": null,
+            "genre": "soul",
+            "year": 2012,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "w1",
+            "status": "matched",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": "file:///kept/web.jpg",
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          },
+          {
+            "track_id": "x1",
+            "status": "not_found",
+            "source": null,
+            "title": null,
+            "artist": null,
+            "album": null,
+            "album_artist": null,
+            "genre": null,
+            "year": null,
+            "artwork_url": null,
+            "track_number": null,
+            "disc_number": null,
+            "cover_removed_at": null,
+            "searched": 0,
+            "latin_title": null,
+            "latin_artist": null,
+            "native_title": null,
+            "native_artist": null
+          }
+        ],
+        "shared": [],
+        "tags": [
+          {
+            "track_id": "a1",
+            "tag": "favourite",
+            "position": 0,
+            "source": "manual"
+          },
+          {
+            "track_id": "a1",
+            "tag": "rock",
+            "position": 1,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "c1",
+            "tag": "folk",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "h3",
+            "tag": "jazz",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "q3",
+            "tag": "rock",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "s1",
+            "tag": "pop",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "s2",
+            "tag": "pop",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "t1",
+            "tag": "soul",
+            "position": 0,
+            "source": "musicbrainz"
+          },
+          {
+            "track_id": "t2",
+            "tag": "soul",
+            "position": 0,
+            "source": "musicbrainz"
+          }
+        ],
+        "credits": [
+          {
+            "credit": "simon garfunkel",
+            "one_artist": 1
+          }
+        ]
+      }
+    }
+  ],
+  "album": {
+    "songs": [
+      [
+        "b1",
+        "B One",
+        "Bea",
+        "Albumy",
+        "Bea",
+        1,
+        201
+      ],
+      [
+        "b2",
+        "B Two (feat. Cy)",
+        "Bea",
+        "Albumy",
+        "Bea",
+        2,
+        202
+      ],
+      [
+        "b3",
+        "Bee Tree",
+        "Bea",
+        "Albumy",
+        "Bea",
+        3,
+        203
+      ],
+      [
+        "b4",
+        "B Four",
+        "Bea",
+        "Albumy",
+        "Bea",
+        4,
+        204
+      ]
+    ],
+    "rows": [
+      [
+        "b1",
+        "manual",
+        "B One",
+        "Bea",
+        "Albumy",
+        null,
+        null,
+        null
+      ]
+    ],
+    "paths": {
+      "/release-group?": {
+        "release-groups": [
+          {
+            "id": "g-single",
+            "title": "Albumy",
+            "primary-type": "Single"
+          },
+          {
+            "id": "g-albumy",
+            "title": "Albumy",
+            "primary-type": "Album"
+          },
+          {
+            "id": "g-other",
+            "title": "Albumy Live",
+            "primary-type": "Album"
+          }
+        ]
+      },
+      "/release?release-group=g-albumy": {
+        "releases": [
+          {
+            "id": "r-deluxe",
+            "title": "Albumy (Deluxe)",
+            "status": "Official",
+            "date": "2020-05-01",
+            "artist-credit": [
+              {
+                "name": "Bea",
+                "joinphrase": ""
+              }
+            ],
+            "media": [
+              {
+                "position": 1,
+                "format": "CD",
+                "tracks": [
+                  {
+                    "position": 1,
+                    "title": "B One",
+                    "length": 201000,
+                    "recording": {
+                      "title": "B One",
+                      "length": 201000
+                    },
+                    "artist-credit": [
+                      {
+                        "name": "Bea",
+                        "joinphrase": ""
+                      }
+                    ]
+                  },
+                  {
+                    "position": 2,
+                    "title": "B Two",
+                    "length": 202000,
+                    "recording": {
+                      "title": "B Two",
+                      "length": 202000
+                    },
+                    "artist-credit": [
+                      {
+                        "name": "Bea",
+                        "joinphrase": ""
+                      }
+                    ]
+                  },
+                  {
+                    "position": 3,
+                    "title": "B Three",
+                    "length": 203500,
+                    "recording": {
+                      "title": "B Three",
+                      "length": 203500
+                    },
+                    "artist-credit": [
+                      {
+                        "name": "Bea",
+                        "joinphrase": ""
+                      }
+                    ]
+                  },
+                  {
+                    "position": 4,
+                    "title": "Bonus",
+                    "length": 100000,
+                    "recording": {
+                      "title": "Bonus",
+                      "length": 100000
+                    },
+                    "artist-credit": [
+                      {
+                        "name": "Bea",
+                        "joinphrase": ""
+                      }
+                    ]
+                  },
+                  {
+                    "position": 5,
+                    "title": "Extra",
+                    "length": 99000,
+                    "recording": {
+                      "title": "Extra",
+                      "length": 99000
+                    },
+                    "artist-credit": [
+                      {
+                        "name": "Bea",
+                        "joinphrase": ""
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "r-plain",
+            "title": "Albumy",
+            "status": "Official",
+            "date": "2020-04-01",
+            "artist-credit": [
+              {
+                "name": "Bea",
+                "joinphrase": ""
+              }
+            ],
+            "media": [
+              {
+                "position": 1,
+                "format": "CD",
+                "tracks": [
+                  {
+                    "position": 1,
+                    "title": "B One",
+                    "length": 201000,
+                    "recording": {
+                      "title": "B One",
+                      "length": 201000
+                    },
+                    "artist-credit": [
+                      {
+                        "name": "Bea",
+                        "joinphrase": ""
+                      }
+                    ]
+                  },
+                  {
+                    "position": 2,
+                    "title": "B Two",
+                    "length": 202000,
+                    "recording": {
+                      "title": "B Two",
+                      "length": 202000
+                    },
+                    "artist-credit": [
+                      {
+                        "name": "Bea",
+                        "joinphrase": ""
+                      }
+                    ]
+                  },
+                  {
+                    "position": 3,
+                    "title": "B Three",
+                    "length": 203500,
+                    "recording": {
+                      "title": "B Three",
+                      "length": 203500
+                    },
+                    "artist-credit": [
+                      {
+                        "name": "Bea & Cy",
+                        "joinphrase": ""
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "position": 2,
+                "format": "DVD-Video",
+                "tracks": [
+                  {
+                    "position": 1,
+                    "title": "B One (video)",
+                    "length": 201000,
+                    "recording": {
+                      "title": "B One (video)",
+                      "length": 201000
+                    },
+                    "artist-credit": [
+                      {
+                        "name": "Bea",
+                        "joinphrase": ""
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "/release?release-group=g-single": {
+        "releases": [
+          {
+            "id": "r-single",
+            "title": "Albumy",
+            "status": "Official",
+            "date": "2019",
+            "artist-credit": [
+              {
+                "name": "Bea",
+                "joinphrase": ""
+              }
+            ],
+            "media": [
+              {
+                "position": 1,
+                "tracks": [
+                  {
+                    "position": 1,
+                    "title": "Albumy",
+                    "length": 180000,
+                    "recording": {
+                      "title": "Albumy",
+                      "length": 180000
+                    },
+                    "artist-credit": [
+                      {
+                        "name": "Bea",
+                        "joinphrase": ""
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "asked": [
+      "/release-group?query=releasegroup%3A%22Albumy%22%20AND%20artist%3A%22Bea%22&fmt=json&limit=5",
+      "/release?release-group=g-albumy&inc=recordings+media+artist-credits&fmt=json&limit=100",
+      "/release?release-group=g-single&inc=recordings+media+artist-credits&fmt=json&limit=100"
+    ],
+    "outcome": {
+      "matched": 3,
+      "missed": 0,
+      "coversSaved": 3,
+      "cancelled": false
+    },
+    "last": {
+      "done": 4,
+      "total": 4,
+      "matched": 3,
+      "covers": 3,
+      "throttled": false
+    },
+    "after": {
+      "rows": [
+        {
+          "track_id": "b1",
+          "status": "manual",
+          "source": null,
+          "title": "B One",
+          "artist": "Bea",
+          "album": "Albumy",
+          "album_artist": null,
+          "genre": null,
+          "year": null,
+          "artwork_url": "file:///kept/albumy.jpg",
+          "track_number": null,
+          "disc_number": null,
+          "cover_removed_at": null,
+          "searched": 0,
+          "latin_title": null,
+          "latin_artist": null,
+          "native_title": null,
+          "native_artist": null
+        },
+        {
+          "track_id": "b2",
+          "status": "matched",
+          "source": "musicbrainz",
+          "title": "B Two",
+          "artist": "Bea",
+          "album": "Albumy",
+          "album_artist": "Bea",
+          "genre": "indie",
+          "year": 2020,
+          "artwork_url": null,
+          "track_number": 2,
+          "disc_number": null,
+          "cover_removed_at": null,
+          "searched": 0,
+          "latin_title": null,
+          "latin_artist": null,
+          "native_title": null,
+          "native_artist": null
+        },
+        {
+          "track_id": "b3",
+          "status": "matched",
+          "source": "musicbrainz",
+          "title": "B Three",
+          "artist": "Bea & Cy",
+          "album": "Albumy",
+          "album_artist": "Bea",
+          "genre": "indie",
+          "year": 2020,
+          "artwork_url": "file:///kept/albumy.jpg",
+          "track_number": 3,
+          "disc_number": null,
+          "cover_removed_at": null,
+          "searched": 0,
+          "latin_title": null,
+          "latin_artist": null,
+          "native_title": null,
+          "native_artist": null
+        },
+        {
+          "track_id": "b4",
+          "status": "matched",
+          "source": "musicbrainz",
+          "title": "B Four",
+          "artist": "Bea",
+          "album": null,
+          "album_artist": null,
+          "genre": "indie",
+          "year": 2020,
+          "artwork_url": null,
+          "track_number": null,
+          "disc_number": null,
+          "cover_removed_at": null,
+          "searched": 0,
+          "latin_title": null,
+          "latin_artist": null,
+          "native_title": null,
+          "native_artist": null
+        }
+      ],
+      "shared": [
+        {
+          "track_id": "b4",
+          "artwork_url": "file:///kept/albumy.jpg"
+        }
+      ],
+      "tags": [
+        {
+          "track_id": "b2",
+          "tag": "indie",
+          "position": 0,
+          "source": "musicbrainz"
+        },
+        {
+          "track_id": "b2",
+          "tag": "pop",
+          "position": 1,
+          "source": "musicbrainz"
+        },
+        {
+          "track_id": "b3",
+          "tag": "indie",
+          "position": 0,
+          "source": "musicbrainz"
+        },
+        {
+          "track_id": "b3",
+          "tag": "pop",
+          "position": 1,
+          "source": "musicbrainz"
+        },
+        {
+          "track_id": "b4",
+          "tag": "indie",
+          "position": 0,
+          "source": "musicbrainz"
+        }
+      ],
+      "credits": []
+    }
+  },
+  "withoutEdition": [
+    [
+      "Ruins - Single",
+      "Ruins"
+    ],
+    [
+      "Ruins (Deluxe Edition)",
+      "Ruins"
+    ],
+    [
+      "Ruins [Live]",
+      "Ruins"
+    ],
+    [
+      "(Intro)",
+      ""
+    ],
+    [
+      "Numb - EP ",
+      "Numb"
+    ],
+    [
+      "Album (Remastered) (2011)",
+      "Album (Remastered)"
+    ]
+  ],
+  "sameRecordName": [
+    [
+      "Ruins - Single",
+      "Ruins",
+      true
+    ],
+    [
+      "Ruins (Deluxe)",
+      "ruins",
+      true
+    ],
+    [
+      "Ruins",
+      "Ruined",
+      false
+    ],
+    [
+      "",
+      "x",
+      false
+    ],
+    [
+      "(x)",
+      "(y)",
+      false
+    ]
+  ],
+  "looseTitle": [
+    [
+      "Numb (feat. Jay-Z)",
+      "numb"
+    ],
+    [
+      "Numb [2011 Remaster]",
+      "numb"
+    ],
+    [
+      "Numb (Live)",
+      "numb live"
+    ],
+    [
+      "Song (Acoustic Version)",
+      "song acoustic version"
+    ],
+    [
+      "Song ft. Someone",
+      "song"
+    ],
+    [
+      "(Interlude)",
+      "interlude"
+    ],
+    [
+      "Ballad (Demo) [Bonus]",
+      "ballad demo"
+    ]
+  ],
+  "byRecord": [
+    "a",
+    "d",
+    "b",
+    "c",
+    "e",
+    "f"
+  ]
+}

@@ -1,0 +1,114 @@
+// A run of lookups over many songs (src/lookup fills it): how far it has got and how it ended,
+// on Settings › Library › Tags (the phone's Tags screen, metadata.tsx) and under a record's
+// head (AlbumTools.tsx). One run at a time, for the whole app; it goes on behind any page.
+
+import { Measures } from "../generated/measures.slint";
+import { Theme } from "../theme.slint";
+import { PageScroll } from "../page.slint";
+import { Button, ButtonKind } from "../controls.slint";
+import { LinkRow, Note, NoteTone, RowCard, Rule, Section } from "../rows.slint";
+
+// The words of the run, the phone's own (src/words).
+export struct LookupWords {
+    tags: string,
+    tags-note: string,
+    look-up-missing: string,
+    look-up-covers: string,
+    look-up-covers-hint: string,
+    stop: string,
+    album-look-up: string,
+    album-look-up-hint: string,
+    album-stop: string,
+}
+
+export global Lookup {
+    in property <LookupWords> words;
+    // Whether a run is under way, and what it says of itself: how far (`progress`), what it has
+    // found so far (`so-far`), and that a service asked for a pause (`throttled`).
+    in property <bool> running;
+    in property <string> progress;
+    in property <string> so-far;
+    in property <string> throttled;
+    // How the last run ended, where that is worth saying; `outcome-bad` where it went wrong.
+    in property <string> outcome;
+    in property <bool> outcome-bad;
+    // How the library stands: matched, edited, not found, untried.
+    in property <string> summary;
+    // The record whose page is open: its link under the head (Look up this album, or Stop while
+    // it is the one being looked up), whether it can be pressed (one run at a time), and the
+    // line under it while it is looked up and once it has been.
+    in property <string> album-link;
+    in property <bool> album-link-enabled: true;
+    in property <string> album-note;
+    in property <bool> album-note-bad;
+    callback look-up-missing();
+    callback look-up-covers();
+    callback stop();
+    callback album-pressed();
+    // The Tags page opened: the library's count read again.
+    callback opened();
+}
+
+// Library › Library › Tags (the phone's metadata.tsx, its head): how the library stands and the
+// way to look up what is missing, or, while a run is under way, how far it has got and Stop.
+// The phone's list of every song to choose from is not here yet: covers alone are asked for the
+// whole library, as its Select all would.
+export component TagsSettings inherits PageScroll {
+    init => {
+        Lookup.opened();
+    }
+    if !Lookup.running: Section {
+        RowCard {
+            LinkRow {
+                title: Lookup.words.look-up-missing;
+                hint: Lookup.summary;
+                clicked => {
+                    Lookup.look-up-missing();
+                }
+            }
+            Rule { }
+            LinkRow {
+                title: Lookup.words.look-up-covers;
+                hint: Lookup.words.look-up-covers-hint;
+                clicked => {
+                    Lookup.look-up-covers();
+                }
+            }
+        }
+        Note {
+            text: Lookup.outcome;
+            tone: Lookup.outcome-bad ? NoteTone.bad : NoteTone.muted;
+        }
+    }
+    if Lookup.running: Section {
+        VerticalLayout {
+            spacing: Measures.space-xs;
+            // In from the edge as much as the lines under it (Note).
+            HorizontalLayout {
+                padding-left: Measures.space-xs;
+                Text {
+                    text: Lookup.progress;
+                    color: Theme.text;
+                    font-size: Measures.type-body;
+                    wrap: word-wrap;
+                }
+            }
+            Note {
+                text: Lookup.so-far;
+            }
+            Note {
+                text: Lookup.throttled;
+            }
+        }
+        HorizontalLayout {
+            alignment: start;
+            Button {
+                label: Lookup.words.stop;
+                kind: ButtonKind.secondary;
+                clicked => {
+                    Lookup.stop();
+                }
+            }
+        }
+    }
+}

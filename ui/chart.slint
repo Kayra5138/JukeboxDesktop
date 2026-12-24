@@ -1,0 +1,130 @@
+// A period's listening, a column at a time: the phone's BarChart (components/BarChart.tsx),
+// drawn from plain rectangles as the phone draws it from plain views. Above the columns, the
+// one being read and its figure; under them, their names, as many as fit. The column under the
+// pointer is the one read, as the phone's under the finger; a press holds it there, a second
+// press on it lets it go; with nothing pointed at or held, the column being lived through.
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Pressable } from "presses.slint";
+import { Motion } from "look.slint";
+
+// One column: how much of the plot it fills (0–1, never quite nothing when it has anything),
+// its name under it and whether that is worth the room (`major`), the column said in full
+// (`Thursday 24 September`) and its figure said (`3h 12m`), for the readout.
+export struct ChartColumn {
+    share: float,
+    label: string,
+    major: bool,
+    long: string,
+    said: string,
+}
+
+export component BarChart inherits VerticalLayout {
+    in property <[ChartColumn]> columns;
+    // The column being lived through, -1 where none is.
+    in property <int> current: -1;
+    // The column held by a press, -1 for none.
+    in property <int> pinned: -1;
+    // What the chart measures, for a screen reader to call it by.
+    in property <string> label;
+    // Which columns are named, worked out by the page from how far apart they stand, how much
+    // room a name takes and the column being read, which keeps its name (the phone's
+    // `labelled`); [reading] tells it the columns are new.
+    pure callback labelled(length, length, int, int) -> [int];
+    in property <int> reading;
+    // A column pressed: held, or let go if it was the one held.
+    callback pin(int);
+
+    property <int> count: root.columns.length;
+    property <int> under: -1;
+    property <int> touched: root.under >= 0 ? root.under : root.pinned;
+    property <int> shown: root.touched >= 0 ? root.touched : (root.current >= 0 ? root.current : root.count - 1);
+    // How far apart the columns stand: the gaps are real width, which dividing the plot evenly
+    // would drift by across a month.
+    property <length> step: (plot.width + Sizes.chart-gap) / max(1, root.count);
+    property <length> column-width: root.step - Sizes.chart-gap;
+
+    // The readout: the figure, and the column said in full beside it.
+    HorizontalLayout {
+        padding-bottom: Sizes.chart-readout-room;
+        spacing: Measures.space-s;
+        Text {
+            text: root.count > 0 ? root.columns[root.shown].said : "";
+            color: Theme.text;
+            font-size: Sizes.type-readout;
+            font-weight: 600;
+            vertical-alignment: bottom;
+        }
+        Text {
+            horizontal-stretch: 1;
+            text: root.count > 0 ? root.columns[root.shown].long : "";
+            color: Theme.text-muted;
+            font-size: Measures.type-small;
+            vertical-alignment: bottom;
+            overflow: elide;
+        }
+    }
+
+    // For a screen reader one control, which says the column being read and its figure, and
+    // steps to the next or the one before.
+    plot := Rectangle {
+        height: Sizes.chart-plot;
+        accessible-role: slider;
+        accessible-label: root.label;
+        accessible-value: root.count > 0 ? root.columns[root.shown].long + ": " + root.columns[root.shown].said : "";
+        accessible-action-increment => {
+            root.pin(min(root.shown + 1, root.count - 1));
+        }
+        accessible-action-decrement => {
+            root.pin(max(root.shown - 1, 0));
+        }
+        for column[i] in root.columns: Pressable {
+            // No ripple: a column read as the pointer crosses it.
+            ripples: false;
+            // As wide as its share of the plot, gaps and all, so that the pointer is always
+            // over one column or the next and the readout does not flick back between them.
+            x: i * root.step - Sizes.chart-gap / 2;
+            width: root.step;
+            border-radius: Sizes.chart-bar-corner;
+            accessible-role: none;
+            changed hovered => {
+                if self.hovered {
+                    root.under = i;
+                } else if root.under == i {
+                    root.under = -1;
+                }
+            }
+            clicked => {
+                root.pin(i);
+            }
+            Rectangle {
+                // Grown from its foot as the figures change.
+                property <float> grown: column.share;
+                animate grown { duration: Motion.still ? 0ms : 320ms; }
+                x: Sizes.chart-gap / 2;
+                width: root.column-width;
+                height: parent.height * self.grown;
+                y: parent.height - self.height;
+                border-radius: Sizes.chart-bar-corner;
+                background: i == root.shown ? Theme.accent : Theme.accent-unlit;
+            }
+        }
+    }
+
+    // The names under the columns, each centred on its own and free to be wider than it, since
+    // the columns either side of a named one are left unnamed.
+    Rectangle {
+        height: Sizes.chart-label-top + Measures.line-label;
+        for index in root.labelled(root.step, Sizes.chart-label-width, root.touched, root.reading): Text {
+            x: index * root.step + root.column-width / 2 - Sizes.chart-label-width / 2;
+            y: Sizes.chart-label-top;
+            width: Sizes.chart-label-width;
+            text: root.columns[index].label;
+            color: index == root.shown ? Theme.accent : Theme.text-faint;
+            font-size: Sizes.type-chart-label;
+            horizontal-alignment: center;
+        }
+    }
+}

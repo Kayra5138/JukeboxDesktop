@@ -1,0 +1,130 @@
+// What a phone connected plays, while it plays, for it to be continued here (src/handoff.rs,
+// docs/sync-protocol.md §7.3): the phone's strip of what the computer plays, mirrored (its
+// ThereStrip, "exactly like the phone's"), a bar along the foot right over the bar
+// of what is playing, of the same kind (FootPane: floating with its margins, its corner, rim,
+// glass and light; otherwise a strip across the foot with its line along the top).
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { FootPane } from "glass.slint";
+import { Icon, TextButton } from "controls.slint";
+import { CardCross } from "cards.slint";
+import { MiniLook } from "mini-player.slint";
+
+// The strip as src/handoff.rs says it: the phone's song and artist; its cover, this computer's
+// own where the song is here, else the phone's by its hash (`cover` where `has-cover`); the
+// whole said with the phone's name for a screen reader (`said`), which is written nowhere; the
+// word that continues it (`action`); its cross puts it away until the phone's song changes.
+// While the song is fetched first, how far that has come in `title`, and nothing to press.
+// While both play together (`together`, §7.3), the line under the song says so, the word is
+// Play apart (`continue-here` then ends it, src/together.rs), and there is no cross: the strip
+// stays for as long as they are together. Both devices, one control (`linked`, §7.4): offered
+// beside Continue here (`also`, pressed `also-pressed`); while linked the line under the song
+// says "Both devices", the word is Let go, and there is no cross (`together` is set as well).
+export global Handoff {
+    in property <bool> shown;
+    in property <string> title;
+    in property <string> artist;
+    in property <string> said;
+    in property <string> action;
+    in property <image> cover;
+    in property <bool> has-cover;
+    in property <bool> together;
+    // Linked (§7.4): the mark is both devices rather than the phone.
+    in property <bool> linked;
+    in property <string> also;
+    // As tall as its row, the mini cover's size, with a step of room above and below it
+    // (BarPane's paddingVertical SPACE.s): the window keeps this room over the bar of what is
+    // playing while it shows (app.slint).
+    out property <length> height: MiniLook.cover-size + 2 * Measures.space-s;
+    callback continue-here();
+    callback put-away();
+    callback also-pressed();
+}
+
+// The strip. Where the bar of what is playing has its cover, and as big, the phone's mark with
+// nothing behind it: over the song's cover, in the cover's shape on the bar, white with a soft
+// shadow under it that keeps it read on a light cover; with no cover, larger, in the ink. Then
+// the song and its artist as the bar writes them, Continue here in the accent in the middle of
+// its height, and the card's cross. Placed and sized by the window, as the bar is.
+export component HandoffStrip inherits FootPane {
+    height: Handoff.height;
+    row := HorizontalLayout {
+        padding-left: Measures.space-m;
+        padding-right: Measures.space-m;
+        padding-top: Measures.space-s;
+        padding-bottom: Measures.space-s;
+        spacing: Measures.space-s;
+        mark := Rectangle {
+            width: MiniLook.cover-size;
+            height: MiniLook.cover-size;
+            accessible-role: text;
+            accessible-label: Handoff.said;
+            if Handoff.has-cover: cover := Rectangle {
+                border-radius: MiniLook.round-cover ? Measures.round : Theme.radius-cover;
+                clip: true;
+                Image {
+                    width: parent.width;
+                    height: parent.height;
+                    source: Handoff.cover;
+                    image-fit: ImageFit.cover;
+                }
+            }
+            if Handoff.has-cover: shadow := Icon {
+                y: (parent.height - self.height) / 2 + Sizes.handoff-mark-drop;
+                width: Sizes.handoff-mark-on-cover;
+                height: Sizes.handoff-mark-on-cover;
+                source: Handoff.linked ? @image-url("icons/both-devices-shadow.svg") : @image-url("icons/phone-shadow.svg");
+                ink: Theme.art-sign-shade;
+            }
+            sign := Icon {
+                width: Handoff.has-cover ? Sizes.handoff-mark-on-cover : Sizes.handoff-mark;
+                height: self.width;
+                source: Handoff.linked ? @image-url("icons/both-devices.svg") : @image-url("icons/phone.svg");
+                ink: Handoff.has-cover ? Theme.art-sign : Theme.text;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: Measures.space-xxs;
+            horizontal-stretch: 1;
+            Text {
+                text: Handoff.title;
+                color: Theme.text;
+                font-size: Measures.type-body;
+                font-weight: 600;
+                overflow: elide;
+            }
+            if Handoff.artist != "": Text {
+                text: Handoff.artist;
+                color: Theme.text-muted;
+                font-size: Measures.type-hint;
+                overflow: elide;
+            }
+        }
+        if Handoff.also != "": TextButton {
+            label: Handoff.also;
+            body: true;
+            y: (row.height - self.height) / 2;
+            clicked => {
+                Handoff.also-pressed();
+            }
+        }
+        if Handoff.action != "": TextButton {
+            label: Handoff.action;
+            body: true;
+            strong: true;
+            y: (row.height - self.height) / 2;
+            clicked => {
+                Handoff.continue-here();
+            }
+        }
+        if Handoff.action != "" && !Handoff.together: CardCross {
+            y: (row.height - self.height) / 2;
+            clicked => {
+                Handoff.put-away();
+            }
+        }
+    }
+}

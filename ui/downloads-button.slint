@@ -1,0 +1,193 @@
+// The floating downloads button (the phone's DownloadsButton, src/youtube/button.rs): a round
+// button over the pages while something is being downloaded, and a while after, its ring filling
+// as the one being fetched goes, a mark on its shoulder (how many are left, a tick once all are
+// done, ! where one failed nobody has looked at). Clicked, a small card over it says how it
+// stands, with the way to the downloads' page. On unless turned off (Settings › Downloads &
+// Discover); never over the downloads' own page or the player.
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Motion } from "look.slint";
+import { Pressable } from "presses.slint";
+import { ProgressLine } from "controls.slint";
+import { ProgressRing, StrokeMark, Strokes } from "strokes.slint";
+import { Floating } from "cards.slint";
+import { SectionLabel } from "page.slint";
+import { Chevron } from "rows.slint";
+
+export struct DownloadCount {
+    text: string,
+    bad: bool,
+}
+
+export global DownloadsFloat {
+    // Wanted there: something to say, steadily (button.rs); `seen` fades it in and out.
+    in property <bool> shown;
+    in property <float> progress;
+    in property <string> badge;
+    // The shoulder's mark: 0 a count, 1 all done, 2 a failure not looked at.
+    in property <int> badge-tone;
+    in property <string> said;
+    // The card, and where it opens from: the button's middle in the window.
+    in-out property <bool> open;
+    in-out property <length> at-x;
+    in-out property <length> at-y;
+    in property <string> heading;
+    in property <bool> has-current;
+    in property <string> title;
+    in property <string> status;
+    in property <float> current-progress;
+    in property <string> state;
+    in property <[DownloadCount]> counts;
+    in property <string> open-said;
+    callback open-downloads();
+    // The card opened: filled at once, not at the next look over the downloads.
+    callback opened();
+    callback closed();
+}
+
+export component DownloadsButton inherits Rectangle {
+    // Always there, where it has a place of its own (the foot of the tree down the left), rather
+    // than coming only while there is something to say.
+    in property <bool> kept;
+    width: root.kept ? Sizes.foot-button : Sizes.downloads-button;
+    height: self.width;
+    opacity: root.kept || DownloadsFloat.shown ? 1 : 0;
+    animate opacity { duration: Motion.still ? 0ms : Sizes.tab-slide; }
+    visible: self.opacity > 0;
+    // Flat, whatever the theme writes its surfaces in: over a list that goes on scrolling under
+    // it, a fill of glass let the list be read through the button (the phone's `laid`).
+    // Kept at the foot of the tree, a flat icon as the others there are: no ground
+    // of its own, its ring only while something comes.
+    if !root.kept: Rectangle {
+        border-radius: self.width / 2;
+        background: Theme.bg;
+    }
+    press := Pressable {
+        border-radius: self.width / 2;
+        background: root.kept ? transparent : Theme.surface-raised;
+        accessible-role: button;
+        accessible-label: DownloadsFloat.said;
+        clicked => {
+            DownloadsFloat.at-x = root.absolute-position.x + root.width / 2;
+            // Its card stands over it, clear of it by a step.
+            DownloadsFloat.at-y = root.absolute-position.y - Measures.space-s;
+            DownloadsFloat.open = !DownloadsFloat.open;
+            if DownloadsFloat.open {
+                DownloadsFloat.opened();
+            } else {
+                DownloadsFloat.closed();
+            }
+        }
+        if !root.kept || DownloadsFloat.shown: ProgressRing {
+            size: root.width;
+            thickness: Sizes.downloads-ring;
+            progress: DownloadsFloat.progress;
+        }
+        Strokes {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            size: root.kept ? Sizes.foot-icon : Measures.icon;
+            mark: StrokeMark.download;
+            ink: root.kept && !DownloadsFloat.shown ? Theme.text-muted : Theme.text;
+        }
+    }
+    if DownloadsFloat.badge != "": Rectangle {
+        x: root.width - self.width * 0.8;
+        y: -self.height * 0.2;
+        width: max(Sizes.downloads-badge, count.preferred-width + 2 * Measures.space-xs);
+        height: Sizes.downloads-badge;
+        border-radius: self.height / 2;
+        background: DownloadsFloat.badge-tone == 2 ? Theme.danger : DownloadsFloat.badge-tone == 1 ? Theme.accent : Theme.surface-raised;
+        border-width: Sizes.hairline;
+        border-color: Theme.border-strong;
+        HorizontalLayout {
+            padding-left: Measures.space-xs;
+            padding-right: Measures.space-xs;
+            count := Text {
+                text: DownloadsFloat.badge;
+                color: DownloadsFloat.badge-tone == 0 ? Theme.text : Theme.on-selected;
+                font-size: Measures.type-label;
+                font-weight: 700;
+                vertical-alignment: center;
+                horizontal-alignment: center;
+            }
+        }
+    }
+}
+
+// The card the button opens (the phone's bubble), as every card floats: over the button.
+export component DownloadsCard inherits Floating {
+    placed: true;
+    rises: true;
+    at-x: DownloadsFloat.at-x;
+    at-y: DownloadsFloat.at-y;
+    card-width: Sizes.downloads-card;
+    VerticalLayout {
+        padding: Measures.space-l;
+        spacing: Measures.space-s;
+        SectionLabel {
+            text: DownloadsFloat.heading;
+        }
+        if DownloadsFloat.has-current: VerticalLayout {
+            spacing: Measures.space-xs;
+            Text {
+                text: DownloadsFloat.title;
+                color: Theme.text;
+                font-size: Measures.type-body;
+                font-weight: 600;
+                wrap: word-wrap;
+                overflow: elide;
+                max-height: 2 * Measures.line-body;
+            }
+            Text {
+                text: DownloadsFloat.status;
+                color: Theme.text-muted;
+                font-size: Measures.type-small;
+                overflow: elide;
+            }
+            ProgressLine {
+                value: DownloadsFloat.current-progress;
+            }
+        }
+        if !DownloadsFloat.has-current: Text {
+            text: DownloadsFloat.state;
+            color: Theme.text;
+            font-size: Measures.type-body;
+            font-weight: 600;
+            wrap: word-wrap;
+        }
+        HorizontalLayout {
+            spacing: Measures.space-m;
+            alignment: start;
+            for count in DownloadsFloat.counts: Text {
+                text: count.text;
+                color: count.bad ? Theme.danger : Theme.text-muted;
+                font-size: Measures.type-small;
+            }
+        }
+        Pressable {
+            accessible-role: button;
+            accessible-label: DownloadsFloat.open-said;
+            border-radius: Theme.radius-control;
+            clicked => {
+                DownloadsFloat.open-downloads();
+            }
+            HorizontalLayout {
+                padding-top: Measures.space-s;
+                padding-bottom: Measures.space-s;
+                spacing: Measures.space-s;
+                Text {
+                    text: DownloadsFloat.open-said;
+                    color: Theme.accent;
+                    font-size: Measures.type-body;
+                    font-weight: 600;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+                Chevron { }
+            }
+        }
+    }
+}

@@ -1,0 +1,4437 @@
+{
+  "groups": [
+    {
+      "id": "glassLight"
+    },
+    {
+      "id": "glassDark"
+    },
+    {
+      "id": "flatLight"
+    },
+    {
+      "id": "flatDark"
+    },
+    {
+      "id": "special"
+    }
+  ],
+  "themes": [
+    {
+      "id": "frost",
+      "nameKey": "frost",
+      "group": "glassLight",
+      "base": "light",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#e9eef7",
+        "bar": "#e0e0f866",
+        "surface": "#dcdcf573",
+        "surfaceRaised": "#e6ddf48c",
+        "border": "#1b254a1f",
+        "borderStrong": "#1b254a59",
+        "text": "#161a2b",
+        "textSecondary": "#363c54",
+        "textMuted": "#444b64",
+        "textFaint": "#4d546d",
+        "textDisabled": "#8089a6",
+        "primary": "#161a2b",
+        "onPrimary": "#ffffff",
+        "accent": "#1f4fbd",
+        "onAccent": "#ffffff",
+        "accentMuted": "#1f4fbd66",
+        "accentSoft": "#1f4fbd1f",
+        "danger": "#8f1d17",
+        "dangerSoft": "#8f1d171f",
+        "success": "#165c30",
+        "successSoft": "#165c301f",
+        "warning": "#6e4706",
+        "scrim": "#1b254a4d",
+        "pressed": "#1b254a14",
+        "switchTrack": "#1b254a2e",
+        "switchThumb": "#ffffff",
+        "selected": "#d6cdf2cc",
+        "onSelected": "#161a2b",
+        "outline": "#ffffffb3"
+      },
+      "glass": {
+        "tint": "#e0e0f8",
+        "barWash": "#e0e0f8e3",
+        "frostedWash": "#e0e0f899",
+        "magnify": {
+          "lens": {
+            "strength": 0.12,
+            "across": 0,
+            "fish": 0,
+            "zoom": 0,
+            "blur": 16
+          },
+          "veil": "#e0e0f88c",
+          "sheen": "linear-gradient(90deg, #b3d0ff59 0%, #f0c4e659 100%)",
+          "shadow": "inset 0 1px 0 0 #ffffffff, inset 0 0 0 1px #ffffff59, inset 0 0 14px 0 #ffffff59, inset 0 -1px 0 0 #0b2a4a33",
+          "edge": "#ffffffcc",
+          "halo": {
+            "strength": 0.7,
+            "radius": 14
+          }
+        },
+        "finish": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(0deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(90deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(270deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(90deg, #b3d0ff59 0%, #f0c4e659 100%)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffffff",
+            "inset 0 0 0 1px #ffffff59",
+            "inset 0 -1px 0 0 #0b2a4a33"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff60 0px, #ffffff00 6px)",
+            "linear-gradient(90deg, #b3d0ffcc 0%, #f0c4e6cc 100%)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffffe6",
+            "inset 0 0 0 1px #ffffff73"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff80 0px, #ffffff00 48px)"
+          ],
+          "insets": []
+        },
+        "coverWash": 0.87,
+        "veil": 8,
+        "grain": 0.12
+      },
+      "sky": [
+        "radial-gradient(circle at 12% 10%, #d1c9fce6 0%, #d1c9fc00 60%)",
+        "radial-gradient(circle at 92% 40%, #b4d3f2e6 0%, #b4d3f200 58%)",
+        "radial-gradient(circle at 20% 88%, #b7d2f3e6 0%, #b7d2f300 62%)",
+        "linear-gradient(180deg, #d6dbff 0%, #c5e2ff 100%)"
+      ],
+      "picture": {
+        "name": "frost",
+        "upright": null,
+        "foot": "#aacef2",
+        "over": [
+          "linear-gradient(180deg, #ffffff00 0%, #ffffff00 60%, #ffffff1a 100%)"
+        ]
+      },
+      "page": [
+        "linear-gradient(180deg, #ffffff00 0%, #ffffff00 60%, #ffffff1a 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #ffffff00 0%, #ffffff00 60%, #ffffff1a 100%)"
+        ],
+        "picture": {
+          "name": "frost",
+          "plain": {
+            "glows": [
+              "#b5a3f2",
+              "#abcef1",
+              "#aecdf2"
+            ],
+            "top": "#a7aff2",
+            "foot": "#a6ccf2"
+          },
+          "colours": [
+            "#91beed",
+            "#a6cdf3",
+            "#cedeef",
+            "#dfe0f1",
+            "#ce9fec",
+            "#cbbcf2",
+            "#c8d3eb",
+            "#b6d7f3",
+            "#9ec9f3",
+            "#84baf2",
+            "#d498f0",
+            "#d1a9f0",
+            "#b3cff0",
+            "#a5aaf1",
+            "#a2bef1",
+            "#d6d3f0",
+            "#8979e8",
+            "#edeeee"
+          ],
+          "top": "#a6aef2",
+          "foot": "#aacef2",
+          "readOver": false
+        },
+        "sheen": "linear-gradient(180deg, #ffffff80 0px, #ffffff00 48px)",
+        "shadow": null,
+        "veil": 8,
+        "coverWash": 0.87,
+        "magnify": {
+          "lens": {
+            "strength": 0.12,
+            "across": 0,
+            "fish": 0,
+            "zoom": 0,
+            "blur": 16
+          },
+          "veil": "#e0e0f88c",
+          "sheen": "linear-gradient(90deg, #b3d0ff59 0%, #f0c4e659 100%)",
+          "shadow": "inset 0 1px 0 0 #ffffffff, inset 0 0 0 1px #ffffff59, inset 0 0 14px 0 #ffffff59, inset 0 -1px 0 0 #0b2a4a33",
+          "edge": "#ffffffcc",
+          "halo": {
+            "strength": 0.7,
+            "radius": 14
+          }
+        },
+        "glassTint": "#e0e0f8",
+        "frostedWash": 0.6,
+        "grain": 0.12,
+        "control": {
+          "sheen": "linear-gradient(135deg, #b3d0ff40 0%, #f0c4e640 100%)",
+          "shadow": "inset 0 1px 0 0 #ffffffcc",
+          "markFill": "linear-gradient(90deg, #b3d0ffcc 0%, #f0c4e6cc 100%)",
+          "mark": "inset 0 1px 0 0 #ffffffe6, inset 0 0 0 1px #ffffff73, inset 0 8px 8px -6px #ffffff80"
+        }
+      }
+    },
+    {
+      "id": "auroraLight",
+      "nameKey": "auroraLight",
+      "group": "glassLight",
+      "base": "light",
+      "floats": false,
+      "dynamic": true,
+      "colours": {
+        "bg": "#eeeeee",
+        "bar": "#f8f8f88c",
+        "surface": "#f8f8f899",
+        "surfaceRaised": "#f8f8f8b8",
+        "border": "#14161f1f",
+        "borderStrong": "#14161f59",
+        "text": "#14161f",
+        "textSecondary": "#30343f",
+        "textMuted": "#3d414d",
+        "textFaint": "#464a57",
+        "textDisabled": "#7c8190",
+        "primary": "#14161f",
+        "onPrimary": "#ffffff",
+        "accent": "#14161f",
+        "onAccent": "#ffffff",
+        "accentMuted": "#14161f59",
+        "accentSoft": "#14161f24",
+        "danger": "#8c1c16",
+        "dangerSoft": "#8c1c161f",
+        "success": "#165c30",
+        "successSoft": "#165c301f",
+        "warning": "#6e4706",
+        "scrim": "#14161f4d",
+        "pressed": "#14161f14",
+        "switchTrack": "#14161f2e",
+        "switchThumb": "#ffffff",
+        "selected": "#e4e4ea",
+        "onSelected": "#14161f",
+        "outline": "#ffffffb3"
+      },
+      "glass": {
+        "tint": "#eeeeee",
+        "barWash": "#eeeeeec7",
+        "frostedWash": "#eeeeee9f",
+        "magnify": {
+          "lens": {
+            "strength": 0.28,
+            "across": 0.14,
+            "fish": 0.03,
+            "zoom": 0,
+            "blur": 8
+          },
+          "veil": "#ffffff4d",
+          "sheen": "linear-gradient(180deg, #ffffff66 0%, #ffffff1f 40%, #ffffff00 70%)",
+          "shadow": "inset 0 1px 0 0 #ffffffe6, inset 0 0 0 1px #ffffff4d, inset 0 0 12px 0 #ffffff40",
+          "edge": "#ffffffb3",
+          "halo": {
+            "strength": 0.6,
+            "radius": 12
+          }
+        },
+        "finish": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff20 0px, #ffffff00 6px)",
+            "linear-gradient(0deg, #ffffff20 0px, #ffffff00 6px)",
+            "linear-gradient(90deg, #ffffff20 0px, #ffffff00 6px)",
+            "linear-gradient(270deg, #ffffff20 0px, #ffffff00 6px)",
+            "linear-gradient(180deg, #ffffff66 0%, #ffffff1f 40%, #ffffff00 70%)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffffe6",
+            "inset 0 0 0 1px #ffffff4d"
+          ]
+        },
+        "mark": null,
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff80 0px, #ffffff00 48px)"
+          ],
+          "insets": []
+        },
+        "coverWash": 0.87,
+        "veil": 8,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 10% 8%, #a8cff7eb 0%, #a8cff700 58%)",
+        "radial-gradient(circle at 95% 30%, #eacbf1eb 0%, #eacbf100 58%)",
+        "radial-gradient(circle at 12% 62%, #a2c8f0eb 0%, #a2c8f000 58%)",
+        "radial-gradient(circle at 90% 90%, #f0d2f7eb 0%, #f0d2f700 58%)",
+        "radial-gradient(circle at 50% 45%, #afd5feeb 0%, #afd5fe00 58%)",
+        "linear-gradient(180deg, #eeeeee 0%, #eeeeee 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "radial-gradient(circle at 10% 8%, #a8cff7eb 0%, #a8cff700 58%)",
+        "radial-gradient(circle at 95% 30%, #eacbf1eb 0%, #eacbf100 58%)",
+        "radial-gradient(circle at 12% 62%, #a2c8f0eb 0%, #a2c8f000 58%)",
+        "radial-gradient(circle at 90% 90%, #f0d2f7eb 0%, #f0d2f700 58%)",
+        "radial-gradient(circle at 50% 45%, #afd5feeb 0%, #afd5fe00 58%)",
+        "linear-gradient(180deg, #eeeeee 0%, #eeeeee 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "radial-gradient(circle at 10% 8%, #a8cff7eb 0%, #a8cff700 58%)",
+          "radial-gradient(circle at 95% 30%, #eacbf1eb 0%, #eacbf100 58%)",
+          "radial-gradient(circle at 12% 62%, #a2c8f0eb 0%, #a2c8f000 58%)",
+          "radial-gradient(circle at 90% 90%, #f0d2f7eb 0%, #f0d2f700 58%)",
+          "radial-gradient(circle at 50% 45%, #afd5feeb 0%, #afd5fe00 58%)",
+          "linear-gradient(180deg, #eeeeee 0%, #eeeeee 100%)"
+        ],
+        "fadesOver": true,
+        "coverSky": "day",
+        "pattern": {
+          "beams": [
+            {
+              "at": 0.5280289568938316,
+              "width": 0.18663987651234493,
+              "lean": -31.728639179375023,
+              "colour": "#eef6ff33"
+            },
+            {
+              "at": 0.3591980383498594,
+              "width": 0.11870352626545355,
+              "lean": -31.728639179375023,
+              "colour": "#fcf0ff33"
+            }
+          ],
+          "ribbons": [
+            {
+              "at": 0.5440910792397335,
+              "rise": -0.09415321692358702,
+              "swell": 0.06609145491383969,
+              "waves": 3.0715067232027646,
+              "phase": 0.045300776833473874,
+              "depth": 0.06604233225807549,
+              "from": "#e2f0ff8c",
+              "to": "#fbe7ff8c",
+              "edge": "#ffffffb3"
+            },
+            {
+              "at": 0.6170779605023563,
+              "rise": -0.09415321692358702,
+              "swell": 0.05588730662129819,
+              "waves": 3.0715067232027646,
+              "phase": 3.844212955059887,
+              "depth": 0.06404782088939101,
+              "from": "#fbe7ff8c",
+              "to": "#e2f0ff8c",
+              "edge": "#ffffffb3"
+            }
+          ]
+        },
+        "magnify": {
+          "lens": {
+            "strength": 0.28,
+            "across": 0.14,
+            "fish": 0.03,
+            "zoom": 0,
+            "blur": 8
+          },
+          "veil": "#ffffff4d",
+          "sheen": "linear-gradient(180deg, #ffffff66 0%, #ffffff1f 40%, #ffffff00 70%)",
+          "shadow": "inset 0 1px 0 0 #ffffffe6, inset 0 0 0 1px #ffffff4d, inset 0 0 12px 0 #ffffff40",
+          "edge": "#ffffffb3",
+          "halo": {
+            "strength": 0.6,
+            "radius": 12
+          }
+        },
+        "sheen": "linear-gradient(180deg, #ffffff80 0px, #ffffff00 48px)",
+        "shadow": null,
+        "veil": 8,
+        "coverWash": 0.87
+      }
+    },
+    {
+      "id": "aero",
+      "nameKey": "aero",
+      "group": "glassLight",
+      "base": "light",
+      "floats": true,
+      "dynamic": false,
+      "colours": {
+        "bg": "#92c0fc",
+        "bar": "#ffffff66",
+        "surface": "#ffffff66",
+        "surfaceRaised": "#ffffff1f",
+        "border": "#0b2a4a24",
+        "borderStrong": "#0b2a4a66",
+        "text": "#0b2a4a",
+        "textSecondary": "#122d4a",
+        "textMuted": "#16304d",
+        "textFaint": "#18324f",
+        "textDisabled": "#62809c",
+        "primary": "#0f6fc8",
+        "onPrimary": "#ffffff",
+        "accent": "#042f60",
+        "onAccent": "#ffffff",
+        "accentMuted": "#042f6066",
+        "accentSoft": "#042f6024",
+        "danger": "#5e0d0a",
+        "dangerSoft": "#5e0d0a14",
+        "success": "#083a1b",
+        "successSoft": "#083a1b14",
+        "warning": "#422900",
+        "scrim": "#0b2a4a4d",
+        "pressed": "#0b2a4a1a",
+        "switchTrack": "#0b2a4a33",
+        "switchThumb": "#ffffff",
+        "selected": "#0f6fc8",
+        "onSelected": "#ffffff",
+        "outline": "#ffffffcc"
+      },
+      "glass": {
+        "tint": "#92c0fc",
+        "barWash": "#92c0fccf",
+        "frostedWash": "#92c0fc73",
+        "magnify": {
+          "lens": {
+            "strength": 0.6,
+            "across": 0.2,
+            "fish": 0.12,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#ffffff59",
+          "sheen": "linear-gradient(180deg, #ffffff73 0%, #ffffff26 40%, #ffffff00 70%)",
+          "shadow": "inset 0 1px 0 0 #ffffffff, inset 0 0 0 1px #ffffff59, inset 0 0 14px 0 #ffffff59, inset 0 -1px 0 0 #0b2a4a33",
+          "edge": "#ffffffcc",
+          "halo": {
+            "strength": 0.7,
+            "radius": 14
+          }
+        },
+        "finish": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(0deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(90deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(270deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(180deg, #ffffff73 0%, #ffffff26 40%, #ffffff00 70%)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffffff",
+            "inset 0 0 0 1px #ffffff59",
+            "inset 0 -1px 0 0 #0b2a4a33"
+          ]
+        },
+        "mark": null,
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(0deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(90deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(270deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(180deg, #ffffff8c 0px, #ffffff33 24px, #ffffff00 25px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffffff",
+            "inset 0 0 0 1px #ffffff59",
+            "inset 0 -1px 0 0 #0b2a4a33"
+          ]
+        },
+        "coverWash": 0.92,
+        "veil": 8,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 12% 10%, #e2efefe6 0%, #e2efef00 60%)",
+        "radial-gradient(circle at 92% 40%, #6adce4e6 0%, #6adce400 58%)",
+        "radial-gradient(circle at 20% 88%, #b4e6f0e6 0%, #b4e6f000 62%)",
+        "linear-gradient(180deg, #c4e5eb 0%, #bbe8ec 100%)"
+      ],
+      "picture": {
+        "name": "aero",
+        "upright": null,
+        "foot": "#a1dde6",
+        "over": [
+          "linear-gradient(180deg, #ffffff1a 0%, #ffffff1a 25%, #ffffff59 36%, #ffffff59 70%, #ffffff26 80%, #ffffff26 90%, #ffffff4d 100%)"
+        ]
+      },
+      "page": [
+        "linear-gradient(180deg, #ffffff1a 0%, #ffffff1a 25%, #ffffff59 36%, #ffffff59 70%, #ffffff26 80%, #ffffff26 90%, #ffffff4d 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #ffffff1a 0%, #ffffff1a 25%, #ffffff59 36%, #ffffff59 70%, #ffffff26 80%, #ffffff26 90%, #ffffff4d 100%)"
+        ],
+        "frostedWash": 0.45,
+        "magnify": {
+          "lens": {
+            "strength": 0.6,
+            "across": 0.2,
+            "fish": 0.12,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#ffffff59",
+          "sheen": "linear-gradient(180deg, #ffffff73 0%, #ffffff26 40%, #ffffff00 70%)",
+          "shadow": "inset 0 1px 0 0 #ffffffff, inset 0 0 0 1px #ffffff59, inset 0 0 14px 0 #ffffff59, inset 0 -1px 0 0 #0b2a4a33",
+          "edge": "#ffffffcc",
+          "halo": {
+            "strength": 0.7,
+            "radius": 14
+          }
+        },
+        "picture": {
+          "name": "aero",
+          "plain": {
+            "glows": [
+              "#e2efef",
+              "#6adce4",
+              "#b4e6f0"
+            ],
+            "top": "#bce5ed",
+            "foot": "#ade5eb"
+          },
+          "colours": [
+            "#81dfea",
+            "#a3e0eb",
+            "#ffffff",
+            "#d3efef",
+            "#d1ebea",
+            "#26c4d3",
+            "#97eae7",
+            "#c1e0e9",
+            "#b8ebf0",
+            "#e6f0f0",
+            "#27808e",
+            "#77e8d9",
+            "#bbe9eb",
+            "#9ad4e1",
+            "#31d3e2",
+            "#42ded9",
+            "#01082a",
+            "#ffffff"
+          ],
+          "top": "#b5e3ec",
+          "foot": "#a1dde6",
+          "readOver": false
+        },
+        "sheen": "linear-gradient(180deg, #ffffff8c 0px, #ffffff33 24px, #ffffff00 25px)",
+        "shadow": "inset 0 1px 0 0 #ffffffff, inset 0 0 0 1px #ffffff59, inset 0 0 14px 0 #ffffff59, inset 0 -1px 0 0 #0b2a4a33",
+        "veil": 8,
+        "coverWash": 0.92,
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffffff8c 0%, #ffffff2e 48%, #ffffff0a 50%, #ffffff00 62%, #ffffff00 76%, #c8f3ff40 100%)",
+          "shadow": "inset 0 1px 0 0 #ffffffff, inset 0 -1px 0 0 #0b2a4a59, inset 0 -6px 10px -6px #ffffff80"
+        }
+      }
+    },
+    {
+      "id": "seaglass",
+      "nameKey": "seaglass",
+      "group": "glassLight",
+      "base": "light",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#e6f4f1",
+        "bar": "#dcf2ec66",
+        "surface": "#dcf2ec73",
+        "surfaceRaised": "#ffffff59",
+        "border": "#0b3b3e1f",
+        "borderStrong": "#0b3b3e59",
+        "text": "#10302d",
+        "textSecondary": "#1f413d",
+        "textMuted": "#264a46",
+        "textFaint": "#2b504c",
+        "textDisabled": "#7b9894",
+        "primary": "#10302d",
+        "onPrimary": "#ffffff",
+        "accent": "#095c61",
+        "onAccent": "#ffffff",
+        "accentMuted": "#095c6166",
+        "accentSoft": "#095c611f",
+        "danger": "#8f1d17",
+        "dangerSoft": "#8f1d171f",
+        "success": "#165c30",
+        "successSoft": "#165c301f",
+        "warning": "#6e4706",
+        "scrim": "#0b3b3e4d",
+        "pressed": "#0b3b3e14",
+        "switchTrack": "#0b3b3e2e",
+        "switchThumb": "#ffffff",
+        "selected": "#a9ded6cc",
+        "onSelected": "#10302d",
+        "outline": "#ffffffb3"
+      },
+      "glass": {
+        "tint": "#dcf2ec",
+        "barWash": "#dcf2ecc7",
+        "frostedWash": "#dcf2ec99",
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#dcf2ec8c",
+          "sheen": "linear-gradient(180deg, #ffffff80 0%, #d4f6f033 45%, #ffffff00 70%)",
+          "shadow": "inset 0 1px 0 0 #ffffffe6, inset 0 0 0 1px #ffffff66",
+          "edge": "#ffffffcc",
+          "halo": {
+            "strength": 0.7,
+            "radius": 12
+          }
+        },
+        "finish": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff80 0%, #d4f6f033 45%, #ffffff00 70%)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffffe6",
+            "inset 0 0 0 1px #ffffff66"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff60 0px, #ffffff00 6px)",
+            "linear-gradient(90deg, #bfece4cc 0%, #7fcac4cc 100%)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffffe6",
+            "inset 0 0 0 1px #ffffff73"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff80 0px, #ffffff00 48px)"
+          ],
+          "insets": []
+        },
+        "coverWash": 0.87,
+        "veil": 8,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 12% 10%, #b4eae9e6 0%, #b4eae900 60%)",
+        "radial-gradient(circle at 92% 40%, #c3e9ebe6 0%, #c3e9eb00 58%)",
+        "radial-gradient(circle at 20% 88%, #9dd3d3e6 0%, #9dd3d300 62%)",
+        "linear-gradient(180deg, #b4eaea 0%, #b8e9e9 100%)"
+      ],
+      "picture": {
+        "name": "seaglass",
+        "upright": null,
+        "foot": "#80bebe",
+        "over": [
+          "linear-gradient(180deg, #ffffff00 0%, #ffffff00 60%, #ffffff1a 100%)"
+        ]
+      },
+      "page": [
+        "linear-gradient(180deg, #ffffff00 0%, #ffffff00 60%, #ffffff1a 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #ffffff00 0%, #ffffff00 60%, #ffffff1a 100%)"
+        ],
+        "picture": {
+          "name": "seaglass",
+          "plain": {
+            "glows": [
+              "#b4eae9",
+              "#c3e9eb",
+              "#83c3c3"
+            ],
+            "top": "#98dcdc",
+            "foot": "#80bebe"
+          },
+          "colours": [
+            "#a0e3e1",
+            "#80c4c5",
+            "#7bbfc1",
+            "#d8f0f2",
+            "#8ed4d4",
+            "#72b6b8",
+            "#97dcdb",
+            "#77bbbe",
+            "#67aaae",
+            "#e8f6f7",
+            "#6cb0b2",
+            "#85cbca",
+            "#c2eeed",
+            "#b5e6e7",
+            "#f7fdfd",
+            "#effafa",
+            "#ddf2f3",
+            "#def6f4",
+            "#65a1a1",
+            "#fbffff"
+          ],
+          "top": "#98dcdc",
+          "foot": "#80bebe",
+          "readOver": false
+        },
+        "sheen": "linear-gradient(180deg, #ffffff80 0px, #ffffff00 48px)",
+        "shadow": null,
+        "veil": 8,
+        "coverWash": 0.87,
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#dcf2ec8c",
+          "sheen": "linear-gradient(180deg, #ffffff80 0%, #d4f6f033 45%, #ffffff00 70%)",
+          "shadow": "inset 0 1px 0 0 #ffffffe6, inset 0 0 0 1px #ffffff66",
+          "edge": "#ffffffcc",
+          "halo": {
+            "strength": 0.7,
+            "radius": 12
+          }
+        },
+        "glassTint": "#dcf2ec",
+        "frostedWash": 0.6,
+        "control": {
+          "sheen": "linear-gradient(135deg, #bfece440 0%, #ffffff40 100%)",
+          "shadow": "inset 0 1px 0 0 #ffffffcc",
+          "go": {
+            "fill": "#0d7178",
+            "ink": "#ffffff"
+          },
+          "markFill": "linear-gradient(90deg, #bfece4cc 0%, #7fcac4cc 100%)",
+          "mark": "inset 0 1px 0 0 #ffffffe6, inset 0 0 0 1px #ffffff73, inset 0 8px 8px -6px #ffffff80"
+        }
+      }
+    },
+    {
+      "id": "sakura",
+      "nameKey": "sakura",
+      "group": "glassLight",
+      "base": "light",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#fdeef2",
+        "bar": "#fbe3ea66",
+        "surface": "#fbe3ea73",
+        "surfaceRaised": "#ffffff59",
+        "border": "#5a1f3a1f",
+        "borderStrong": "#5a1f3a59",
+        "text": "#36192a",
+        "textSecondary": "#4f2a3c",
+        "textMuted": "#5c3346",
+        "textFaint": "#633a4d",
+        "textDisabled": "#a58494",
+        "primary": "#36192a",
+        "onPrimary": "#ffffff",
+        "accent": "#9c2049",
+        "onAccent": "#ffffff",
+        "accentMuted": "#9c204966",
+        "accentSoft": "#9c20491f",
+        "danger": "#8f1d17",
+        "dangerSoft": "#8f1d171f",
+        "success": "#165c30",
+        "successSoft": "#165c301f",
+        "warning": "#6e4706",
+        "scrim": "#5a1f3a4d",
+        "pressed": "#5a1f3a14",
+        "switchTrack": "#5a1f3a2e",
+        "switchThumb": "#ffffff",
+        "selected": "#f3b9cbcc",
+        "onSelected": "#36192a",
+        "outline": "#ffffffb3"
+      },
+      "glass": {
+        "tint": "#fbe3ea",
+        "barWash": "#fbe3eac7",
+        "frostedWash": "#fbe3ea99",
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#fbe3ea8c",
+          "sheen": "linear-gradient(180deg, #ffffff80 0%, #ffd6e233 45%, #ffffff00 70%)",
+          "shadow": "inset 0 1px 0 0 #ffffffe6, inset 0 0 0 1px #ffffff66",
+          "edge": "#ffffffcc",
+          "halo": {
+            "strength": 0.7,
+            "radius": 12
+          }
+        },
+        "finish": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff80 0%, #ffd6e233 45%, #ffffff00 70%)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffffe6",
+            "inset 0 0 0 1px #ffffff66"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff60 0px, #ffffff00 6px)",
+            "linear-gradient(90deg, #f6c1d1cc 0%, #e98faecc 100%)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffffe6",
+            "inset 0 0 0 1px #ffffff73"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff80 0px, #ffffff00 48px)"
+          ],
+          "insets": []
+        },
+        "coverWash": 0.87,
+        "veil": 8,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 12% 10%, #e6bfc6e6 0%, #e6bfc600 60%)",
+        "radial-gradient(circle at 92% 40%, #eecfd6e6 0%, #eecfd600 58%)",
+        "radial-gradient(circle at 20% 88%, #e3c2c8e6 0%, #e3c2c800 62%)",
+        "linear-gradient(180deg, #f2e0e4 0%, #f4d5db 100%)"
+      ],
+      "picture": {
+        "name": "sakura",
+        "upright": null,
+        "foot": "#d9b4bc",
+        "over": [
+          "linear-gradient(180deg, #ffffff00 0%, #ffffff00 60%, #ffffff1a 100%)"
+        ]
+      },
+      "page": [
+        "linear-gradient(180deg, #ffffff00 0%, #ffffff00 60%, #ffffff1a 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #ffffff00 0%, #ffffff00 60%, #ffffff1a 100%)"
+        ],
+        "picture": {
+          "name": "sakura",
+          "plain": {
+            "glows": [
+              "#e6bfc6",
+              "#eecfd6",
+              "#e3c2c8"
+            ],
+            "top": "#f5dfe4",
+            "foot": "#d9b4bc"
+          },
+          "colours": [
+            "#f9e5ea",
+            "#eecad1",
+            "#f8dee3",
+            "#cda1aa",
+            "#f4d4da",
+            "#f5dce0",
+            "#fdf9fa",
+            "#dfb3bc",
+            "#ebc3cb",
+            "#d9adb5",
+            "#e3b9c1",
+            "#e6bfc6",
+            "#f1d1d7",
+            "#b48b94",
+            "#faeff2",
+            "#fcf8f9",
+            "#fefafb",
+            "#fdf7f9",
+            "#9b7582",
+            "#fffbfc"
+          ],
+          "top": "#f5dfe4",
+          "foot": "#d9b4bc",
+          "readOver": false
+        },
+        "sheen": "linear-gradient(180deg, #ffffff80 0px, #ffffff00 48px)",
+        "shadow": null,
+        "veil": 8,
+        "coverWash": 0.87,
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#fbe3ea8c",
+          "sheen": "linear-gradient(180deg, #ffffff80 0%, #ffd6e233 45%, #ffffff00 70%)",
+          "shadow": "inset 0 1px 0 0 #ffffffe6, inset 0 0 0 1px #ffffff66",
+          "edge": "#ffffffcc",
+          "halo": {
+            "strength": 0.7,
+            "radius": 12
+          }
+        },
+        "glassTint": "#fbe3ea",
+        "frostedWash": 0.6,
+        "control": {
+          "sheen": "linear-gradient(135deg, #f6c1d140 0%, #ffffff40 100%)",
+          "shadow": "inset 0 1px 0 0 #ffffffcc",
+          "go": {
+            "fill": "#b02c57",
+            "ink": "#ffffff"
+          },
+          "markFill": "linear-gradient(90deg, #f6c1d1cc 0%, #e98faecc 100%)",
+          "mark": "inset 0 1px 0 0 #ffffffe6, inset 0 0 0 1px #ffffff73, inset 0 8px 8px -6px #ffffff80"
+        }
+      }
+    },
+    {
+      "id": "dorfic",
+      "nameKey": "dorfic",
+      "group": "glassLight",
+      "base": "light",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#f4f5f7",
+        "bar": "#ffffffb3",
+        "surface": "#ffffffa6",
+        "surfaceRaised": "#ffffffcc",
+        "border": "#14171f1f",
+        "borderStrong": "#14171f59",
+        "text": "#14171f",
+        "textSecondary": "#262a33",
+        "textMuted": "#32363f",
+        "textFaint": "#363a43",
+        "textDisabled": "#8a8f99",
+        "primary": "#ff6a00",
+        "onPrimary": "#14171f",
+        "accent": "#5e2200",
+        "onAccent": "#ffffff",
+        "accentMuted": "#ff6a0080",
+        "accentSoft": "#ff6a0026",
+        "danger": "#6a0a04",
+        "dangerSoft": "#6a0a0414",
+        "success": "#073d1b",
+        "successSoft": "#073d1b14",
+        "warning": "#4a3000",
+        "scrim": "#14171f4d",
+        "pressed": "#14171f14",
+        "switchTrack": "#14171f2e",
+        "switchThumb": "#ffffff",
+        "selected": "#ff6a00",
+        "onSelected": "#14171f",
+        "outline": "#c0c4cc"
+      },
+      "glass": {
+        "tint": "#f4f5f7",
+        "barWash": "#f4f5f7ab",
+        "frostedWash": "#f4f5f789",
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#ffffff59",
+          "sheen": "linear-gradient(180deg, #ffffff73 0%, #ffffff26 40%, #ffffff00 70%)",
+          "shadow": "inset 0 1px 0 0 #ffffffff, inset 0 0 0 1px #ffffff59, inset 0 0 14px 0 #ffffff59, inset 0 -1px 0 0 #0b2a4a33",
+          "edge": "#ffffffcc",
+          "halo": {
+            "strength": 0.7,
+            "radius": 14
+          }
+        },
+        "finish": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(0deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(90deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(270deg, #ffffff2d 0px, #ffffff00 7px)",
+            "linear-gradient(180deg, #ffffff73 0%, #ffffff26 40%, #ffffff00 70%)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffffff",
+            "inset 0 0 0 1px #ffffff59",
+            "inset 0 -1px 0 0 #0b2a4a33"
+          ]
+        },
+        "mark": null,
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #ff6600 0px, #ff6600 3px, #ff660000 3px)"
+          ],
+          "insets": [
+            "inset 0 -1px 0 0 #14171f1f"
+          ]
+        },
+        "coverWash": 0.9,
+        "veil": 8,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 12% 10%, #ffa567e6 0%, #ffa56700 60%)",
+        "radial-gradient(circle at 92% 40%, #ffa568e6 0%, #ffa56800 58%)",
+        "radial-gradient(circle at 20% 88%, #f8ae1ae6 0%, #f8ae1a00 62%)",
+        "linear-gradient(180deg, #ffd4b8 0%, #ffda7a 100%)"
+      ],
+      "picture": {
+        "name": "dorfic",
+        "upright": 0.12,
+        "foot": "#f8bc37",
+        "over": [
+          "linear-gradient(180deg, #ffffff00 0%, #ffffff00 60%, #ffffff1a 100%)"
+        ]
+      },
+      "page": [
+        "linear-gradient(180deg, #ffffff00 0%, #ffffff00 60%, #ffffff1a 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #ffffff00 0%, #ffffff00 60%, #ffffff1a 100%)"
+        ],
+        "picture": {
+          "name": "dorfic",
+          "plain": {
+            "glows": [
+              "#e37400",
+              "#e87602",
+              "#f6ac16"
+            ],
+            "top": "#e47600",
+            "foot": "#faca40"
+          },
+          "colours": [
+            "#fcc900",
+            "#fab500",
+            "#ed8000",
+            "#e37300",
+            "#e56c00",
+            "#f7a403",
+            "#fce38c",
+            "#fedd29",
+            "#e67900",
+            "#f18901",
+            "#f49702",
+            "#eb7a00",
+            "#e97400",
+            "#da5400",
+            "#fbca2d",
+            "#f9b613",
+            "#a21d00",
+            "#fff7e2"
+          ],
+          "top": "#e87c00",
+          "foot": "#f8bc37",
+          "readOver": false,
+          "upright": 0.12
+        },
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#ffffff59",
+          "sheen": "linear-gradient(180deg, #ffffff73 0%, #ffffff26 40%, #ffffff00 70%)",
+          "shadow": "inset 0 1px 0 0 #ffffffff, inset 0 0 0 1px #ffffff59, inset 0 0 14px 0 #ffffff59, inset 0 -1px 0 0 #0b2a4a33",
+          "edge": "#ffffffcc",
+          "halo": {
+            "strength": 0.7,
+            "radius": 14
+          }
+        },
+        "sheen": "linear-gradient(180deg, #ff6600 0px, #ff6600 3px, #ff660000 3px)",
+        "shadow": "inset 0 -1px 0 0 #14171f1f",
+        "veil": 8,
+        "coverWash": 0.9,
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffffffe6 0%, #ffffff66 48%, #ffffff00 50%, #ffffff00 80%, #ffffff4d 100%)",
+          "shadow": "inset 0 1px 0 0 #ffffffff, inset 0 -1px 0 0 #14171f40",
+          "go": {
+            "fill": "#f25c00",
+            "ink": "#ffffff"
+          }
+        }
+      }
+    },
+    {
+      "id": "citrus",
+      "nameKey": "citrus",
+      "group": "glassLight",
+      "base": "light",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#f6fbe2",
+        "bar": "#f0f8d866",
+        "surface": "#f0f8d873",
+        "surfaceRaised": "#ffffff59",
+        "border": "#26420c1f",
+        "borderStrong": "#26420c59",
+        "text": "#1c2810",
+        "textSecondary": "#2a3a19",
+        "textMuted": "#31421e",
+        "textFaint": "#364822",
+        "textDisabled": "#7f8f6a",
+        "primary": "#1c2810",
+        "onPrimary": "#ffffff",
+        "accent": "#32620a",
+        "onAccent": "#ffffff",
+        "accentMuted": "#32620a66",
+        "accentSoft": "#32620a1f",
+        "danger": "#8f1d17",
+        "dangerSoft": "#8f1d171f",
+        "success": "#165c30",
+        "successSoft": "#165c301f",
+        "warning": "#6e4706",
+        "scrim": "#26420c4d",
+        "pressed": "#26420c14",
+        "switchTrack": "#26420c2e",
+        "switchThumb": "#ffffff",
+        "selected": "#cfe9a3cc",
+        "onSelected": "#1c2810",
+        "outline": "#ffffffb3"
+      },
+      "glass": {
+        "tint": "#f0f8d8",
+        "barWash": "#f0f8d8b8",
+        "frostedWash": "#f0f8d899",
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#f0f8d88c",
+          "sheen": "linear-gradient(180deg, #ffffff80 0%, #fffbd033 45%, #ffffff00 70%)",
+          "shadow": "inset 0 1px 0 0 #ffffffe6, inset 0 0 0 1px #ffffff66",
+          "edge": "#ffffffcc",
+          "halo": {
+            "strength": 0.7,
+            "radius": 12
+          }
+        },
+        "finish": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff80 0%, #fffbd033 45%, #ffffff00 70%)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffffe6",
+            "inset 0 0 0 1px #ffffff66"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff60 0px, #ffffff00 6px)",
+            "linear-gradient(90deg, #e3f5a8cc 0%, #a7d867cc 100%)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffffe6",
+            "inset 0 0 0 1px #ffffff73"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff80 0px, #ffffff00 48px)"
+          ],
+          "insets": []
+        },
+        "coverWash": 0.87,
+        "veil": 8,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 12% 10%, #c3eba4e6 0%, #c3eba400 60%)",
+        "radial-gradient(circle at 92% 40%, #e5f8c6e6 0%, #e5f8c600 58%)",
+        "radial-gradient(circle at 20% 88%, #d1eeb6e6 0%, #d1eeb600 62%)",
+        "linear-gradient(180deg, #d9f0c3 0%, #cce9b6 100%)"
+      ],
+      "picture": {
+        "name": "citrus",
+        "upright": null,
+        "foot": "#bde0a1",
+        "over": [
+          "linear-gradient(180deg, #ffffff00 0%, #ffffff00 60%, #ffffff1a 100%)"
+        ]
+      },
+      "page": [
+        "linear-gradient(180deg, #ffffff00 0%, #ffffff00 60%, #ffffff1a 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #ffffff00 0%, #ffffff00 60%, #ffffff1a 100%)"
+        ],
+        "picture": {
+          "name": "citrus",
+          "plain": {
+            "glows": [
+              "#c3eba4",
+              "#e5f8c6",
+              "#d1eeb6"
+            ],
+            "top": "#d5f2ba",
+            "foot": "#bde0a1"
+          },
+          "colours": [
+            "#d9f6b8",
+            "#bfeca5",
+            "#bceaa1",
+            "#c5efaa",
+            "#b6e296",
+            "#f7fde3",
+            "#a5cf84",
+            "#e6f9c4",
+            "#d0f3b2",
+            "#e1f6bf",
+            "#b0dc8e",
+            "#f4fcda",
+            "#f5fcde",
+            "#bae69c",
+            "#8cb470",
+            "#f3fcde",
+            "#f0fbd5",
+            "#f6fbe0",
+            "#7d9f63",
+            "#fbffef"
+          ],
+          "top": "#d5f2ba",
+          "foot": "#bde0a1",
+          "readOver": false
+        },
+        "sheen": "linear-gradient(180deg, #ffffff80 0px, #ffffff00 48px)",
+        "shadow": null,
+        "veil": 8,
+        "coverWash": 0.87,
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#f0f8d88c",
+          "sheen": "linear-gradient(180deg, #ffffff80 0%, #fffbd033 45%, #ffffff00 70%)",
+          "shadow": "inset 0 1px 0 0 #ffffffe6, inset 0 0 0 1px #ffffff66",
+          "edge": "#ffffffcc",
+          "halo": {
+            "strength": 0.7,
+            "radius": 12
+          }
+        },
+        "glassTint": "#f0f8d8",
+        "frostedWash": 0.6,
+        "control": {
+          "sheen": "linear-gradient(135deg, #e3f5a840 0%, #ffffff40 100%)",
+          "shadow": "inset 0 1px 0 0 #ffffffcc",
+          "go": {
+            "fill": "#3f7a10",
+            "ink": "#ffffff"
+          },
+          "markFill": "linear-gradient(90deg, #e3f5a8cc 0%, #a7d867cc 100%)",
+          "mark": "inset 0 1px 0 0 #ffffffe6, inset 0 0 0 1px #ffffff73, inset 0 8px 8px -6px #ffffff80"
+        }
+      }
+    },
+    {
+      "id": "glass",
+      "nameKey": "glass",
+      "group": "glassDark",
+      "base": "dark",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#060914",
+        "bar": "#0508169e",
+        "surface": "#050816a0",
+        "surfaceRaised": "#1a2347a6",
+        "border": "#b8c8ff1f",
+        "borderStrong": "#b8c8ff5c",
+        "text": "#eef2ff",
+        "textSecondary": "#dde3f7",
+        "textMuted": "#c3cbe6",
+        "textFaint": "#b4bcda",
+        "textDisabled": "#6f7896",
+        "primary": "#b9d3ff",
+        "onPrimary": "#0a1130",
+        "accent": "#b9d3ff",
+        "onAccent": "#0a1130",
+        "accentMuted": "#b9d3ff55",
+        "accentSoft": "#b9d3ff1f",
+        "danger": "#ffc4cf",
+        "dangerSoft": "#ffc4cf1a",
+        "success": "#b0efc4",
+        "successSoft": "#b0efc41a",
+        "warning": "#f5da98",
+        "scrim": "#02040e80",
+        "pressed": "#b9c8ff1f",
+        "switchTrack": "#ffffff26",
+        "switchThumb": "#dde3f7",
+        "selected": "#1f2c5ccc",
+        "onSelected": "#e6e2ff",
+        "outline": "#b8c8ff24"
+      },
+      "glass": {
+        "tint": "#060914",
+        "barWash": "#060914ba",
+        "frostedWash": "#06091495",
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 9
+          },
+          "veil": "#050816a6",
+          "sheen": "linear-gradient(180deg, #ffffff12 0%, #ffffff00 50%)",
+          "shadow": "inset 0 0 0 1px #b9c8ff1f",
+          "edge": "#b9c8ff40",
+          "halo": {
+            "strength": 0.6,
+            "radius": 12
+          }
+        },
+        "finish": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff12 0%, #ffffff00 50%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #b9c8ff1f"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #1f2c5ccc 0%, #2c2160cc 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #b9c8ff88",
+            "inset 0 -2px 0 0 #c9b8ff"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #b9c8ff0f 0px, #b9c8ff00 40px)"
+          ],
+          "insets": []
+        },
+        "coverWash": 0.74,
+        "veil": 8,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 12% 10%, #090012e6 0%, #09001200 60%)",
+        "radial-gradient(circle at 92% 40%, #0c001de6 0%, #0c001d00 58%)",
+        "radial-gradient(circle at 20% 88%, #1d0569e6 0%, #1d056900 62%)",
+        "linear-gradient(180deg, #0c0215 0%, #210249 100%)"
+      ],
+      "picture": {
+        "name": "night",
+        "upright": null,
+        "foot": "#330169",
+        "over": [
+          "linear-gradient(180deg, #00000000 0%, #00000000 60%, #0000001a 100%)"
+        ]
+      },
+      "page": [
+        "linear-gradient(180deg, #00000000 0%, #00000000 60%, #0000001a 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #00000000 0%, #00000000 60%, #0000001a 100%)"
+        ],
+        "picture": {
+          "name": "night",
+          "plain": {
+            "glows": [
+              "#0d0016",
+              "#110123",
+              "#251877"
+            ],
+            "top": "#0e0019",
+            "foot": "#300365"
+          },
+          "colours": [
+            "#0a000f",
+            "#08000c",
+            "#0f0019",
+            "#13092b",
+            "#1c1353",
+            "#0c0015",
+            "#190025",
+            "#1c3683",
+            "#0b0011",
+            "#0f031a",
+            "#200947",
+            "#160226",
+            "#0f0017",
+            "#250244",
+            "#0b0110",
+            "#0e001a",
+            "#060008",
+            "#147dbf"
+          ],
+          "top": "#0f0019",
+          "foot": "#330169",
+          "readOver": false
+        },
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 9
+          },
+          "veil": "#050816a6",
+          "sheen": "linear-gradient(180deg, #ffffff12 0%, #ffffff00 50%)",
+          "shadow": "inset 0 0 0 1px #b9c8ff1f",
+          "edge": "#b9c8ff40",
+          "halo": {
+            "strength": 0.6,
+            "radius": 12
+          }
+        },
+        "sheen": "linear-gradient(180deg, #b9c8ff0f 0px, #b9c8ff00 40px)",
+        "shadow": null,
+        "veil": 8,
+        "coverWash": 0.74,
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffffff0a 0%, #ffffff00 50%)",
+          "shadow": "inset 0 0 0 1px #b9c8ff1a",
+          "mark": "inset 0 0 0 1px #b9c8ff88, inset 0 -2px 0 0 #c9b8ff",
+          "markFill": "linear-gradient(90deg, #1f2c5ccc 0%, #2c2160cc 100%)"
+        }
+      }
+    },
+    {
+      "id": "aurora",
+      "nameKey": "aurora",
+      "group": "glassDark",
+      "base": "dark",
+      "floats": false,
+      "dynamic": true,
+      "colours": {
+        "bg": "#0b0b0b",
+        "bar": "#03030399",
+        "surface": "#0303039e",
+        "surfaceRaised": "#030303b3",
+        "border": "#ffffff1f",
+        "borderStrong": "#ffffff52",
+        "text": "#f4f4f6",
+        "textSecondary": "#e2e2e8",
+        "textMuted": "#d2d2da",
+        "textFaint": "#c8c8d2",
+        "textDisabled": "#80808c",
+        "primary": "#f4f4f6",
+        "onPrimary": "#0b0b0b",
+        "accent": "#f4f4f6",
+        "onAccent": "#0b0b0b",
+        "accentMuted": "#f4f4f659",
+        "accentSoft": "#f4f4f624",
+        "danger": "#ffc4c4",
+        "dangerSoft": "#ffc4c41a",
+        "success": "#b0efc4",
+        "successSoft": "#b0efc41a",
+        "warning": "#f5da98",
+        "scrim": "#00000080",
+        "pressed": "#ffffff1f",
+        "switchTrack": "#ffffff26",
+        "switchThumb": "#e2e2e8",
+        "selected": "#3a3a42",
+        "onSelected": "#f4f4f6",
+        "outline": "#ffffff2e"
+      },
+      "glass": {
+        "tint": "#0b0b0b",
+        "barWash": "#0b0b0bb3",
+        "frostedWash": "#0b0b0b8f",
+        "magnify": {
+          "lens": {
+            "strength": 0.28,
+            "across": 0.14,
+            "fish": 0.03,
+            "zoom": 0,
+            "blur": 8
+          },
+          "veil": "#0000004d",
+          "sheen": "linear-gradient(180deg, #ffffff26 0%, #ffffff0a 40%, #ffffff00 70%)",
+          "shadow": "inset 0 1px 0 0 #ffffff33, inset 0 0 0 1px #ffffff1a",
+          "edge": "#ffffff33",
+          "halo": {
+            "strength": 0.5,
+            "radius": 12
+          }
+        },
+        "finish": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff26 0%, #ffffff0a 40%, #ffffff00 70%)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff33",
+            "inset 0 0 0 1px #ffffff1a"
+          ]
+        },
+        "mark": null,
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff14 0px, #ffffff00 56px)"
+          ],
+          "insets": []
+        },
+        "coverWash": 0.72,
+        "veil": 8,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 10% 8%, #0d2f4feb 0%, #0d2f4f00 58%)",
+        "radial-gradient(circle at 95% 30%, #2e1733eb 0%, #2e173300 58%)",
+        "radial-gradient(circle at 12% 62%, #183a5beb 0%, #183a5b00 58%)",
+        "radial-gradient(circle at 90% 90%, #26102ceb 0%, #26102c00 58%)",
+        "radial-gradient(circle at 50% 45%, #072a4aeb 0%, #072a4a00 58%)",
+        "linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "radial-gradient(circle at 10% 8%, #0d2f4feb 0%, #0d2f4f00 58%)",
+        "radial-gradient(circle at 95% 30%, #2e1733eb 0%, #2e173300 58%)",
+        "radial-gradient(circle at 12% 62%, #183a5beb 0%, #183a5b00 58%)",
+        "radial-gradient(circle at 90% 90%, #26102ceb 0%, #26102c00 58%)",
+        "radial-gradient(circle at 50% 45%, #072a4aeb 0%, #072a4a00 58%)",
+        "linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "radial-gradient(circle at 10% 8%, #0d2f4feb 0%, #0d2f4f00 58%)",
+          "radial-gradient(circle at 95% 30%, #2e1733eb 0%, #2e173300 58%)",
+          "radial-gradient(circle at 12% 62%, #183a5beb 0%, #183a5b00 58%)",
+          "radial-gradient(circle at 90% 90%, #26102ceb 0%, #26102c00 58%)",
+          "radial-gradient(circle at 50% 45%, #072a4aeb 0%, #072a4a00 58%)",
+          "linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 100%)"
+        ],
+        "fadesOver": true,
+        "coverSky": "night",
+        "pattern": {
+          "beams": [
+            {
+              "at": 0.5280289568938316,
+              "width": 0.18663987651234493,
+              "lean": -31.728639179375023,
+              "colour": "#3c669129"
+            },
+            {
+              "at": 0.3591980383498594,
+              "width": 0.11870352626545355,
+              "lean": -31.728639179375023,
+              "colour": "#76567d29"
+            }
+          ],
+          "ribbons": [
+            {
+              "at": 0.5440910792397335,
+              "rise": -0.09415321692358702,
+              "swell": 0.06609145491383969,
+              "waves": 3.0715067232027646,
+              "phase": 0.045300776833473874,
+              "depth": 0.06604233225807549,
+              "from": "#2b557f99",
+              "to": "#64456b99",
+              "edge": "#85b2e28c"
+            },
+            {
+              "at": 0.6170779605023563,
+              "rise": -0.09415321692358702,
+              "swell": 0.05588730662129819,
+              "waves": 3.0715067232027646,
+              "phase": 3.844212955059887,
+              "depth": 0.06404782088939101,
+              "from": "#64456b99",
+              "to": "#2b557f99",
+              "edge": "#c3a0cb8c"
+            }
+          ]
+        },
+        "magnify": {
+          "lens": {
+            "strength": 0.28,
+            "across": 0.14,
+            "fish": 0.03,
+            "zoom": 0,
+            "blur": 8
+          },
+          "veil": "#0000004d",
+          "sheen": "linear-gradient(180deg, #ffffff26 0%, #ffffff0a 40%, #ffffff00 70%)",
+          "shadow": "inset 0 1px 0 0 #ffffff33, inset 0 0 0 1px #ffffff1a",
+          "edge": "#ffffff33",
+          "halo": {
+            "strength": 0.5,
+            "radius": 12
+          }
+        },
+        "sheen": "linear-gradient(180deg, #ffffff14 0px, #ffffff00 56px)",
+        "shadow": null,
+        "veil": 8,
+        "coverWash": 0.72
+      }
+    },
+    {
+      "id": "sundown",
+      "nameKey": "sundown",
+      "group": "glassDark",
+      "base": "dark",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#050306",
+        "bar": "#05030699",
+        "surface": "#0a050a99",
+        "surfaceRaised": "#ffffff14",
+        "border": "#ffffff1f",
+        "borderStrong": "#ffffff5c",
+        "text": "#fdf2f6",
+        "textSecondary": "#f3e2e9",
+        "textMuted": "#e6cfd8",
+        "textFaint": "#dcc2cd",
+        "textDisabled": "#8a6f7c",
+        "primary": "#ff4f9e",
+        "onPrimary": "#050306",
+        "accent": "#ffb3d6",
+        "onAccent": "#050306",
+        "accentMuted": "#ffb3d652",
+        "accentSoft": "#ffb3d61f",
+        "danger": "#ffc2ad",
+        "dangerSoft": "#ffc2ad1a",
+        "success": "#b8f2c8",
+        "successSoft": "#b8f2c81a",
+        "warning": "#ffe08a",
+        "scrim": "#00000080",
+        "pressed": "#ff2f8c26",
+        "switchTrack": "#ffffff26",
+        "switchThumb": "#f3e2e9",
+        "selected": "#ff2f8c1a",
+        "onSelected": "#fdf2f6",
+        "outline": "#ff2f8c66"
+      },
+      "glass": {
+        "tint": "#050306",
+        "barWash": "#050306ad",
+        "frostedWash": "#0503068b",
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#050306a6",
+          "sheen": "linear-gradient(180deg, #ffffff0d 0%, #ffffff00 50%)",
+          "shadow": "inset 0 0 0 1px #ff2f8c26, inset 0 -10px 18px -8px #ff2f8c40, inset 0 8px 14px -10px #ff2f8c1f",
+          "edge": "#ff2f8ccc",
+          "halo": {
+            "strength": 0.8,
+            "radius": 14
+          }
+        },
+        "finish": {
+          "layers": [
+            "linear-gradient(0deg, #ff2f8c27 0px, #ff2f8c00 11px)",
+            "linear-gradient(90deg, #ff2f8c04 0px, #ff2f8c00 1px)",
+            "linear-gradient(270deg, #ff2f8c04 0px, #ff2f8c00 1px)",
+            "linear-gradient(180deg, #ff2f8c0b 0px, #ff2f8c00 5px)",
+            "linear-gradient(180deg, #ffffff0d 0%, #ffffff00 50%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #ff2f8c26"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(180deg, #ff2f8c33 0px, #ff2f8c00 7px)",
+            "linear-gradient(0deg, #ff2f8c33 0px, #ff2f8c00 7px)",
+            "linear-gradient(90deg, #ff2f8c33 0px, #ff2f8c00 7px)",
+            "linear-gradient(270deg, #ff2f8c33 0px, #ff2f8c00 7px)"
+          ],
+          "insets": [
+            "inset 0 -2px 0 0 #ff4f9e"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(0deg, #ff2f8c1a 0px, #ff2f8c00 9px)",
+            "linear-gradient(180deg, #ffffff0d 0px, #ffffff00 40px)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #ff2f8c1f"
+          ]
+        },
+        "coverWash": 0.78,
+        "veil": 8,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 12% 10%, #400e38e6 0%, #400e3800 60%)",
+        "radial-gradient(circle at 92% 40%, #651e38e6 0%, #651e3800 58%)",
+        "radial-gradient(circle at 20% 88%, #0b0303e6 0%, #0b030300 62%)",
+        "linear-gradient(180deg, #290d2d 0%, #090405 100%)"
+      ],
+      "picture": {
+        "name": "sundown",
+        "upright": null,
+        "foot": "#0a0404",
+        "over": [
+          "linear-gradient(180deg, #00000026 0%, #0000004d 45%, #00000099 62%, #00000099 78%, #0000004d 90%, #00000026 100%)"
+        ]
+      },
+      "page": [
+        "linear-gradient(180deg, #00000026 0%, #0000004d 45%, #00000099 62%, #00000099 78%, #0000004d 90%, #00000026 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #00000026 0%, #0000004d 45%, #00000099 62%, #00000099 78%, #0000004d 90%, #00000026 100%)"
+        ],
+        "picture": {
+          "name": "sundown",
+          "plain": {
+            "glows": [
+              "#4d1b45",
+              "#793048",
+              "#100505"
+            ],
+            "top": "#401b46",
+            "foot": "#0a0405"
+          },
+          "colours": [
+            "#902951",
+            "#d5578c",
+            "#2c0709",
+            "#120707",
+            "#5b2355",
+            "#d0416f",
+            "#4c1c44",
+            "#0e0406",
+            "#080404",
+            "#a63c5d",
+            "#050204",
+            "#e683a4",
+            "#80284d",
+            "#721e46",
+            "#a62c55",
+            "#351327",
+            "#000000",
+            "#ffffff"
+          ],
+          "top": "#481e50",
+          "foot": "#0a0404",
+          "readOver": false
+        },
+        "sheen": "linear-gradient(180deg, #ffffff0d 0px, #ffffff00 40px)",
+        "shadow": "inset 0 0 0 1px #ff2f8c1f, inset 0 -10px 18px -10px #ff2f8c33",
+        "veil": 8,
+        "coverWash": 0.78,
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#050306a6",
+          "sheen": "linear-gradient(180deg, #ffffff0d 0%, #ffffff00 50%)",
+          "shadow": "inset 0 0 0 1px #ff2f8c26, inset 0 -10px 18px -8px #ff2f8c40, inset 0 8px 14px -10px #ff2f8c1f",
+          "edge": "#ff2f8ccc",
+          "halo": {
+            "strength": 0.8,
+            "radius": 14
+          }
+        },
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffffff0d 0%, #ffffff00 50%)",
+          "shadow": "inset 0 0 0 1px #ff2f8c26, inset 0 -8px 12px -6px #ff2f8c40",
+          "go": {
+            "fill": "#8a2460",
+            "ink": "#ff9cc6"
+          },
+          "mark": "inset 0 -2px 0 0 #ff4f9e, inset 0 0 14px 0 #ff2f8c66"
+        }
+      }
+    },
+    {
+      "id": "abyss",
+      "nameKey": "abyss",
+      "group": "glassDark",
+      "base": "dark",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#021a22",
+        "bar": "#021a2299",
+        "surface": "#021a2099",
+        "surfaceRaised": "#ffffff12",
+        "border": "#78fff01f",
+        "borderStrong": "#78fff05c",
+        "text": "#e6fbf8",
+        "textSecondary": "#cdeeea",
+        "textMuted": "#b5dcd8",
+        "textFaint": "#a2ccc8",
+        "textDisabled": "#5f8582",
+        "primary": "#4ef2e0",
+        "onPrimary": "#021a1c",
+        "accent": "#6ff5e6",
+        "onAccent": "#021a1c",
+        "accentMuted": "#6ff5e652",
+        "accentSoft": "#6ff5e61f",
+        "danger": "#ffb4b4",
+        "dangerSoft": "#ffb4b41a",
+        "success": "#a8f0c8",
+        "successSoft": "#a8f0c81a",
+        "warning": "#ffe08a",
+        "scrim": "#00000080",
+        "pressed": "#4ef2e026",
+        "switchTrack": "#ffffff26",
+        "switchThumb": "#cdeeea",
+        "selected": "#4ef2e0",
+        "onSelected": "#021a1c",
+        "outline": "#4ef2e066"
+      },
+      "glass": {
+        "tint": "#021a22",
+        "barWash": "#021a22bf",
+        "frostedWash": "#021a2299",
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#010d12a6",
+          "sheen": "linear-gradient(180deg, #ffffff12 0%, #ffffff00 50%)",
+          "shadow": "inset 0 0 0 1px #78fff01f, inset 0 -10px 18px -8px #4ef2e033",
+          "edge": "#78fff059",
+          "halo": {
+            "strength": 0.8,
+            "radius": 14
+          }
+        },
+        "finish": {
+          "layers": [
+            "linear-gradient(0deg, #4ef2e01f 0px, #4ef2e000 11px)",
+            "linear-gradient(90deg, #4ef2e003 0px, #4ef2e000 1px)",
+            "linear-gradient(270deg, #4ef2e003 0px, #4ef2e000 1px)",
+            "linear-gradient(180deg, #ffffff12 0%, #ffffff00 50%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #78fff01f"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff2d 0px, #ffffff00 6px)",
+            "linear-gradient(0deg, #ffffff2d 0px, #ffffff00 6px)",
+            "linear-gradient(90deg, #ffffff2d 0px, #ffffff00 6px)",
+            "linear-gradient(270deg, #ffffff2d 0px, #ffffff00 6px)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #a0fff5b3"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(0deg, #4ef2e013 0px, #4ef2e000 9px)",
+            "linear-gradient(180deg, #ffffff0d 0px, #ffffff00 40px)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #78fff014"
+          ]
+        },
+        "coverWash": 0.78,
+        "veil": 8,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 12% 10%, #003840e6 0%, #00384000 60%)",
+        "radial-gradient(circle at 92% 40%, #00171fe6 0%, #00171f00 58%)",
+        "radial-gradient(circle at 20% 88%, #00161be6 0%, #00161b00 62%)",
+        "linear-gradient(180deg, #021f26 0%, #030f13 100%)"
+      ],
+      "picture": {
+        "name": "abyss",
+        "upright": null,
+        "foot": "#010f14",
+        "over": [
+          "linear-gradient(180deg, #00000000 0%, #00000000 60%, #0000001a 100%)"
+        ]
+      },
+      "page": [
+        "linear-gradient(180deg, #00000000 0%, #00000000 60%, #0000001a 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #00000000 0%, #00000000 60%, #0000001a 100%)"
+        ],
+        "picture": {
+          "name": "abyss",
+          "plain": {
+            "glows": [
+              "#10474f",
+              "#031f27",
+              "#031d23"
+            ],
+            "top": "#052e38",
+            "foot": "#010f14"
+          },
+          "colours": [
+            "#021c25",
+            "#084753",
+            "#126b72",
+            "#03222b",
+            "#011118",
+            "#010d14",
+            "#021a23",
+            "#02151d",
+            "#05333d",
+            "#021821",
+            "#011821",
+            "#43b0ac",
+            "#011a22",
+            "#01151d",
+            "#021118",
+            "#010c11",
+            "#00171f",
+            "#001117",
+            "#000a0e",
+            "#edfeff"
+          ],
+          "top": "#052e38",
+          "foot": "#010f14",
+          "readOver": false
+        },
+        "sheen": "linear-gradient(180deg, #ffffff0d 0px, #ffffff00 40px)",
+        "shadow": "inset 0 0 0 1px #78fff014, inset 0 -10px 18px -10px #4ef2e026",
+        "veil": 8,
+        "coverWash": 0.78,
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#010d12a6",
+          "sheen": "linear-gradient(180deg, #ffffff12 0%, #ffffff00 50%)",
+          "shadow": "inset 0 0 0 1px #78fff01f, inset 0 -10px 18px -8px #4ef2e033",
+          "edge": "#78fff059",
+          "halo": {
+            "strength": 0.8,
+            "radius": 14
+          }
+        },
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffffff0d 0%, #ffffff00 50%)",
+          "shadow": "inset 0 0 0 1px #78fff01f, inset 0 -8px 12px -6px #4ef2e033",
+          "go": {
+            "fill": "#4ef2e0",
+            "ink": "#021a1c"
+          },
+          "mark": "inset 0 0 0 1px #a0fff5b3, inset 0 0 12px 0 #ffffff59"
+        }
+      }
+    },
+    {
+      "id": "obsidian",
+      "nameKey": "obsidian",
+      "group": "glassDark",
+      "base": "dark",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#17151c",
+        "bar": "#17151c99",
+        "surface": "#0d0c1099",
+        "surfaceRaised": "#ffffff14",
+        "border": "#ffffff1f",
+        "borderStrong": "#ffffff5c",
+        "text": "#f4f2f8",
+        "textSecondary": "#e2dcef",
+        "textMuted": "#cbc3da",
+        "textFaint": "#bebac8",
+        "textDisabled": "#6e6a78",
+        "primary": "#e9eaee",
+        "onPrimary": "#0c0a10",
+        "accent": "#e4e6ea",
+        "onAccent": "#0c0a10",
+        "accentMuted": "#e4e6ea52",
+        "accentSoft": "#e4e6ea1f",
+        "danger": "#ffb4b4",
+        "dangerSoft": "#ffb4b41a",
+        "success": "#b8f2c8",
+        "successSoft": "#b8f2c81a",
+        "warning": "#ffe08a",
+        "scrim": "#00000080",
+        "pressed": "#ffffff1a",
+        "switchTrack": "#ffffff26",
+        "switchThumb": "#e1e2e5",
+        "selected": "#e9eaee",
+        "onSelected": "#0c0a10",
+        "outline": "#ffffff66"
+      },
+      "glass": {
+        "tint": "#17151c",
+        "barWash": "#17151cc4",
+        "frostedWash": "#17151c9d",
+        "magnify": {
+          "lens": {
+            "strength": 0.2,
+            "across": 0.1,
+            "fish": 0,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#0c0b0fb3",
+          "sheen": "linear-gradient(180deg, #ffffff12 0px, #ffffff00 40px)",
+          "shadow": "inset 0 1px 0 0 #ffffff47, inset 0 0 0 1px #ffffff1a",
+          "edge": "#ffffff66",
+          "halo": {
+            "strength": 0.8,
+            "radius": 14
+          },
+          "rim": "radial-gradient(ellipse at 30% 0%, #c39cffff 0px, #c39cff00 110px), radial-gradient(ellipse at 70% 100%, #ff86cce6 0px, #ff86cc00 60px)"
+        },
+        "finish": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff12 0px, #ffffff00 40px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff47",
+            "inset 0 0 0 1px #ffffff1a"
+          ]
+        },
+        "mark": {
+          "layers": [],
+          "insets": [
+            "inset 0 1px 0 0 #ffffffff",
+            "inset 0 0 0 1px #ffffffe6"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff12 0px, #ffffff00 40px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff24",
+            "inset 0 0 0 1px #ffffff12"
+          ]
+        },
+        "coverWash": 0.78,
+        "veil": 8,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 12% 10%, #07070ae6 0%, #07070a00 60%)",
+        "radial-gradient(circle at 92% 40%, #331e3ae6 0%, #331e3a00 58%)",
+        "radial-gradient(circle at 20% 88%, #08070be6 0%, #08070b00 62%)",
+        "linear-gradient(180deg, #0e0c0f 0%, #0e0d10 100%)"
+      ],
+      "picture": {
+        "name": "obsidian",
+        "upright": null,
+        "foot": "#0e0d11",
+        "over": [
+          "linear-gradient(180deg, #00000000 0%, #00000000 60%, #0000001a 100%)"
+        ]
+      },
+      "page": [
+        "linear-gradient(180deg, #00000000 0%, #00000000 60%, #0000001a 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #00000000 0%, #00000000 60%, #0000001a 100%)"
+        ],
+        "picture": {
+          "name": "obsidian",
+          "plain": {
+            "glows": [
+              "#0c0b0f",
+              "#402a47",
+              "#0d0b10"
+            ],
+            "top": "#0e0c10",
+            "foot": "#0e0d11"
+          },
+          "colours": [
+            "#292131",
+            "#050505",
+            "#3c334a",
+            "#030303",
+            "#040404",
+            "#18151e",
+            "#1f1c26",
+            "#0c0b0f",
+            "#141017",
+            "#070609",
+            "#68406e",
+            "#0a090c",
+            "#120c13",
+            "#08070a",
+            "#402441",
+            "#020202",
+            "#070407",
+            "#050303",
+            "#010101",
+            "#c05582"
+          ],
+          "top": "#0e0c10",
+          "foot": "#0e0d11",
+          "readOver": false
+        },
+        "sheen": "linear-gradient(180deg, #ffffff12 0px, #ffffff00 40px)",
+        "shadow": "inset 0 1px 0 0 #ffffff24, inset 0 0 0 1px #ffffff12",
+        "veil": 8,
+        "coverWash": 0.78,
+        "magnify": {
+          "lens": {
+            "strength": 0.2,
+            "across": 0.1,
+            "fish": 0,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#0c0b0fb3",
+          "sheen": "linear-gradient(180deg, #ffffff12 0px, #ffffff00 40px)",
+          "shadow": "inset 0 1px 0 0 #ffffff47, inset 0 0 0 1px #ffffff1a",
+          "edge": "#ffffff66",
+          "halo": {
+            "strength": 0.8,
+            "radius": 14
+          },
+          "rim": "radial-gradient(ellipse at 30% 0%, #c39cffff 0px, #c39cff00 110px), radial-gradient(ellipse at 70% 100%, #ff86cce6 0px, #ff86cc00 60px)"
+        },
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffffff14 0px, #ffffff00 20px)",
+          "shadow": "inset 0 1px 0 0 #ffffff38, inset 0 0 0 1px #ffffff1a",
+          "go": {
+            "fill": "#e9eaee",
+            "ink": "#0c0a10"
+          },
+          "mark": "inset 0 1px 0 0 #ffffffff, inset 0 0 0 1px #ffffffe6"
+        }
+      }
+    },
+    {
+      "id": "amber",
+      "nameKey": "amber",
+      "group": "glassDark",
+      "base": "dark",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#1a0e06",
+        "bar": "#1a0e0699",
+        "surface": "#2a180a73",
+        "surfaceRaised": "#ffd59a14",
+        "border": "#ffc87833",
+        "borderStrong": "#ffc8785c",
+        "text": "#fbf1e4",
+        "textSecondary": "#f1e2cf",
+        "textMuted": "#e2cdb3",
+        "textFaint": "#d3bc9f",
+        "textDisabled": "#86705a",
+        "primary": "#ffc46b",
+        "onPrimary": "#2a1606",
+        "accent": "#ffd08a",
+        "onAccent": "#2a1606",
+        "accentMuted": "#ffd08a52",
+        "accentSoft": "#ffd08a1f",
+        "danger": "#ffb4a0",
+        "dangerSoft": "#ffb4a01a",
+        "success": "#c8f0a8",
+        "successSoft": "#c8f0a81a",
+        "warning": "#fff0a0",
+        "scrim": "#00000080",
+        "pressed": "#ffc46b26",
+        "switchTrack": "#ffffff26",
+        "switchThumb": "#f1e2cf",
+        "selected": "#ffc46b",
+        "onSelected": "#2a1606",
+        "outline": "#ffc46b66"
+      },
+      "glass": {
+        "tint": "#1a0e06",
+        "barWash": "#1a0e06bd",
+        "frostedWash": "#1a0e0697",
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#120a05a6",
+          "sheen": "linear-gradient(180deg, #ffffff12 0%, #ffffff00 50%)",
+          "shadow": "inset 0 1px 0 0 #ffdca047, inset 0 0 0 1px #ffc8781f, inset 0 -10px 18px -8px #ffb44a26",
+          "edge": "#ffc87866",
+          "halo": {
+            "strength": 0.8,
+            "radius": 14
+          }
+        },
+        "finish": {
+          "layers": [
+            "linear-gradient(0deg, #ffb44a17 0px, #ffb44a00 11px)",
+            "linear-gradient(90deg, #ffb44a02 0px, #ffb44a00 1px)",
+            "linear-gradient(270deg, #ffb44a02 0px, #ffb44a00 1px)",
+            "linear-gradient(180deg, #ffffff12 0%, #ffffff00 50%)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffdca047",
+            "inset 0 0 0 1px #ffc8781f"
+          ]
+        },
+        "mark": {
+          "layers": [],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff99",
+            "inset 0 0 0 1px #ffe6b4cc"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #ffe6c012 0px, #ffe6c000 40px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffdca02e",
+            "inset 0 0 0 1px #ffc87814"
+          ]
+        },
+        "coverWash": 0.78,
+        "veil": 8,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 12% 10%, #000000e6 0%, #00000000 60%)",
+        "radial-gradient(circle at 92% 40%, #020101e6 0%, #02010100 58%)",
+        "radial-gradient(circle at 20% 88%, #0f0600e6 0%, #0f060000 62%)",
+        "linear-gradient(180deg, #000000 0%, #1e0f04 100%)"
+      ],
+      "picture": {
+        "name": "amber",
+        "upright": null,
+        "foot": "#200e01",
+        "over": [
+          "linear-gradient(180deg, #00000000 0%, #00000000 20%, #00000059 45%, #00000059 80%, #00000033 100%)"
+        ]
+      },
+      "page": [
+        "linear-gradient(180deg, #00000000 0%, #00000000 20%, #00000059 45%, #00000059 80%, #00000033 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #00000000 0%, #00000000 20%, #00000059 45%, #00000059 80%, #00000033 100%)"
+        ],
+        "picture": {
+          "name": "amber",
+          "plain": {
+            "glows": [
+              "#000000",
+              "#030101",
+              "#140a01"
+            ],
+            "top": "#000000",
+            "foot": "#200e01"
+          },
+          "colours": [
+            "#000000",
+            "#000101",
+            "#040102",
+            "#080302",
+            "#020001",
+            "#ab4c02",
+            "#e18504",
+            "#d67502",
+            "#441503",
+            "#280e06",
+            "#200602",
+            "#632302",
+            "#ba5b03",
+            "#f2a203",
+            "#c76a05",
+            "#924206",
+            "#7d3103",
+            "#000001",
+            "#000000",
+            "#fed404"
+          ],
+          "top": "#000000",
+          "foot": "#200e01",
+          "readOver": false
+        },
+        "sheen": "linear-gradient(180deg, #ffe6c012 0px, #ffe6c000 40px)",
+        "shadow": "inset 0 1px 0 0 #ffdca02e, inset 0 0 0 1px #ffc87814",
+        "veil": 8,
+        "coverWash": 0.78,
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#120a05a6",
+          "sheen": "linear-gradient(180deg, #ffffff12 0%, #ffffff00 50%)",
+          "shadow": "inset 0 1px 0 0 #ffdca047, inset 0 0 0 1px #ffc8781f, inset 0 -10px 18px -8px #ffb44a26",
+          "edge": "#ffc87866",
+          "halo": {
+            "strength": 0.8,
+            "radius": 14
+          }
+        },
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffe6c014 0%, #ffe6c000 50%)",
+          "shadow": "inset 0 1px 0 0 #ffdca038, inset 0 0 0 1px #ffc8781f",
+          "go": {
+            "fill": "#ffc46b",
+            "ink": "#2a1606"
+          },
+          "mark": "inset 0 1px 0 0 #ffffff99, inset 0 0 0 1px #ffe6b4cc"
+        }
+      }
+    },
+    {
+      "id": "grove",
+      "nameKey": "grove",
+      "group": "glassDark",
+      "base": "dark",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#041a10",
+        "bar": "#041a1099",
+        "surface": "#061e1499",
+        "surfaceRaised": "#b4ffc814",
+        "border": "#b4ffc826",
+        "borderStrong": "#b4ffc85c",
+        "text": "#eefbf1",
+        "textSecondary": "#dcefe0",
+        "textMuted": "#c4dbca",
+        "textFaint": "#b3cdb9",
+        "textDisabled": "#6a8571",
+        "primary": "#d8f36a",
+        "onPrimary": "#132007",
+        "accent": "#d8f36a",
+        "onAccent": "#132007",
+        "accentMuted": "#d8f36a52",
+        "accentSoft": "#d8f36a1f",
+        "danger": "#ffb4a8",
+        "dangerSoft": "#ffb4a81a",
+        "success": "#a8f0c0",
+        "successSoft": "#a8f0c01a",
+        "warning": "#ffe08a",
+        "scrim": "#00000080",
+        "pressed": "#b4ffc826",
+        "switchTrack": "#ffffff26",
+        "switchThumb": "#dcefe0",
+        "selected": "#1b6e48",
+        "onSelected": "#eefbf1",
+        "outline": "#d8f36a66"
+      },
+      "glass": {
+        "tint": "#041a10",
+        "barWash": "#041a10bd",
+        "frostedWash": "#041a1097",
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#03100aa6",
+          "sheen": "linear-gradient(180deg, #ffffff12 0%, #ffffff00 50%)",
+          "shadow": "inset 0 1px 0 0 #c8ffd838, inset 0 0 0 1px #b4ffc81f, inset 0 -10px 18px -8px #50dc8c26",
+          "edge": "#b4ffc859",
+          "halo": {
+            "strength": 0.8,
+            "radius": 14
+          }
+        },
+        "finish": {
+          "layers": [
+            "linear-gradient(0deg, #50dc8c17 0px, #50dc8c00 11px)",
+            "linear-gradient(90deg, #50dc8c02 0px, #50dc8c00 1px)",
+            "linear-gradient(270deg, #50dc8c02 0px, #50dc8c00 1px)",
+            "linear-gradient(180deg, #ffffff12 0%, #ffffff00 50%)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #c8ffd838",
+            "inset 0 0 0 1px #b4ffc81f"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(180deg, #50dc8c2d 0px, #50dc8c00 5px)",
+            "linear-gradient(0deg, #50dc8c2d 0px, #50dc8c00 5px)",
+            "linear-gradient(90deg, #50dc8c2d 0px, #50dc8c00 5px)",
+            "linear-gradient(270deg, #50dc8c2d 0px, #50dc8c00 5px)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #aaffc899"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff0d 0px, #ffffff00 40px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #c8ffd824",
+            "inset 0 0 0 1px #b4ffc814"
+          ]
+        },
+        "coverWash": 0.78,
+        "veil": 8,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 12% 10%, #0a2121e6 0%, #0a212100 60%)",
+        "radial-gradient(circle at 92% 40%, #041310e6 0%, #04131000 58%)",
+        "radial-gradient(circle at 20% 88%, #030402e6 0%, #03040200 62%)",
+        "linear-gradient(180deg, #101d1d 0%, #030503 100%)"
+      ],
+      "picture": {
+        "name": "grove",
+        "upright": null,
+        "foot": "#030503",
+        "over": [
+          "linear-gradient(180deg, #00000000 0%, #00000000 60%, #0000001a 100%)"
+        ]
+      },
+      "page": [
+        "linear-gradient(180deg, #00000000 0%, #00000000 60%, #0000001a 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #00000000 0%, #00000000 60%, #0000001a 100%)"
+        ],
+        "picture": {
+          "name": "grove",
+          "plain": {
+            "glows": [
+              "#142b2b",
+              "#0a1a17",
+              "#050704"
+            ],
+            "top": "#0d1f1f",
+            "foot": "#030503"
+          },
+          "colours": [
+            "#040805",
+            "#1d3b38",
+            "#070e09",
+            "#010101",
+            "#254945",
+            "#112927",
+            "#0b1712",
+            "#0b1d1b",
+            "#172f2b",
+            "#030c08",
+            "#010402",
+            "#0d201e",
+            "#020704",
+            "#020403",
+            "#071510",
+            "#030403",
+            "#11221d",
+            "#000101",
+            "#000000",
+            "#e3eeb1"
+          ],
+          "top": "#0d1f1f",
+          "foot": "#030503",
+          "readOver": false
+        },
+        "sheen": "linear-gradient(180deg, #ffffff0d 0px, #ffffff00 40px)",
+        "shadow": "inset 0 1px 0 0 #c8ffd824, inset 0 0 0 1px #b4ffc814",
+        "veil": 8,
+        "coverWash": 0.78,
+        "magnify": {
+          "lens": {
+            "strength": 0.45,
+            "across": 0.2,
+            "fish": 0.06,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#03100aa6",
+          "sheen": "linear-gradient(180deg, #ffffff12 0%, #ffffff00 50%)",
+          "shadow": "inset 0 1px 0 0 #c8ffd838, inset 0 0 0 1px #b4ffc81f, inset 0 -10px 18px -8px #50dc8c26",
+          "edge": "#b4ffc859",
+          "halo": {
+            "strength": 0.8,
+            "radius": 14
+          }
+        },
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffffff0d 0%, #ffffff00 50%)",
+          "shadow": "inset 0 1px 0 0 #c8ffd82e, inset 0 0 0 1px #b4ffc81f",
+          "go": {
+            "fill": "#d8f36a",
+            "ink": "#132007"
+          },
+          "mark": "inset 0 0 0 1px #aaffc899, inset 0 0 10px 0 #50dc8c59"
+        }
+      }
+    },
+    {
+      "id": "light",
+      "nameKey": "light",
+      "group": "flatLight",
+      "base": "light",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#f4f4f6",
+        "bar": "#fbfbfc",
+        "surface": "#ffffff",
+        "surfaceRaised": "#ececf0",
+        "border": "#e2e2e7",
+        "borderStrong": "#c4c4cb",
+        "text": "#18181b",
+        "textSecondary": "#45454b",
+        "textMuted": "#57575e",
+        "textFaint": "#64646b",
+        "textDisabled": "#8e8e96",
+        "primary": "#18181b",
+        "onPrimary": "#ffffff",
+        "accent": "#1a62c2",
+        "onAccent": "#ffffff",
+        "accentMuted": "#a9cbf2",
+        "accentSoft": "#e1ecfb",
+        "danger": "#b93229",
+        "dangerSoft": "#fbe9e7",
+        "success": "#1c723a",
+        "successSoft": "#e2f3e7",
+        "warning": "#85560a",
+        "scrim": "#00000066",
+        "pressed": "#0000000f",
+        "switchTrack": "#d2d2d9",
+        "switchThumb": "#ffffff",
+        "selected": "#ececf0",
+        "onSelected": "#18181b",
+        "outline": "#0000000f"
+      },
+      "glass": {
+        "tint": "#f4f4f6",
+        "barWash": "#f4f4f6ed",
+        "frostedWash": "#f4f4f6be",
+        "magnify": null,
+        "finish": {
+          "layers": [
+            "linear-gradient(0deg, #1a1a2e10 0px, #1a1a2e00 7px)"
+          ],
+          "insets": [
+            "inset 0 -1px 0 0 #1a1a2e1f"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #1a62c226 0%, #1a62c213 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #1a62c25b"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(0deg, #1a1a2e10 0px, #1a1a2e00 7px)"
+          ],
+          "insets": [
+            "inset 0 -1px 0 0 #1a1a2e1f"
+          ]
+        },
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "linear-gradient(180deg, #f4f4f6 0%, #ececf0 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "linear-gradient(180deg, #f4f4f6 0%, #ececf0 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #f4f4f6 0%, #ececf0 100%)"
+        ],
+        "sheen": null,
+        "shadow": "inset 0 -1px 0 0 #1a1a2e1f, inset 0 -12px 14px -12px #1a1a2e1f",
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": null,
+          "shadow": "inset 0 -1px 0 0 #1a1a2e1f, inset 0 -12px 14px -12px #1a1a2e1f",
+          "markFill": "linear-gradient(90deg, #1a62c226 0%, #1a62c213 100%)",
+          "mark": "inset 0 0 0 1px #1a62c25b"
+        }
+      }
+    },
+    {
+      "id": "coverLight",
+      "nameKey": "coverLight",
+      "group": "flatLight",
+      "base": "light",
+      "floats": false,
+      "dynamic": true,
+      "colours": {
+        "bg": "#f4f4f6",
+        "bar": "#fbfbfc",
+        "surface": "#ffffff",
+        "surfaceRaised": "#ececf0",
+        "border": "#e2e2e7",
+        "borderStrong": "#c4c4cb",
+        "text": "#18181b",
+        "textSecondary": "#45454b",
+        "textMuted": "#57575e",
+        "textFaint": "#64646b",
+        "textDisabled": "#8e8e96",
+        "primary": "#18181b",
+        "onPrimary": "#ffffff",
+        "accent": "#1a62c2",
+        "onAccent": "#ffffff",
+        "accentMuted": "#a9cbf2",
+        "accentSoft": "#e1ecfb",
+        "danger": "#b93229",
+        "dangerSoft": "#fbe9e7",
+        "success": "#1c723a",
+        "successSoft": "#e2f3e7",
+        "warning": "#85560a",
+        "scrim": "#00000066",
+        "pressed": "#0000000f",
+        "switchTrack": "#d2d2d9",
+        "switchThumb": "#ffffff",
+        "selected": "#ececf0",
+        "onSelected": "#18181b",
+        "outline": "#0000000f"
+      },
+      "glass": {
+        "tint": "#f4f4f6",
+        "barWash": "#f4f4f6ed",
+        "frostedWash": "#f4f4f6be",
+        "magnify": null,
+        "finish": {
+          "layers": [
+            "linear-gradient(0deg, #1a1a2e10 0px, #1a1a2e00 7px)"
+          ],
+          "insets": [
+            "inset 0 -1px 0 0 #1a1a2e1f"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #1a62c226 0%, #1a62c213 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #1a62c25b"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(0deg, #1a1a2e10 0px, #1a1a2e00 7px)"
+          ],
+          "insets": [
+            "inset 0 -1px 0 0 #1a1a2e1f"
+          ]
+        },
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "linear-gradient(180deg, #f4f4f6 0%, #ececf0 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "linear-gradient(180deg, #f4f4f6 0%, #ececf0 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #f4f4f6 0%, #ececf0 100%)"
+        ],
+        "sheen": null,
+        "shadow": "inset 0 -1px 0 0 #1a1a2e1f, inset 0 -12px 14px -12px #1a1a2e1f",
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": null,
+          "shadow": "inset 0 -1px 0 0 #1a1a2e1f, inset 0 -12px 14px -12px #1a1a2e1f",
+          "markFill": "linear-gradient(90deg, #1a62c226 0%, #1a62c213 100%)",
+          "mark": "inset 0 0 0 1px #1a62c25b"
+        }
+      }
+    },
+    {
+      "id": "pastel",
+      "nameKey": "pastel",
+      "group": "flatLight",
+      "base": "light",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#fbf3f6",
+        "bar": "#fffafc",
+        "surface": "#ffffff",
+        "surfaceRaised": "#f6e4ec",
+        "border": "#efd9e3",
+        "borderStrong": "#d9b8c8",
+        "text": "#4a3f47",
+        "textSecondary": "#5e515a",
+        "textMuted": "#6f616a",
+        "textFaint": "#71626c",
+        "textDisabled": "#a898a2",
+        "primary": "#4a3f47",
+        "onPrimary": "#ffffff",
+        "accent": "#a3446c",
+        "onAccent": "#ffffff",
+        "accentMuted": "#f0b8cf",
+        "accentSoft": "#fbe4ee",
+        "danger": "#b23a48",
+        "dangerSoft": "#fde8ea",
+        "success": "#2c774f",
+        "successSoft": "#e1f3e8",
+        "warning": "#8a5a14",
+        "scrim": "#3a2f3766",
+        "pressed": "#4a3f470f",
+        "switchTrack": "#e3d3db",
+        "switchThumb": "#ffffff",
+        "selected": "#f6e4ec",
+        "onSelected": "#4a3f47",
+        "outline": "#a3446c14"
+      },
+      "glass": {
+        "tint": "#fbf3f6",
+        "barWash": "#fbf3f6f0",
+        "frostedWash": "#fbf3f6c0",
+        "magnify": null,
+        "finish": {
+          "layers": [
+            "linear-gradient(0deg, #e48aa820 0px, #e48aa800 7px)"
+          ],
+          "insets": [
+            "inset 0 -1px 0 0 #e48aa840"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #a3446c26 0%, #a3446c13 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #a3446c5b"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(0deg, #e48aa820 0px, #e48aa800 7px)"
+          ],
+          "insets": [
+            "inset 0 -1px 0 0 #e48aa840"
+          ]
+        },
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 90% 0%, #ffd1de40 0%, #ffd1de00 45%)",
+        "linear-gradient(180deg, #fbf3f6 0%, #f9edf2 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "radial-gradient(circle at 90% 0%, #ffd1de40 0%, #ffd1de00 45%)",
+        "linear-gradient(180deg, #fbf3f6 0%, #f9edf2 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "radial-gradient(circle at 90% 0%, #ffd1de40 0%, #ffd1de00 45%)",
+          "linear-gradient(180deg, #fbf3f6 0%, #f9edf2 100%)"
+        ],
+        "sheen": null,
+        "shadow": "inset 0 -1px 0 0 #e48aa840, inset 0 -12px 14px -12px #e48aa840",
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": null,
+          "shadow": "inset 0 -1px 0 0 #e48aa840, inset 0 -12px 14px -12px #e48aa840",
+          "markFill": "linear-gradient(90deg, #a3446c26 0%, #a3446c13 100%)",
+          "mark": "inset 0 0 0 1px #a3446c5b"
+        }
+      }
+    },
+    {
+      "id": "ice",
+      "nameKey": "ice",
+      "group": "flatLight",
+      "base": "light",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#eceff4",
+        "bar": "#f5f7fa",
+        "surface": "#ffffff",
+        "surfaceRaised": "#dde3ec",
+        "border": "#d8dee9",
+        "borderStrong": "#b4bdcc",
+        "text": "#2e3440",
+        "textSecondary": "#434c5e",
+        "textMuted": "#566072",
+        "textFaint": "#5f697b",
+        "textDisabled": "#8f98a8",
+        "primary": "#2e3440",
+        "onPrimary": "#ffffff",
+        "accent": "#416392",
+        "onAccent": "#ffffff",
+        "accentMuted": "#a9c1de",
+        "accentSoft": "#e1eaf5",
+        "danger": "#b23b46",
+        "dangerSoft": "#f8e6e8",
+        "success": "#3f7150",
+        "successSoft": "#e1f0e5",
+        "warning": "#8a6116",
+        "scrim": "#2e344066",
+        "pressed": "#2e34400f",
+        "switchTrack": "#cdd4df",
+        "switchThumb": "#ffffff",
+        "selected": "#dde3ec",
+        "onSelected": "#2e3440",
+        "outline": "#41639226"
+      },
+      "glass": {
+        "tint": "#eceff4",
+        "barWash": "#eceff4f7",
+        "frostedWash": "#eceff4c6",
+        "magnify": null,
+        "finish": {
+          "layers": [
+            "linear-gradient(0deg, #4163921a 0px, #41639200 7px)"
+          ],
+          "insets": [
+            "inset 0 -1px 0 0 #41639233"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #41639226 0%, #41639213 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #4163925b"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(0deg, #4163921a 0px, #41639200 7px)"
+          ],
+          "insets": [
+            "inset 0 -1px 0 0 #41639233"
+          ]
+        },
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 10% 0%, #ffffffb3 0%, #ffffff00 45%)",
+        "linear-gradient(180deg, #eceff4 0%, #e5eaf1 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "radial-gradient(circle at 10% 0%, #ffffffb3 0%, #ffffff00 45%)",
+        "linear-gradient(180deg, #eceff4 0%, #e5eaf1 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "radial-gradient(circle at 10% 0%, #ffffffb3 0%, #ffffff00 45%)",
+          "linear-gradient(180deg, #eceff4 0%, #e5eaf1 100%)"
+        ],
+        "sheen": null,
+        "shadow": "inset 0 -1px 0 0 #41639233, inset 0 -12px 14px -12px #41639233",
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": null,
+          "shadow": "inset 0 -1px 0 0 #41639233, inset 0 -12px 14px -12px #41639233",
+          "markFill": "linear-gradient(90deg, #41639226 0%, #41639213 100%)",
+          "mark": "inset 0 0 0 1px #4163925b"
+        }
+      }
+    },
+    {
+      "id": "lavender",
+      "nameKey": "lavender",
+      "group": "flatLight",
+      "base": "light",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#f4f1fa",
+        "bar": "#faf8fd",
+        "surface": "#ffffff",
+        "surfaceRaised": "#e7e0f4",
+        "border": "#e0d8ee",
+        "borderStrong": "#c0b4d6",
+        "text": "#3a3350",
+        "textSecondary": "#4f4767",
+        "textMuted": "#5f5778",
+        "textFaint": "#686081",
+        "textDisabled": "#9d95b3",
+        "primary": "#3a3350",
+        "onPrimary": "#ffffff",
+        "accent": "#6b4fb3",
+        "onAccent": "#ffffff",
+        "accentMuted": "#c5b5ea",
+        "accentSoft": "#ebe4f8",
+        "danger": "#b63a3f",
+        "dangerSoft": "#fbe7e8",
+        "success": "#2f7350",
+        "successSoft": "#e0f2e7",
+        "warning": "#855a12",
+        "scrim": "#2a243c66",
+        "pressed": "#3a33500f",
+        "switchTrack": "#d6cfe4",
+        "switchThumb": "#ffffff",
+        "selected": "#e7e0f4",
+        "onSelected": "#3a3350",
+        "outline": "#6b4fb333"
+      },
+      "glass": {
+        "tint": "#f4f1fa",
+        "barWash": "#f4f1faf0",
+        "frostedWash": "#f4f1fac0",
+        "magnify": null,
+        "finish": {
+          "layers": [
+            "linear-gradient(0deg, #6b4fb310 0px, #6b4fb300 7px)"
+          ],
+          "insets": [
+            "inset 0 -1px 0 0 #6b4fb31f"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #6b4fb326 0%, #6b4fb313 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #6b4fb35b"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(0deg, #6b4fb310 0px, #6b4fb300 7px)"
+          ],
+          "insets": [
+            "inset 0 -1px 0 0 #6b4fb31f"
+          ]
+        },
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 50% 0%, #d8ccf566 0%, #d8ccf500 60%)",
+        "linear-gradient(180deg, #f4f1fa 0%, #fbfaff 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "radial-gradient(circle at 50% 0%, #d8ccf566 0%, #d8ccf500 60%)",
+        "linear-gradient(180deg, #f4f1fa 0%, #fbfaff 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "radial-gradient(circle at 50% 0%, #d8ccf566 0%, #d8ccf500 60%)",
+          "linear-gradient(180deg, #f4f1fa 0%, #fbfaff 100%)"
+        ],
+        "sheen": null,
+        "shadow": "inset 0 -1px 0 0 #6b4fb31f, inset 0 -12px 14px -12px #6b4fb31f",
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": null,
+          "shadow": "inset 0 -1px 0 0 #6b4fb31f, inset 0 -12px 14px -12px #6b4fb31f",
+          "markFill": "linear-gradient(90deg, #6b4fb326 0%, #6b4fb313 100%)",
+          "mark": "inset 0 0 0 1px #6b4fb35b"
+        }
+      }
+    },
+    {
+      "id": "peach",
+      "nameKey": "peach",
+      "group": "flatLight",
+      "base": "light",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#fff4ec",
+        "bar": "#fffaf5",
+        "surface": "#ffffff",
+        "surfaceRaised": "#fbe3d3",
+        "border": "#f5d9c7",
+        "borderStrong": "#e0b79e",
+        "text": "#4a3229",
+        "textSecondary": "#624539",
+        "textMuted": "#735547",
+        "textFaint": "#7c5d4f",
+        "textDisabled": "#b3968a",
+        "primary": "#4a3229",
+        "onPrimary": "#ffffff",
+        "accent": "#b04426",
+        "onAccent": "#ffffff",
+        "accentMuted": "#f6b79c",
+        "accentSoft": "#fde6d9",
+        "danger": "#a3214c",
+        "dangerSoft": "#fde6ea",
+        "success": "#2f7347",
+        "successSoft": "#e3f2e4",
+        "warning": "#855a0c",
+        "scrim": "#3a251d66",
+        "pressed": "#4a32290f",
+        "switchTrack": "#ecd5c7",
+        "switchThumb": "#ffffff",
+        "selected": "#fbe3d3",
+        "onSelected": "#4a3229",
+        "outline": "#b0442614"
+      },
+      "glass": {
+        "tint": "#fff4ec",
+        "barWash": "#fff4eceb",
+        "frostedWash": "#fff4ecbc",
+        "magnify": null,
+        "finish": {
+          "layers": [
+            "linear-gradient(0deg, #f0a07a27 0px, #f0a07a00 7px)"
+          ],
+          "insets": [
+            "inset 0 -1px 0 0 #f0a07a4d"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #b0442626 0%, #b0442613 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #b044265b"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(0deg, #f0a07a27 0px, #f0a07a00 7px)"
+          ],
+          "insets": [
+            "inset 0 -1px 0 0 #f0a07a4d"
+          ]
+        },
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 85% 5%, #ffd2b866 0%, #ffd2b800 45%)",
+        "linear-gradient(180deg, #fff4ec 0%, #ffeadc 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "radial-gradient(circle at 85% 5%, #ffd2b866 0%, #ffd2b800 45%)",
+        "linear-gradient(180deg, #fff4ec 0%, #ffeadc 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "radial-gradient(circle at 85% 5%, #ffd2b866 0%, #ffd2b800 45%)",
+          "linear-gradient(180deg, #fff4ec 0%, #ffeadc 100%)"
+        ],
+        "sheen": null,
+        "shadow": "inset 0 -1px 0 0 #f0a07a4d, inset 0 -12px 14px -12px #f0a07a4d",
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": null,
+          "shadow": "inset 0 -1px 0 0 #f0a07a4d, inset 0 -12px 14px -12px #f0a07a4d",
+          "markFill": "linear-gradient(90deg, #b0442626 0%, #b0442613 100%)",
+          "mark": "inset 0 0 0 1px #b044265b"
+        }
+      }
+    },
+    {
+      "id": "mint",
+      "nameKey": "mint",
+      "group": "flatLight",
+      "base": "light",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#eef6f0",
+        "bar": "#f6faf7",
+        "surface": "#ffffff",
+        "surfaceRaised": "#ddeee2",
+        "border": "#d5e6da",
+        "borderStrong": "#b0c9b8",
+        "text": "#24382c",
+        "textSecondary": "#3a5043",
+        "textMuted": "#4d6355",
+        "textFaint": "#566c5e",
+        "textDisabled": "#8ba294",
+        "primary": "#24382c",
+        "onPrimary": "#ffffff",
+        "accent": "#2a7549",
+        "onAccent": "#ffffff",
+        "accentMuted": "#a8d5b8",
+        "accentSoft": "#dff1e5",
+        "danger": "#b23a3a",
+        "dangerSoft": "#fbe8e6",
+        "success": "#1f6f6b",
+        "successSoft": "#dcf0ee",
+        "warning": "#80590f",
+        "scrim": "#1c2b2266",
+        "pressed": "#24382c0f",
+        "switchTrack": "#cbdcd0",
+        "switchThumb": "#ffffff",
+        "selected": "#ddeee2",
+        "onSelected": "#24382c",
+        "outline": "#2a754914"
+      },
+      "glass": {
+        "tint": "#eef6f0",
+        "barWash": "#eef6f0f0",
+        "frostedWash": "#eef6f0c0",
+        "magnify": null,
+        "finish": {
+          "layers": [
+            "linear-gradient(0deg, #2a754913 0px, #2a754900 7px)"
+          ],
+          "insets": [
+            "inset 0 -1px 0 0 #2a754926",
+            "inset 3px 0 0 0 #2a7549"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #2a754926 0%, #2a754913 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #2a75495b"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(0deg, #2a754913 0px, #2a754900 7px)"
+          ],
+          "insets": [
+            "inset 0 -1px 0 0 #2a754926",
+            "inset 3px 0 0 0 #2a7549"
+          ]
+        },
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "linear-gradient(180deg, #eef6f0 0%, #e6f1e9 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "linear-gradient(180deg, #eef6f0 0%, #e6f1e9 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #eef6f0 0%, #e6f1e9 100%)"
+        ],
+        "sheen": null,
+        "shadow": "inset 0 -1px 0 0 #2a754926, inset 0 -12px 14px -12px #2a754926, inset 3px 0 0 0 #2a7549",
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": null,
+          "shadow": "inset 0 -1px 0 0 #2a754926, inset 0 -12px 14px -12px #2a754926",
+          "markFill": "linear-gradient(90deg, #2a754926 0%, #2a754913 100%)",
+          "mark": "inset 0 0 0 1px #2a75495b"
+        }
+      }
+    },
+    {
+      "id": "dark",
+      "nameKey": "dark",
+      "group": "flatDark",
+      "base": "dark",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#121212",
+        "bar": "#171717",
+        "surface": "#1c1c1c",
+        "surfaceRaised": "#242424",
+        "border": "#2a2a2a",
+        "borderStrong": "#3a3a3a",
+        "text": "#ededed",
+        "textSecondary": "#9a9a9a",
+        "textMuted": "#7a7a7a",
+        "textFaint": "#6a6a6a",
+        "textDisabled": "#5f5f5f",
+        "primary": "#ededed",
+        "onPrimary": "#121212",
+        "accent": "#7ab8ff",
+        "onAccent": "#121212",
+        "accentMuted": "#2f4a63",
+        "accentSoft": "#1d2733",
+        "danger": "#ff8a8a",
+        "dangerSoft": "#2a1a1a",
+        "success": "#7ac48a",
+        "successSoft": "#26372a",
+        "warning": "#e8c46a",
+        "scrim": "#000000cc",
+        "pressed": "#ffffff14",
+        "switchTrack": "#2a2a2a",
+        "switchThumb": "#6a6a6a",
+        "selected": "#242424",
+        "onSelected": "#ededed",
+        "outline": "#ffffff0f"
+      },
+      "glass": {
+        "tint": "#121212",
+        "barWash": "#121212ff",
+        "frostedWash": "#121212cc",
+        "magnify": null,
+        "finish": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff14 0px, #ffffff00 24px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff14"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #7ab8ff2e 0%, #7ab8ff17 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #7ab8ff6e"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff14 0px, #ffffff00 24px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff14"
+          ]
+        },
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "linear-gradient(180deg, #121212 0%, #0d0d0d 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "linear-gradient(180deg, #121212 0%, #0d0d0d 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #121212 0%, #0d0d0d 100%)"
+        ],
+        "sheen": "linear-gradient(180deg, #ffffff14 0px, #ffffff00 24px)",
+        "shadow": "inset 0 1px 0 0 #ffffff14",
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffffff14 0px, #ffffff00 24px)",
+          "shadow": "inset 0 1px 0 0 #ffffff14",
+          "markFill": "linear-gradient(90deg, #7ab8ff2e 0%, #7ab8ff17 100%)",
+          "mark": "inset 0 0 0 1px #7ab8ff6e"
+        }
+      }
+    },
+    {
+      "id": "cover",
+      "nameKey": "cover",
+      "group": "flatDark",
+      "base": "dark",
+      "floats": false,
+      "dynamic": true,
+      "colours": {
+        "bg": "#121212",
+        "bar": "#171717",
+        "surface": "#1c1c1c",
+        "surfaceRaised": "#242424",
+        "border": "#2a2a2a",
+        "borderStrong": "#3a3a3a",
+        "text": "#ededed",
+        "textSecondary": "#9a9a9a",
+        "textMuted": "#7a7a7a",
+        "textFaint": "#6a6a6a",
+        "textDisabled": "#5f5f5f",
+        "primary": "#ededed",
+        "onPrimary": "#121212",
+        "accent": "#7ab8ff",
+        "onAccent": "#121212",
+        "accentMuted": "#2f4a63",
+        "accentSoft": "#1d2733",
+        "danger": "#ff8a8a",
+        "dangerSoft": "#2a1a1a",
+        "success": "#7ac48a",
+        "successSoft": "#26372a",
+        "warning": "#e8c46a",
+        "scrim": "#000000cc",
+        "pressed": "#ffffff14",
+        "switchTrack": "#2a2a2a",
+        "switchThumb": "#6a6a6a",
+        "selected": "#242424",
+        "onSelected": "#ededed",
+        "outline": "#ffffff0f"
+      },
+      "glass": {
+        "tint": "#121212",
+        "barWash": "#121212ff",
+        "frostedWash": "#121212cc",
+        "magnify": null,
+        "finish": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff14 0px, #ffffff00 24px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff14"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #7ab8ff2e 0%, #7ab8ff17 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #7ab8ff6e"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff14 0px, #ffffff00 24px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff14"
+          ]
+        },
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "linear-gradient(180deg, #121212 0%, #0d0d0d 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "linear-gradient(180deg, #121212 0%, #0d0d0d 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #121212 0%, #0d0d0d 100%)"
+        ],
+        "sheen": "linear-gradient(180deg, #ffffff14 0px, #ffffff00 24px)",
+        "shadow": "inset 0 1px 0 0 #ffffff14",
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffffff14 0px, #ffffff00 24px)",
+          "shadow": "inset 0 1px 0 0 #ffffff14",
+          "markFill": "linear-gradient(90deg, #7ab8ff2e 0%, #7ab8ff17 100%)",
+          "mark": "inset 0 0 0 1px #7ab8ff6e"
+        }
+      }
+    },
+    {
+      "id": "dusk",
+      "nameKey": "dusk",
+      "group": "flatDark",
+      "base": "dark",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#1e2128",
+        "bar": "#22262e",
+        "surface": "#272b34",
+        "surfaceRaised": "#30353f",
+        "border": "#383d49",
+        "borderStrong": "#525868",
+        "text": "#ece7f0",
+        "textSecondary": "#bdb6c8",
+        "textMuted": "#a39cb0",
+        "textFaint": "#9a93a7",
+        "textDisabled": "#6f697c",
+        "primary": "#ece7f0",
+        "onPrimary": "#1e2128",
+        "accent": "#d7a9e3",
+        "onAccent": "#1e2128",
+        "accentMuted": "#5a4566",
+        "accentSoft": "#33293d",
+        "danger": "#f2a59d",
+        "dangerSoft": "#3a2628",
+        "success": "#a5dcb9",
+        "successSoft": "#23372d",
+        "warning": "#eed99a",
+        "scrim": "#0d0f14cc",
+        "pressed": "#ffffff14",
+        "switchTrack": "#383d49",
+        "switchThumb": "#7f7a8f",
+        "selected": "#30353f",
+        "onSelected": "#ece7f0",
+        "outline": "#d7a9e31a"
+      },
+      "glass": {
+        "tint": "#1e2128",
+        "barWash": "#1e2128f0",
+        "frostedWash": "#1e2128c0",
+        "magnify": null,
+        "finish": {
+          "layers": [
+            "linear-gradient(0deg, #2a1f3d40 0px, #2a1f3d00 7px)",
+            "linear-gradient(180deg, #ffffff10 0px, #ffffff00 24px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff10",
+            "inset 0 -1px 0 0 #2a1f3d80"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #d7a9e333 0%, #d7a9e31a 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #d7a9e37a"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(0deg, #2a1f3d40 0px, #2a1f3d00 7px)",
+            "linear-gradient(180deg, #ffffff10 0px, #ffffff00 24px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff10",
+            "inset 0 -1px 0 0 #2a1f3d80"
+          ]
+        },
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 15% 0%, #6b4f8a1a 0%, #6b4f8a00 50%)",
+        "radial-gradient(ellipse at 50% 100%, #c8784a14 0%, #c8784a00 45%)",
+        "linear-gradient(180deg, #1e2128 0%, #1a1c24 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "radial-gradient(circle at 15% 0%, #6b4f8a1a 0%, #6b4f8a00 50%)",
+        "radial-gradient(ellipse at 50% 100%, #c8784a14 0%, #c8784a00 45%)",
+        "linear-gradient(180deg, #1e2128 0%, #1a1c24 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "radial-gradient(circle at 15% 0%, #6b4f8a1a 0%, #6b4f8a00 50%)",
+          "radial-gradient(ellipse at 50% 100%, #c8784a14 0%, #c8784a00 45%)",
+          "linear-gradient(180deg, #1e2128 0%, #1a1c24 100%)"
+        ],
+        "sheen": "linear-gradient(180deg, #ffffff10 0px, #ffffff00 24px)",
+        "shadow": "inset 0 1px 0 0 #ffffff10, inset 0 -1px 0 0 #2a1f3d80, inset 0 -12px 14px -12px #2a1f3d80",
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffffff10 0px, #ffffff00 24px)",
+          "shadow": "inset 0 1px 0 0 #ffffff10, inset 0 -1px 0 0 #2a1f3d80, inset 0 -12px 14px -12px #2a1f3d80",
+          "markFill": "linear-gradient(90deg, #d7a9e333 0%, #d7a9e31a 100%)",
+          "mark": "inset 0 0 0 1px #d7a9e37a"
+        }
+      }
+    },
+    {
+      "id": "midnight",
+      "nameKey": "midnight",
+      "group": "flatDark",
+      "base": "dark",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#0e1524",
+        "bar": "#121b2e",
+        "surface": "#172238",
+        "surfaceRaised": "#1b2a45",
+        "border": "#24344f",
+        "borderStrong": "#3a4d6e",
+        "text": "#e6ecf7",
+        "textSecondary": "#a9b6cf",
+        "textMuted": "#8c9bb6",
+        "textFaint": "#8291ad",
+        "textDisabled": "#5d6b87",
+        "primary": "#e6ecf7",
+        "onPrimary": "#0e1524",
+        "accent": "#6fb3ff",
+        "onAccent": "#0e1524",
+        "accentMuted": "#2a4a73",
+        "accentSoft": "#1a2c48",
+        "danger": "#ff8f8f",
+        "dangerSoft": "#33202b",
+        "success": "#7fd09a",
+        "successSoft": "#1b3a36",
+        "warning": "#ecc873",
+        "scrim": "#050912cc",
+        "pressed": "#ffffff14",
+        "switchTrack": "#24344f",
+        "switchThumb": "#6b7a96",
+        "selected": "#1b2a45",
+        "onSelected": "#e6ecf7",
+        "outline": "#6fb3ff1a"
+      },
+      "glass": {
+        "tint": "#0e1524",
+        "barWash": "#0e1524e8",
+        "frostedWash": "#0e1524ba",
+        "magnify": null,
+        "finish": {
+          "layers": [
+            "linear-gradient(0deg, #00000033 0px, #00000000 7px)",
+            "linear-gradient(180deg, #ffffff12 0px, #ffffff00 24px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff12",
+            "inset 0 -1px 0 0 #00000066"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #6fb3ff33 0%, #6fb3ff1a 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #6fb3ff7a"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(0deg, #00000033 0px, #00000000 7px)",
+            "linear-gradient(180deg, #ffffff12 0px, #ffffff00 24px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff12",
+            "inset 0 -1px 0 0 #00000066"
+          ]
+        },
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 50% 0%, #2a4a8a26 0%, #2a4a8a00 55%)",
+        "linear-gradient(180deg, #0e1524 0%, #080d18 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "radial-gradient(circle at 50% 0%, #2a4a8a26 0%, #2a4a8a00 55%)",
+        "linear-gradient(180deg, #0e1524 0%, #080d18 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "radial-gradient(circle at 50% 0%, #2a4a8a26 0%, #2a4a8a00 55%)",
+          "linear-gradient(180deg, #0e1524 0%, #080d18 100%)"
+        ],
+        "sheen": "linear-gradient(180deg, #ffffff12 0px, #ffffff00 24px)",
+        "shadow": "inset 0 1px 0 0 #ffffff12, inset 0 -1px 0 0 #00000066, inset 0 -12px 14px -12px #00000066",
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffffff12 0px, #ffffff00 24px)",
+          "shadow": "inset 0 1px 0 0 #ffffff12, inset 0 -1px 0 0 #00000066, inset 0 -12px 14px -12px #00000066",
+          "markFill": "linear-gradient(90deg, #6fb3ff33 0%, #6fb3ff1a 100%)",
+          "mark": "inset 0 0 0 1px #6fb3ff7a"
+        }
+      }
+    },
+    {
+      "id": "plum",
+      "nameKey": "plum",
+      "group": "flatDark",
+      "base": "dark",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#1a1220",
+        "bar": "#1f1626",
+        "surface": "#251a2e",
+        "surfaceRaised": "#30223b",
+        "border": "#3a2a46",
+        "borderStrong": "#574066",
+        "text": "#f1e8f5",
+        "textSecondary": "#c6b4cf",
+        "textMuted": "#a995b3",
+        "textFaint": "#a08ca9",
+        "textDisabled": "#73607d",
+        "primary": "#f1e8f5",
+        "onPrimary": "#1a1220",
+        "accent": "#c77dff",
+        "onAccent": "#1a1220",
+        "accentMuted": "#5b3580",
+        "accentSoft": "#33204a",
+        "danger": "#ff8f8f",
+        "dangerSoft": "#3b1a24",
+        "success": "#86d3a0",
+        "successSoft": "#1c3529",
+        "warning": "#eec76a",
+        "scrim": "#08040bcc",
+        "pressed": "#ffffff14",
+        "switchTrack": "#3a2a46",
+        "switchThumb": "#856f90",
+        "selected": "#30223b",
+        "onSelected": "#f1e8f5",
+        "outline": "#c77dff1f"
+      },
+      "glass": {
+        "tint": "#1a1220",
+        "barWash": "#1a1220e6",
+        "frostedWash": "#1a1220b8",
+        "magnify": null,
+        "finish": {
+          "layers": [
+            "linear-gradient(180deg, #06030a4d 0px, #06030a00 7px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #06030a99"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #c77dff40 0%, #c77dff20 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #c77dff9a"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #06030a4d 0px, #06030a00 7px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #06030a99"
+          ]
+        },
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 85% 5%, #5a2a7a33 0%, #5a2a7a00 50%)",
+        "linear-gradient(180deg, #1a1220 0%, #140d19 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "radial-gradient(circle at 85% 5%, #5a2a7a33 0%, #5a2a7a00 50%)",
+        "linear-gradient(180deg, #1a1220 0%, #140d19 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "radial-gradient(circle at 85% 5%, #5a2a7a33 0%, #5a2a7a00 50%)",
+          "linear-gradient(180deg, #1a1220 0%, #140d19 100%)"
+        ],
+        "sheen": null,
+        "shadow": "inset 0 1px 0 0 #06030a99, inset 0 12px 14px -12px #06030a99",
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": null,
+          "shadow": "inset 0 1px 0 0 #06030a99, inset 0 12px 14px -12px #06030a99",
+          "markFill": "linear-gradient(90deg, #c77dff40 0%, #c77dff20 100%)",
+          "mark": "inset 0 0 0 1px #c77dff9a"
+        }
+      }
+    },
+    {
+      "id": "sunset",
+      "nameKey": "sunset",
+      "group": "flatDark",
+      "base": "dark",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#1d1418",
+        "bar": "#22171c",
+        "surface": "#2a1c22",
+        "surfaceRaised": "#352329",
+        "border": "#3d2a31",
+        "borderStrong": "#5c4048",
+        "text": "#f6e9e4",
+        "textSecondary": "#cdb5b4",
+        "textMuted": "#bfa5a9",
+        "textFaint": "#b89da2",
+        "textDisabled": "#7a6166",
+        "primary": "#f6e9e4",
+        "onPrimary": "#1d1418",
+        "accent": "#ff8a5b",
+        "onAccent": "#1d1418",
+        "accentMuted": "#6e3a2a",
+        "accentSoft": "#3d2420",
+        "danger": "#ff8a9a",
+        "dangerSoft": "#3d1c26",
+        "success": "#8fcf9a",
+        "successSoft": "#223528",
+        "warning": "#f0c75e",
+        "scrim": "#0a0507cc",
+        "pressed": "#ffffff14",
+        "switchTrack": "#3d2a31",
+        "switchThumb": "#8a6f74",
+        "selected": "#352329",
+        "onSelected": "#f6e9e4",
+        "outline": "#ff8a5b1f"
+      },
+      "glass": {
+        "tint": "#1d1418",
+        "barWash": "#1d1418d9",
+        "frostedWash": "#1d1418ad",
+        "magnify": null,
+        "finish": {
+          "layers": [
+            "linear-gradient(0deg, #00000033 0px, #00000000 7px)",
+            "linear-gradient(180deg, #ffffff10 0px, #ffffff00 24px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff10",
+            "inset 0 -1px 0 0 #00000066"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #ff8a5b38 0%, #ff5b8a1c 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #ff8a5b86"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(0deg, #00000033 0px, #00000000 7px)",
+            "linear-gradient(180deg, #ffffff10 0px, #ffffff00 24px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff10",
+            "inset 0 -1px 0 0 #00000066"
+          ]
+        },
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(ellipse at 50% 105%, #ff8a5b22 0%, #ff8a5b00 55%)",
+        "radial-gradient(ellipse at 85% 100%, #ff5b8a18 0%, #ff5b8a00 40%)",
+        "linear-gradient(180deg, #1d1418 0%, #24161b 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "radial-gradient(ellipse at 50% 105%, #ff8a5b22 0%, #ff8a5b00 55%)",
+        "radial-gradient(ellipse at 85% 100%, #ff5b8a18 0%, #ff5b8a00 40%)",
+        "linear-gradient(180deg, #1d1418 0%, #24161b 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "radial-gradient(ellipse at 50% 105%, #ff8a5b22 0%, #ff8a5b00 55%)",
+          "radial-gradient(ellipse at 85% 100%, #ff5b8a18 0%, #ff5b8a00 40%)",
+          "linear-gradient(180deg, #1d1418 0%, #24161b 100%)"
+        ],
+        "sheen": "linear-gradient(180deg, #ffffff10 0px, #ffffff00 24px)",
+        "shadow": "inset 0 1px 0 0 #ffffff10, inset 0 -1px 0 0 #00000066, inset 0 -12px 14px -12px #00000066",
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffffff10 0px, #ffffff00 24px)",
+          "shadow": "inset 0 1px 0 0 #ffffff10, inset 0 -1px 0 0 #00000066, inset 0 -12px 14px -12px #00000066",
+          "markFill": "linear-gradient(90deg, #ff8a5b38 0%, #ff5b8a1c 100%)",
+          "mark": "inset 0 0 0 1px #ff8a5b86"
+        }
+      }
+    },
+    {
+      "id": "forest",
+      "nameKey": "forest",
+      "group": "flatDark",
+      "base": "dark",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#101a14",
+        "bar": "#142019",
+        "surface": "#18261d",
+        "surfaceRaised": "#1e3025",
+        "border": "#27392d",
+        "borderStrong": "#3d5544",
+        "text": "#e4efe6",
+        "textSecondary": "#adc2b1",
+        "textMuted": "#8fa995",
+        "textFaint": "#86a08c",
+        "textDisabled": "#5f7765",
+        "primary": "#e4efe6",
+        "onPrimary": "#101a14",
+        "accent": "#7ccb8f",
+        "onAccent": "#101a14",
+        "accentMuted": "#2f5a3c",
+        "accentSoft": "#1c3324",
+        "danger": "#ff8f85",
+        "dangerSoft": "#33201c",
+        "success": "#a6e3b0",
+        "successSoft": "#1f3a27",
+        "warning": "#e8c46a",
+        "scrim": "#050a07cc",
+        "pressed": "#ffffff14",
+        "switchTrack": "#27392d",
+        "switchThumb": "#6b8571",
+        "selected": "#1e3025",
+        "onSelected": "#e4efe6",
+        "outline": "#7ccb8f26"
+      },
+      "glass": {
+        "tint": "#101a14",
+        "barWash": "#101a14e3",
+        "frostedWash": "#101a14b6",
+        "magnify": null,
+        "finish": {
+          "layers": [
+            "linear-gradient(0deg, #0000002d 0px, #00000000 7px)",
+            "linear-gradient(180deg, #ffffff0d 0px, #ffffff00 24px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff0d",
+            "inset 0 -1px 0 0 #00000059"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #7ccb8f2e 0%, #7ccb8f17 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #7ccb8f6e"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(0deg, #0000002d 0px, #00000000 7px)",
+            "linear-gradient(180deg, #ffffff0d 0px, #ffffff00 24px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff0d",
+            "inset 0 -1px 0 0 #00000059"
+          ]
+        },
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 30% 0%, #2f5a3a40 0%, #2f5a3a00 55%)",
+        "linear-gradient(180deg, #101a14 0%, #0b140f 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "radial-gradient(circle at 30% 0%, #2f5a3a40 0%, #2f5a3a00 55%)",
+        "linear-gradient(180deg, #101a14 0%, #0b140f 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "radial-gradient(circle at 30% 0%, #2f5a3a40 0%, #2f5a3a00 55%)",
+          "linear-gradient(180deg, #101a14 0%, #0b140f 100%)"
+        ],
+        "sheen": "linear-gradient(180deg, #ffffff0d 0px, #ffffff00 24px)",
+        "shadow": "inset 0 1px 0 0 #ffffff0d, inset 0 -1px 0 0 #00000059, inset 0 -12px 14px -12px #00000059",
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffffff0d 0px, #ffffff00 24px)",
+          "shadow": "inset 0 1px 0 0 #ffffff0d, inset 0 -1px 0 0 #00000059, inset 0 -12px 14px -12px #00000059",
+          "markFill": "linear-gradient(90deg, #7ccb8f2e 0%, #7ccb8f17 100%)",
+          "mark": "inset 0 0 0 1px #7ccb8f6e"
+        }
+      }
+    },
+    {
+      "id": "custom",
+      "nameKey": "custom",
+      "group": "special",
+      "base": "dark",
+      "floats": false,
+      "dynamic": true,
+      "colours": {
+        "bg": "#0f1f20",
+        "bar": "#132324",
+        "surface": "#19292a",
+        "surfaceRaised": "#223233",
+        "border": "#283839",
+        "borderStrong": "#3b4b4c",
+        "switchTrack": "#283839",
+        "switchThumb": "#667779",
+        "text": "#f4fefe",
+        "textSecondary": "#bcc6c6",
+        "textMuted": "#a3adad",
+        "textFaint": "#939d9d",
+        "textDisabled": "#677070",
+        "primary": "#f4fefe",
+        "onPrimary": "#0f1f20",
+        "accent": "#f2b05e",
+        "onAccent": "#0f1f20",
+        "accentMuted": "#584d34",
+        "accentSoft": "#2a3027",
+        "danger": "#ff8a8a",
+        "dangerSoft": "#2c2c2d",
+        "success": "#7ac48a",
+        "successSoft": "#1c332d",
+        "warning": "#e8c46a",
+        "scrim": "#000000cc",
+        "pressed": "#ffffff14",
+        "selected": "#223233",
+        "onSelected": "#f4fefe",
+        "outline": "#00000000"
+      },
+      "glass": {
+        "tint": "#0f1f20",
+        "barWash": "#0f1f20e6",
+        "frostedWash": "#0f1f20b8",
+        "magnify": null,
+        "finish": null,
+        "mark": null,
+        "card": null,
+        "coverWash": null,
+        "veil": null,
+        "grain": null
+      },
+      "sky": null,
+      "picture": null,
+      "page": [],
+      "effects": null
+    },
+    {
+      "id": "rain",
+      "nameKey": "rain",
+      "group": "special",
+      "base": "dark",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#0a1216",
+        "bar": "#0a121699",
+        "surface": "#12202499",
+        "surfaceRaised": "#ffffff14",
+        "border": "#ffffff1f",
+        "borderStrong": "#ffffff5c",
+        "text": "#eef4f3",
+        "textSecondary": "#dbe6e5",
+        "textMuted": "#c6d4d3",
+        "textFaint": "#b5c6c5",
+        "textDisabled": "#6f8584",
+        "primary": "#5fdcc8",
+        "onPrimary": "#04161a",
+        "accent": "#7ee8d8",
+        "onAccent": "#04161a",
+        "accentMuted": "#7ee8d852",
+        "accentSoft": "#7ee8d81f",
+        "danger": "#ffb4a8",
+        "dangerSoft": "#ffb4a81a",
+        "success": "#a8f0d0",
+        "successSoft": "#a8f0d01a",
+        "warning": "#ffe08a",
+        "scrim": "#00000080",
+        "pressed": "#ffffff1a",
+        "switchTrack": "#ffffff26",
+        "switchThumb": "#dbe6e5",
+        "selected": "#5fdcc8",
+        "onSelected": "#04161a",
+        "outline": "#7ee8d866"
+      },
+      "glass": {
+        "tint": "#0a1216",
+        "barWash": "#0a1216bd",
+        "frostedWash": "#0a121697",
+        "magnify": {
+          "lens": {
+            "strength": 0.55,
+            "across": 0.2,
+            "fish": 0.08,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#0a1216a6",
+          "sheen": "linear-gradient(180deg, #ffffff12 0%, #ffffff00 50%)",
+          "shadow": "inset 0 1px 0 0 #ffffff38, inset 0 0 0 1px #c8ebeb1f",
+          "edge": "#c8ebeb59",
+          "halo": {
+            "strength": 0.8,
+            "radius": 14
+          }
+        },
+        "finish": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff12 0%, #ffffff00 50%)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff38",
+            "inset 0 0 0 1px #c8ebeb1f"
+          ]
+        },
+        "mark": {
+          "layers": [],
+          "insets": [
+            "inset 0 0 0 1px #aaf3e8b3",
+            "inset 0 1px 0 0 #ffffff99"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff12 0px, #ffffff00 40px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff1f",
+            "inset 0 0 0 1px #c8ebeb14"
+          ]
+        },
+        "coverWash": 0.78,
+        "veil": 8,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(circle at 12% 10%, #0b0a0be6 0%, #0b0a0b00 60%)",
+        "radial-gradient(circle at 92% 40%, #161415e6 0%, #16141500 58%)",
+        "radial-gradient(circle at 20% 88%, #1a1812e6 0%, #1a181200 62%)",
+        "linear-gradient(180deg, #1e1720 0%, #010100 100%)"
+      ],
+      "picture": {
+        "name": "rain",
+        "upright": null,
+        "foot": "#010100",
+        "over": [
+          "linear-gradient(180deg, #00000000 0%, #00000000 50%, #00000040 75%, #00000059 100%)"
+        ]
+      },
+      "page": [
+        "linear-gradient(180deg, #00000000 0%, #00000000 50%, #00000040 75%, #00000059 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #00000000 0%, #00000000 50%, #00000040 75%, #00000059 100%)"
+        ],
+        "picture": {
+          "name": "rain",
+          "plain": {
+            "glows": [
+              "#111011",
+              "#1e1c1d",
+              "#23211a"
+            ],
+            "top": "#1f1621",
+            "foot": "#010100"
+          },
+          "colours": [
+            "#000000",
+            "#4e3c32",
+            "#1e1c18",
+            "#615c4d",
+            "#2b2720",
+            "#171512",
+            "#422c29",
+            "#0e0e0e",
+            "#475350",
+            "#212323",
+            "#131110",
+            "#0e0808",
+            "#203d48",
+            "#090708",
+            "#050303",
+            "#030102",
+            "#010102",
+            "#3c1328",
+            "#000000",
+            "#7a807c"
+          ],
+          "top": "#1f1621",
+          "foot": "#010100",
+          "readOver": false
+        },
+        "rain": true,
+        "sheen": "linear-gradient(180deg, #ffffff12 0px, #ffffff00 40px)",
+        "shadow": "inset 0 1px 0 0 #ffffff1f, inset 0 0 0 1px #c8ebeb14",
+        "veil": 8,
+        "coverWash": 0.78,
+        "magnify": {
+          "lens": {
+            "strength": 0.55,
+            "across": 0.2,
+            "fish": 0.08,
+            "zoom": 0,
+            "blur": 6
+          },
+          "veil": "#0a1216a6",
+          "sheen": "linear-gradient(180deg, #ffffff12 0%, #ffffff00 50%)",
+          "shadow": "inset 0 1px 0 0 #ffffff38, inset 0 0 0 1px #c8ebeb1f",
+          "edge": "#c8ebeb59",
+          "halo": {
+            "strength": 0.8,
+            "radius": 14
+          }
+        },
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffffff14 0%, #ffffff00 50%)",
+          "shadow": "inset 0 1px 0 0 #ffffff2e, inset 0 0 0 1px #c8ebeb1f",
+          "go": {
+            "fill": "#5fdcc8",
+            "ink": "#04161a"
+          },
+          "mark": "inset 0 0 0 1px #aaf3e8b3, inset 0 1px 0 0 #ffffff99"
+        }
+      }
+    },
+    {
+      "id": "black",
+      "nameKey": "black",
+      "group": "special",
+      "base": "dark",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#000000",
+        "bar": "#000000",
+        "surface": "#0e0e0e",
+        "surfaceRaised": "#181818",
+        "border": "#1f1f1f",
+        "borderStrong": "#3a3a3a",
+        "text": "#ededed",
+        "textSecondary": "#a0a0a0",
+        "textMuted": "#8a8a8a",
+        "textFaint": "#808080",
+        "textDisabled": "#5f5f5f",
+        "primary": "#ededed",
+        "onPrimary": "#000000",
+        "accent": "#7ab8ff",
+        "onAccent": "#000000",
+        "accentMuted": "#25405c",
+        "accentSoft": "#0f1a26",
+        "danger": "#ff8a8a",
+        "dangerSoft": "#240f0f",
+        "success": "#7ac48a",
+        "successSoft": "#0f2415",
+        "warning": "#e8c46a",
+        "scrim": "#000000cc",
+        "pressed": "#ffffff1f",
+        "switchTrack": "#262626",
+        "switchThumb": "#6a6a6a",
+        "selected": "#181818",
+        "onSelected": "#ededed",
+        "outline": "#ffffff1f"
+      },
+      "glass": {
+        "tint": "#000000",
+        "barWash": "#000000e8",
+        "frostedWash": "#000000ba",
+        "magnify": null,
+        "finish": null,
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #7ab8ff40 0%, #7ab8ff20 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #7ab8ff9a"
+          ]
+        },
+        "card": null,
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "linear-gradient(180deg, #000000 0%, #000000 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "linear-gradient(180deg, #000000 0%, #000000 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #000000 0%, #000000 100%)"
+        ],
+        "sheen": null,
+        "shadow": null,
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": null,
+          "shadow": null,
+          "markFill": "linear-gradient(90deg, #7ab8ff40 0%, #7ab8ff20 100%)",
+          "mark": "inset 0 0 0 1px #7ab8ff9a"
+        }
+      }
+    },
+    {
+      "id": "sepia",
+      "nameKey": "sepia",
+      "group": "special",
+      "base": "light",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#f1e6d2",
+        "bar": "#f6ecda",
+        "surface": "#faf2e2",
+        "surfaceRaised": "#e7d8bc",
+        "border": "#dccdb0",
+        "borderStrong": "#bfab88",
+        "text": "#4b3a28",
+        "textSecondary": "#5c4a36",
+        "textMuted": "#6b5842",
+        "textFaint": "#6e5b45",
+        "textDisabled": "#a08d72",
+        "primary": "#4b3a28",
+        "onPrimary": "#faf2e2",
+        "accent": "#7f4614",
+        "onAccent": "#faf2e2",
+        "accentMuted": "#d9b58f",
+        "accentSoft": "#f0dcc0",
+        "danger": "#983225",
+        "dangerSoft": "#f3d9cc",
+        "success": "#436127",
+        "successSoft": "#e2e4c2",
+        "warning": "#77550f",
+        "scrim": "#2b201566",
+        "pressed": "#4b3a2812",
+        "switchTrack": "#d6c6a6",
+        "switchThumb": "#faf2e2",
+        "selected": "#e7d8bc",
+        "onSelected": "#4b3a28",
+        "outline": "#8d4e1833"
+      },
+      "glass": {
+        "tint": "#f1e6d2",
+        "barWash": "#f1e6d2f0",
+        "frostedWash": "#f1e6d2c0",
+        "magnify": null,
+        "finish": null,
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #8d4e1826 0%, #8d4e1813 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #8d4e185b"
+          ]
+        },
+        "card": null,
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "radial-gradient(ellipse at 50% 40%, #fff8ea73 0%, #fff8ea00 70%)",
+        "linear-gradient(180deg, #f1e6d2 0%, #efe4cd 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "radial-gradient(ellipse at 50% 40%, #fff8ea73 0%, #fff8ea00 70%)",
+        "linear-gradient(180deg, #f1e6d2 0%, #efe4cd 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "radial-gradient(ellipse at 50% 40%, #fff8ea73 0%, #fff8ea00 70%)",
+          "linear-gradient(180deg, #f1e6d2 0%, #efe4cd 100%)"
+        ],
+        "sheen": null,
+        "shadow": null,
+        "veil": 0,
+        "coverWash": 0,
+        "warmth": 3000,
+        "control": {
+          "sheen": null,
+          "shadow": null,
+          "markFill": "linear-gradient(90deg, #8d4e1826 0%, #8d4e1813 100%)",
+          "mark": "inset 0 0 0 1px #8d4e185b"
+        }
+      }
+    },
+    {
+      "id": "material",
+      "nameKey": "material",
+      "group": "special",
+      "base": "dark",
+      "floats": false,
+      "dynamic": true,
+      "colours": {
+        "bg": "#121212",
+        "bar": "#171717",
+        "surface": "#1c1c1c",
+        "surfaceRaised": "#242424",
+        "border": "#2a2a2a",
+        "borderStrong": "#3a3a3a",
+        "text": "#ededed",
+        "textSecondary": "#9a9a9a",
+        "textMuted": "#7a7a7a",
+        "textFaint": "#6a6a6a",
+        "textDisabled": "#5f5f5f",
+        "primary": "#ededed",
+        "onPrimary": "#121212",
+        "accent": "#7ab8ff",
+        "onAccent": "#121212",
+        "accentMuted": "#2f4a63",
+        "accentSoft": "#1d2733",
+        "danger": "#ff8a8a",
+        "dangerSoft": "#2a1a1a",
+        "success": "#7ac48a",
+        "successSoft": "#26372a",
+        "warning": "#e8c46a",
+        "scrim": "#000000cc",
+        "pressed": "#ffffff14",
+        "switchTrack": "#2a2a2a",
+        "switchThumb": "#6a6a6a",
+        "selected": "#242424",
+        "onSelected": "#ededed",
+        "outline": "#ffffff0f"
+      },
+      "glass": {
+        "tint": "#121212",
+        "barWash": "#121212ff",
+        "frostedWash": "#121212cc",
+        "magnify": null,
+        "finish": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff14 0px, #ffffff00 24px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff14"
+          ]
+        },
+        "mark": {
+          "layers": [
+            "linear-gradient(90deg, #7ab8ff2e 0%, #7ab8ff17 100%)"
+          ],
+          "insets": [
+            "inset 0 0 0 1px #7ab8ff6e"
+          ]
+        },
+        "card": {
+          "layers": [
+            "linear-gradient(180deg, #ffffff14 0px, #ffffff00 24px)"
+          ],
+          "insets": [
+            "inset 0 1px 0 0 #ffffff14"
+          ]
+        },
+        "coverWash": 0,
+        "veil": 0,
+        "grain": null
+      },
+      "sky": [
+        "linear-gradient(180deg, #121212 0%, #0d0d0d 100%)"
+      ],
+      "picture": null,
+      "page": [
+        "linear-gradient(180deg, #121212 0%, #0d0d0d 100%)"
+      ],
+      "effects": {
+        "backdrop": [
+          "linear-gradient(180deg, #121212 0%, #0d0d0d 100%)"
+        ],
+        "sheen": "linear-gradient(180deg, #ffffff14 0px, #ffffff00 24px)",
+        "shadow": "inset 0 1px 0 0 #ffffff14",
+        "veil": 0,
+        "coverWash": 0,
+        "control": {
+          "sheen": "linear-gradient(180deg, #ffffff14 0px, #ffffff00 24px)",
+          "shadow": "inset 0 1px 0 0 #ffffff14",
+          "markFill": "linear-gradient(90deg, #7ab8ff2e 0%, #7ab8ff17 100%)",
+          "mark": "inset 0 0 0 1px #7ab8ff6e"
+        }
+      }
+    },
+    {
+      "id": "contrast",
+      "nameKey": "contrast",
+      "group": "special",
+      "base": "dark",
+      "floats": false,
+      "dynamic": false,
+      "colours": {
+        "bg": "#000000",
+        "bar": "#000000",
+        "surface": "#000000",
+        "surfaceRaised": "#2e2e2e",
+        "border": "#8c8c8c",
+        "borderStrong": "#787878",
+        "text": "#ffffff",
+        "textSecondary": "#f0f0f0",
+        "textMuted": "#e0e0e0",
+        "textFaint": "#d0d0d0",
+        "textDisabled": "#a8a8a8",
+        "primary": "#ffffff",
+        "onPrimary": "#000000",
+        "accent": "#ffd400",
+        "onAccent": "#000000",
+        "accentMuted": "#665500",
+        "accentSoft": "#332a00",
+        "danger": "#ffa8a1",
+        "dangerSoft": "#3d0000",
+        "success": "#7dff9b",
+        "successSoft": "#003314",
+        "warning": "#ffc76b",
+        "scrim": "#000000e6",
+        "pressed": "#808080b8",
+        "switchTrack": "#636363",
+        "switchThumb": "#ffffff",
+        "selected": "#ffd400",
+        "onSelected": "#000000",
+        "outline": "#bdbdbd"
+      },
+      "glass": {
+        "tint": "#000000",
+        "barWash": "#000000a6",
+        "frostedWash": "#00000085",
+        "magnify": null,
+        "finish": null,
+        "mark": null,
+        "card": null,
+        "coverWash": null,
+        "veil": null,
+        "grain": null
+      },
+      "sky": null,
+      "picture": null,
+      "page": [],
+      "effects": null
+    }
+  ]
+}

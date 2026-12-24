@@ -1,0 +1,2492 @@
+{
+  "root": "Music/Jukebox",
+  "music": [
+    {
+      "id": "s1",
+      "folder": "Music/Jukebox/Rock/",
+      "artist": "Nirvana",
+      "title": "s1"
+    },
+    {
+      "id": "s2",
+      "folder": "Music/Jukebox/Rock/",
+      "artist": "Nirvana",
+      "title": "s2"
+    },
+    {
+      "id": "s3",
+      "folder": "Music/Jukebox/Pop/",
+      "artist": "Tarkan",
+      "title": "s3"
+    },
+    {
+      "id": "s4",
+      "folder": "Music/Jukebox/",
+      "artist": "AURORA",
+      "title": "s4"
+    },
+    {
+      "id": "t1",
+      "folder": "Music/Jukebox/Tapes/Book/",
+      "artist": "Reader",
+      "title": "t1"
+    },
+    {
+      "id": "s5",
+      "folder": "Music/Jukebox/Pop/",
+      "artist": "Sezen Aksu",
+      "title": "s5"
+    },
+    {
+      "id": "t2",
+      "folder": "Music/Jukebox/Tapes/",
+      "artist": "Someone",
+      "title": "t2"
+    },
+    {
+      "id": "s6",
+      "folder": "Music/Jukebox/Jazz/",
+      "artist": null,
+      "title": "s6"
+    },
+    {
+      "id": "s7",
+      "folder": "Music/Jukebox/Jazz/",
+      "artist": "Cem Karaca",
+      "title": "s7"
+    },
+    {
+      "id": "s8",
+      "folder": "Music/Jukebox/",
+      "artist": "Barış Manço",
+      "title": "s8"
+    },
+    {
+      "id": "s9",
+      "folder": "Music/Jukebox/Old/",
+      "artist": "Nobody",
+      "title": "s9"
+    },
+    {
+      "id": "s10",
+      "folder": "Music/Jukebox/Old/",
+      "artist": "Nobody",
+      "title": "s10"
+    }
+  ],
+  "lists": [
+    {
+      "id": 4,
+      "name": "Road",
+      "kind": null
+    },
+    {
+      "id": 1,
+      "name": "Favorites",
+      "kind": "favorites"
+    },
+    {
+      "id": 3,
+      "name": "Loud",
+      "kind": "smart"
+    },
+    {
+      "id": 5,
+      "name": "Nothing here now",
+      "kind": null
+    },
+    {
+      "id": 6,
+      "name": "Tapes only",
+      "kind": null
+    },
+    {
+      "id": 7,
+      "name": "Asides",
+      "kind": null
+    }
+  ],
+  "held": {
+    "list:1": [
+      "s3",
+      "x1",
+      "s1"
+    ],
+    "list:3": [
+      "s7",
+      "s6",
+      "s2"
+    ],
+    "list:4": [
+      "s5",
+      "s4",
+      "x2",
+      "s4",
+      "s8"
+    ],
+    "list:5": [
+      "x1",
+      "x2"
+    ],
+    "list:6": [
+      "t1",
+      "t2"
+    ],
+    "list:7": [
+      "s9",
+      "s10",
+      "s1"
+    ],
+    "auto:mostPlayed": [
+      "s2",
+      "s9",
+      "x1",
+      "s3"
+    ],
+    "auto:recentlyAdded": [
+      "s10",
+      "s8",
+      "s7",
+      "s6",
+      "s5",
+      "s4",
+      "s3",
+      "s2",
+      "s1"
+    ],
+    "auto:neverPlayed": [
+      "x3"
+    ],
+    "auto:night": [
+      "t1",
+      "s1"
+    ]
+  },
+  "names": {
+    "all": "All songs",
+    "auto": {
+      "mostPlayed": "Most played",
+      "recentlyPlayed": "Recently played",
+      "recentlyFound": "New this month",
+      "neverPlayed": "Never played",
+      "thisHour": "Around this hour",
+      "morning": "Mornings",
+      "evening": "Evenings",
+      "night": "Nights",
+      "weekend": "Weekends",
+      "recentlyAdded": "Recently added",
+      "downloaded": "Downloaded",
+      "lastYearThisMonth": "A year ago",
+      "thisYear": "This year",
+      "notLately": "Not lately",
+      "neverSkipped": "Never skipped",
+      "heardOnce": "Heard once",
+      "lovedRarely": "Loved, rarely played",
+      "forgotten": "Forgotten",
+      "skipped": "Skipped most"
+    }
+  },
+  "choices": [
+    {
+      "favorites": true,
+      "aside": [],
+      "choices": [
+        {
+          "key": "all",
+          "source": {
+            "kind": "all"
+          },
+          "name": "All songs",
+          "sort": "all",
+          "count": 10
+        },
+        {
+          "key": "list:1",
+          "source": {
+            "kind": "list",
+            "id": 1
+          },
+          "name": "Favorites",
+          "sort": "favorites",
+          "count": 2
+        },
+        {
+          "key": "list:4",
+          "source": {
+            "kind": "list",
+            "id": 4
+          },
+          "name": "Road",
+          "sort": "list",
+          "count": 4
+        },
+        {
+          "key": "list:3",
+          "source": {
+            "kind": "list",
+            "id": 3
+          },
+          "name": "Loud",
+          "sort": "smart",
+          "count": 3
+        },
+        {
+          "key": "list:7",
+          "source": {
+            "kind": "list",
+            "id": 7
+          },
+          "name": "Asides",
+          "sort": "list",
+          "count": 3
+        },
+        {
+          "key": "auto:mostPlayed",
+          "source": {
+            "kind": "auto",
+            "id": "mostPlayed"
+          },
+          "name": "Most played",
+          "sort": "auto",
+          "count": 3
+        },
+        {
+          "key": "auto:recentlyAdded",
+          "source": {
+            "kind": "auto",
+            "id": "recentlyAdded"
+          },
+          "name": "Recently added",
+          "sort": "auto",
+          "count": 9
+        },
+        {
+          "key": "auto:night",
+          "source": {
+            "kind": "auto",
+            "id": "night"
+          },
+          "name": "Nights",
+          "sort": "auto",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "favorites": true,
+      "aside": [
+        "s9",
+        "s10"
+      ],
+      "choices": [
+        {
+          "key": "all",
+          "source": {
+            "kind": "all"
+          },
+          "name": "All songs",
+          "sort": "all",
+          "count": 8
+        },
+        {
+          "key": "list:1",
+          "source": {
+            "kind": "list",
+            "id": 1
+          },
+          "name": "Favorites",
+          "sort": "favorites",
+          "count": 2
+        },
+        {
+          "key": "list:4",
+          "source": {
+            "kind": "list",
+            "id": 4
+          },
+          "name": "Road",
+          "sort": "list",
+          "count": 4
+        },
+        {
+          "key": "list:3",
+          "source": {
+            "kind": "list",
+            "id": 3
+          },
+          "name": "Loud",
+          "sort": "smart",
+          "count": 3
+        },
+        {
+          "key": "list:7",
+          "source": {
+            "kind": "list",
+            "id": 7
+          },
+          "name": "Asides",
+          "sort": "list",
+          "count": 3
+        },
+        {
+          "key": "auto:mostPlayed",
+          "source": {
+            "kind": "auto",
+            "id": "mostPlayed"
+          },
+          "name": "Most played",
+          "sort": "auto",
+          "count": 3
+        },
+        {
+          "key": "auto:recentlyAdded",
+          "source": {
+            "kind": "auto",
+            "id": "recentlyAdded"
+          },
+          "name": "Recently added",
+          "sort": "auto",
+          "count": 9
+        },
+        {
+          "key": "auto:night",
+          "source": {
+            "kind": "auto",
+            "id": "night"
+          },
+          "name": "Nights",
+          "sort": "auto",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "favorites": true,
+      "aside": [
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "choices": [
+        {
+          "key": "all",
+          "source": {
+            "kind": "all"
+          },
+          "name": "All songs",
+          "sort": "all",
+          "count": 7
+        },
+        {
+          "key": "list:1",
+          "source": {
+            "kind": "list",
+            "id": 1
+          },
+          "name": "Favorites",
+          "sort": "favorites",
+          "count": 2
+        },
+        {
+          "key": "list:4",
+          "source": {
+            "kind": "list",
+            "id": 4
+          },
+          "name": "Road",
+          "sort": "list",
+          "count": 4
+        },
+        {
+          "key": "list:3",
+          "source": {
+            "kind": "list",
+            "id": 3
+          },
+          "name": "Loud",
+          "sort": "smart",
+          "count": 3
+        },
+        {
+          "key": "list:7",
+          "source": {
+            "kind": "list",
+            "id": 7
+          },
+          "name": "Asides",
+          "sort": "list",
+          "count": 3
+        },
+        {
+          "key": "auto:mostPlayed",
+          "source": {
+            "kind": "auto",
+            "id": "mostPlayed"
+          },
+          "name": "Most played",
+          "sort": "auto",
+          "count": 3
+        },
+        {
+          "key": "auto:recentlyAdded",
+          "source": {
+            "kind": "auto",
+            "id": "recentlyAdded"
+          },
+          "name": "Recently added",
+          "sort": "auto",
+          "count": 9
+        },
+        {
+          "key": "auto:night",
+          "source": {
+            "kind": "auto",
+            "id": "night"
+          },
+          "name": "Nights",
+          "sort": "auto",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "favorites": false,
+      "aside": [],
+      "choices": [
+        {
+          "key": "all",
+          "source": {
+            "kind": "all"
+          },
+          "name": "All songs",
+          "sort": "all",
+          "count": 10
+        },
+        {
+          "key": "list:4",
+          "source": {
+            "kind": "list",
+            "id": 4
+          },
+          "name": "Road",
+          "sort": "list",
+          "count": 4
+        },
+        {
+          "key": "list:3",
+          "source": {
+            "kind": "list",
+            "id": 3
+          },
+          "name": "Loud",
+          "sort": "smart",
+          "count": 3
+        },
+        {
+          "key": "list:7",
+          "source": {
+            "kind": "list",
+            "id": 7
+          },
+          "name": "Asides",
+          "sort": "list",
+          "count": 3
+        },
+        {
+          "key": "auto:mostPlayed",
+          "source": {
+            "kind": "auto",
+            "id": "mostPlayed"
+          },
+          "name": "Most played",
+          "sort": "auto",
+          "count": 3
+        },
+        {
+          "key": "auto:recentlyAdded",
+          "source": {
+            "kind": "auto",
+            "id": "recentlyAdded"
+          },
+          "name": "Recently added",
+          "sort": "auto",
+          "count": 9
+        },
+        {
+          "key": "auto:night",
+          "source": {
+            "kind": "auto",
+            "id": "night"
+          },
+          "name": "Nights",
+          "sort": "auto",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "favorites": false,
+      "aside": [
+        "s9",
+        "s10"
+      ],
+      "choices": [
+        {
+          "key": "all",
+          "source": {
+            "kind": "all"
+          },
+          "name": "All songs",
+          "sort": "all",
+          "count": 8
+        },
+        {
+          "key": "list:4",
+          "source": {
+            "kind": "list",
+            "id": 4
+          },
+          "name": "Road",
+          "sort": "list",
+          "count": 4
+        },
+        {
+          "key": "list:3",
+          "source": {
+            "kind": "list",
+            "id": 3
+          },
+          "name": "Loud",
+          "sort": "smart",
+          "count": 3
+        },
+        {
+          "key": "list:7",
+          "source": {
+            "kind": "list",
+            "id": 7
+          },
+          "name": "Asides",
+          "sort": "list",
+          "count": 3
+        },
+        {
+          "key": "auto:mostPlayed",
+          "source": {
+            "kind": "auto",
+            "id": "mostPlayed"
+          },
+          "name": "Most played",
+          "sort": "auto",
+          "count": 3
+        },
+        {
+          "key": "auto:recentlyAdded",
+          "source": {
+            "kind": "auto",
+            "id": "recentlyAdded"
+          },
+          "name": "Recently added",
+          "sort": "auto",
+          "count": 9
+        },
+        {
+          "key": "auto:night",
+          "source": {
+            "kind": "auto",
+            "id": "night"
+          },
+          "name": "Nights",
+          "sort": "auto",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "favorites": false,
+      "aside": [
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "choices": [
+        {
+          "key": "all",
+          "source": {
+            "kind": "all"
+          },
+          "name": "All songs",
+          "sort": "all",
+          "count": 7
+        },
+        {
+          "key": "list:4",
+          "source": {
+            "kind": "list",
+            "id": 4
+          },
+          "name": "Road",
+          "sort": "list",
+          "count": 4
+        },
+        {
+          "key": "list:3",
+          "source": {
+            "kind": "list",
+            "id": 3
+          },
+          "name": "Loud",
+          "sort": "smart",
+          "count": 3
+        },
+        {
+          "key": "list:7",
+          "source": {
+            "kind": "list",
+            "id": 7
+          },
+          "name": "Asides",
+          "sort": "list",
+          "count": 3
+        },
+        {
+          "key": "auto:mostPlayed",
+          "source": {
+            "kind": "auto",
+            "id": "mostPlayed"
+          },
+          "name": "Most played",
+          "sort": "auto",
+          "count": 3
+        },
+        {
+          "key": "auto:recentlyAdded",
+          "source": {
+            "kind": "auto",
+            "id": "recentlyAdded"
+          },
+          "name": "Recently added",
+          "sort": "auto",
+          "count": 9
+        },
+        {
+          "key": "auto:night",
+          "source": {
+            "kind": "auto",
+            "id": "night"
+          },
+          "name": "Nights",
+          "sort": "auto",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "wanted": "all",
+      "aside": [],
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "name": "All songs",
+      "gone": false
+    },
+    {
+      "wanted": "all",
+      "aside": [
+        "s9",
+        "s10"
+      ],
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "name": "All songs",
+      "gone": false
+    },
+    {
+      "wanted": "all",
+      "aside": [
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "ids": [
+        "s2",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s10"
+      ],
+      "name": "All songs",
+      "gone": false
+    },
+    {
+      "wanted": "list:1",
+      "aside": [],
+      "ids": [
+        "s3",
+        "s1"
+      ],
+      "name": "Favorites",
+      "gone": false
+    },
+    {
+      "wanted": "list:1",
+      "aside": [
+        "s9",
+        "s10"
+      ],
+      "ids": [
+        "s3",
+        "s1"
+      ],
+      "name": "Favorites",
+      "gone": false
+    },
+    {
+      "wanted": "list:1",
+      "aside": [
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "ids": [
+        "s3",
+        "s1"
+      ],
+      "name": "Favorites",
+      "gone": false
+    },
+    {
+      "wanted": "list:3",
+      "aside": [],
+      "ids": [
+        "s7",
+        "s6",
+        "s2"
+      ],
+      "name": "Loud",
+      "gone": false
+    },
+    {
+      "wanted": "list:3",
+      "aside": [
+        "s9",
+        "s10"
+      ],
+      "ids": [
+        "s7",
+        "s6",
+        "s2"
+      ],
+      "name": "Loud",
+      "gone": false
+    },
+    {
+      "wanted": "list:3",
+      "aside": [
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "ids": [
+        "s7",
+        "s6",
+        "s2"
+      ],
+      "name": "Loud",
+      "gone": false
+    },
+    {
+      "wanted": "list:4",
+      "aside": [],
+      "ids": [
+        "s5",
+        "s4",
+        "s4",
+        "s8"
+      ],
+      "name": "Road",
+      "gone": false
+    },
+    {
+      "wanted": "list:4",
+      "aside": [
+        "s9",
+        "s10"
+      ],
+      "ids": [
+        "s5",
+        "s4",
+        "s4",
+        "s8"
+      ],
+      "name": "Road",
+      "gone": false
+    },
+    {
+      "wanted": "list:4",
+      "aside": [
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "ids": [
+        "s5",
+        "s4",
+        "s4",
+        "s8"
+      ],
+      "name": "Road",
+      "gone": false
+    },
+    {
+      "wanted": "list:5",
+      "aside": [],
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "name": "All songs",
+      "gone": true
+    },
+    {
+      "wanted": "list:5",
+      "aside": [
+        "s9",
+        "s10"
+      ],
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "name": "All songs",
+      "gone": true
+    },
+    {
+      "wanted": "list:5",
+      "aside": [
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "ids": [
+        "s2",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s10"
+      ],
+      "name": "All songs",
+      "gone": true
+    },
+    {
+      "wanted": "list:6",
+      "aside": [],
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "name": "All songs",
+      "gone": true
+    },
+    {
+      "wanted": "list:6",
+      "aside": [
+        "s9",
+        "s10"
+      ],
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "name": "All songs",
+      "gone": true
+    },
+    {
+      "wanted": "list:6",
+      "aside": [
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "ids": [
+        "s2",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s10"
+      ],
+      "name": "All songs",
+      "gone": true
+    },
+    {
+      "wanted": "list:7",
+      "aside": [],
+      "ids": [
+        "s9",
+        "s10",
+        "s1"
+      ],
+      "name": "Asides",
+      "gone": false
+    },
+    {
+      "wanted": "list:7",
+      "aside": [
+        "s9",
+        "s10"
+      ],
+      "ids": [
+        "s9",
+        "s10",
+        "s1"
+      ],
+      "name": "Asides",
+      "gone": false
+    },
+    {
+      "wanted": "list:7",
+      "aside": [
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "ids": [
+        "s9",
+        "s10",
+        "s1"
+      ],
+      "name": "Asides",
+      "gone": false
+    },
+    {
+      "wanted": "list:99",
+      "aside": [],
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "name": "All songs",
+      "gone": true
+    },
+    {
+      "wanted": "list:99",
+      "aside": [
+        "s9",
+        "s10"
+      ],
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "name": "All songs",
+      "gone": true
+    },
+    {
+      "wanted": "list:99",
+      "aside": [
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "ids": [
+        "s2",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s10"
+      ],
+      "name": "All songs",
+      "gone": true
+    },
+    {
+      "wanted": "auto:mostPlayed",
+      "aside": [],
+      "ids": [
+        "s2",
+        "s9",
+        "s3"
+      ],
+      "name": "Most played",
+      "gone": false
+    },
+    {
+      "wanted": "auto:mostPlayed",
+      "aside": [
+        "s9",
+        "s10"
+      ],
+      "ids": [
+        "s2",
+        "s9",
+        "s3"
+      ],
+      "name": "Most played",
+      "gone": false
+    },
+    {
+      "wanted": "auto:mostPlayed",
+      "aside": [
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "ids": [
+        "s2",
+        "s9",
+        "s3"
+      ],
+      "name": "Most played",
+      "gone": false
+    },
+    {
+      "wanted": "auto:recentlyAdded",
+      "aside": [],
+      "ids": [
+        "s10",
+        "s8",
+        "s7",
+        "s6",
+        "s5",
+        "s4",
+        "s3",
+        "s2",
+        "s1"
+      ],
+      "name": "Recently added",
+      "gone": false
+    },
+    {
+      "wanted": "auto:recentlyAdded",
+      "aside": [
+        "s9",
+        "s10"
+      ],
+      "ids": [
+        "s10",
+        "s8",
+        "s7",
+        "s6",
+        "s5",
+        "s4",
+        "s3",
+        "s2",
+        "s1"
+      ],
+      "name": "Recently added",
+      "gone": false
+    },
+    {
+      "wanted": "auto:recentlyAdded",
+      "aside": [
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "ids": [
+        "s10",
+        "s8",
+        "s7",
+        "s6",
+        "s5",
+        "s4",
+        "s3",
+        "s2",
+        "s1"
+      ],
+      "name": "Recently added",
+      "gone": false
+    },
+    {
+      "wanted": "auto:neverPlayed",
+      "aside": [],
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "name": "All songs",
+      "gone": true
+    },
+    {
+      "wanted": "auto:neverPlayed",
+      "aside": [
+        "s9",
+        "s10"
+      ],
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "name": "All songs",
+      "gone": true
+    },
+    {
+      "wanted": "auto:neverPlayed",
+      "aside": [
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "ids": [
+        "s2",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s10"
+      ],
+      "name": "All songs",
+      "gone": true
+    },
+    {
+      "wanted": "auto:night",
+      "aside": [],
+      "ids": [
+        "s1"
+      ],
+      "name": "Nights",
+      "gone": false
+    },
+    {
+      "wanted": "auto:night",
+      "aside": [
+        "s9",
+        "s10"
+      ],
+      "ids": [
+        "s1"
+      ],
+      "name": "Nights",
+      "gone": false
+    },
+    {
+      "wanted": "auto:night",
+      "aside": [
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "ids": [
+        "s1"
+      ],
+      "name": "Nights",
+      "gone": false
+    },
+    {
+      "wanted": "auto:weekend",
+      "aside": [],
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "name": "All songs",
+      "gone": true
+    },
+    {
+      "wanted": "auto:weekend",
+      "aside": [
+        "s9",
+        "s10"
+      ],
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "name": "All songs",
+      "gone": true
+    },
+    {
+      "wanted": "auto:weekend",
+      "aside": [
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "ids": [
+        "s2",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s10"
+      ],
+      "name": "All songs",
+      "gone": true
+    }
+  ],
+  "keys": [
+    [
+      null,
+      "all"
+    ],
+    [
+      "",
+      "all"
+    ],
+    [
+      "all",
+      "all"
+    ],
+    [
+      "bogus",
+      "all"
+    ],
+    [
+      "list:3",
+      "list:3"
+    ],
+    [
+      "list:",
+      "all"
+    ],
+    [
+      "list:x",
+      "all"
+    ],
+    [
+      "list:3.5",
+      "all"
+    ],
+    [
+      "list:007",
+      "list:7"
+    ],
+    [
+      "list:-1",
+      "all"
+    ],
+    [
+      "auto:mostPlayed",
+      "auto:mostPlayed"
+    ],
+    [
+      "auto:night",
+      "auto:night"
+    ],
+    [
+      "auto:nonsense",
+      "all"
+    ],
+    [
+      "auto:",
+      "all"
+    ],
+    [
+      "auto:toString",
+      "all"
+    ],
+    [
+      "auto:constructor",
+      "all"
+    ],
+    [
+      "auto:hasOwnProperty",
+      "all"
+    ],
+    [
+      "auto:mostPlayed:x",
+      "auto:mostPlayed"
+    ],
+    [
+      "list:3:4",
+      "list:3"
+    ]
+  ],
+  "labels": [
+    [
+      null,
+      {
+        "mode": "name"
+      }
+    ],
+    [
+      "",
+      {
+        "mode": "name"
+      }
+    ],
+    [
+      "x",
+      {
+        "mode": "name"
+      }
+    ],
+    [
+      "{}",
+      {
+        "mode": "name"
+      }
+    ],
+    [
+      "[]",
+      {
+        "mode": "name"
+      }
+    ],
+    [
+      "null",
+      {
+        "mode": "name"
+      }
+    ],
+    [
+      "\"icon\"",
+      {
+        "mode": "name"
+      }
+    ],
+    [
+      "{\"mode\":\"icon\"}",
+      {
+        "mode": "icon"
+      }
+    ],
+    [
+      "{\"mode\":\"name\"}",
+      {
+        "mode": "name"
+      }
+    ],
+    [
+      "{\"mode\":\"words\",\"words\":\"  Mix it  \"}",
+      {
+        "mode": "words",
+        "words": "Mix it"
+      }
+    ],
+    [
+      "{\"mode\":\"words\",\"words\":\"   \"}",
+      {
+        "mode": "name"
+      }
+    ],
+    [
+      "{\"mode\":\"words\"}",
+      {
+        "mode": "name"
+      }
+    ],
+    [
+      "{\"mode\":\"words\",\"words\":7}",
+      {
+        "mode": "name"
+      }
+    ],
+    [
+      "{\"mode\":\"other\",\"words\":\"x\"}",
+      {
+        "mode": "name"
+      }
+    ],
+    [
+      "{\"mode\":\"icon\",\"words\":\"x\"}",
+      {
+        "mode": "icon"
+      }
+    ]
+  ],
+  "names_of": [
+    [
+      "all",
+      "All songs"
+    ],
+    [
+      "list:1",
+      "Favorites"
+    ],
+    [
+      "list:3",
+      "Loud"
+    ],
+    [
+      "list:4",
+      "Road"
+    ],
+    [
+      "list:5",
+      "Nothing here now"
+    ],
+    [
+      "list:6",
+      "Tapes only"
+    ],
+    [
+      "list:7",
+      "Asides"
+    ],
+    [
+      "list:99",
+      null
+    ],
+    [
+      "auto:mostPlayed",
+      "Most played"
+    ],
+    [
+      "auto:recentlyAdded",
+      "Recently added"
+    ],
+    [
+      "auto:neverPlayed",
+      "Never played"
+    ],
+    [
+      "auto:night",
+      "Nights"
+    ],
+    [
+      "auto:weekend",
+      "Weekends"
+    ]
+  ],
+  "words": {
+    "en": [
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Shuffle all",
+          "spoken": "Shuffle all"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Shuffle all"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Shuffle Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Shuffle Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Shuffle Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Shuffle Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      }
+    ],
+    "tr": [
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Hepsini karıştır",
+          "spoken": "Hepsini karıştır"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Hepsini karıştır"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Karıştır: Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Karıştır: Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Karıştır: Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Karıştır: Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      }
+    ],
+    "de": [
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Alle zufällig",
+          "spoken": "Alle zufällig"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Alle zufällig"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Zufällig: Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Zufällig: Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Zufällig: Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Zufällig: Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      }
+    ],
+    "es": [
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Mezclar todo",
+          "spoken": "Mezclar todo"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Mezclar todo"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Aleatorio: Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Aleatorio: Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Aleatorio: Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Aleatorio: Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      }
+    ],
+    "fr": [
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Tout mélanger",
+          "spoken": "Tout mélanger"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Tout mélanger"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Aléatoire : Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Aléatoire : Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Aléatoire : Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Aléatoire : Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      }
+    ],
+    "it": [
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Mescola tutto",
+          "spoken": "Mescola tutto"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Mescola tutto"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Casuale: Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Casuale: Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Casuale: Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Casuale: Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      }
+    ],
+    "pt-BR": [
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Embaralhar tudo",
+          "spoken": "Embaralhar tudo"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Embaralhar tudo"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Aleatório: Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Aleatório: Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Aleatório: Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Aleatório: Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      }
+    ],
+    "ru": [
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Перемешать всё",
+          "spoken": "Перемешать всё"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Перемешать всё"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Перемешать: Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Перемешать: Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "Перемешать: Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "Перемешать: Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      }
+    ],
+    "ja": [
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "すべてシャッフル",
+          "spoken": "すべてシャッフル"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "すべてシャッフル"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "シャッフル：Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "シャッフル：Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "シャッフル：Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "シャッフル：Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      }
+    ],
+    "zh-Hans": [
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "全部随机播放",
+          "spoken": "全部随机播放"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "全部随机播放"
+        }
+      },
+      {
+        "wanted": "all",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "随机播放：Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "随机播放：Road"
+        }
+      },
+      {
+        "wanted": "list:4",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "name"
+        },
+        "said": {
+          "shown": "Road",
+          "spoken": "随机播放：Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "icon"
+        },
+        "said": {
+          "shown": null,
+          "spoken": "随机播放：Road"
+        }
+      },
+      {
+        "wanted": "auto:night",
+        "label": {
+          "mode": "words",
+          "words": "Mix it"
+        },
+        "said": {
+          "shown": "Mix it",
+          "spoken": "Mix it"
+        }
+      }
+    ]
+  }
+}

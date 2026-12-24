@@ -1,0 +1,128 @@
+// Under the records' rack while it takes the top half of the page: the record in
+// front told, on the left whatever is said of it (its name, whoever it is by, its year, how many
+// songs and how long, how often heard) and what is done with all of it, on the right its songs.
+// Filled by crates/app/src/flow/front.rs as the rack comes to rest on a record, not at every
+// record it passes.
+
+import { SongMenu } from "menus.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Pressable } from "presses.slint";
+import { ListView } from "scrolls.slint";
+import { MediaRow, Song } from "media-row.slint";
+import { PlayButtons } from "play-buttons.slint";
+
+export global RackAlbum {
+    in property <string> name;
+    in property <string> artist;
+    in property <string> year;
+    in property <string> count;
+    in property <string> heard;
+    in property <[Song]> songs;
+    in property <string> play-said;
+    in property <string> shuffle-said;
+    in property <string> queue-said;
+    // A song pressed: the record from it; all of it, shuffled, at the end of the queue; its
+    // artist's page. Its own page is opened by its sleeve, in front over it (no
+    // Open link beside).
+    callback play(int);
+    callback shuffle();
+    callback queue();
+    callback go-artist();
+}
+
+export component RackDetails inherits Rectangle {
+    in property <length> room-bottom;
+    HorizontalLayout {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        padding-left: Measures.page-side;
+        padding-right: Measures.page-side;
+        spacing: Measures.card-gap;
+        // What is said of it, and what is done with all of it.
+        VerticalLayout {
+            width: root.width * 0.4 - Measures.page-side;
+            padding-top: Measures.space-m;
+            padding-bottom: root.room-bottom;
+            spacing: Measures.space-xs;
+            alignment: start;
+            Text {
+                text: RackAlbum.name;
+                color: Theme.text;
+                font-size: Sizes.type-rack-name;
+                font-weight: 700;
+                wrap: word-wrap;
+            }
+            if RackAlbum.artist != "": HorizontalLayout {
+                alignment: start;
+                Pressable {
+                    width: artist.preferred-width;
+                    height: artist.preferred-height;
+                    border-radius: Theme.radius-control;
+                    accessible-label: RackAlbum.artist;
+                    clicked => {
+                        RackAlbum.go-artist();
+                    }
+                    artist := Text {
+                        text: RackAlbum.artist;
+                        color: Theme.accent;
+                        font-size: Sizes.type-rack-by;
+                        font-weight: 600;
+                    }
+                }
+            }
+            // Its year, its songs and how long, how often heard: one line, where it fits.
+            Text {
+                text: (RackAlbum.year != "" ? RackAlbum.year + " · " : "") + RackAlbum.count + (RackAlbum.heard != "" ? " · " + RackAlbum.heard : "");
+                color: Theme.text-secondary;
+                font-size: Measures.type-body;
+                wrap: word-wrap;
+            }
+            HorizontalLayout {
+                alignment: start;
+                padding-top: Measures.space-m;
+                PlayButtons {
+                    large: true;
+                    play-said: RackAlbum.play-said;
+                    shuffle-said: RackAlbum.shuffle-said;
+                    queue-said: RackAlbum.queue-said;
+                    play => {
+                        RackAlbum.play(0);
+                    }
+                    shuffle => {
+                        RackAlbum.shuffle();
+                    }
+                    queue => {
+                        RackAlbum.queue();
+                    }
+                }
+            }
+        }
+        // Its songs, each played from there with the rest of the record after it.
+        ListView {
+            horizontal-stretch: 1;
+            for song[i] in RackAlbum.songs: MediaRow {
+                song: song;
+                compact: true;
+                below: i == RackAlbum.songs.length - 1 ? root.room-bottom : 0px;
+                // A song's menu, Ctrl and the middle button, Ctrl and a drag, as every song's row.
+                menu: true;
+                play => {
+                    RackAlbum.play(i);
+                }
+                ask-menu(x, y) => {
+                    SongMenu.ask("front", i, x, y);
+                }
+                queue-asked => {
+                    SongMenu.queue("front", i);
+                }
+                carry-asked => {
+                    SongMenu.carry("front", i);
+                }
+            }
+        }
+    }
+}

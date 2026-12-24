@@ -1,0 +1,127 @@
+{
+  "CARD_GAP": 24,
+  "CARD_WIDEST": 480,
+  "CHECK": 20,
+  "CONTROL": {
+    "height": 40,
+    "labelWidth": 56,
+    "gap": 8,
+    "inset": 2
+  },
+  "DISABLED": 0.35,
+  "FADE_EDGE": 48,
+  "HEAD_COVER": 96,
+  "ICON": 20,
+  "ICON_SMALL": 14,
+  "LEADING": {
+    "hint": 18,
+    "small": 18,
+    "body": 21
+  },
+  "PAGE": {
+    "side": 16,
+    "top": 16,
+    "bottom": 104
+  },
+  "PROGRESS": 3,
+  "ROUND": 999,
+  "ROUNDNESS": [
+    "sharp",
+    "slight",
+    "normal",
+    "round",
+    "rounder",
+    "roundest",
+    "fullest"
+  ],
+  "ROW": {
+    "vertical": 12,
+    "horizontal": 14
+  },
+  "ROW_COVER": 46,
+  "ROW_COVER_COMPACT": 36,
+  "SHELF_COVER": 116,
+  "SPACE": {
+    "xxs": 2,
+    "xs": 4,
+    "s": 8,
+    "m": 12,
+    "l": 16,
+    "xl": 24
+  },
+  "TIME_COLUMN": 56,
+  "TOUCH": {
+    "normal": 44,
+    "small": 36,
+    "row": 32
+  },
+  "TYPE": {
+    "label": 11,
+    "hint": 12.5,
+    "small": 13,
+    "body": 15.5,
+    "heading": 16,
+    "head": 22,
+    "title": 24
+  },
+  "radii": {
+    "sharp": {
+      "check": 0,
+      "control": 0,
+      "card": 0,
+      "cover": 0,
+      "pill": 0
+    },
+    "slight": {
+      "check": 3,
+      "control": 5,
+      "card": 7,
+      "cover": 3,
+      "pill": 999
+    },
+    "normal": {
+      "check": 5,
+      "control": 10,
+      "card": 14,
+      "cover": 6,
+      "pill": 999
+    },
+    "round": {
+      "check": 8,
+      "control": 15,
+      "card": 21,
+      "cover": 9,
+      "pill": 999
+    },
+    "rounder": {
+      "check": 10,
+      "control": 20,
+      "card": 28,
+      "cover": 12,
+      "pill": 999
+    },
+    "roundest": {
+      "check": 15,
+      "control": 30,
+      "card": 42,
+      "cover": 18,
+      "pill": 999
+    },
+    "fullest": {
+      "check": 20,
+      "control": 40,
+      "card": 56,
+      "cover": 24,
+      "pill": 999
+    }
+  },
+  "lines": {
+    "label": 15,
+    "hint": 17,
+    "small": 17.5,
+    "body": 21,
+    "heading": 22,
+    "head": 30,
+    "title": 32.5
+  }
+}

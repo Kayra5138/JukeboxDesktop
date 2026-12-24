@@ -1,0 +1,254 @@
+// What scrolls: Slint's own scrollers as the app has them, the only file that takes them from
+// std-widgets (tests/ui_rules.rs). The same names and the same use; what they add is that a
+// press dragged with the mouse scrolls them as a finger scrolls the phone's lists, following the
+// pointer and carried on by a flick, slowing. Slint's ScrollView and ListView
+// leave that off (`mouse-drag-pan-enabled: false` in std-widgets), which is why a drag over the
+// rows did nothing; a bare Flickable has it on, and is given the same `Panning` by hand.
+
+import { ListView as StdListView, ScrollView as StdScrollView, Palette } from "std-widgets.slint";
+import { Panning, Pressable } from "presses.slint";
+import { Bars, ScrollBars, ScrollBarShown } from "look.slint";
+import { Theme } from "theme.slint";
+import { Sizes } from "sizes.slint";
+
+// A tab pressed again while it is open (the phone's tabReselect.ts, crates/app/src/tabs.rs):
+// the page's own list back to its top. Each page's list (`hides-bar`) says where it rests, by its
+// tab, as it comes and as it moves (`rested`), so that the press knows whether there is a way up
+// to go before the tab's further steps; asked (`asked`, one more each time) for tab `tab`, the
+// lists of that tab go up. The library's lists are there while another tab is open, its page kept
+// under it, and say they are the library's (`tab: 0`); every other page's lists are there only
+// while their tab is open, and are the open tab's (-1).
+export global TabTop {
+    in-out property <int> asked;
+    in-out property <int> tab;
+    callback rested(int, length);
+}
+
+// Both also tell the bar along the top of the page each step they are scrolled, where they are
+// a page's own list (`hides-bar`: the phone's useTopHider, on a tab's lists and not on a row
+// going sideways or the player's), and show their scroll bar as Settings › Lists and rows says:
+// always, only while moving (while any list moves and a moment after: ScrollBars), or never
+// (the phone's ScrollBarMode).
+//
+// `moved` tells each step to what draws only what is in sight of it (the records' wall).
+export component ScrollView inherits StdScrollView {
+    in property <bool> hides-bar;
+    // The tab whose page this is, where it is there while another tab is open (TabTop).
+    in property <int> tab: -1;
+    callback moved();
+    mouse-drag-pan-enabled: Panning.allowed;
+    vertical-scrollbar-policy: ScrollBars.shown == ScrollBarShown.never || (ScrollBars.shown == ScrollBarShown.moving && !ScrollBars.moving)
+        ? ScrollBarPolicy.always-off : ScrollBarPolicy.as-needed;
+    changed content-y => {
+        root.moved();
+        ScrollBars.stir();
+        if self.hides-bar {
+            Bars.scrolled(-self.content-y, self.content-height, self.visible-height);
+            TabTop.rested(root.tab, -self.content-y);
+        }
+    }
+    init => {
+        if self.hides-bar {
+            TabTop.rested(root.tab, -self.content-y);
+        }
+    }
+    changed asked => {
+        if self.hides-bar && (root.tab < 0 || root.tab == TabTop.tab) {
+            self.content-y = 0;
+        }
+    }
+    property <int> asked: TabTop.asked;
+}
+
+// Named ListView as Slint's is: Slint draws only the rows in sight for an element of that name
+// (a custom ListView is one where it has the scroller's lengths, which this inherits).
+export component ListView inherits StdListView {
+    in property <bool> hides-bar;
+    // The tab whose page this is, where it is there while another tab is open (TabTop).
+    in property <int> tab: -1;
+    mouse-drag-pan-enabled: Panning.allowed;
+    vertical-scrollbar-policy: ScrollBars.shown == ScrollBarShown.never || (ScrollBars.shown == ScrollBarShown.moving && !ScrollBars.moving)
+        ? ScrollBarPolicy.always-off : ScrollBarPolicy.as-needed;
+    changed content-y => {
+        ScrollBars.stir();
+        if self.hides-bar {
+            Bars.scrolled(-self.content-y, self.content-height, self.visible-height);
+            TabTop.rested(root.tab, -self.content-y);
+        }
+    }
+    init => {
+        if self.hides-bar {
+            TabTop.rested(root.tab, -self.content-y);
+        }
+    }
+    changed asked => {
+        if self.hides-bar && (root.tab < 0 || root.tab == TabTop.tab) {
+            self.content-y = 0;
+        }
+    }
+    property <int> asked: TabTop.asked;
+}
+
+// The system's own light or dark, as Slint reads it (the XDG portal's color-scheme on Linux,
+// the system's setting on Windows and macOS: std-widgets' Palette), for the theme that follows
+// it (src/look). Here, where the app's one import of std-widgets is.
+export global SystemLook {
+    out property <bool> dark: Palette.color-scheme == ColorScheme.dark;
+}
+
+// The middle button's autoscroll, as the browsers have it on Windows and Linux.
+// Slint's Flickable runs it
+// itself, in every list and page that scrolls (patches/slint-middle-scroll.patch): the middle
+// button pressed and let go puts an anchor where it was, and the pointer moved away from it
+// scrolls that way, the further the faster, until any press, the wheel or Escape; held down and
+// moved, it scrolls only while held. Rust tells this where the anchor is (crates/app/src/autoscroll.rs),
+// and the window draws the mark there over everything (`AutoscrollMark`); Escape asks `stop`.
+export global Autoscroll {
+    in-out property <bool> on;
+    // The anchor, in the window.
+    in-out property <length> x;
+    in-out property <length> y;
+    // The ways what it scrolls can move: sideways, up and down.
+    in-out property <bool> across;
+    in-out property <bool> along;
+    callback stop();
+}
+
+// The anchor's mark, Firefox's and Chrome's: a round mark with a dot in the middle and a point
+// out on each side the content can move to, in the theme's raised surface and its writing.
+// Nothing in it is pressed: every press while it runs goes to the list, and ends it.
+export component AutoscrollMark inherits Rectangle {
+    property <length> size: Sizes.autoscroll-mark;
+    visible: Autoscroll.on;
+    x: Autoscroll.x - self.size / 2;
+    y: Autoscroll.y - self.size / 2;
+    width: self.size;
+    height: self.size;
+    border-radius: self.size / 2;
+    background: Theme.surface-raised;
+    border-width: Sizes.hairline;
+    border-color: Theme.border-strong;
+    Rectangle {
+        width: root.size * 0.16;
+        height: self.width;
+        border-radius: self.width / 2;
+        background: Theme.text;
+    }
+    if Autoscroll.along: Path {
+        width: root.size;
+        height: root.size;
+        viewbox-width: 1;
+        viewbox-height: 1;
+        fill: Theme.text;
+        commands: "M 0.5 0.12 L 0.64 0.32 L 0.36 0.32 Z M 0.5 0.88 L 0.64 0.68 L 0.36 0.68 Z";
+    }
+    if Autoscroll.across: Path {
+        width: root.size;
+        height: root.size;
+        viewbox-width: 1;
+        viewbox-height: 1;
+        fill: Theme.text;
+        commands: "M 0.12 0.5 L 0.32 0.36 L 0.32 0.64 Z M 0.88 0.5 L 0.68 0.36 L 0.68 0.64 Z";
+    }
+}
+
+// A list pulled past its edge while something in it is dragged near one (the phone's
+// autoScroll.ts `edgePull`, `withinScroll`): a row in the hand by its handle ≡, or the boxes
+// ticked down their column. Laid over the list it pulls (as large as it), bound to its place (`content-y`) and its
+// lengths, and told of the drag by the row it began on: where the pointer went down in the window
+// (`take`), where it is (`hold`), that it is let go (`let-go`). Each frame the pointer stays
+// within `Sizes.edge-pull` of the list's top or foot the list moves that way, the deeper the
+// faster, at the very edge and past it `Sizes.edge-pull-fastest` a frame; `went` says how far
+// the hand has gone down the list since it took hold, the list's moving under it counted, and
+// `ended` the same once let go. The row a drag began on may be gone from the list as it is
+// pulled on (a list draws only the rows in sight), and the press with it: the drag is then
+// followed here, over the whole list, until let go.
+export component EdgePull {
+    in-out property <length> content-y;
+    in property <length> content-height;
+    in property <length> visible-height;
+    // Where the list's top is in the window.
+    in property <length> top;
+    callback went(length);
+    callback ended(length);
+    out property <bool> holding;
+    property <length> at;
+    property <length> from;
+    property <length> pulled;
+    property <length> moved-by: root.at - root.from + root.pulled;
+    property <length> pull: !root.holding || root.visible-height <= 0 ? 0 : root.edge-pull(root.at - root.top);
+    changed moved-by => {
+        if root.holding {
+            root.went(root.moved-by);
+        }
+    }
+    // Nothing under the drag pans while it holds: the list moves only as it is pulled.
+    changed holding => {
+        Panning.allowed = !root.holding;
+    }
+
+    // How far to move this frame: up (less than nought), down, or not at all (edgePull).
+    pure function edge-pull(at: length) -> length {
+        let into-top = Sizes.edge-pull - at;
+        if into-top > 0 {
+            return -Sizes.edge-pull-fastest * min(into-top / Sizes.edge-pull, 1);
+        }
+        let into-foot = at - (root.visible-height - Sizes.edge-pull);
+        if into-foot > 0 {
+            return Sizes.edge-pull-fastest * min(into-foot / Sizes.edge-pull, 1);
+        }
+        return 0;
+    }
+
+    // The pointer down at [y] in the window: a drag begun.
+    public function take(y: length) {
+        root.from = y;
+        root.at = y;
+        root.pulled = 0;
+        root.holding = true;
+    }
+
+    // The pointer at [y] in the window, the drag holding.
+    public function hold(y: length) {
+        if root.holding {
+            root.at = y;
+        }
+    }
+
+    public function let-go() {
+        if root.holding {
+            root.holding = false;
+            root.ended(root.moved-by);
+        }
+    }
+
+    Timer {
+        interval: Sizes.edge-pull-frame;
+        running: root.pull != 0;
+        triggered => {
+            let was = root.content-y;
+            root.content-y = -clamp(-was + root.pull, 0, max(0, root.content-height - root.visible-height));
+            root.pulled += was - root.content-y;
+        }
+    }
+
+    // Over the list while a drag holds, taking it on should the row it began on go.
+    if root.holding: Pressable {
+        // No ripple: over the whole list while a drag holds.
+        ripples: false;
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        drags: true;
+        accessible-role: none;
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.move {
+                root.hold(self.absolute-position.y + self.pointer-y);
+            }
+            if event.kind == PointerEventKind.up || event.kind == PointerEventKind.cancel {
+                root.let-go();
+            }
+        }
+    }
+}

@@ -1,0 +1,81 @@
+diff --color -ruN a/i-slint-compiler/builtin_elements.rs b/i-slint-compiler/builtin_elements.rs
+--- a/i-slint-compiler/builtin_elements.rs	2026-12-11 19:40:56.732825485 +0300
++++ b/i-slint-compiler/builtin_elements.rs	2026-12-11 19:47:34.896307614 +0300
+@@ -2417,6 +2417,11 @@
+         in property <float> lens-fish;
+         in property <float> lens-zoom;
+         in property <length> lens-width;
++        in property <length> hole-x;
++        in property <length> hole-y;
++        in property <length> hole-width;
++        in property <length> hole-height;
++        in property <length> hole-radius;
+         in property <length> border-top-left-radius;
+         in property <length> border-top-right-radius;
+         in property <length> border-bottom-left-radius;
+diff --color -ruN a/i-slint-compiler/typeregister.rs b/i-slint-compiler/typeregister.rs
+--- a/i-slint-compiler/typeregister.rs	2026-12-11 19:40:56.730724430 +0300
++++ b/i-slint-compiler/typeregister.rs	2026-12-11 19:47:34.894079312 +0300
+@@ -339,6 +339,12 @@
+     ("backdrop-lens-fish", Type::Float32),
+     ("backdrop-lens-zoom", Type::Float32),
+     ("backdrop-lens-width", Type::LogicalLength),
++    // Jukebox: a hole in the glass, where what is under it is left as it is, see `BackdropBlur`.
++    ("backdrop-hole-x", Type::LogicalLength),
++    ("backdrop-hole-y", Type::LogicalLength),
++    ("backdrop-hole-width", Type::LogicalLength),
++    ("backdrop-hole-height", Type::LogicalLength),
++    ("backdrop-hole-radius", Type::LogicalLength),
+ ];
+ 
+ /// Jukebox: the lens properties of a `Rectangle` with their names on the `BackdropBlur` item.
+@@ -348,6 +354,11 @@
+     ("backdrop-lens-fish", "lens-fish"),
+     ("backdrop-lens-zoom", "lens-zoom"),
+     ("backdrop-lens-width", "lens-width"),
++    ("backdrop-hole-x", "hole-x"),
++    ("backdrop-hole-y", "hole-y"),
++    ("backdrop-hole-width", "hole-width"),
++    ("backdrop-hole-height", "hole-height"),
++    ("backdrop-hole-radius", "hole-radius"),
+ ];
+ 
+ pub const RESERVED_TRANSFORM_PROPERTIES: &[(&str, Type)] = &[
+diff --color -ruN a/i-slint-core/items.rs b/i-slint-core/items.rs
+--- a/i-slint-core/items.rs	2026-12-11 19:40:56.734797319 +0300
++++ b/i-slint-core/items.rs	2026-12-11 19:47:34.898910876 +0300
+@@ -1943,6 +1943,14 @@
+     /// Jukebox: how wide a pane the lens was made for (0 for this one). A wider pane is bent
+     /// as that one with its middle drawn out: its ends as that one's, its middle not sideways.
+     pub lens_width: Property<LogicalLength>,
++    /// Jukebox: a hole in the glass (0 wide for none), in the item's own places, its corners
++    /// rounded by `hole_radius`: what is under it there is left as it is, so that one glass can
++    /// be a frame round something with no glass of its own.
++    pub hole_x: Property<LogicalLength>,
++    pub hole_y: Property<LogicalLength>,
++    pub hole_width: Property<LogicalLength>,
++    pub hole_height: Property<LogicalLength>,
++    pub hole_radius: Property<LogicalLength>,
+     pub border_top_left_radius: Property<LogicalLength>,
+     pub border_top_right_radius: Property<LogicalLength>,
+     pub border_bottom_left_radius: Property<LogicalLength>,
+diff --color -ruN a/i-slint-renderer-skia/itemrenderer.rs b/i-slint-renderer-skia/itemrenderer.rs
+--- a/i-slint-renderer-skia/itemrenderer.rs	2026-12-11 19:40:56.737189562 +0300
++++ b/i-slint-renderer-skia/itemrenderer.rs	2026-12-11 19:47:34.901198733 +0300
+@@ -1030,6 +1030,16 @@
+         };
+         self.canvas.save();
+         self.combine_clip(LogicalRect::from_size(size), backdrop_blur.logical_border_radius());
++        // Jukebox: the hole, where the glass is not (`BackdropBlur::hole_*`).
++        let hole = LogicalRect::new(
++            LogicalPoint::from_lengths(backdrop_blur.hole_x(), backdrop_blur.hole_y()),
++            LogicalSize::from_lengths(backdrop_blur.hole_width(), backdrop_blur.hole_height()),
++        );
++        if hole.size.width > 0. && hole.size.height > 0. {
++            let radius = backdrop_blur.hole_radius();
++            let rounded = to_skia_rrect(&(hole * self.scale_factor), &(LogicalBorderRadius::from_lengths(radius, radius, radius, radius) * self.scale_factor));
++            self.canvas.clip_rrect(rounded, skia_safe::ClipOp::Difference, true);
++        }
+         let paint = Self::backdrop_layer_paint(self.current_state.alpha);
+         let layer = skia_safe::canvas::SaveLayerRec::default()
+             .bounds(&bounds)

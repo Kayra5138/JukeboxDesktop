@@ -1,0 +1,2191 @@
+{
+  "document": {
+    "format": 1,
+    "app": "1.0.0",
+    "exportedAt": 1760000000000,
+    "tracks": [
+      {
+        "id": "desktop:3",
+        "filename": "Şımarık.mp3",
+        "folder": "Music/Jukebox/",
+        "title": "Şımarık",
+        "artist": "Tarkan",
+        "durationSec": 240
+      },
+      {
+        "id": "101",
+        "filename": "01 - Intro.mp3",
+        "folder": "Music/Jukebox/Kid A/",
+        "title": "Intro",
+        "artist": "Radiohead",
+        "durationSec": 62
+      },
+      {
+        "id": "102",
+        "filename": "01 - Intro.mp3",
+        "folder": "Music/Low/",
+        "title": "Intro",
+        "artist": "Bowie",
+        "durationSec": 95
+      },
+      {
+        "id": "103",
+        "filename": "joni - blue.mp3",
+        "folder": "Music/",
+        "title": " BLUE ",
+        "artist": "JONI MITCHELL",
+        "durationSec": 180
+      },
+      {
+        "id": "104",
+        "filename": "Şımarık.mp3",
+        "folder": null,
+        "title": "Şımarık (Remaster)",
+        "artist": "Tarkan",
+        "durationSec": null
+      },
+      {
+        "id": "105",
+        "filename": "untagged.mp3",
+        "folder": null,
+        "title": "untagged",
+        "artist": null,
+        "durationSec": null
+      },
+      {
+        "id": "106",
+        "filename": "fine.flac",
+        "folder": "Music/Jukebox/",
+        "title": "full",
+        "artist": "İZ",
+        "durationSec": 201
+      },
+      {
+        "id": "107",
+        "filename": "zero.mp3",
+        "folder": "Other/",
+        "title": "Zero",
+        "artist": "X",
+        "durationSec": 50
+      },
+      {
+        "id": "108",
+        "filename": "same.mp3",
+        "folder": "Music/Jukebox/C/",
+        "title": "same",
+        "artist": "S",
+        "durationSec": null
+      },
+      {
+        "id": "109",
+        "filename": "same.mp3",
+        "folder": "Music/Jukebox/A/",
+        "title": "Same",
+        "artist": "S",
+        "durationSec": 121
+      },
+      {
+        "id": "110",
+        "filename": "gone.mp3",
+        "folder": null,
+        "title": "Gone",
+        "artist": "Nobody",
+        "durationSec": 200
+      },
+      {
+        "id": "111",
+        "filename": "gone.mp3",
+        "folder": null,
+        "title": "Gone",
+        "artist": "Other",
+        "durationSec": null
+      },
+      {
+        "id": "absent:0badf00d",
+        "filename": "x.mp3",
+        "folder": null,
+        "title": "X",
+        "artist": null,
+        "durationSec": null
+      },
+      {
+        "id": "112",
+        "filename": "tape.mp3",
+        "folder": "Music/Tapes/",
+        "title": "Tape",
+        "artist": "Voice",
+        "durationSec": 3600.5
+      },
+      {
+        "id": 42,
+        "filename": 7,
+        "title": "A number for a name"
+      },
+      {
+        "filename": "no id.mp3"
+      },
+      "junk"
+    ],
+    "settings": {
+      "player:repeat": "all",
+      "library:root": "Music/There",
+      "youtube:playlist-imports:v1": "[]",
+      "listenbrainz:token": "not-a-real-one",
+      "backup:folder": "x",
+      "stats:period": "year",
+      "not:text": 5
+    },
+    "sound": {},
+    "tapes": {
+      "places": {
+        "101": {
+          "positionSec": -1,
+          "durationSec": 62,
+          "at": 5
+        },
+        "102": {
+          "positionSec": "5",
+          "durationSec": 95,
+          "at": 5
+        },
+        "103": "junk",
+        "108": {
+          "positionSec": 30,
+          "durationSec": 120,
+          "at": 70,
+          "finished": true
+        },
+        "109": {
+          "positionSec": 40,
+          "durationSec": 121,
+          "at": 50
+        },
+        "110": {
+          "positionSec": 1,
+          "durationSec": 200,
+          "at": 5
+        },
+        "112": {
+          "positionSec": 600.5,
+          "durationSec": 3600.5,
+          "at": 1760000000500,
+          "finished": false
+        }
+      },
+      "smartRewind": false,
+      "flags": {
+        "skipSilence": true,
+        "voiceClarity": "yes",
+        "skipSponsors": false
+      }
+    },
+    "tables": {
+      "plays": [
+        {
+          "track_id": "101",
+          "title": "Intro",
+          "artist": "Somebody",
+          "filename": null,
+          "started_at": 1000,
+          "seconds_played": 120,
+          "completed": 1
+        },
+        {
+          "track_id": "101",
+          "title": "Intro",
+          "artist": "Somebody",
+          "filename": null,
+          "started_at": 1000,
+          "seconds_played": 120,
+          "completed": 1
+        },
+        {
+          "track_id": "102",
+          "title": "Intro",
+          "artist": "Somebody",
+          "filename": null,
+          "started_at": 1000,
+          "seconds_played": 120,
+          "completed": 1
+        },
+        {
+          "track_id": "110",
+          "title": "Gone",
+          "artist": "Somebody",
+          "filename": "gone.mp3",
+          "started_at": 2000,
+          "seconds_played": 120,
+          "completed": 1
+        },
+        {
+          "track_id": "111",
+          "title": "Gone",
+          "artist": "Other",
+          "filename": null,
+          "started_at": 2500,
+          "seconds_played": 120,
+          "completed": 1
+        },
+        {
+          "track_id": "absent:0badf00d",
+          "title": "X",
+          "artist": "Somebody",
+          "filename": null,
+          "started_at": 3000,
+          "seconds_played": 120,
+          "completed": 1
+        },
+        {
+          "track_id": "104",
+          "title": "ŞIMARIK",
+          "artist": "Somebody",
+          "filename": null,
+          "started_at": 3500,
+          "seconds_played": 12.5,
+          "completed": 1
+        },
+        {
+          "track_id": "999",
+          "title": "Never described",
+          "artist": "Somebody",
+          "filename": "never.mp3",
+          "started_at": 4000,
+          "seconds_played": 120,
+          "completed": 1
+        },
+        {
+          "track_id": "998",
+          "title": "Never described",
+          "artist": "Somebody",
+          "filename": "never.mp3",
+          "started_at": 4100,
+          "seconds_played": 120,
+          "completed": 1
+        },
+        {
+          "track_id": "109",
+          "title": "Same",
+          "artist": "Somebody",
+          "filename": null,
+          "started_at": 10.9,
+          "seconds_played": 120,
+          "completed": 0,
+          "source": "apple"
+        },
+        {
+          "track_id": "101",
+          "title": "no clock"
+        },
+        null,
+        "junk"
+      ],
+      "skips": [
+        {
+          "track_id": "111",
+          "title": "Gone",
+          "artist": "Other",
+          "started_at": 2600,
+          "seconds_played": 4.5,
+          "duration_sec": 200
+        },
+        {
+          "track_id": "103",
+          "title": "Blue",
+          "artist": null,
+          "started_at": 2700,
+          "seconds_played": 3,
+          "duration_sec": 180
+        }
+      ],
+      "track_metadata": [
+        {
+          "track_id": "101",
+          "status": "matched",
+          "title": "Intro",
+          "fetched_at": 5,
+          "year": 2000.7,
+          "artwork_url": "file:///data/user/0/app/files/album-artwork/abc123.jpg"
+        },
+        {
+          "track_id": "102",
+          "status": "not_found",
+          "fetched_at": 9,
+          "artwork_url": "file:///x/album-artwork/../../databases/jukebox.db"
+        },
+        {
+          "track_id": "109",
+          "status": "manual",
+          "fetched_at": 1,
+          "artwork_url": "https://example.test/c.jpg"
+        },
+        {
+          "track_id": "6",
+          "status": "matched",
+          "fetched_at": 1
+        },
+        {
+          "track_id": "110",
+          "status": "manual",
+          "fetched_at": 1
+        },
+        {
+          "track_id": "103",
+          "status": "matched",
+          "fetched_at": 2,
+          "artwork_url": "http://example.test/c.jpg",
+          "cover_searched_at": 3
+        }
+      ],
+      "track_tags": [
+        {
+          "track_id": "101",
+          "tag": "rock",
+          "position": 0,
+          "source": "lookup"
+        },
+        {
+          "track_id": "101",
+          "tag": "live",
+          "position": 1,
+          "source": "manual"
+        },
+        {
+          "track_id": "102",
+          "tag": "rock",
+          "position": 0,
+          "source": "lookup"
+        },
+        {
+          "track_id": "103",
+          "tag": "jazz",
+          "position": 4,
+          "source": "lookup"
+        },
+        {
+          "track_id": "103",
+          "tag": "folk",
+          "position": 3,
+          "source": "lookup"
+        },
+        {
+          "track_id": "110",
+          "tag": "x",
+          "position": 0,
+          "source": "lookup"
+        },
+        {
+          "track_id": "109",
+          "tag": "pop",
+          "position": 0,
+          "source": "lookup"
+        },
+        {
+          "track_id": "108",
+          "tag": "pop",
+          "position": 0,
+          "source": "lookup"
+        }
+      ],
+      "track_lyrics": [
+        {
+          "track_id": "101",
+          "plain": "la la",
+          "synced": null,
+          "fetched_at": 7,
+          "source": "lookup"
+        },
+        {
+          "track_id": "102",
+          "plain": null,
+          "synced": "[00:01.00]la",
+          "fetched_at": 8,
+          "source": "manual",
+          "offset_ms": -250
+        },
+        {
+          "track_id": "110",
+          "plain": "gone",
+          "fetched_at": 1
+        }
+      ],
+      "lyric_translations": [
+        {
+          "track_id": "101",
+          "target": "en",
+          "source": "tr",
+          "lines": "[\"x\"]",
+          "translated_at": 8
+        }
+      ],
+      "playlists": [
+        {
+          "id": 1,
+          "name": "Favorites",
+          "kind": "favorites",
+          "created_at": 1,
+          "updated_at": 50
+        },
+        {
+          "id": 2,
+          "name": "Road",
+          "created_at": 1,
+          "updated_at": 10,
+          "used_at": 70,
+          "pinned_at": 300,
+          "origin": "import",
+          "position": 2
+        },
+        {
+          "id": 3,
+          "name": "rock",
+          "tag": "rock",
+          "created_at": 1,
+          "updated_at": 1
+        },
+        {
+          "id": 4,
+          "name": "Loud",
+          "kind": "smart",
+          "rules": "{\"v\":1}",
+          "created_at": 1,
+          "updated_at": 1
+        },
+        {
+          "id": 5,
+          "name": "Mix",
+          "cover_track_id": "101",
+          "created_at": 1,
+          "updated_at": 1
+        },
+        {
+          "id": 6,
+          "name": " mix ",
+          "cover_uri": "file:///data/user/0/app/files/album-artwork/mix.jpg",
+          "cover_track_id": "110",
+          "created_at": 1,
+          "updated_at": 1
+        },
+        {
+          "id": 7,
+          "name": "Theirs",
+          "created_at": 1,
+          "updated_at": 1
+        }
+      ],
+      "playlist_tracks": [
+        {
+          "playlist_id": 1,
+          "track_id": "101",
+          "position": 0,
+          "added_at": 5
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "110",
+          "position": 1,
+          "added_at": 5
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "104",
+          "position": 2,
+          "added_at": 5
+        },
+        {
+          "playlist_id": 2,
+          "track_id": "109",
+          "position": 1,
+          "added_at": 5
+        },
+        {
+          "playlist_id": 2,
+          "track_id": "102",
+          "position": 0,
+          "added_at": 5
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "103",
+          "position": 0,
+          "added_at": 5
+        },
+        {
+          "playlist_id": 6,
+          "track_id": "105",
+          "position": 0,
+          "added_at": 5
+        },
+        {
+          "playlist_id": 99,
+          "track_id": "101",
+          "position": 0,
+          "added_at": 5
+        },
+        {
+          "playlist_id": 7,
+          "track_id": "101",
+          "position": 3,
+          "added_at": 5
+        },
+        {
+          "playlist_id": 7,
+          "track_id": "desktop:3",
+          "position": 3,
+          "added_at": 6
+        }
+      ],
+      "podcasts": [
+        {
+          "feed_url": "https://feed",
+          "title": "A show",
+          "subscribed_at": 1
+        },
+        {
+          "feed_url": "https://other",
+          "title": "Other",
+          "subscribed_at": 2,
+          "keep": 1
+        }
+      ],
+      "tape_marks": [
+        {
+          "track_id": "112",
+          "position_sec": 61.5,
+          "note": "there",
+          "created_at": 9
+        },
+        {
+          "track_id": "112",
+          "position_sec": 300.0004,
+          "created_at": 9
+        },
+        {
+          "track_id": "110",
+          "position_sec": 1,
+          "created_at": 9
+        }
+      ],
+      "set_aside": [
+        {
+          "kind": "track",
+          "key": "101",
+          "added_at": 1
+        },
+        {
+          "kind": "track",
+          "key": "110",
+          "added_at": 1
+        },
+        {
+          "kind": "list",
+          "key": "2",
+          "added_at": 1
+        },
+        {
+          "kind": "list",
+          "key": "7",
+          "added_at": 1
+        },
+        {
+          "kind": "artist",
+          "key": "tarkan",
+          "added_at": 1
+        }
+      ],
+      "discover_exclusions": [
+        {
+          "id": "r1",
+          "song_key": "a|b",
+          "title": "B",
+          "artist": "A",
+          "reason": "blocked",
+          "until_at": null,
+          "created_at": 1
+        },
+        {
+          "id": "r2",
+          "song_key": "c|d",
+          "title": "D",
+          "artist": "C",
+          "reason": "later",
+          "until_at": 500
+        },
+        {
+          "id": "r3",
+          "song_key": "e|f",
+          "title": "F",
+          "artist": "E",
+          "reason": "later",
+          "until_at": 100
+        }
+      ],
+      "a_table_from_the_future": [
+        {
+          "anything": true
+        }
+      ]
+    }
+  },
+  "here": {
+    "format": 1,
+    "tables": {
+      "plays": [
+        {
+          "track_id": "desktop:1",
+          "title": "intro",
+          "artist": "Somebody",
+          "filename": null,
+          "started_at": 1000,
+          "seconds_played": 120,
+          "completed": 1
+        },
+        {
+          "track_id": "desktop:3",
+          "title": "Şımarık",
+          "artist": "Somebody",
+          "filename": null,
+          "started_at": 500,
+          "seconds_played": 120,
+          "completed": 1
+        },
+        {
+          "track_id": "desktop:1",
+          "title": "Intro ",
+          "artist": "Somebody",
+          "filename": null,
+          "started_at": 1000,
+          "seconds_played": 120,
+          "completed": 1
+        }
+      ],
+      "skips": [
+        {
+          "track_id": "desktop:4",
+          "title": "Blue",
+          "artist": null,
+          "started_at": 2700,
+          "seconds_played": 3,
+          "duration_sec": 181
+        }
+      ],
+      "track_metadata": [
+        {
+          "track_id": "desktop:1",
+          "status": "manual",
+          "title": "Mine",
+          "fetched_at": 1
+        },
+        {
+          "track_id": "desktop:2",
+          "status": "matched",
+          "fetched_at": 9
+        }
+      ],
+      "track_tags": [
+        {
+          "track_id": "desktop:1",
+          "tag": "live",
+          "position": 0,
+          "source": "manual"
+        },
+        {
+          "track_id": "desktop:1",
+          "tag": "indie",
+          "position": 1,
+          "source": "manual"
+        }
+      ],
+      "track_lyrics": [
+        {
+          "track_id": "desktop:2",
+          "plain": "mine",
+          "fetched_at": 1,
+          "source": "lookup"
+        }
+      ],
+      "lyric_translations": [
+        {
+          "track_id": "desktop:1",
+          "target": "en",
+          "source": "tr",
+          "lines": "[\"old\"]",
+          "translated_at": 9
+        }
+      ],
+      "playlists": [
+        {
+          "id": 1,
+          "name": "Favoriler",
+          "kind": "favorites",
+          "created_at": 1,
+          "updated_at": 100
+        },
+        {
+          "id": 3,
+          "name": "road",
+          "created_at": 1,
+          "updated_at": 20,
+          "pinned_at": null
+        },
+        {
+          "id": 4,
+          "name": "loud",
+          "kind": "smart",
+          "rules": "{\"here\":1}",
+          "created_at": 1,
+          "updated_at": 1
+        },
+        {
+          "id": 8,
+          "name": "Rock",
+          "created_at": 1,
+          "updated_at": 1
+        },
+        {
+          "id": 9,
+          "name": "MIX",
+          "created_at": 1,
+          "updated_at": 1,
+          "cover_uri": "https://example.test/mine.jpg"
+        }
+      ],
+      "playlist_tracks": [
+        {
+          "playlist_id": 1,
+          "track_id": "desktop:3",
+          "position": 0,
+          "added_at": 1
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "desktop:2",
+          "position": 5,
+          "added_at": 1
+        }
+      ],
+      "podcasts": [
+        {
+          "feed_url": "https://feed",
+          "title": "A show",
+          "subscribed_at": 1,
+          "keep": 5
+        }
+      ],
+      "tape_marks": [
+        {
+          "track_id": "desktop:8",
+          "position_sec": 61.5,
+          "note": "mine",
+          "created_at": 1
+        }
+      ],
+      "set_aside": [
+        {
+          "kind": "list",
+          "key": "3",
+          "added_at": 4
+        }
+      ],
+      "discover_exclusions": [
+        {
+          "id": "r2",
+          "song_key": "c|d",
+          "title": "D",
+          "artist": "C",
+          "reason": "later",
+          "until_at": null
+        },
+        {
+          "id": "r3",
+          "song_key": "e|f",
+          "title": "F",
+          "artist": "E",
+          "reason": "later",
+          "until_at": 300
+        }
+      ]
+    }
+  },
+  "library": [
+    {
+      "id": "desktop:1",
+      "filename": "01 - Intro.mp3",
+      "folder": "Music/Jukebox/Kid A/",
+      "title": "Intro",
+      "artist": "Radiohead",
+      "durationSec": 62
+    },
+    {
+      "id": "desktop:2",
+      "filename": "01 - Intro.mp3",
+      "folder": "Music/Jukebox/Low/",
+      "title": "Intro",
+      "artist": "Bowie",
+      "durationSec": 95
+    },
+    {
+      "id": "desktop:3",
+      "filename": "Şımarık.mp3",
+      "folder": "Music/Jukebox/",
+      "title": "Şımarık",
+      "artist": "Tarkan",
+      "durationSec": 240
+    },
+    {
+      "id": "desktop:4",
+      "filename": "track01.mp3",
+      "folder": "Music/Jukebox/Blue/",
+      "title": "Blue",
+      "artist": "Joni Mitchell",
+      "durationSec": 181
+    },
+    {
+      "id": "desktop:5",
+      "filename": "untagged.mp3",
+      "folder": "Music/Jukebox/",
+      "title": "untagged",
+      "artist": null,
+      "durationSec": 100
+    },
+    {
+      "id": "desktop:6",
+      "filename": "ﬁne.flac",
+      "folder": "Music/Jukebox/",
+      "title": "ＦＵＬＬ",
+      "artist": "İz",
+      "durationSec": 200
+    },
+    {
+      "id": "desktop:7",
+      "filename": "zero.mp3",
+      "folder": "Music/Jukebox/",
+      "title": "Zero",
+      "artist": "X",
+      "durationSec": 0
+    },
+    {
+      "id": "desktop:8",
+      "filename": "tape.mp3",
+      "folder": "Music/Jukebox/Tapes/",
+      "title": "Tape",
+      "artist": "Voice",
+      "durationSec": 3600
+    },
+    {
+      "id": "desktop:9",
+      "filename": "same.mp3",
+      "folder": "Music/Jukebox/A/",
+      "title": "Same",
+      "artist": "S",
+      "durationSec": 120
+    },
+    {
+      "id": "desktop:10",
+      "filename": "same.mp3",
+      "folder": "Music/Jukebox/B/",
+      "title": "Same",
+      "artist": "S",
+      "durationSec": 300
+    }
+  ],
+  "home": "file:///home/someone/.local/share/jukebox/album-artwork/",
+  "hashes": [
+    [
+      "",
+      "811c9dc5"
+    ],
+    [
+      "a",
+      "e40c292c"
+    ],
+    [
+      "𝄞",
+      "dae009c7"
+    ],
+    [
+      "şarkı",
+      "996975a9"
+    ],
+    [
+      "x.mp3\u0000x\u0000somebody\u00002\u00000",
+      "c711b223"
+    ],
+    [
+      "İz ﬁne",
+      "63ac5751"
+    ]
+  ],
+  "tracks": [
+    {
+      "id": "desktop:3",
+      "filename": "Şımarık.mp3",
+      "folder": "Music/Jukebox/",
+      "title": "Şımarık",
+      "artist": "Tarkan",
+      "durationSec": 240
+    },
+    {
+      "id": "101",
+      "filename": "01 - Intro.mp3",
+      "folder": "Music/Jukebox/Kid A/",
+      "title": "Intro",
+      "artist": "Radiohead",
+      "durationSec": 62
+    },
+    {
+      "id": "102",
+      "filename": "01 - Intro.mp3",
+      "folder": "Music/Low/",
+      "title": "Intro",
+      "artist": "Bowie",
+      "durationSec": 95
+    },
+    {
+      "id": "103",
+      "filename": "joni - blue.mp3",
+      "folder": "Music/",
+      "title": " BLUE ",
+      "artist": "JONI MITCHELL",
+      "durationSec": 180
+    },
+    {
+      "id": "104",
+      "filename": "Şımarık.mp3",
+      "folder": null,
+      "title": "Şımarık (Remaster)",
+      "artist": "Tarkan",
+      "durationSec": null
+    },
+    {
+      "id": "105",
+      "filename": "untagged.mp3",
+      "folder": null,
+      "title": "untagged",
+      "artist": null,
+      "durationSec": null
+    },
+    {
+      "id": "106",
+      "filename": "fine.flac",
+      "folder": "Music/Jukebox/",
+      "title": "full",
+      "artist": "İZ",
+      "durationSec": 201
+    },
+    {
+      "id": "107",
+      "filename": "zero.mp3",
+      "folder": "Other/",
+      "title": "Zero",
+      "artist": "X",
+      "durationSec": 50
+    },
+    {
+      "id": "108",
+      "filename": "same.mp3",
+      "folder": "Music/Jukebox/C/",
+      "title": "same",
+      "artist": "S",
+      "durationSec": null
+    },
+    {
+      "id": "109",
+      "filename": "same.mp3",
+      "folder": "Music/Jukebox/A/",
+      "title": "Same",
+      "artist": "S",
+      "durationSec": 121
+    },
+    {
+      "id": "110",
+      "filename": "gone.mp3",
+      "folder": null,
+      "title": "Gone",
+      "artist": "Nobody",
+      "durationSec": 200
+    },
+    {
+      "id": "111",
+      "filename": "gone.mp3",
+      "folder": null,
+      "title": "Gone",
+      "artist": "Other",
+      "durationSec": null
+    },
+    {
+      "id": "absent:0badf00d",
+      "filename": "x.mp3",
+      "folder": null,
+      "title": "X",
+      "artist": null,
+      "durationSec": null
+    },
+    {
+      "id": "112",
+      "filename": "tape.mp3",
+      "folder": "Music/Tapes/",
+      "title": "Tape",
+      "artist": "Voice",
+      "durationSec": 3600.5
+    },
+    {
+      "id": "42",
+      "filename": "7",
+      "folder": null,
+      "title": "A number for a name",
+      "artist": null,
+      "durationSec": null
+    }
+  ],
+  "settings": {
+    "player:repeat": "all",
+    "stats:period": "year"
+  },
+  "matched": {
+    "101": "desktop:1",
+    "102": "desktop:2",
+    "103": "desktop:4",
+    "105": "desktop:5",
+    "106": "desktop:6",
+    "107": "desktop:7",
+    "109": "desktop:9",
+    "112": "desktop:8",
+    "desktop:3": "desktop:3"
+  },
+  "summary": {
+    "songs": 15,
+    "found": 7,
+    "listens": 10,
+    "lists": 7,
+    "tagged": 6,
+    "lyrics": 3,
+    "followed": 2
+  },
+  "remapped": {
+    "discover_exclusions": [
+      {
+        "id": "r1",
+        "song_key": "a|b",
+        "title": "B",
+        "artist": "A",
+        "reason": "blocked",
+        "until_at": null,
+        "created_at": 1
+      },
+      {
+        "id": "r2",
+        "song_key": "c|d",
+        "title": "D",
+        "artist": "C",
+        "reason": "later",
+        "until_at": 500,
+        "created_at": null
+      },
+      {
+        "id": "r3",
+        "song_key": "e|f",
+        "title": "F",
+        "artist": "E",
+        "reason": "later",
+        "until_at": 100,
+        "created_at": null
+      }
+    ],
+    "plays": [
+      {
+        "track_id": "desktop:9",
+        "title": "Same",
+        "artist": "Somebody",
+        "filename": null,
+        "started_at": 10,
+        "seconds_played": 120,
+        "completed": 0,
+        "source": "apple"
+      },
+      {
+        "track_id": "desktop:1",
+        "title": "Intro",
+        "artist": "Somebody",
+        "filename": null,
+        "started_at": 1000,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "desktop:1",
+        "title": "Intro",
+        "artist": "Somebody",
+        "filename": null,
+        "started_at": 1000,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "desktop:2",
+        "title": "Intro",
+        "artist": "Somebody",
+        "filename": null,
+        "started_at": 1000,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "absent:7eb925e6",
+        "title": "Gone",
+        "artist": "Somebody",
+        "filename": "gone.mp3",
+        "started_at": 2000,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "absent:36dbbb0a",
+        "title": "Gone",
+        "artist": "Other",
+        "filename": null,
+        "started_at": 2500,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "absent:0badf00d",
+        "title": "X",
+        "artist": "Somebody",
+        "filename": null,
+        "started_at": 3000,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "absent:e3be98ed",
+        "title": "ŞIMARIK",
+        "artist": "Somebody",
+        "filename": null,
+        "started_at": 3500,
+        "seconds_played": 12.5,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "absent:e2f89d3d",
+        "title": "Never described",
+        "artist": "Somebody",
+        "filename": "never.mp3",
+        "started_at": 4000,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "absent:64118532",
+        "title": "Never described",
+        "artist": "Somebody",
+        "filename": "never.mp3",
+        "started_at": 4100,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      }
+    ],
+    "skips": [
+      {
+        "track_id": "absent:36dbbb0a",
+        "title": "Gone",
+        "artist": "Other",
+        "started_at": 2600,
+        "seconds_played": 4.5,
+        "duration_sec": 200
+      },
+      {
+        "track_id": "desktop:4",
+        "title": "Blue",
+        "artist": null,
+        "started_at": 2700,
+        "seconds_played": 3,
+        "duration_sec": 180
+      }
+    ],
+    "track_metadata": [
+      {
+        "track_id": "desktop:1",
+        "status": "matched",
+        "source": null,
+        "title": "Intro",
+        "artist": null,
+        "album": null,
+        "genre": null,
+        "year": 2000,
+        "artwork_url": "file:///home/someone/.local/share/jukebox/album-artwork/abc123.jpg",
+        "fetched_at": 5,
+        "track_number": null,
+        "disc_number": null,
+        "cover_searched_at": null,
+        "album_artist": null,
+        "cover_removed_at": null,
+        "latin_title": null,
+        "latin_artist": null,
+        "native_title": null,
+        "native_artist": null
+      },
+      {
+        "track_id": "desktop:2",
+        "status": "not_found",
+        "source": null,
+        "title": null,
+        "artist": null,
+        "album": null,
+        "genre": null,
+        "year": null,
+        "artwork_url": null,
+        "fetched_at": 9,
+        "track_number": null,
+        "disc_number": null,
+        "cover_searched_at": null,
+        "album_artist": null,
+        "cover_removed_at": null,
+        "latin_title": null,
+        "latin_artist": null,
+        "native_title": null,
+        "native_artist": null
+      },
+      {
+        "track_id": "desktop:9",
+        "status": "manual",
+        "source": null,
+        "title": null,
+        "artist": null,
+        "album": null,
+        "genre": null,
+        "year": null,
+        "artwork_url": "https://example.test/c.jpg",
+        "fetched_at": 1,
+        "track_number": null,
+        "disc_number": null,
+        "cover_searched_at": null,
+        "album_artist": null,
+        "cover_removed_at": null,
+        "latin_title": null,
+        "latin_artist": null,
+        "native_title": null,
+        "native_artist": null
+      },
+      {
+        "track_id": "desktop:4",
+        "status": "matched",
+        "source": null,
+        "title": null,
+        "artist": null,
+        "album": null,
+        "genre": null,
+        "year": null,
+        "artwork_url": null,
+        "fetched_at": 2,
+        "track_number": null,
+        "disc_number": null,
+        "cover_searched_at": 3,
+        "album_artist": null,
+        "cover_removed_at": null,
+        "latin_title": null,
+        "latin_artist": null,
+        "native_title": null,
+        "native_artist": null
+      }
+    ],
+    "track_tags": [
+      {
+        "track_id": "desktop:1",
+        "tag": "rock",
+        "position": 0,
+        "source": "lookup"
+      },
+      {
+        "track_id": "desktop:1",
+        "tag": "live",
+        "position": 1,
+        "source": "manual"
+      },
+      {
+        "track_id": "desktop:2",
+        "tag": "rock",
+        "position": 0,
+        "source": "lookup"
+      },
+      {
+        "track_id": "desktop:9",
+        "tag": "pop",
+        "position": 0,
+        "source": "lookup"
+      },
+      {
+        "track_id": "desktop:4",
+        "tag": "folk",
+        "position": 3,
+        "source": "lookup"
+      },
+      {
+        "track_id": "desktop:4",
+        "tag": "jazz",
+        "position": 4,
+        "source": "lookup"
+      }
+    ],
+    "track_lyrics": [
+      {
+        "track_id": "desktop:1",
+        "plain": "la la",
+        "synced": null,
+        "fetched_at": 7,
+        "unreachable_at": null,
+        "source": "lookup",
+        "offset_ms": 0
+      },
+      {
+        "track_id": "desktop:2",
+        "plain": null,
+        "synced": "[00:01.00]la",
+        "fetched_at": 8,
+        "unreachable_at": null,
+        "source": "manual",
+        "offset_ms": -250
+      }
+    ],
+    "lyric_translations": [
+      {
+        "track_id": "desktop:1",
+        "target": "en",
+        "source": "tr",
+        "lines": "[\"x\"]",
+        "translated_at": 8
+      }
+    ],
+    "podcasts": [
+      {
+        "feed_url": "https://feed",
+        "title": "A show",
+        "author": null,
+        "image": null,
+        "summary": null,
+        "subscribed_at": 1,
+        "checked_at": null,
+        "auto_download": 1,
+        "keep": 3,
+        "fetch_next": 0,
+        "next_count": 3,
+        "folder": null
+      },
+      {
+        "feed_url": "https://other",
+        "title": "Other",
+        "author": null,
+        "image": null,
+        "summary": null,
+        "subscribed_at": 2,
+        "checked_at": null,
+        "auto_download": 1,
+        "keep": 1,
+        "fetch_next": 0,
+        "next_count": 3,
+        "folder": null
+      }
+    ],
+    "set_aside": [
+      {
+        "kind": "track",
+        "key": "desktop:1",
+        "added_at": 1
+      },
+      {
+        "kind": "list",
+        "key": "2",
+        "added_at": 1
+      },
+      {
+        "kind": "list",
+        "key": "7",
+        "added_at": 1
+      },
+      {
+        "kind": "artist",
+        "key": "tarkan",
+        "added_at": 1
+      }
+    ],
+    "tape_marks": [
+      {
+        "track_id": "desktop:8",
+        "position_sec": 61.5,
+        "note": "there",
+        "created_at": 9
+      },
+      {
+        "track_id": "desktop:8",
+        "position_sec": 300.0004,
+        "note": null,
+        "created_at": 9
+      }
+    ],
+    "playlists": [
+      {
+        "id": 1,
+        "name": "Favorites",
+        "created_at": 1,
+        "updated_at": 50,
+        "cover_track_id": null,
+        "cover_uri": null,
+        "tag": null,
+        "kind": "favorites",
+        "rules": null,
+        "used_at": null,
+        "pinned_at": null,
+        "origin": null,
+        "position": null
+      },
+      {
+        "id": 2,
+        "name": "Road",
+        "created_at": 1,
+        "updated_at": 10,
+        "cover_track_id": null,
+        "cover_uri": null,
+        "tag": null,
+        "kind": null,
+        "rules": null,
+        "used_at": 70,
+        "pinned_at": 300,
+        "origin": "import",
+        "position": 2
+      },
+      {
+        "id": 3,
+        "name": "rock",
+        "created_at": 1,
+        "updated_at": 1,
+        "cover_track_id": null,
+        "cover_uri": null,
+        "tag": "rock",
+        "kind": null,
+        "rules": null,
+        "used_at": null,
+        "pinned_at": null,
+        "origin": null,
+        "position": null
+      },
+      {
+        "id": 4,
+        "name": "Loud",
+        "created_at": 1,
+        "updated_at": 1,
+        "cover_track_id": null,
+        "cover_uri": null,
+        "tag": null,
+        "kind": "smart",
+        "rules": "{\"v\":1}",
+        "used_at": null,
+        "pinned_at": null,
+        "origin": null,
+        "position": null
+      },
+      {
+        "id": 5,
+        "name": "Mix",
+        "created_at": 1,
+        "updated_at": 1,
+        "cover_track_id": "desktop:1",
+        "cover_uri": null,
+        "tag": null,
+        "kind": null,
+        "rules": null,
+        "used_at": null,
+        "pinned_at": null,
+        "origin": null,
+        "position": null
+      },
+      {
+        "id": 6,
+        "name": " mix ",
+        "created_at": 1,
+        "updated_at": 1,
+        "cover_track_id": null,
+        "cover_uri": "file:///home/someone/.local/share/jukebox/album-artwork/mix.jpg",
+        "tag": null,
+        "kind": null,
+        "rules": null,
+        "used_at": null,
+        "pinned_at": null,
+        "origin": null,
+        "position": null
+      },
+      {
+        "id": 7,
+        "name": "Theirs",
+        "created_at": 1,
+        "updated_at": 1,
+        "cover_track_id": null,
+        "cover_uri": null,
+        "tag": null,
+        "kind": null,
+        "rules": null,
+        "used_at": null,
+        "pinned_at": null,
+        "origin": null,
+        "position": null
+      }
+    ],
+    "playlist_tracks": [
+      {
+        "playlist_id": 1,
+        "track_id": "desktop:1",
+        "position": 0,
+        "added_at": 5
+      },
+      {
+        "playlist_id": 2,
+        "track_id": "desktop:2",
+        "position": 0,
+        "added_at": 5
+      },
+      {
+        "playlist_id": 2,
+        "track_id": "desktop:9",
+        "position": 1,
+        "added_at": 5
+      },
+      {
+        "playlist_id": 5,
+        "track_id": "desktop:4",
+        "position": 0,
+        "added_at": 5
+      },
+      {
+        "playlist_id": 6,
+        "track_id": "desktop:5",
+        "position": 0,
+        "added_at": 5
+      },
+      {
+        "playlist_id": 7,
+        "track_id": "desktop:1",
+        "position": 3,
+        "added_at": 5
+      },
+      {
+        "playlist_id": 7,
+        "track_id": "desktop:3",
+        "position": 4,
+        "added_at": 6
+      }
+    ]
+  },
+  "dropped": 10,
+  "merged": {
+    "discover_exclusions": [
+      {
+        "id": "r2",
+        "song_key": "c|d",
+        "title": "D",
+        "artist": "C",
+        "reason": "later",
+        "until_at": null,
+        "created_at": null
+      },
+      {
+        "id": "r3",
+        "song_key": "e|f",
+        "title": "F",
+        "artist": "E",
+        "reason": "later",
+        "until_at": 300,
+        "created_at": null
+      },
+      {
+        "id": "r1",
+        "song_key": "a|b",
+        "title": "B",
+        "artist": "A",
+        "reason": "blocked",
+        "until_at": null,
+        "created_at": 1
+      }
+    ],
+    "plays": [
+      {
+        "track_id": "desktop:9",
+        "title": "Same",
+        "artist": "Somebody",
+        "filename": null,
+        "started_at": 10,
+        "seconds_played": 120,
+        "completed": 0,
+        "source": "apple"
+      },
+      {
+        "track_id": "desktop:3",
+        "title": "Şımarık",
+        "artist": "Somebody",
+        "filename": null,
+        "started_at": 500,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "desktop:1",
+        "title": "intro",
+        "artist": "Somebody",
+        "filename": null,
+        "started_at": 1000,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "desktop:1",
+        "title": "Intro ",
+        "artist": "Somebody",
+        "filename": null,
+        "started_at": 1000,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "desktop:2",
+        "title": "Intro",
+        "artist": "Somebody",
+        "filename": null,
+        "started_at": 1000,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "absent:7eb925e6",
+        "title": "Gone",
+        "artist": "Somebody",
+        "filename": "gone.mp3",
+        "started_at": 2000,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "absent:36dbbb0a",
+        "title": "Gone",
+        "artist": "Other",
+        "filename": null,
+        "started_at": 2500,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "absent:0badf00d",
+        "title": "X",
+        "artist": "Somebody",
+        "filename": null,
+        "started_at": 3000,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "absent:e3be98ed",
+        "title": "ŞIMARIK",
+        "artist": "Somebody",
+        "filename": null,
+        "started_at": 3500,
+        "seconds_played": 12.5,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "absent:e2f89d3d",
+        "title": "Never described",
+        "artist": "Somebody",
+        "filename": "never.mp3",
+        "started_at": 4000,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "absent:64118532",
+        "title": "Never described",
+        "artist": "Somebody",
+        "filename": "never.mp3",
+        "started_at": 4100,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      }
+    ],
+    "skips": [
+      {
+        "track_id": "absent:36dbbb0a",
+        "title": "Gone",
+        "artist": "Other",
+        "started_at": 2600,
+        "seconds_played": 4.5,
+        "duration_sec": 200
+      },
+      {
+        "track_id": "desktop:4",
+        "title": "Blue",
+        "artist": null,
+        "started_at": 2700,
+        "seconds_played": 3,
+        "duration_sec": 181
+      }
+    ],
+    "track_metadata": [
+      {
+        "track_id": "desktop:1",
+        "status": "manual",
+        "source": null,
+        "title": "Mine",
+        "artist": null,
+        "album": null,
+        "genre": null,
+        "year": null,
+        "artwork_url": null,
+        "fetched_at": 1,
+        "track_number": null,
+        "disc_number": null,
+        "cover_searched_at": null,
+        "album_artist": null,
+        "cover_removed_at": null,
+        "latin_title": null,
+        "latin_artist": null,
+        "native_title": null,
+        "native_artist": null
+      },
+      {
+        "track_id": "desktop:2",
+        "status": "matched",
+        "source": null,
+        "title": null,
+        "artist": null,
+        "album": null,
+        "genre": null,
+        "year": null,
+        "artwork_url": null,
+        "fetched_at": 9,
+        "track_number": null,
+        "disc_number": null,
+        "cover_searched_at": null,
+        "album_artist": null,
+        "cover_removed_at": null,
+        "latin_title": null,
+        "latin_artist": null,
+        "native_title": null,
+        "native_artist": null
+      },
+      {
+        "track_id": "desktop:9",
+        "status": "manual",
+        "source": null,
+        "title": null,
+        "artist": null,
+        "album": null,
+        "genre": null,
+        "year": null,
+        "artwork_url": "https://example.test/c.jpg",
+        "fetched_at": 1,
+        "track_number": null,
+        "disc_number": null,
+        "cover_searched_at": null,
+        "album_artist": null,
+        "cover_removed_at": null,
+        "latin_title": null,
+        "latin_artist": null,
+        "native_title": null,
+        "native_artist": null
+      },
+      {
+        "track_id": "desktop:4",
+        "status": "matched",
+        "source": null,
+        "title": null,
+        "artist": null,
+        "album": null,
+        "genre": null,
+        "year": null,
+        "artwork_url": null,
+        "fetched_at": 2,
+        "track_number": null,
+        "disc_number": null,
+        "cover_searched_at": 3,
+        "album_artist": null,
+        "cover_removed_at": null,
+        "latin_title": null,
+        "latin_artist": null,
+        "native_title": null,
+        "native_artist": null
+      }
+    ],
+    "track_tags": [
+      {
+        "track_id": "desktop:1",
+        "tag": "live",
+        "position": 0,
+        "source": "manual"
+      },
+      {
+        "track_id": "desktop:1",
+        "tag": "indie",
+        "position": 1,
+        "source": "manual"
+      },
+      {
+        "track_id": "desktop:1",
+        "tag": "rock",
+        "position": 2,
+        "source": "lookup"
+      },
+      {
+        "track_id": "desktop:2",
+        "tag": "rock",
+        "position": 0,
+        "source": "lookup"
+      },
+      {
+        "track_id": "desktop:9",
+        "tag": "pop",
+        "position": 0,
+        "source": "lookup"
+      },
+      {
+        "track_id": "desktop:4",
+        "tag": "folk",
+        "position": 3,
+        "source": "lookup"
+      },
+      {
+        "track_id": "desktop:4",
+        "tag": "jazz",
+        "position": 4,
+        "source": "lookup"
+      }
+    ],
+    "track_lyrics": [
+      {
+        "track_id": "desktop:2",
+        "plain": null,
+        "synced": "[00:01.00]la",
+        "fetched_at": 8,
+        "unreachable_at": null,
+        "source": "manual",
+        "offset_ms": -250
+      },
+      {
+        "track_id": "desktop:1",
+        "plain": "la la",
+        "synced": null,
+        "fetched_at": 7,
+        "unreachable_at": null,
+        "source": "lookup",
+        "offset_ms": 0
+      }
+    ],
+    "lyric_translations": [
+      {
+        "track_id": "desktop:1",
+        "target": "en",
+        "source": "tr",
+        "lines": "[\"old\"]",
+        "translated_at": 9
+      }
+    ],
+    "podcasts": [
+      {
+        "feed_url": "https://feed",
+        "title": "A show",
+        "author": null,
+        "image": null,
+        "summary": null,
+        "subscribed_at": 1,
+        "checked_at": null,
+        "auto_download": 1,
+        "keep": 5,
+        "fetch_next": 0,
+        "next_count": 3,
+        "folder": null
+      },
+      {
+        "feed_url": "https://other",
+        "title": "Other",
+        "author": null,
+        "image": null,
+        "summary": null,
+        "subscribed_at": 2,
+        "checked_at": null,
+        "auto_download": 1,
+        "keep": 1,
+        "fetch_next": 0,
+        "next_count": 3,
+        "folder": null
+      }
+    ],
+    "set_aside": [
+      {
+        "kind": "list",
+        "key": "3",
+        "added_at": 4
+      },
+      {
+        "kind": "track",
+        "key": "desktop:1",
+        "added_at": 1
+      },
+      {
+        "kind": "list",
+        "key": "12",
+        "added_at": 1
+      },
+      {
+        "kind": "artist",
+        "key": "tarkan",
+        "added_at": 1
+      }
+    ],
+    "tape_marks": [
+      {
+        "track_id": "desktop:8",
+        "position_sec": 61.5,
+        "note": "mine",
+        "created_at": 1
+      },
+      {
+        "track_id": "desktop:8",
+        "position_sec": 300.0004,
+        "note": null,
+        "created_at": 9
+      }
+    ],
+    "playlists": [
+      {
+        "id": 1,
+        "name": "Favoriler",
+        "created_at": 1,
+        "updated_at": 100,
+        "cover_track_id": null,
+        "cover_uri": null,
+        "tag": null,
+        "kind": "favorites",
+        "rules": null,
+        "used_at": null,
+        "pinned_at": null,
+        "origin": null,
+        "position": null
+      },
+      {
+        "id": 3,
+        "name": "road",
+        "created_at": 1,
+        "updated_at": 20,
+        "cover_track_id": null,
+        "cover_uri": null,
+        "tag": null,
+        "kind": null,
+        "rules": null,
+        "used_at": 70,
+        "pinned_at": 300,
+        "origin": "import",
+        "position": 2
+      },
+      {
+        "id": 4,
+        "name": "loud",
+        "created_at": 1,
+        "updated_at": 1,
+        "cover_track_id": null,
+        "cover_uri": null,
+        "tag": null,
+        "kind": "smart",
+        "rules": "{\"here\":1}",
+        "used_at": null,
+        "pinned_at": null,
+        "origin": null,
+        "position": null
+      },
+      {
+        "id": 8,
+        "name": "Rock",
+        "created_at": 1,
+        "updated_at": 1,
+        "cover_track_id": null,
+        "cover_uri": null,
+        "tag": null,
+        "kind": null,
+        "rules": null,
+        "used_at": null,
+        "pinned_at": null,
+        "origin": null,
+        "position": null
+      },
+      {
+        "id": 9,
+        "name": "MIX",
+        "created_at": 1,
+        "updated_at": 1,
+        "cover_track_id": null,
+        "cover_uri": "https://example.test/mine.jpg",
+        "tag": null,
+        "kind": null,
+        "rules": null,
+        "used_at": null,
+        "pinned_at": null,
+        "origin": null,
+        "position": null
+      },
+      {
+        "id": 10,
+        "name": "rock",
+        "created_at": 1,
+        "updated_at": 1,
+        "cover_track_id": null,
+        "cover_uri": null,
+        "tag": "rock",
+        "kind": null,
+        "rules": null,
+        "used_at": null,
+        "pinned_at": null,
+        "origin": null,
+        "position": null
+      },
+      {
+        "id": 11,
+        "name": " mix ",
+        "created_at": 1,
+        "updated_at": 1,
+        "cover_track_id": null,
+        "cover_uri": "file:///home/someone/.local/share/jukebox/album-artwork/mix.jpg",
+        "tag": null,
+        "kind": null,
+        "rules": null,
+        "used_at": null,
+        "pinned_at": null,
+        "origin": null,
+        "position": null
+      },
+      {
+        "id": 12,
+        "name": "Theirs",
+        "created_at": 1,
+        "updated_at": 1,
+        "cover_track_id": null,
+        "cover_uri": null,
+        "tag": null,
+        "kind": null,
+        "rules": null,
+        "used_at": null,
+        "pinned_at": null,
+        "origin": null,
+        "position": null
+      }
+    ],
+    "playlist_tracks": [
+      {
+        "playlist_id": 1,
+        "track_id": "desktop:3",
+        "position": 0,
+        "added_at": 1
+      },
+      {
+        "playlist_id": 1,
+        "track_id": "desktop:1",
+        "position": 1,
+        "added_at": 5
+      },
+      {
+        "playlist_id": 3,
+        "track_id": "desktop:2",
+        "position": 1,
+        "added_at": 1
+      },
+      {
+        "playlist_id": 3,
+        "track_id": "desktop:9",
+        "position": 2,
+        "added_at": 5
+      },
+      {
+        "playlist_id": 9,
+        "track_id": "desktop:4",
+        "position": 0,
+        "added_at": 5
+      },
+      {
+        "playlist_id": 11,
+        "track_id": "desktop:5",
+        "position": 0,
+        "added_at": 5
+      },
+      {
+        "playlist_id": 12,
+        "track_id": "desktop:1",
+        "position": 3,
+        "added_at": 5
+      },
+      {
+        "playlist_id": 12,
+        "track_id": "desktop:3",
+        "position": 4,
+        "added_at": 6
+      }
+    ]
+  },
+  "tapes": {
+    "places": {
+      "108": {
+        "positionSec": 30,
+        "durationSec": 120,
+        "at": 70,
+        "finished": true
+      },
+      "109": {
+        "positionSec": 40,
+        "durationSec": 121,
+        "at": 50,
+        "finished": false
+      },
+      "110": {
+        "positionSec": 1,
+        "durationSec": 200,
+        "at": 5,
+        "finished": false
+      },
+      "112": {
+        "positionSec": 600.5,
+        "durationSec": 3600.5,
+        "at": 1760000000500,
+        "finished": false
+      }
+    },
+    "smartRewind": false,
+    "flags": {
+      "skipSilence": true,
+      "skipSponsors": false
+    }
+  },
+  "tapePlaces": {
+    "desktop:9": {
+      "positionSec": 40,
+      "durationSec": 121,
+      "at": 50,
+      "finished": false
+    },
+    "desktop:8": {
+      "positionSec": 600.5,
+      "durationSec": 3600.5,
+      "at": 1760000000500,
+      "finished": false
+    }
+  }
+}

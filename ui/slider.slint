@@ -1,0 +1,217 @@
+// An amount along a line, from nothing to all of it or away from a value it rests at (the
+// phone's Slider in Fader.tsx): its name and what it is set to over a rail, filled in the
+// accent up to the thumb. Dragged, the value goes as far as the pointer goes from where it was
+// taken, not to where the pointer is, so that a value can be placed to the step; a press that
+// goes nowhere goes to the place pressed. The thumb stops only where the value may (`snap`),
+// so that what it shows and where it sits never disagree. The arrow keys and a screen reader
+// step it to the next value it may stop at (`nudged`).
+//
+// The phone also lets a finger feel the values it crosses (its notches, by the phone's
+// vibration); the desktop has nothing to feel them with, and draws only the mark of the value
+// it rests at (`centre`), as the phone does.
+
+import { Words } from "words.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Pressable } from "presses.slint";
+
+export component Slider inherits VerticalLayout {
+    in property <string> label;
+    in property <float> value;
+    in property <float> minimum: 0;
+    in property <float> maximum: 1;
+    // The value it rests at where that is not its least (a speed's 1×): the bar grows away
+    // from it, and a mark on the rail says where it is.
+    in property <bool> centred;
+    in property <float> centre;
+    in property <bool> enabled: true;
+    // Whether it fades itself while it cannot be moved (Pressable's `dims`).
+    in property <bool> dims: true;
+    // The nearest value it may stop at, the next one along from a value one way or the other
+    // (-1, 1), and the value as it is written beside it: the one using it gives these.
+    pure callback snap(float) -> float;
+    pure callback nudged(float, int) -> float;
+    // The value as it is written beside the slider, in the language given (Words.tag: written
+    // again when it changes).
+    pure callback format(float, string) -> string;
+    // While it is moved: for what should follow it at once and keep nothing. Once let go: the
+    // one that keeps the value.
+    callback dragged(float);
+    callback settled(float);
+    // Over a strip of the colours it goes through, in place of the rail and its fill, the thumb
+    // the colour it is at (the phone's TrackSlider, the Custom theme's hue, strength and
+    // lightness): `track` the strip, `thumb` the colour; a thumb left clear is the plain slider.
+    in property <brush> track;
+    in property <color> thumb: transparent;
+    property <bool> strip: root.thumb.alpha > 0;
+    property <length> knob: root.strip ? Sizes.colour-thumb : Sizes.slider-thumb;
+
+    spacing: Measures.space-s;
+
+    property <float> span: root.maximum - root.minimum;
+    // While held, the value it is held at; otherwise the value given.
+    property <bool> held;
+    property <float> held-at;
+    property <float> start;
+    // The last value told while held, so that a step is told once however long the pointer
+    // stays within it.
+    property <float> sent;
+    property <float> shown: root.held ? root.held-at : root.value;
+    property <length> travel: max(0px, track.width - root.knob);
+    property <float> middle: root.span == 0 ? 0 : (root.centre - root.minimum) / root.span;
+    property <bool> rests: root.centred && root.middle > 0 && root.middle < 1;
+    property <float> fraction: root.at(root.shown);
+
+    pure function at(value: float) -> float {
+        return root.span == 0 ? 0 : (value - root.minimum) / root.span;
+    }
+
+    // The value a share of the way along, in range and on a step: a drag and a press come to
+    // rest only where the other could.
+    function value-at(fraction: float) -> float {
+        return root.snap(root.minimum + clamp(fraction, 0, 1) * root.span);
+    }
+
+    function nudge(direction: int) {
+        if root.span == 0 || !root.enabled {
+            return;
+        }
+        let next = root.nudged(root.shown, direction);
+        if next != root.shown {
+            root.dragged(next);
+            root.settled(next);
+        }
+    }
+
+    HorizontalLayout {
+        spacing: Measures.space-s;
+        Text {
+            text: root.label;
+            color: Theme.text;
+            font-size: Measures.type-body;
+            horizontal-stretch: 1;
+            wrap: word-wrap;
+        }
+        // Faint until it is doing something: away from its least, or from where it rests.
+        Text {
+            text: root.format(root.shown, Words.tag);
+            color: root.format(root.shown, Words.tag) != root.format(root.rests ? root.centre : root.minimum, Words.tag) ? Theme.accent : Theme.text-faint;
+            font-size: Measures.type-small;
+            vertical-alignment: center;
+        }
+    }
+
+    scope := FocusScope {
+        height: root.strip ? Sizes.colour-catch : Sizes.slider-catch;
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if event.text == Key.RightArrow || event.text == Key.UpArrow {
+                root.nudge(1);
+                return accept;
+            }
+            if event.text == Key.LeftArrow || event.text == Key.DownArrow {
+                root.nudge(-1);
+                return accept;
+            }
+            reject
+        }
+        track := Pressable {
+            // No ripple: a slider's track, dragged.
+            ripples: false;
+            enabled: root.enabled;
+            drags: true;
+            dims: root.dims;
+            border-radius: Measures.round;
+            accessible-role: slider;
+            accessible-label: root.label;
+            accessible-value: root.format(root.shown, Words.tag);
+            accessible-value-minimum: root.minimum;
+            accessible-value-maximum: root.maximum;
+            accessible-action-increment => {
+                root.nudge(1);
+            }
+            accessible-action-decrement => {
+                root.nudge(-1);
+            }
+            pointer-event(event) => {
+                if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                    root.held = true;
+                    root.start = root.value;
+                    root.held-at = root.value;
+                    root.sent = root.value;
+                    scope.focus();
+                } else if (event.kind == PointerEventKind.up || event.kind == PointerEventKind.cancel) && root.held {
+                    // Pointed at rather than pushed: it goes there.
+                    if event.kind == PointerEventKind.up && abs(self.pointer-x - self.pressed-x) <= Sizes.tap-slop && root.travel > 0 {
+                        let next = root.value-at((self.pointer-x - root.knob / 2) / root.travel);
+                        root.held-at = next;
+                        if next != root.sent {
+                            root.dragged(next);
+                        }
+                    }
+                    root.held = false;
+                    root.sent = root.held-at;
+                    root.settled(root.held-at);
+                }
+            }
+            moved => {
+                if !root.held || root.travel <= 0 {
+                    return;
+                }
+                let next = root.value-at(root.at(root.start) + (self.pointer-x - self.pressed-x) / root.travel);
+                root.held-at = next;
+                if next != root.sent {
+                    root.sent = next;
+                    root.dragged(next);
+                }
+            }
+            if !root.strip: Rectangle {
+                y: (parent.height - self.height) / 2;
+                height: Sizes.slider-rail;
+                border-radius: self.height / 2;
+                background: Theme.border-strong;
+            }
+            // The strip runs from the thumb's middle at one end to its middle at the other.
+            if root.strip: Rectangle {
+                x: root.knob / 2 - self.height / 2;
+                width: parent.width - root.knob + self.height;
+                y: (parent.height - self.height) / 2;
+                height: Sizes.colour-track;
+                border-radius: self.height / 2;
+                background: root.track;
+            }
+            // The mark of the value it rests at, taller than the rail so that the thumb resting
+            // on it does not hide it.
+            if root.rests && !root.strip: Rectangle {
+                x: root.knob / 2 + root.middle * root.travel - self.width / 2;
+                width: Sizes.hairline;
+                height: Sizes.slider-rest-mark;
+                background: Theme.text-disabled;
+            }
+            // From the left edge to the value, or from where it rests to the value either way.
+            if !root.strip: Rectangle {
+                property <length> from: root.rests ? root.knob / 2 + root.middle * root.travel : 0px;
+                property <length> to: root.rests ? root.knob / 2 + root.fraction * root.travel : parent.width * root.fraction;
+                x: min(self.from, self.to);
+                width: abs(self.to - self.from);
+                y: (parent.height - self.height) / 2;
+                height: Sizes.slider-rail;
+                border-radius: self.height / 2;
+                background: Theme.accent;
+            }
+            // Lifted off the rail by an edge of the page's colour, so that the fill under it is
+            // not read as part of it.
+            Rectangle {
+                x: root.fraction * root.travel;
+                y: (parent.height - self.height) / 2;
+                width: root.knob;
+                height: root.knob;
+                border-radius: self.width / 2;
+                border-width: Sizes.slider-thumb-edge;
+                border-color: Theme.bg;
+                background: root.strip ? root.thumb : Theme.accent;
+            }
+        }
+    }
+}

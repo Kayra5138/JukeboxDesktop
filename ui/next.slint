@@ -1,0 +1,188 @@
+// How the queue goes on, as src/next and src/playing.rs tell it: the player's shuffle and
+// repeat (`Going`), the sleep timer (`Sleep`: its tab of the player's card of settings,
+// player-panel.slint, and the countdown between the player's two times, SleepCountdown), and one
+// of a few choices asked on a card (`Choosing`, OptionCard: the phone's OptionSheet), which
+// Settings' rows open.
+
+import { Words } from "words.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Icon, Marks, Pressable } from "controls.slint";
+import { Dialog } from "cards.slint";
+import { PageScroll } from "page.slint";
+import { RowCard } from "rows.slint";
+
+// The player's shuffle and repeat: `repeat` 0 off, 1 the whole queue, 2 the one song; each
+// with what a screen reader is told of it.
+export global Going {
+    in property <int> repeat;
+    in property <string> shuffle-said;
+    in property <string> repeat-said;
+    callback shuffle();
+    callback cycle-repeat();
+}
+
+// The sleep timer as src/next/sleep.rs keeps it: whether one is set, what the countdown
+// between the player's times says (the time left, or what it waits for) and what is read out
+// for it, the line on its card (what it is doing, or what it does), the chips that start it
+// and the one it was started from (-1 none), and whether the song is let finish.
+export global Sleep {
+    in property <bool> running;
+    in property <string> left;
+    in property <string> spoken;
+    in property <string> line;
+    in property <[string]> chips;
+    in property <int> chosen: -1;
+    in property <bool> finish-track;
+    in property <string> title;
+    in property <string> cancel;
+    in property <string> cancel-said;
+    in property <string> finish-title;
+    in property <string> finish-note;
+    in property <string> close-said: Words.say.close;
+    callback chose(int);
+    callback cancel-timer();
+    callback let-finish(bool);
+}
+
+// The sleep timer counting down between the player's two times (SleepCountdown): a moon and
+// the time left, or what it waits for; pressed, the player's settings at the sleep timer, which
+// whoever puts it there opens. Nothing with no timer.
+export component SleepCountdown inherits Pressable {
+    border-radius: Theme.radius-pill;
+    background: Theme.surface-raised;
+    accessible-label: Sleep.spoken;
+    visible: Sleep.running;
+    HorizontalLayout {
+        padding-left: Measures.space-s;
+        padding-right: Measures.space-s;
+        padding-top: Measures.space-xs;
+        padding-bottom: Measures.space-xs;
+        spacing: Measures.space-xs;
+        Icon {
+            source: @image-url("icons/moon.svg");
+            width: Sizes.sleep-moon;
+            height: Sizes.sleep-moon;
+            y: (parent.height - self.height) / 2;
+        }
+        Text {
+            text: Sleep.left;
+            color: Theme.text;
+            font-size: Measures.type-hint;
+            font-weight: 600;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+    }
+}
+
+// One of a few choices, as a row of the card: its name, in the accent with a tick where it
+// is the one chosen, and what it means under it.
+export struct OptionRow {
+    label: string,
+    detail: string,
+}
+
+// One of a few choices asked on a card (the phone's OptionSheet): a press chooses and puts it
+// away, there being nothing else to confirm; the note under the choices is about them all.
+export global Choosing {
+    in-out property <bool> open;
+    in property <string> heading;
+    in property <string> note;
+    in property <[OptionRow]> options;
+    in property <int> chosen;
+    in property <string> close-said: Words.say.close;
+    // Asked from inside a card that is a place of its own (the player's card of settings): shown
+    // there as a page of it (OptionPage), not as a card of its own floating over it.
+    in-out property <bool> paged;
+    callback chose(int);
+}
+
+// The options asked for (Choosing), one a row, the chosen in the accent with its tick: a card's
+// (OptionCard) or a page's (OptionPage), the one list in both.
+component OptionList inherits VerticalLayout {
+    callback picked();
+        for option[i] in Choosing.options: Pressable {
+            border-radius: Theme.radius-control;
+            accessible-role: radio-button;
+            accessible-label: option.label;
+            accessible-checked: i == Choosing.chosen;
+            clicked => {
+                Choosing.chose(i);
+                root.picked();
+            }
+            HorizontalLayout {
+                padding-top: Measures.space-m;
+                padding-bottom: Measures.space-m;
+                spacing: Measures.space-m;
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    spacing: Measures.space-xxs;
+                    Text {
+                        text: option.label;
+                        color: i == Choosing.chosen ? Theme.accent : Theme.text;
+                        font-size: Measures.type-body;
+                        overflow: elide;
+                    }
+                    if option.detail != "": Text {
+                        text: option.detail;
+                        color: Theme.text-muted;
+                        font-size: Measures.type-hint;
+                        wrap: word-wrap;
+                    }
+                }
+                if i == Choosing.chosen: VerticalLayout {
+                    alignment: center;
+                    Path {
+                        width: Measures.icon-small;
+                        height: Measures.icon-small;
+                        fill: Theme.accent;
+                        viewbox-width: 24;
+                        viewbox-height: 24;
+                        commands: Marks.tick;
+                    }
+                }
+            }
+        }
+}
+
+export component OptionCard inherits Dialog {
+    title: Choosing.heading;
+    crossed: true;
+    close-said: Choosing.close-said;
+    OptionList {
+        picked => {
+            root.close();
+        }
+    }
+    if Choosing.note != "": Text {
+        text: Choosing.note;
+        color: Theme.text-muted;
+        font-size: Measures.type-hint;
+        wrap: word-wrap;
+    }
+}
+
+// The same asked for as a page of a card that is a place of its own (the phone's OptionSheet
+// `page`, in a TabbedCard: PageInCard): its name over it as the card's page title, the way back the
+// card's; an option chosen goes back (`picked`).
+export component OptionPage inherits PageScroll {
+    callback picked();
+    in-card: true;
+    RowCard {
+        OptionList {
+            padding-left: Measures.space-m;
+            padding-right: Measures.space-m;
+            picked => {
+                root.picked();
+            }
+        }
+    }
+    if Choosing.note != "": Text {
+        text: Choosing.note;
+        color: Theme.text-muted;
+        font-size: Measures.type-hint;
+        wrap: word-wrap;
+    }
+}

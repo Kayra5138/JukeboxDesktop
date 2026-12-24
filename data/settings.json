@@ -1,0 +1,134 @@
+{
+  "pages": [
+    {
+      "page": "settings",
+      "parent": null,
+      "title": "nav.settings"
+    },
+    {
+      "page": "settings-language",
+      "parent": "settings",
+      "title": "settings.language.title"
+    },
+    {
+      "page": "settings-sync",
+      "parent": "settings",
+      "title": "sync.title"
+    },
+    {
+      "page": "settings-look",
+      "parent": "settings",
+      "title": "settings.theme.title"
+    },
+    {
+      "page": "theme",
+      "parent": "settings-look",
+      "title": "nav.customTheme"
+    },
+    {
+      "page": "settings-layout",
+      "parent": "settings",
+      "title": "settings.sections.layout"
+    },
+    {
+      "page": "settings-rows",
+      "parent": "settings",
+      "title": "settings.sections.rows"
+    },
+    {
+      "page": "settings-haptics",
+      "parent": "settings",
+      "title": "settings.sections.motion"
+    },
+    {
+      "page": "settings-sound",
+      "parent": "settings",
+      "title": "settings.sections.sound"
+    },
+    {
+      "page": "equalizer",
+      "parent": "settings-sound",
+      "title": "nav.equalizer"
+    },
+    {
+      "page": "transitions",
+      "parent": "settings-sound",
+      "title": "nav.crossfade"
+    },
+    {
+      "page": "effects",
+      "parent": "settings-sound",
+      "title": "nav.effects"
+    },
+    {
+      "page": "settings-player",
+      "parent": "settings",
+      "title": "settings.sections.player"
+    },
+    {
+      "page": "player-look",
+      "parent": "settings-player",
+      "title": "nav.playerLook"
+    },
+    {
+      "page": "settings-miniplayer",
+      "parent": "settings",
+      "title": "settings.sections.miniPlayer"
+    },
+    {
+      "page": "settings-queue",
+      "parent": "settings",
+      "title": "settings.sections.queue"
+    },
+    {
+      "page": "settings-tapes",
+      "parent": "settings",
+      "title": "settings.sections.tapes"
+    },
+    {
+      "page": "settings-library",
+      "parent": "settings",
+      "title": "settings.sections.library"
+    },
+    {
+      "page": "settings-lists",
+      "parent": "settings",
+      "title": "settings.sections.lists"
+    },
+    {
+      "page": "settings-storage",
+      "parent": "settings",
+      "title": "settings.sections.storage"
+    },
+    {
+      "page": "settings-downloads",
+      "parent": "settings",
+      "title": "settings.sections.downloads"
+    },
+    {
+      "page": "discover-settings",
+      "parent": "settings-downloads",
+      "title": "discover.settings.title"
+    },
+    {
+      "page": "settings-data",
+      "parent": "settings",
+      "title": "settings.sections.data"
+    },
+    {
+      "page": "settings-history",
+      "parent": "settings-data",
+      "title": "backup.history.title"
+    },
+    {
+      "page": "settings-about",
+      "parent": "settings",
+      "title": "settings.sections.about"
+    },
+    {
+      "page": "settings-credits",
+      "parent": "settings-about",
+      "title": "settings.sections.credits"
+    }
+  ]
+}

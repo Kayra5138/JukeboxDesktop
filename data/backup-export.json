@@ -1,0 +1,1282 @@
+{
+  "library": [
+    {
+      "id": "desktop:1",
+      "filename": "a.mp3",
+      "folder": "Music/Jukebox/Kid A/",
+      "title": "Airbag",
+      "artist": "Radiohead",
+      "durationSec": 284
+    },
+    {
+      "id": "desktop:2",
+      "filename": "b.flac",
+      "folder": "Music/Jukebox/",
+      "title": "Şımarık",
+      "artist": "Tarkan",
+      "durationSec": 240
+    },
+    {
+      "id": "desktop:3",
+      "filename": "Part 1.mp3",
+      "folder": "Music/Jukebox/Tapes/Book/",
+      "title": "Part One",
+      "artist": "Reader",
+      "durationSec": 3600
+    },
+    {
+      "id": "desktop:4",
+      "filename": "untagged.mp3",
+      "folder": "Music/Jukebox/",
+      "title": "untagged",
+      "artist": null,
+      "durationSec": 100
+    },
+    {
+      "id": "desktop:5",
+      "filename": "unheard.mp3",
+      "folder": "Music/Jukebox/",
+      "title": "Unheard",
+      "artist": "Nobody",
+      "durationSec": 90
+    }
+  ],
+  "tables": {
+    "discover_exclusions": [
+      {
+        "id": "r1",
+        "song_key": "a|b",
+        "title": "B",
+        "artist": "A",
+        "reason": "blocked",
+        "until_at": null,
+        "created_at": 1
+      }
+    ],
+    "plays": [
+      {
+        "track_id": "desktop:1",
+        "title": "Airbag",
+        "artist": "Radiohead",
+        "filename": "a.mp3",
+        "started_at": 1000,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "desktop:7",
+        "title": "Gone (old name)",
+        "artist": "X",
+        "filename": "gone.mp3",
+        "started_at": 1500,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "desktop:1",
+        "title": "Airbag",
+        "artist": "Radiohead",
+        "filename": "a.mp3",
+        "started_at": 2000,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "desktop:7",
+        "title": "Gone",
+        "artist": "Nobody",
+        "filename": "gone.mp3",
+        "started_at": 2500,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "absent:0badf00d",
+        "title": "Elsewhere",
+        "artist": null,
+        "filename": null,
+        "started_at": 3000,
+        "seconds_played": 120,
+        "completed": 1,
+        "source": null
+      },
+      {
+        "track_id": "desktop:2",
+        "title": "Şımarık",
+        "artist": "Tarkan",
+        "filename": "b.flac",
+        "started_at": 3500,
+        "seconds_played": 12.5,
+        "completed": 0,
+        "source": "lastfm"
+      }
+    ],
+    "skips": [
+      {
+        "track_id": "desktop:7",
+        "title": "Gone",
+        "artist": "Nobody",
+        "started_at": 2600,
+        "seconds_played": 4.5,
+        "duration_sec": 201.5
+      },
+      {
+        "track_id": "desktop:8",
+        "title": "Skipped once",
+        "artist": null,
+        "started_at": 2700,
+        "seconds_played": 3,
+        "duration_sec": 0
+      },
+      {
+        "track_id": "desktop:1",
+        "title": "Airbag",
+        "artist": "Radiohead",
+        "started_at": 2800,
+        "seconds_played": 3,
+        "duration_sec": 284
+      }
+    ],
+    "track_metadata": [
+      {
+        "track_id": "desktop:1",
+        "status": "matched",
+        "source": "itunes",
+        "title": "Airbag",
+        "artist": "Radiohead",
+        "album": "OK Computer",
+        "genre": "Rock",
+        "year": 1997,
+        "artwork_url": "file:///home/someone/.local/share/jukebox/album-artwork/airbag.jpg",
+        "fetched_at": 5,
+        "track_number": 1,
+        "disc_number": 1,
+        "cover_searched_at": 6,
+        "album_artist": null,
+        "cover_removed_at": null,
+        "latin_title": null,
+        "latin_artist": null,
+        "native_title": null,
+        "native_artist": null
+      },
+      {
+        "track_id": "desktop:2",
+        "status": "manual",
+        "source": null,
+        "title": null,
+        "artist": null,
+        "album": null,
+        "genre": null,
+        "year": null,
+        "artwork_url": "https://example.test/c.jpg",
+        "fetched_at": 9,
+        "track_number": null,
+        "disc_number": null,
+        "cover_searched_at": null,
+        "album_artist": null,
+        "cover_removed_at": null,
+        "latin_title": "Simarik",
+        "latin_artist": null,
+        "native_title": null,
+        "native_artist": null
+      },
+      {
+        "track_id": "desktop:7",
+        "status": "not_found",
+        "source": null,
+        "title": null,
+        "artist": null,
+        "album": null,
+        "genre": null,
+        "year": null,
+        "artwork_url": null,
+        "fetched_at": 3,
+        "track_number": null,
+        "disc_number": null,
+        "cover_searched_at": null,
+        "album_artist": null,
+        "cover_removed_at": null,
+        "latin_title": null,
+        "latin_artist": null,
+        "native_title": null,
+        "native_artist": null
+      }
+    ],
+    "track_tags": [
+      {
+        "track_id": "desktop:1",
+        "tag": "rock",
+        "position": 0,
+        "source": "manual"
+      },
+      {
+        "track_id": "desktop:2",
+        "tag": "pop",
+        "position": 0,
+        "source": "lookup"
+      }
+    ],
+    "track_lyrics": [
+      {
+        "track_id": "desktop:2",
+        "plain": "la la",
+        "synced": null,
+        "fetched_at": 7,
+        "unreachable_at": null,
+        "source": "lrclib",
+        "offset_ms": -250
+      }
+    ],
+    "lyric_translations": [
+      {
+        "track_id": "desktop:2",
+        "target": "en",
+        "source": "tr",
+        "lines": "[\"x\"]",
+        "translated_at": 8
+      }
+    ],
+    "playlists": [
+      {
+        "id": 1,
+        "name": "Favorites",
+        "created_at": 1,
+        "updated_at": 50,
+        "cover_track_id": null,
+        "cover_uri": null,
+        "tag": null,
+        "kind": "favorites",
+        "rules": null,
+        "used_at": null,
+        "pinned_at": null,
+        "origin": null,
+        "position": null
+      },
+      {
+        "id": 2,
+        "name": "Road",
+        "created_at": 1,
+        "updated_at": 10,
+        "cover_track_id": "desktop:4",
+        "cover_uri": "file:///home/someone/.local/share/jukebox/album-artwork/road.jpg",
+        "tag": null,
+        "kind": null,
+        "rules": null,
+        "used_at": 70,
+        "pinned_at": 5,
+        "origin": "import",
+        "position": 2
+      },
+      {
+        "id": 3,
+        "name": "Loud",
+        "created_at": 1,
+        "updated_at": 1,
+        "cover_track_id": null,
+        "cover_uri": null,
+        "tag": null,
+        "kind": "smart",
+        "rules": "{\"v\":1}",
+        "used_at": null,
+        "pinned_at": null,
+        "origin": null,
+        "position": null
+      }
+    ],
+    "playlist_tracks": [
+      {
+        "playlist_id": 1,
+        "track_id": "desktop:1",
+        "position": 0,
+        "added_at": 5
+      },
+      {
+        "playlist_id": 2,
+        "track_id": "desktop:2",
+        "position": 0,
+        "added_at": 5
+      },
+      {
+        "playlist_id": 2,
+        "track_id": "desktop:7",
+        "position": 1,
+        "added_at": 6
+      }
+    ],
+    "podcasts": [
+      {
+        "feed_url": "https://feed",
+        "title": "A show",
+        "author": null,
+        "image": null,
+        "summary": null,
+        "subscribed_at": 1,
+        "checked_at": 4,
+        "auto_download": 1,
+        "keep": 5,
+        "fetch_next": 0,
+        "next_count": 3,
+        "folder": null
+      }
+    ],
+    "tape_marks": [
+      {
+        "track_id": "desktop:3",
+        "position_sec": 61.5,
+        "note": "here",
+        "created_at": 9
+      }
+    ],
+    "set_aside": [
+      {
+        "kind": "list",
+        "key": "2",
+        "added_at": 4
+      },
+      {
+        "kind": "track",
+        "key": "desktop:9",
+        "added_at": 4
+      }
+    ]
+  },
+  "settings": {
+    "player:repeat": "all",
+    "ui:theme": "sundown",
+    "library:root": "Music",
+    "lyrics:folders": "[\"/x\"]",
+    "listenbrainz:token": "not-a-real-one",
+    "backup:folder": "x",
+    "youtube:playlist-imports:v1": "[]"
+  },
+  "sound": {
+    "effects": {
+      "preampDb": -1.5,
+      "width": 1.5,
+      "balance": 0.25,
+      "swap": true,
+      "crossfeed": 0.5,
+      "rotate": 0,
+      "rotateSeconds": 12,
+      "voice": "robot",
+      "voiceMix": 0.75,
+      "reverb": 0.25
+    },
+    "transitions": {
+      "enabled": true,
+      "autoMs": 6000,
+      "manualMs": 500,
+      "pauseMs": 300,
+      "seekMs": 200,
+      "skipSameAlbum": true,
+      "equalPower": false,
+      "maxAutoMs": 8000,
+      "maxManualMs": 2000,
+      "maxPauseMs": 2000,
+      "maxSeekMs": 1000,
+      "defaults": {
+        "autoMs": 2500,
+        "manualMs": 0
+      }
+    },
+    "loudness": {
+      "enabled": true
+    },
+    "equalizer": {
+      "attached": true,
+      "enabled": true,
+      "bass": 300,
+      "virtualizer": 0,
+      "loudness": 0,
+      "bassSupported": true,
+      "virtualizerSupported": true,
+      "maxLoudnessMb": 1000,
+      "parametric": {
+        "bands": [
+          {
+            "type": "peak",
+            "frequencyHz": 160,
+            "gainDb": -4,
+            "q": 1
+          },
+          {
+            "type": "highShelf",
+            "frequencyHz": 8000,
+            "gainDb": 3.5,
+            "q": 0.7
+          }
+        ],
+        "preampDb": null,
+        "presets": [
+          {
+            "name": "Mine",
+            "preampDb": -2,
+            "bands": [
+              {
+                "type": "lowShelf",
+                "frequencyHz": 100,
+                "gainDb": 2,
+                "q": 0.7
+              }
+            ]
+          }
+        ],
+        "notice": null
+      }
+    }
+  },
+  "tapes": {
+    "places": {
+      "desktop:3": {
+        "positionSec": 600.5,
+        "durationSec": 3600,
+        "at": 1760000000500,
+        "finished": false
+      },
+      "desktop:6": {
+        "positionSec": 30,
+        "durationSec": 120,
+        "at": 70,
+        "finished": true
+      }
+    },
+    "smartRewind": false,
+    "flags": {
+      "skipSilence": true,
+      "voiceClarity": false,
+      "skipSponsors": true
+    }
+  },
+  "exportedAt": 1796472000000,
+  "name": "Jukebox-backup-2026-12-05.zip",
+  "document": {
+    "format": 1,
+    "app": "9.9.9",
+    "exportedAt": 1796472000000,
+    "tracks": [
+      {
+        "id": "desktop:1",
+        "filename": "a.mp3",
+        "folder": "Music/Jukebox/Kid A/",
+        "title": "Airbag",
+        "artist": "Radiohead",
+        "durationSec": 284
+      },
+      {
+        "id": "desktop:7",
+        "filename": "gone.mp3",
+        "folder": null,
+        "title": "Gone",
+        "artist": "Nobody",
+        "durationSec": 201.5
+      },
+      {
+        "id": "absent:0badf00d",
+        "filename": null,
+        "folder": null,
+        "title": "Elsewhere",
+        "artist": null,
+        "durationSec": null
+      },
+      {
+        "id": "desktop:2",
+        "filename": "b.flac",
+        "folder": "Music/Jukebox/",
+        "title": "Şımarık",
+        "artist": "Tarkan",
+        "durationSec": 240
+      },
+      {
+        "id": "desktop:8",
+        "filename": null,
+        "folder": null,
+        "title": null,
+        "artist": null,
+        "durationSec": null
+      },
+      {
+        "id": "desktop:4",
+        "filename": "untagged.mp3",
+        "folder": "Music/Jukebox/",
+        "title": "untagged",
+        "artist": null,
+        "durationSec": 100
+      },
+      {
+        "id": "desktop:3",
+        "filename": "Part 1.mp3",
+        "folder": "Music/Jukebox/Tapes/Book/",
+        "title": "Part One",
+        "artist": "Reader",
+        "durationSec": 3600
+      },
+      {
+        "id": "desktop:6",
+        "filename": null,
+        "folder": null,
+        "title": null,
+        "artist": null,
+        "durationSec": null
+      }
+    ],
+    "settings": {
+      "player:repeat": "all",
+      "ui:theme": "sundown"
+    },
+    "sound": {
+      "effects": {
+        "preampDb": -1.5,
+        "width": 1.5,
+        "balance": 0.25,
+        "swap": true,
+        "crossfeed": 0.5,
+        "rotate": 0,
+        "rotateSeconds": 12,
+        "voice": "robot",
+        "voiceMix": 0.75,
+        "reverb": 0.25
+      },
+      "transitions": {
+        "enabled": true,
+        "autoMs": 6000,
+        "manualMs": 500,
+        "pauseMs": 300,
+        "seekMs": 200,
+        "skipSameAlbum": true,
+        "equalPower": false
+      },
+      "loudness": {
+        "enabled": true
+      },
+      "equalizer": {
+        "enabled": true,
+        "parametric": {
+          "bands": [
+            {
+              "type": "peak",
+              "frequencyHz": 160,
+              "gainDb": -4,
+              "q": 1
+            },
+            {
+              "type": "highShelf",
+              "frequencyHz": 8000,
+              "gainDb": 3.5,
+              "q": 0.7
+            }
+          ],
+          "preampDb": null,
+          "presets": [
+            {
+              "name": "Mine",
+              "preampDb": -2,
+              "bands": [
+                {
+                  "type": "lowShelf",
+                  "frequencyHz": 100,
+                  "gainDb": 2,
+                  "q": 0.7
+                }
+              ]
+            }
+          ]
+        },
+        "bass": 300,
+        "virtualizer": 0,
+        "loudness": 0
+      }
+    },
+    "tapes": {
+      "places": {
+        "desktop:3": {
+          "positionSec": 600.5,
+          "durationSec": 3600,
+          "at": 1760000000500,
+          "finished": false
+        },
+        "desktop:6": {
+          "positionSec": 30,
+          "durationSec": 120,
+          "at": 70,
+          "finished": true
+        }
+      },
+      "smartRewind": false,
+      "flags": {
+        "skipSilence": true,
+        "voiceClarity": false,
+        "skipSponsors": true
+      }
+    },
+    "tables": {
+      "discover_exclusions": [
+        {
+          "id": "r1",
+          "song_key": "a|b",
+          "title": "B",
+          "artist": "A",
+          "reason": "blocked",
+          "until_at": null,
+          "created_at": 1
+        }
+      ],
+      "plays": [
+        {
+          "track_id": "desktop:1",
+          "title": "Airbag",
+          "artist": "Radiohead",
+          "filename": "a.mp3",
+          "started_at": 1000,
+          "seconds_played": 120,
+          "completed": 1,
+          "source": null
+        },
+        {
+          "track_id": "desktop:7",
+          "title": "Gone (old name)",
+          "artist": "X",
+          "filename": "gone.mp3",
+          "started_at": 1500,
+          "seconds_played": 120,
+          "completed": 1,
+          "source": null
+        },
+        {
+          "track_id": "desktop:1",
+          "title": "Airbag",
+          "artist": "Radiohead",
+          "filename": "a.mp3",
+          "started_at": 2000,
+          "seconds_played": 120,
+          "completed": 1,
+          "source": null
+        },
+        {
+          "track_id": "desktop:7",
+          "title": "Gone",
+          "artist": "Nobody",
+          "filename": "gone.mp3",
+          "started_at": 2500,
+          "seconds_played": 120,
+          "completed": 1,
+          "source": null
+        },
+        {
+          "track_id": "absent:0badf00d",
+          "title": "Elsewhere",
+          "artist": null,
+          "filename": null,
+          "started_at": 3000,
+          "seconds_played": 120,
+          "completed": 1,
+          "source": null
+        },
+        {
+          "track_id": "desktop:2",
+          "title": "Şımarık",
+          "artist": "Tarkan",
+          "filename": "b.flac",
+          "started_at": 3500,
+          "seconds_played": 12.5,
+          "completed": 0,
+          "source": "lastfm"
+        }
+      ],
+      "skips": [
+        {
+          "track_id": "desktop:7",
+          "title": "Gone",
+          "artist": "Nobody",
+          "started_at": 2600,
+          "seconds_played": 4.5,
+          "duration_sec": 201.5
+        },
+        {
+          "track_id": "desktop:8",
+          "title": "Skipped once",
+          "artist": null,
+          "started_at": 2700,
+          "seconds_played": 3,
+          "duration_sec": 0
+        },
+        {
+          "track_id": "desktop:1",
+          "title": "Airbag",
+          "artist": "Radiohead",
+          "started_at": 2800,
+          "seconds_played": 3,
+          "duration_sec": 284
+        }
+      ],
+      "track_metadata": [
+        {
+          "track_id": "desktop:1",
+          "status": "matched",
+          "source": "itunes",
+          "title": "Airbag",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "genre": "Rock",
+          "year": 1997,
+          "artwork_url": "file:///home/someone/.local/share/jukebox/album-artwork/airbag.jpg",
+          "fetched_at": 5,
+          "track_number": 1,
+          "disc_number": 1,
+          "cover_searched_at": 6,
+          "album_artist": null,
+          "cover_removed_at": null,
+          "latin_title": null,
+          "latin_artist": null,
+          "native_title": null,
+          "native_artist": null
+        },
+        {
+          "track_id": "desktop:2",
+          "status": "manual",
+          "source": null,
+          "title": null,
+          "artist": null,
+          "album": null,
+          "genre": null,
+          "year": null,
+          "artwork_url": "https://example.test/c.jpg",
+          "fetched_at": 9,
+          "track_number": null,
+          "disc_number": null,
+          "cover_searched_at": null,
+          "album_artist": null,
+          "cover_removed_at": null,
+          "latin_title": "Simarik",
+          "latin_artist": null,
+          "native_title": null,
+          "native_artist": null
+        },
+        {
+          "track_id": "desktop:7",
+          "status": "not_found",
+          "source": null,
+          "title": null,
+          "artist": null,
+          "album": null,
+          "genre": null,
+          "year": null,
+          "artwork_url": null,
+          "fetched_at": 3,
+          "track_number": null,
+          "disc_number": null,
+          "cover_searched_at": null,
+          "album_artist": null,
+          "cover_removed_at": null,
+          "latin_title": null,
+          "latin_artist": null,
+          "native_title": null,
+          "native_artist": null
+        }
+      ],
+      "track_tags": [
+        {
+          "track_id": "desktop:1",
+          "tag": "rock",
+          "position": 0,
+          "source": "manual"
+        },
+        {
+          "track_id": "desktop:2",
+          "tag": "pop",
+          "position": 0,
+          "source": "lookup"
+        }
+      ],
+      "track_lyrics": [
+        {
+          "track_id": "desktop:2",
+          "plain": "la la",
+          "synced": null,
+          "fetched_at": 7,
+          "unreachable_at": null,
+          "source": "lrclib",
+          "offset_ms": -250
+        }
+      ],
+      "lyric_translations": [
+        {
+          "track_id": "desktop:2",
+          "target": "en",
+          "source": "tr",
+          "lines": "[\"x\"]",
+          "translated_at": 8
+        }
+      ],
+      "playlists": [
+        {
+          "id": 1,
+          "name": "Favorites",
+          "created_at": 1,
+          "updated_at": 50,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "used_at": null,
+          "pinned_at": null,
+          "origin": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Road",
+          "created_at": 1,
+          "updated_at": 10,
+          "cover_track_id": "desktop:4",
+          "cover_uri": "file:///home/someone/.local/share/jukebox/album-artwork/road.jpg",
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "used_at": 70,
+          "pinned_at": 5,
+          "origin": "import",
+          "position": 2
+        },
+        {
+          "id": 3,
+          "name": "Loud",
+          "created_at": 1,
+          "updated_at": 1,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "smart",
+          "rules": "{\"v\":1}",
+          "used_at": null,
+          "pinned_at": null,
+          "origin": null,
+          "position": null
+        }
+      ],
+      "playlist_tracks": [
+        {
+          "playlist_id": 1,
+          "track_id": "desktop:1",
+          "position": 0,
+          "added_at": 5
+        },
+        {
+          "playlist_id": 2,
+          "track_id": "desktop:2",
+          "position": 0,
+          "added_at": 5
+        },
+        {
+          "playlist_id": 2,
+          "track_id": "desktop:7",
+          "position": 1,
+          "added_at": 6
+        }
+      ],
+      "podcasts": [
+        {
+          "feed_url": "https://feed",
+          "title": "A show",
+          "author": null,
+          "image": null,
+          "summary": null,
+          "subscribed_at": 1,
+          "checked_at": 4,
+          "auto_download": 1,
+          "keep": 5,
+          "fetch_next": 0,
+          "next_count": 3,
+          "folder": null
+        }
+      ],
+      "tape_marks": [
+        {
+          "track_id": "desktop:3",
+          "position_sec": 61.5,
+          "note": "here",
+          "created_at": 9
+        }
+      ],
+      "set_aside": [
+        {
+          "kind": "list",
+          "key": "2",
+          "added_at": 4
+        },
+        {
+          "kind": "track",
+          "key": "desktop:9",
+          "added_at": 4
+        }
+      ]
+    }
+  },
+  "pictures": [
+    "airbag.jpg",
+    "road.jpg"
+  ],
+  "phone": {
+    "library": [
+      {
+        "id": "501",
+        "filename": "a.mp3",
+        "folder": "Music/Jukebox/Kid A/",
+        "title": "Airbag",
+        "artist": "Radiohead",
+        "durationSec": 284.4
+      },
+      {
+        "id": "502",
+        "filename": "b.flac",
+        "folder": "Music/Jukebox/",
+        "title": "Şımarık",
+        "artist": "Tarkan",
+        "durationSec": 241
+      },
+      {
+        "id": "503",
+        "filename": "Part 1.mp3",
+        "folder": "Music/Jukebox/Tapes/Book/",
+        "title": "Part One",
+        "artist": "Reader",
+        "durationSec": 3600
+      },
+      {
+        "id": "504",
+        "filename": "untagged.mp3",
+        "folder": "Music/Jukebox/",
+        "title": "untagged",
+        "artist": null,
+        "durationSec": 100
+      },
+      {
+        "id": "507",
+        "filename": "gone.mp3",
+        "folder": "Music/Jukebox/",
+        "title": "Gone",
+        "artist": "Nobody",
+        "durationSec": 201
+      }
+    ],
+    "home": "file:///data/user/0/app/files/album-artwork/",
+    "matched": {
+      "desktop:1": "501",
+      "desktop:2": "502",
+      "desktop:3": "503",
+      "desktop:4": "504",
+      "desktop:7": "507"
+    },
+    "remapped": {
+      "discover_exclusions": [
+        {
+          "id": "r1",
+          "song_key": "a|b",
+          "title": "B",
+          "artist": "A",
+          "reason": "blocked",
+          "until_at": null,
+          "created_at": 1
+        }
+      ],
+      "plays": [
+        {
+          "track_id": "501",
+          "title": "Airbag",
+          "artist": "Radiohead",
+          "filename": "a.mp3",
+          "started_at": 1000,
+          "seconds_played": 120,
+          "completed": 1,
+          "source": null
+        },
+        {
+          "track_id": "507",
+          "title": "Gone (old name)",
+          "artist": "X",
+          "filename": "gone.mp3",
+          "started_at": 1500,
+          "seconds_played": 120,
+          "completed": 1,
+          "source": null
+        },
+        {
+          "track_id": "501",
+          "title": "Airbag",
+          "artist": "Radiohead",
+          "filename": "a.mp3",
+          "started_at": 2000,
+          "seconds_played": 120,
+          "completed": 1,
+          "source": null
+        },
+        {
+          "track_id": "507",
+          "title": "Gone",
+          "artist": "Nobody",
+          "filename": "gone.mp3",
+          "started_at": 2500,
+          "seconds_played": 120,
+          "completed": 1,
+          "source": null
+        },
+        {
+          "track_id": "absent:0badf00d",
+          "title": "Elsewhere",
+          "artist": null,
+          "filename": null,
+          "started_at": 3000,
+          "seconds_played": 120,
+          "completed": 1,
+          "source": null
+        },
+        {
+          "track_id": "502",
+          "title": "Şımarık",
+          "artist": "Tarkan",
+          "filename": "b.flac",
+          "started_at": 3500,
+          "seconds_played": 12.5,
+          "completed": 0,
+          "source": "lastfm"
+        }
+      ],
+      "skips": [
+        {
+          "track_id": "507",
+          "title": "Gone",
+          "artist": "Nobody",
+          "started_at": 2600,
+          "seconds_played": 4.5,
+          "duration_sec": 201.5
+        },
+        {
+          "track_id": "absent:c0269670",
+          "title": "Skipped once",
+          "artist": null,
+          "started_at": 2700,
+          "seconds_played": 3,
+          "duration_sec": 0
+        },
+        {
+          "track_id": "501",
+          "title": "Airbag",
+          "artist": "Radiohead",
+          "started_at": 2800,
+          "seconds_played": 3,
+          "duration_sec": 284
+        }
+      ],
+      "track_metadata": [
+        {
+          "track_id": "501",
+          "status": "matched",
+          "source": "itunes",
+          "title": "Airbag",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "genre": "Rock",
+          "year": 1997,
+          "artwork_url": "file:///data/user/0/app/files/album-artwork/airbag.jpg",
+          "fetched_at": 5,
+          "track_number": 1,
+          "disc_number": 1,
+          "cover_searched_at": 6,
+          "album_artist": null,
+          "cover_removed_at": null,
+          "latin_title": null,
+          "latin_artist": null,
+          "native_title": null,
+          "native_artist": null
+        },
+        {
+          "track_id": "502",
+          "status": "manual",
+          "source": null,
+          "title": null,
+          "artist": null,
+          "album": null,
+          "genre": null,
+          "year": null,
+          "artwork_url": "https://example.test/c.jpg",
+          "fetched_at": 9,
+          "track_number": null,
+          "disc_number": null,
+          "cover_searched_at": null,
+          "album_artist": null,
+          "cover_removed_at": null,
+          "latin_title": "Simarik",
+          "latin_artist": null,
+          "native_title": null,
+          "native_artist": null
+        },
+        {
+          "track_id": "507",
+          "status": "not_found",
+          "source": null,
+          "title": null,
+          "artist": null,
+          "album": null,
+          "genre": null,
+          "year": null,
+          "artwork_url": null,
+          "fetched_at": 3,
+          "track_number": null,
+          "disc_number": null,
+          "cover_searched_at": null,
+          "album_artist": null,
+          "cover_removed_at": null,
+          "latin_title": null,
+          "latin_artist": null,
+          "native_title": null,
+          "native_artist": null
+        }
+      ],
+      "track_tags": [
+        {
+          "track_id": "501",
+          "tag": "rock",
+          "position": 0,
+          "source": "manual"
+        },
+        {
+          "track_id": "502",
+          "tag": "pop",
+          "position": 0,
+          "source": "lookup"
+        }
+      ],
+      "track_lyrics": [
+        {
+          "track_id": "502",
+          "plain": "la la",
+          "synced": null,
+          "fetched_at": 7,
+          "unreachable_at": null,
+          "source": "lrclib",
+          "offset_ms": -250
+        }
+      ],
+      "lyric_translations": [
+        {
+          "track_id": "502",
+          "target": "en",
+          "source": "tr",
+          "lines": "[\"x\"]",
+          "translated_at": 8
+        }
+      ],
+      "podcasts": [
+        {
+          "feed_url": "https://feed",
+          "title": "A show",
+          "author": null,
+          "image": null,
+          "summary": null,
+          "subscribed_at": 1,
+          "checked_at": 4,
+          "auto_download": 1,
+          "keep": 5,
+          "fetch_next": 0,
+          "next_count": 3,
+          "folder": null
+        }
+      ],
+      "set_aside": [
+        {
+          "kind": "list",
+          "key": "2",
+          "added_at": 4
+        }
+      ],
+      "tape_marks": [
+        {
+          "track_id": "503",
+          "position_sec": 61.5,
+          "note": "here",
+          "created_at": 9
+        }
+      ],
+      "playlists": [
+        {
+          "id": 1,
+          "name": "Favorites",
+          "created_at": 1,
+          "updated_at": 50,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "used_at": null,
+          "pinned_at": null,
+          "origin": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Road",
+          "created_at": 1,
+          "updated_at": 10,
+          "cover_track_id": "504",
+          "cover_uri": "file:///data/user/0/app/files/album-artwork/road.jpg",
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "used_at": 70,
+          "pinned_at": 5,
+          "origin": "import",
+          "position": 2
+        },
+        {
+          "id": 3,
+          "name": "Loud",
+          "created_at": 1,
+          "updated_at": 1,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "smart",
+          "rules": "{\"v\":1}",
+          "used_at": null,
+          "pinned_at": null,
+          "origin": null,
+          "position": null
+        }
+      ],
+      "playlist_tracks": [
+        {
+          "playlist_id": 1,
+          "track_id": "501",
+          "position": 0,
+          "added_at": 5
+        },
+        {
+          "playlist_id": 2,
+          "track_id": "502",
+          "position": 0,
+          "added_at": 5
+        },
+        {
+          "playlist_id": 2,
+          "track_id": "507",
+          "position": 1,
+          "added_at": 6
+        }
+      ]
+    },
+    "dropped": 1,
+    "tapePlaces": {
+      "503": {
+        "positionSec": 600.5,
+        "durationSec": 3600,
+        "at": 1760000000500,
+        "finished": false
+      }
+    }
+  }
+}

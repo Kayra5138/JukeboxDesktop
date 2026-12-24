@@ -1,0 +1,338 @@
+// The records as a rack of sleeves you flick through, the one in front turned to face you and the
+// rest fanned away behind it, each standing on its own reflection (the phone's CoverFlow.tsx, the
+// Albums view's other look). Where each sleeve stands, how far it is turned and how large it is
+// are src/flow's, worked out at every frame the rack moves; here each is drawn as it is seen
+// through the phone's camera: an `Image` turned about the upright line through its middle
+// (`rotation-y`, `perspective`, `pivot-y`: Android's rotationY with its camera, which the
+// phone's rotateY becomes; Slint has no such turn of its own, patches/slint-turned-image.patch),
+// drawn whole by the graphics card with soft edges, from its mipmaps. Drawn as upright strips
+// side by side, its sloping top and bottom were a staircase of the strips' heights, whole
+// pixels each ("pixellated"). Its corners, and its reflection fading into whatever
+// it stands on (FadeView.kt), are in the pictures src/flow/pictures.rs makes for it.
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Pressable } from "presses.slint";
+import { Ticking } from "moments.slint";
+import { BarsIcon, HaloText } from "controls.slint";
+import { Page } from "page.slint";
+import { Motion } from "look.slint";
+import { CoverFlight } from "cover-flight.slint";
+
+// One record of the rack as it is seen now: its picture and its reflection's; how far across
+// from the middle its own middle is, how far it is turned (degrees, a right-hand record the other
+// way) and how large it is; how seen; and its name and whoever it is by, for a screen reader.
+export struct Sleeve {
+    face: image,
+    mirror: image,
+    across: length,
+    turn: float,
+    scale: float,
+    opacity: float,
+    said: string,
+}
+
+export global Flow {
+    // The sleeves drawn, the furthest back first and the one in front last.
+    in property <[Sleeve]> sleeves;
+    // A step nearer than its nearest, the rack takes the whole page; otherwise its
+    // top three fifths, the record in front told under it (rack-details.slint).
+    in property <bool> full;
+    // A sleeve's side, its camera's distance (the phone's perspective for a sleeve of its size),
+    // and how near the rack is seen from (one, as it stands; less, from further off).
+    in property <length> card;
+    in property <length> mirror;
+    in property <length> perspective;
+    in property <float> distance: 1;
+    // Moving by itself (a glide), stepped at every frame.
+    in property <bool> going;
+    // The record in front, under it: its name, whoever it is by and its year, and whether the
+    // song playing is one of its (the phone's caption, AlbumLink and AlbumBy).
+    in property <string> name;
+    in property <string> by;
+    in property <bool> playing-here;
+    // Said where there are no records.
+    in property <string> empty-said;
+    // The words a sleeve says it does: the one in front opens its record, one beside it comes
+    // forward.
+    in property <string> open-said;
+    in property <string> open-hint;
+    in property <string> bring-said;
+    // The rack's room, its sleeves' corners, and the frames it moves through.
+    callback sized(length, length, length);
+    callback ticked(float);
+    // The pointer: pressed, dragged and let go, with the clock; a click and the other button at
+    // a point of the rack; the wheel; the keys (←/→ one, Home and End the ends, Enter opens).
+    callback pressed(length, length, duration);
+    callback dragged(length, length, duration);
+    callback let-go(length, length, duration);
+    callback clicked(length, length);
+    callback asked(length, length, length, length);
+    callback wheeled(length);
+    callback step(int);
+    callback to-end(bool);
+    callback open-front();
+    // The record in front being opened (src/flow): its sleeve lifted off the rack and flown to
+    // where the page has its cover (cover-flight.slint), the rest fading; once it is there,
+    // `CoverFlight.landed`.
+    in-out property <bool> opening;
+    // The name under the rack opens the record; whoever it is by, their page.
+    callback name-pressed();
+    callback by-pressed();
+}
+
+// A sleeve as the camera sees it, about the middle of the rack ([middle-x], [middle-y] its
+// picture's middle there): its picture and, from its foot down, its reflection, each turned about
+// the sleeve's own upright middle, the camera level with the sleeve's middle.
+component SleeveView inherits Rectangle {
+    in property <Sleeve> sleeve;
+    in property <length> card;
+    in property <length> perspective;
+    in property <length> middle-x;
+    in property <length> middle-y;
+    in property <length> mirror-height;
+    property <length> side: root.card * root.sleeve.scale;
+    property <length> left: root.middle-x + root.sleeve.across - self.side / 2;
+
+    // The reflection first, from a pixel of the screen up under the picture: both edges soft,
+    // the picture's over the reflection's, and no seam of the page between them.
+    Image {
+        x: root.left;
+        y: root.middle-y + root.side / 2 - Sizes.hairline;
+        width: root.side;
+        height: root.mirror-height * root.sleeve.scale + Sizes.hairline;
+        source: root.sleeve.mirror;
+        image-fit: fill;
+        rotation-y: root.sleeve.turn * 1deg;
+        perspective: root.perspective;
+        pivot-y: Sizes.hairline - root.side / 2;
+        opacity: root.sleeve.opacity;
+    }
+    Image {
+        x: root.left;
+        y: root.middle-y - root.side / 2;
+        width: root.side;
+        height: root.side;
+        source: root.sleeve.face;
+        image-fit: fill;
+        rotation-y: root.sleeve.turn * 1deg;
+        perspective: root.perspective;
+        pivot-y: root.side / 2;
+        opacity: root.sleeve.opacity;
+    }
+}
+
+// The rack in the room it is given (the Albums view while its look is the rack).
+export component RackView inherits Rectangle {
+    // Room under the caption for the mini player over the foot.
+    in property <length> room-bottom;
+    // The record in front named under it; not where it is told under the rack.
+    in property <bool> captioned: true;
+    in property <length> room-top;
+    property <length> mirror: Flow.mirror;
+    // The rack's own box under the bar and over the mini player, as the phone's stands between
+    // its header and its tab bar.
+    property <length> box-y: root.room-top;
+    property <length> box-height: max(0px, root.height - root.room-top - root.room-bottom);
+    // Whether its tab is the one shown: behind another tab it has no room, and holds no pictures
+    // (made behind Lists or the Recap, the rack's sleeves were twenty megabytes of every tab).
+    in property <bool> shown: true;
+    property <length> told-width: root.shown ? root.width : 0px;
+    init => {
+        Flow.sized(root.told-width, root.box-height, Theme.cover-at-step(Sizes.rack-corner));
+    }
+    changed told-width => {
+        Flow.sized(root.told-width, root.box-height, Theme.cover-at-step(Sizes.rack-corner));
+    }
+    changed box-height => {
+        Flow.sized(root.told-width, root.box-height, Theme.cover-at-step(Sizes.rack-corner));
+    }
+    changed radius => {
+        Flow.sized(root.told-width, root.box-height, Theme.cover-at-step(Sizes.rack-corner));
+    }
+    property <length> radius: Theme.cover-at-step(Sizes.rack-corner);
+    // The record in front lifted off to be opened: from where its sleeve is seen now, as the box
+    // scales it about its middle, to where the page will have its cover (the page's side, under
+    // its bar), in the window.
+    property <bool> opening: Flow.opening;
+    changed opening => {
+        if !self.opening || Flow.sleeves.length == 0 {
+            return;
+        }
+        let front = Flow.sleeves[Flow.sleeves.length - 1];
+        let side = Flow.card * front.scale;
+        let middle-y = (root.box-height - root.mirror) / 2;
+        let left = root.width / 2 + front.across - side / 2;
+        let top = middle-y - side / 2;
+        CoverFlight.face = front.face;
+        CoverFlight.from-side = side * Flow.distance;
+        CoverFlight.from-x = root.absolute-position.x + root.width / 2 + (left - root.width / 2) * Flow.distance;
+        CoverFlight.from-y = root.absolute-position.y + root.box-y + root.box-height / 2 + (top - root.box-height / 2) * Flow.distance;
+        // The page's own place: the rack is laid out past its sides (Page.bleed), the page not.
+        CoverFlight.to-x = root.absolute-position.x - root.x + Measures.page-side;
+        CoverFlight.to-y = root.absolute-position.y - root.y + Page.top;
+        CoverFlight.to-side = Measures.head-cover;
+        CoverFlight.perspective = Flow.perspective;
+        CoverFlight.flying = true;
+    }
+
+    Ticking {
+        going: Flow.going;
+        ticked(ms) => {
+            Flow.ticked(ms);
+        }
+    }
+    if Flow.sleeves.length == 0: Text {
+        x: Measures.space-xl;
+        width: root.width - 2 * Measures.space-xl;
+        y: root.box-y;
+        height: root.box-height;
+        text: Flow.empty-said;
+        color: Theme.text-faint;
+        font-size: Measures.type-small;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        wrap: word-wrap;
+    }
+    // Every sleeve about the middle of the box across and the middle of what the reflection
+    // leaves of it through, and the whole seen from as near as it is (the phone's `seen`); the
+    // fan as far as the room it is given shows, and cut at its sides (src/flow draws the records
+    // it reaches into, out to the fan's end).
+    Rectangle {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        clip: true;
+        Rectangle {
+            x: 0;
+            y: root.box-y;
+            width: root.width;
+            height: root.box-height;
+            transform-scale: Flow.distance;
+            transform-origin: { x: self.width / 2, y: self.height / 2 };
+            // The other records fade as the one in front is flown away.
+            opacity: CoverFlight.flying ? 0 : 1;
+            animate opacity { duration: Motion.still ? 0ms : Sizes.cover-flight * 0.6; }
+            for sleeve in Flow.sleeves: SleeveView {
+                x: 0;
+                y: 0;
+                width: 0;
+                height: 0;
+                sleeve: sleeve;
+                card: Flow.card;
+                perspective: Flow.perspective;
+                middle-x: root.width / 2;
+                middle-y: (root.box-height - root.mirror) / 2;
+                mirror-height: root.mirror;
+            }
+        }
+    }
+    // The finger: a drag flicks the rack, a click reaches into it, the other button holds the
+    // record in front, the wheel goes a record a notch. Over the whole box, the sleeves being
+    // where src/flow says.
+    touch := Pressable {
+        // No ripple: the rack's ground, dragged and thrown.
+        ripples: false;
+        x: 0;
+        y: root.box-y;
+        width: root.width;
+        height: root.box-height;
+        dims: false;
+        wheel: true;
+        accessible-role: list;
+        accessible-label: Flow.name;
+        wheeled(delta) => {
+            Flow.wheeled(delta);
+        }
+        clicked => {
+            Flow.clicked(self.pressed-x, self.pressed-y);
+        }
+        asked(x, y) => {
+            Flow.asked(self.pointer-x, self.pointer-y, x, y);
+        }
+        moved => {
+            Flow.dragged(self.pointer-x, self.pointer-y, animation-tick());
+        }
+        pointer-event(event) => {
+            if event.button != PointerEventButton.left {
+                return;
+            }
+            if event.kind == PointerEventKind.down {
+                Flow.pressed(self.pointer-x, self.pointer-y, animation-tick());
+            } else if event.kind == PointerEventKind.up || event.kind == PointerEventKind.cancel {
+                Flow.let-go(self.pointer-x, self.pointer-y, animation-tick());
+            }
+        }
+        // For a screen reader and the tests: each sleeve by its name, the one in front opening it.
+        for sleeve[i] in Flow.sleeves: Rectangle {
+            x: 0;
+            y: 0;
+            width: 0;
+            height: 0;
+            accessible-role: button;
+            accessible-label: i == Flow.sleeves.length - 1 ? Flow.open-said : sleeve.said;
+            accessible-description: i == Flow.sleeves.length - 1 ? Flow.open-hint : Flow.bring-said;
+        }
+    }
+    // The name of the record in front over its reflection, lifted off the floor, whoever it is
+    // by under it; set off from the sleeves behind by a shade of the page (the phone's text
+    // shadow in the page's colour).
+    if Flow.sleeves.length > 0 && root.captioned: VerticalLayout {
+        x: Measures.space-l;
+        width: root.width - 2 * Measures.space-l;
+        y: root.box-y + root.box-height - Sizes.rack-caption-lift - self.height;
+        height: self.preferred-height;
+        spacing: Measures.space-xxs;
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            spacing: Measures.space-s;
+            if Flow.playing-here: VerticalLayout {
+                alignment: center;
+                BarsIcon {
+                    width: Sizes.rack-playing;
+                    height: Sizes.rack-playing;
+                    ink: Theme.accent;
+                }
+            }
+            Pressable {
+                horizontal-stretch: 1;
+                width: min(self.preferred-width, root.width - 2 * Measures.space-l);
+                dims: false;
+                accessible-label: Flow.name;
+                clicked => {
+                    Flow.name-pressed();
+                }
+                HaloText {
+                    text: Flow.name;
+                    font-size: Measures.type-heading;
+                    font-weight: 600;
+                    horizontal-alignment: center;
+                    shade: Theme.bg;
+                    shade-blur: Sizes.rack-shade;
+                }
+            }
+        }
+        if Flow.by != "": HorizontalLayout {
+            alignment: center;
+            Pressable {
+                width: min(self.preferred-width, root.width - 2 * Measures.space-l);
+                dims: false;
+                accessible-label: Flow.by;
+                clicked => {
+                    Flow.by-pressed();
+                }
+                HaloText {
+                    text: Flow.by;
+                    color: Theme.text-secondary;
+                    font-size: Measures.type-hint;
+                    horizontal-alignment: center;
+                    shade: Theme.bg;
+                    shade-blur: Sizes.rack-shade;
+                }
+            }
+        }
+    }
+}

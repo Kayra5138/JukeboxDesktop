@@ -1,0 +1,321 @@
+{
+  "keys": {
+    "song": "player:songLook",
+    "tape": "player:tapeLook",
+    "tonearm": "player:tonearm",
+    "motion": "player:coverMotion"
+  },
+  "songLooks": [
+    "cover",
+    "record"
+  ],
+  "tapeLooks": [
+    "cover",
+    "cassette"
+  ],
+  "tonearm": [
+    "off",
+    "on"
+  ],
+  "recordTurnMs": 5000,
+  "reelTurnMs": 2400,
+  "pivot": [
+    0.9,
+    0.08
+  ],
+  "arm": 0.66,
+  "grooves": [
+    0.46,
+    0.24
+  ],
+  "record": {
+    "lines": [
+      0.96,
+      0.89,
+      0.82,
+      0.75,
+      0.68,
+      0.61,
+      0.54
+    ],
+    "label": 0.4,
+    "sheen": [
+      "#ffffff00",
+      "#ffffff17",
+      "#ffffff00",
+      "#ffffff0f",
+      "#ffffff00"
+    ],
+    "sheenAt": [
+      0.18,
+      0.34,
+      0.5,
+      0.66,
+      0.82
+    ]
+  },
+  "cassette": {
+    "tall": 0.64,
+    "window": 0.3
+  },
+  "standInLabel": 0.35,
+  "turning": {
+    "easeMs": 1100,
+    "spinMs": 350,
+    "spinMsATurn": 120,
+    "seekGapS": 0.75,
+    "driftS": 0.3,
+    "catchUpMs": 1000,
+    "settleMs": 260,
+    "coastS": 0.15,
+    "runS": 600,
+    "spinAll": 3,
+    "spinMost": 10
+  },
+  "styles": {
+    "disc": {
+      "fill": "#111113",
+      "edge": null,
+      "edgeWidth": null,
+      "round": 0
+    },
+    "groove": {
+      "fill": null,
+      "edge": "#ffffff14",
+      "edgeWidth": "hairline",
+      "round": 0
+    },
+    "runOut": {
+      "fill": null,
+      "edge": "#ffffff24",
+      "edgeWidth": 1,
+      "round": 0
+    },
+    "spindle": {
+      "fill": null,
+      "edge": null,
+      "edgeWidth": null,
+      "round": 0
+    },
+    "recordLabel": {
+      "fill": null,
+      "edge": null,
+      "edgeWidth": null,
+      "round": 0
+    },
+    "cassetteBox": {
+      "fill": null,
+      "edge": null,
+      "edgeWidth": null,
+      "round": 0
+    },
+    "body": {
+      "fill": "#25252a",
+      "edge": "#ffffff1f",
+      "edgeWidth": "hairline",
+      "round": 0
+    },
+    "screw": {
+      "fill": "#4a4a52",
+      "edge": null,
+      "edgeWidth": null,
+      "round": 0
+    },
+    "label": {
+      "fill": "#2f2f35",
+      "edge": null,
+      "edgeWidth": null,
+      "round": 0
+    },
+    "head": {
+      "fill": "#303036",
+      "edge": null,
+      "edgeWidth": null,
+      "round": 0
+    },
+    "hole": {
+      "fill": "#111113",
+      "edge": null,
+      "edgeWidth": null,
+      "round": 0
+    },
+    "slot": {
+      "fill": "#111113",
+      "edge": null,
+      "edgeWidth": null,
+      "round": 1
+    },
+    "window": {
+      "fill": "#0c0c0e",
+      "edge": "#ffffff2e",
+      "edgeWidth": 1,
+      "round": 0
+    },
+    "reel": {
+      "fill": null,
+      "edge": null,
+      "edgeWidth": null,
+      "round": 0
+    },
+    "pack": {
+      "fill": "#3a2a20",
+      "edge": null,
+      "edgeWidth": null,
+      "round": 0
+    },
+    "hub": {
+      "fill": "#e8e4db",
+      "edge": null,
+      "edgeWidth": null,
+      "round": 0
+    },
+    "hubHole": {
+      "fill": "#0c0c0e",
+      "edge": null,
+      "edgeWidth": null,
+      "round": 0
+    },
+    "spoke": {
+      "fill": "#e8e4db",
+      "edge": null,
+      "edgeWidth": null,
+      "round": 1
+    }
+  },
+  "tonearmView": {
+    "body": "#1c1c20ff",
+    "shine": "#4e4e56ff",
+    "cartridge": "#121214ff",
+    "rim": "#78788296",
+    "offset": 22
+  },
+  "woundTo": [
+    [
+      0,
+      0.4,
+      0.4
+    ],
+    [
+      1,
+      0.4,
+      1
+    ],
+    [
+      0.5,
+      0.4,
+      0.7615773105863909
+    ],
+    [
+      0.25,
+      0.42,
+      0.6183041322844285
+    ],
+    [
+      0.9,
+      0.42,
+      0.9579352796509794
+    ],
+    [
+      -1,
+      0.4,
+      0.4
+    ],
+    [
+      2,
+      0.4,
+      1
+    ],
+    [
+      null,
+      0.4,
+      0.4
+    ]
+  ],
+  "armTurn": [
+    [
+      0.46,
+      300,
+      0.6550335884094238
+    ],
+    [
+      0.4,
+      300,
+      6.67309045791626
+    ],
+    [
+      0.35,
+      300,
+      11.635935306549072
+    ],
+    [
+      0.3,
+      300,
+      16.577346324920654
+    ],
+    [
+      0.24,
+      300,
+      22.530019283294678
+    ],
+    [
+      0.46,
+      512,
+      0.6550335884094238
+    ],
+    [
+      0.24,
+      77,
+      22.530019283294678
+    ]
+  ],
+  "spunThrough": [
+    [
+      0,
+      0
+    ],
+    [
+      0.4,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1.9,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3.5,
+      3
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      36,
+      8
+    ],
+    [
+      100,
+      10
+    ],
+    [
+      1000,
+      10
+    ]
+  ]
+}

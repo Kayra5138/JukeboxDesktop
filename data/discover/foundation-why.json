@@ -1,0 +1,778 @@
+{
+  "whys": [
+    {
+      "kind": "near",
+      "seeds": [
+        "Slowdive",
+        "Ride",
+        "Lush"
+      ],
+      "searched": [],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "near",
+      "seeds": [
+        "Slowdive"
+      ],
+      "searched": [],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "near",
+      "seeds": [
+        "Slowdive"
+      ],
+      "searched": [],
+      "tags": [],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "yours",
+      "seeds": [
+        "Slowdive"
+      ],
+      "searched": [],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": false
+    },
+    {
+      "kind": "yours",
+      "seeds": [
+        "Pomme"
+      ],
+      "searched": [],
+      "tags": [],
+      "similarity": 0.7,
+      "fresh": false,
+      "via": [
+        "AURORA"
+      ],
+      "witness": "both"
+    },
+    {
+      "kind": "near",
+      "seeds": [
+        "Slowdive"
+      ],
+      "searched": [],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": true,
+      "witness": "listenbrainz"
+    },
+    {
+      "kind": "near",
+      "seeds": [
+        "Slowdive"
+      ],
+      "searched": [],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": true,
+      "witness": "deezer"
+    },
+    {
+      "kind": "tags",
+      "seeds": [],
+      "searched": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "tags",
+      "seeds": [],
+      "searched": [],
+      "tags": [],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "tags",
+      "seeds": [],
+      "searched": [],
+      "tags": [
+        "a",
+        "b",
+        "c"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "near",
+      "seeds": [
+        "Slowdive",
+        "Ride"
+      ],
+      "searched": [],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "near",
+      "seeds": [],
+      "searched": [],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "near",
+      "seeds": [
+        "Slowdive"
+      ],
+      "searched": [],
+      "tags": [
+        "",
+        "x"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "near",
+      "seeds": [
+        "{genre} & {line}"
+      ],
+      "searched": [],
+      "tags": [
+        "{artist}"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "yours",
+      "seeds": [
+        "A",
+        "B"
+      ],
+      "searched": [],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "near",
+      "seeds": [
+        "Adele"
+      ],
+      "searched": [],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "yours",
+      "seeds": [
+        "Élodie"
+      ],
+      "searched": [],
+      "tags": [],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "near",
+      "seeds": [
+        "Les Rita Mitsouko"
+      ],
+      "searched": [],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "yours",
+      "seeds": [
+        "le Grand Orchestre"
+      ],
+      "searched": [],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "near",
+      "seeds": [
+        "Les"
+      ],
+      "searched": [],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "near",
+      "seeds": [
+        "Lesley"
+      ],
+      "searched": [],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "yours",
+      "seeds": [
+        "Hozier"
+      ],
+      "searched": [],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "near",
+      "seeds": [
+        "ÆON"
+      ],
+      "searched": [],
+      "tags": [],
+      "similarity": 0.7,
+      "fresh": true
+    },
+    {
+      "kind": "near",
+      "seeds": [
+        "Les Nuits"
+      ],
+      "searched": [],
+      "tags": [
+        "dream pop",
+        "shoegaze"
+      ],
+      "similarity": 0.7,
+      "fresh": true
+    }
+  ],
+  "entries": [
+    {
+      "because": "Slowdive",
+      "familiar": false
+    },
+    {
+      "because": "Slowdive",
+      "familiar": true
+    },
+    {
+      "because": "",
+      "familiar": false
+    },
+    {
+      "because": "Slowdive",
+      "familiar": false,
+      "why": {
+        "kind": "near",
+        "seeds": [
+          "Slowdive"
+        ],
+        "searched": [],
+        "tags": [
+          "dream pop",
+          "shoegaze"
+        ],
+        "similarity": 0.7,
+        "fresh": true
+      }
+    }
+  ],
+  "near": [
+    0.9,
+    0.6,
+    0.59,
+    0.25,
+    0.1,
+    0,
+    null
+  ],
+  "said": {
+    "en": {
+      "explain": [
+        "Because you play Slowdive and Ride",
+        "Like Slowdive · dream pop",
+        "Like Slowdive",
+        "More from Slowdive · dream pop",
+        "More from Pomme",
+        "Like Slowdive · dream pop",
+        "Like Slowdive · dream pop",
+        "From the dream pop + shoegaze you play",
+        "Picked for you",
+        "From the a + b you play",
+        "Because you play Slowdive and Ride",
+        "From the dream pop + shoegaze you play",
+        "Like Slowdive",
+        "Like {genre} & {line} · {artist}",
+        "More from A · dream pop",
+        "Like Adele · dream pop",
+        "More from Élodie",
+        "Like Les Rita Mitsouko · dream pop",
+        "More from le Grand Orchestre · dream pop",
+        "Like Les · dream pop",
+        "Like Lesley · dream pop",
+        "More from Hozier · dream pop",
+        "Like ÆON",
+        "Like Les Nuits · dream pop"
+      ],
+      "entries": [
+        "A new artist · Slowdive",
+        "More from your artists · Slowdive",
+        "A new artist · ",
+        "Like Slowdive · dream pop"
+      ],
+      "near": [
+        "Very close to what you play",
+        "Very close to what you play",
+        "Close to what you play",
+        "Close to what you play",
+        "A step further out",
+        "A step further out",
+        null
+      ]
+    },
+    "tr": {
+      "explain": [
+        "Slowdive ve Ride dinlediğin için",
+        "Slowdive gibi · dream pop",
+        "Slowdive gibi",
+        "Slowdive şarkılarından · dream pop",
+        "Pomme şarkılarından",
+        "Slowdive gibi · dream pop",
+        "Slowdive gibi · dream pop",
+        "Dinlediğin türlerden: dream pop + shoegaze",
+        "Senin için seçildi",
+        "Dinlediğin türlerden: a + b",
+        "Slowdive ve Ride dinlediğin için",
+        "Dinlediğin türlerden: dream pop + shoegaze",
+        "Slowdive gibi",
+        "{genre} & {line} gibi · {artist}",
+        "A şarkılarından · dream pop",
+        "Adele gibi · dream pop",
+        "Élodie şarkılarından",
+        "Les Rita Mitsouko gibi · dream pop",
+        "le Grand Orchestre şarkılarından · dream pop",
+        "Les gibi · dream pop",
+        "Lesley gibi · dream pop",
+        "Hozier şarkılarından · dream pop",
+        "ÆON gibi",
+        "Les Nuits gibi · dream pop"
+      ],
+      "entries": [
+        "Yeni bir sanatçı · Slowdive",
+        "Sanatçılarından başka şarkılar · Slowdive",
+        "Yeni bir sanatçı · ",
+        "Slowdive gibi · dream pop"
+      ],
+      "near": [
+        "Dinlediklerine çok yakın",
+        "Dinlediklerine çok yakın",
+        "Dinlediklerine yakın",
+        "Dinlediklerine yakın",
+        "Biraz daha uzaktan",
+        "Biraz daha uzaktan",
+        null
+      ]
+    },
+    "de": {
+      "explain": [
+        "Weil du Slowdive und Ride hörst",
+        "Ähnlich wie Slowdive · dream pop",
+        "Ähnlich wie Slowdive",
+        "Mehr von Slowdive · dream pop",
+        "Mehr von Pomme",
+        "Ähnlich wie Slowdive · dream pop",
+        "Ähnlich wie Slowdive · dream pop",
+        "Weil du dream pop + shoegaze hörst",
+        "Für dich ausgewählt",
+        "Weil du a + b hörst",
+        "Weil du Slowdive und Ride hörst",
+        "Weil du dream pop + shoegaze hörst",
+        "Ähnlich wie Slowdive",
+        "Ähnlich wie {genre} & {line} · {artist}",
+        "Mehr von A · dream pop",
+        "Ähnlich wie Adele · dream pop",
+        "Mehr von Élodie",
+        "Ähnlich wie Les Rita Mitsouko · dream pop",
+        "Mehr von le Grand Orchestre · dream pop",
+        "Ähnlich wie Les · dream pop",
+        "Ähnlich wie Lesley · dream pop",
+        "Mehr von Hozier · dream pop",
+        "Ähnlich wie ÆON",
+        "Ähnlich wie Les Nuits · dream pop"
+      ],
+      "entries": [
+        "Neuer Künstler · Slowdive",
+        "Mehr von deinen Künstlern · Slowdive",
+        "Neuer Künstler · ",
+        "Ähnlich wie Slowdive · dream pop"
+      ],
+      "near": [
+        "Ganz nah an dem, was du hörst",
+        "Ganz nah an dem, was du hörst",
+        "Nah an dem, was du hörst",
+        "Nah an dem, was du hörst",
+        "Ein Schritt weiter weg",
+        "Ein Schritt weiter weg",
+        null
+      ]
+    },
+    "es": {
+      "explain": [
+        "Porque escuchas a Slowdive y Ride",
+        "Como Slowdive · dream pop",
+        "Como Slowdive",
+        "Más de Slowdive · dream pop",
+        "Más de Pomme",
+        "Como Slowdive · dream pop",
+        "Como Slowdive · dream pop",
+        "Por tus escuchas de dream pop + shoegaze",
+        "Elegida para ti",
+        "Por tus escuchas de a + b",
+        "Porque escuchas a Slowdive y Ride",
+        "Por tus escuchas de dream pop + shoegaze",
+        "Como Slowdive",
+        "Como {genre} & {line} · {artist}",
+        "Más de A · dream pop",
+        "Como Adele · dream pop",
+        "Más de Élodie",
+        "Como Les Rita Mitsouko · dream pop",
+        "Más de le Grand Orchestre · dream pop",
+        "Como Les · dream pop",
+        "Como Lesley · dream pop",
+        "Más de Hozier · dream pop",
+        "Como ÆON",
+        "Como Les Nuits · dream pop"
+      ],
+      "entries": [
+        "Un artista nuevo · Slowdive",
+        "Más de tus artistas · Slowdive",
+        "Un artista nuevo · ",
+        "Como Slowdive · dream pop"
+      ],
+      "near": [
+        "Muy cerca de lo que escuchas",
+        "Muy cerca de lo que escuchas",
+        "Cerca de lo que escuchas",
+        "Cerca de lo que escuchas",
+        "Un paso más allá",
+        "Un paso más allá",
+        null
+      ]
+    },
+    "fr": {
+      "explain": [
+        "Parce que tu écoutes Slowdive et Ride",
+        "Proche de Slowdive · dream pop",
+        "Proche de Slowdive",
+        "Plus de Slowdive · dream pop",
+        "Plus de Pomme",
+        "Proche de Slowdive · dream pop",
+        "Proche de Slowdive · dream pop",
+        "D’après tes genres : dream pop + shoegaze",
+        "Choisi pour toi",
+        "D’après tes genres : a + b",
+        "Parce que tu écoutes Slowdive et Ride",
+        "D’après tes genres : dream pop + shoegaze",
+        "Proche de Slowdive",
+        "Proche de {genre} & {line} · {artist}",
+        "Plus d’A · dream pop",
+        "Proche d’Adele · dream pop",
+        "Plus d’Élodie",
+        "Proche des Rita Mitsouko · dream pop",
+        "Plus du Grand Orchestre · dream pop",
+        "Proche de Les · dream pop",
+        "Proche de Lesley · dream pop",
+        "Plus de Hozier · dream pop",
+        "Proche d’ÆON",
+        "Proche des Nuits · dream pop"
+      ],
+      "entries": [
+        "Nouvel artiste · Slowdive",
+        "De tes artistes · Slowdive",
+        "Nouvel artiste · ",
+        "Proche de Slowdive · dream pop"
+      ],
+      "near": [
+        "Très proche de ce que tu écoutes",
+        "Très proche de ce que tu écoutes",
+        "Proche de ce que tu écoutes",
+        "Proche de ce que tu écoutes",
+        "Un peu plus loin",
+        "Un peu plus loin",
+        null
+      ]
+    },
+    "it": {
+      "explain": [
+        "Perché ascolti Slowdive e Ride",
+        "Simile a Slowdive · dream pop",
+        "Simile a Slowdive",
+        "Altro di Slowdive · dream pop",
+        "Altro di Pomme",
+        "Simile a Slowdive · dream pop",
+        "Simile a Slowdive · dream pop",
+        "Generi che ascolti: dream pop + shoegaze",
+        "Scelta per te",
+        "Generi che ascolti: a + b",
+        "Perché ascolti Slowdive e Ride",
+        "Generi che ascolti: dream pop + shoegaze",
+        "Simile a Slowdive",
+        "Simile a {genre} & {line} · {artist}",
+        "Altro di A · dream pop",
+        "Simile a Adele · dream pop",
+        "Altro di Élodie",
+        "Simile a Les Rita Mitsouko · dream pop",
+        "Altro di le Grand Orchestre · dream pop",
+        "Simile a Les · dream pop",
+        "Simile a Lesley · dream pop",
+        "Altro di Hozier · dream pop",
+        "Simile a ÆON",
+        "Simile a Les Nuits · dream pop"
+      ],
+      "entries": [
+        "Un nuovo artista · Slowdive",
+        "Altro dai tuoi artisti · Slowdive",
+        "Un nuovo artista · ",
+        "Simile a Slowdive · dream pop"
+      ],
+      "near": [
+        "Molto vicina a ciò che ascolti",
+        "Molto vicina a ciò che ascolti",
+        "Vicina a ciò che ascolti",
+        "Vicina a ciò che ascolti",
+        "Un passo più in là",
+        "Un passo più in là",
+        null
+      ]
+    },
+    "pt-BR": {
+      "explain": [
+        "Porque você ouve Slowdive e Ride",
+        "Parecido com Slowdive · dream pop",
+        "Parecido com Slowdive",
+        "Mais de Slowdive · dream pop",
+        "Mais de Pomme",
+        "Parecido com Slowdive · dream pop",
+        "Parecido com Slowdive · dream pop",
+        "Porque você ouve dream pop + shoegaze",
+        "Escolhida para você",
+        "Porque você ouve a + b",
+        "Porque você ouve Slowdive e Ride",
+        "Porque você ouve dream pop + shoegaze",
+        "Parecido com Slowdive",
+        "Parecido com {genre} & {line} · {artist}",
+        "Mais de A · dream pop",
+        "Parecido com Adele · dream pop",
+        "Mais de Élodie",
+        "Parecido com Les Rita Mitsouko · dream pop",
+        "Mais de le Grand Orchestre · dream pop",
+        "Parecido com Les · dream pop",
+        "Parecido com Lesley · dream pop",
+        "Mais de Hozier · dream pop",
+        "Parecido com ÆON",
+        "Parecido com Les Nuits · dream pop"
+      ],
+      "entries": [
+        "Um artista novo · Slowdive",
+        "Mais dos seus artistas · Slowdive",
+        "Um artista novo · ",
+        "Parecido com Slowdive · dream pop"
+      ],
+      "near": [
+        "Muito perto do que você ouve",
+        "Muito perto do que você ouve",
+        "Perto do que você ouve",
+        "Perto do que você ouve",
+        "Um passo mais longe",
+        "Um passo mais longe",
+        null
+      ]
+    },
+    "ru": {
+      "explain": [
+        "Ты слушаешь: Slowdive и Ride",
+        "Как Slowdive · dream pop",
+        "Как Slowdive",
+        "Ещё Slowdive · dream pop",
+        "Ещё Pomme",
+        "Как Slowdive · dream pop",
+        "Как Slowdive · dream pop",
+        "Твои теги: dream pop + shoegaze",
+        "Подобрано для тебя",
+        "Твои теги: a + b",
+        "Ты слушаешь: Slowdive и Ride",
+        "Твои теги: dream pop + shoegaze",
+        "Как Slowdive",
+        "Как {genre} & {line} · {artist}",
+        "Ещё A · dream pop",
+        "Как Adele · dream pop",
+        "Ещё Élodie",
+        "Как Les Rita Mitsouko · dream pop",
+        "Ещё le Grand Orchestre · dream pop",
+        "Как Les · dream pop",
+        "Как Lesley · dream pop",
+        "Ещё Hozier · dream pop",
+        "Как ÆON",
+        "Как Les Nuits · dream pop"
+      ],
+      "entries": [
+        "Новый исполнитель · Slowdive",
+        "Ещё от твоих исполнителей · Slowdive",
+        "Новый исполнитель · ",
+        "Как Slowdive · dream pop"
+      ],
+      "near": [
+        "Очень близко к тому, что ты слушаешь",
+        "Очень близко к тому, что ты слушаешь",
+        "Близко к тому, что ты слушаешь",
+        "Близко к тому, что ты слушаешь",
+        "Чуть дальше от привычного",
+        "Чуть дальше от привычного",
+        null
+      ]
+    },
+    "ja": {
+      "explain": [
+        "SlowdiveとRideをよく聴いているため",
+        "Slowdiveに近い · dream pop",
+        "Slowdiveに近い",
+        "Slowdiveの他の曲 · dream pop",
+        "Pommeの他の曲",
+        "Slowdiveに近い · dream pop",
+        "Slowdiveに近い · dream pop",
+        "よく聴くdream pop + shoegazeから",
+        "あなたへのおすすめ",
+        "よく聴くa + bから",
+        "SlowdiveとRideをよく聴いているため",
+        "よく聴くdream pop + shoegazeから",
+        "Slowdiveに近い",
+        "{genre} & {line}に近い · {artist}",
+        "Aの他の曲 · dream pop",
+        "Adeleに近い · dream pop",
+        "Élodieの他の曲",
+        "Les Rita Mitsoukoに近い · dream pop",
+        "le Grand Orchestreの他の曲 · dream pop",
+        "Lesに近い · dream pop",
+        "Lesleyに近い · dream pop",
+        "Hozierの他の曲 · dream pop",
+        "ÆONに近い",
+        "Les Nuitsに近い · dream pop"
+      ],
+      "entries": [
+        "新しいアーティスト · Slowdive",
+        "よく聴くアーティストの曲 · Slowdive",
+        "新しいアーティスト · ",
+        "Slowdiveに近い · dream pop"
+      ],
+      "near": [
+        "よく聴く曲にとても近い",
+        "よく聴く曲にとても近い",
+        "よく聴く曲に近い",
+        "よく聴く曲に近い",
+        "少し幅を広げて",
+        "少し幅を広げて",
+        null
+      ]
+    },
+    "zh-Hans": {
+      "explain": [
+        "因为你常听 Slowdive 和 Ride",
+        "类似 Slowdive · dream pop",
+        "类似 Slowdive",
+        "Slowdive 的更多作品 · dream pop",
+        "Pomme 的更多作品",
+        "类似 Slowdive · dream pop",
+        "类似 Slowdive · dream pop",
+        "来自你常听的 dream pop + shoegaze",
+        "为你精选",
+        "来自你常听的 a + b",
+        "因为你常听 Slowdive 和 Ride",
+        "来自你常听的 dream pop + shoegaze",
+        "类似 Slowdive",
+        "类似 {genre} & {line} · {artist}",
+        "A 的更多作品 · dream pop",
+        "类似 Adele · dream pop",
+        "Élodie 的更多作品",
+        "类似 Les Rita Mitsouko · dream pop",
+        "le Grand Orchestre 的更多作品 · dream pop",
+        "类似 Les · dream pop",
+        "类似 Lesley · dream pop",
+        "Hozier 的更多作品 · dream pop",
+        "类似 ÆON",
+        "类似 Les Nuits · dream pop"
+      ],
+      "entries": [
+        "新艺人 · Slowdive",
+        "你常听艺人的更多作品 · Slowdive",
+        "新艺人 · ",
+        "类似 Slowdive · dream pop"
+      ],
+      "near": [
+        "与你常听的非常接近",
+        "与你常听的非常接近",
+        "与你常听的接近",
+        "与你常听的接近",
+        "稍微拓展一些",
+        "稍微拓展一些",
+        null
+      ]
+    }
+  }
+}

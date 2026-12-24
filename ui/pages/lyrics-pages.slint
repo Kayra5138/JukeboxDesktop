@@ -1,0 +1,85 @@
+// The lyrics' row of Listening › Player (the phone's LyricsFolderSetting): whether `.lrc` files
+// beside the songs are read, and from which folders. The switch is the folders: turning it on is
+// choosing one with the system's own dialog, which opens on the music folder, and backing out of
+// it leaves it off; turning it off lets every folder go. Another folder is for a library kept in
+// more than one place. Kept under the phone's key, `lyrics:folders` (src/lyrics/folders.rs).
+
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { TextButton } from "../controls.slint";
+import { Row, Switch } from "../rows.slint";
+
+export struct LyricsFoldersWords {
+    title: string,
+    note: string,
+    add: string,
+    remove: string,
+}
+
+// A folder read, and what a screen reader calls the button that stops it being read.
+export struct LyricsFolder {
+    label: string,
+    remove-said: string,
+}
+
+export global LyricsFolders {
+    in property <LyricsFoldersWords> words;
+    in property <[LyricsFolder]> folders;
+    // The switch: on while any folder is read.
+    in-out property <bool> on;
+    callback toggled(bool);
+    callback add();
+    callback remove(int);
+}
+
+export component LyricsFolderRow inherits VerticalLayout {
+    Row {
+        title: LyricsFolders.words.title;
+        hint: LyricsFolders.words.note;
+        VerticalLayout {
+            alignment: center;
+            Switch {
+                checked <=> LyricsFolders.on;
+                label: LyricsFolders.words.title;
+                toggled(on) => {
+                    LyricsFolders.toggled(on);
+                }
+            }
+        }
+    }
+    for folder[i] in LyricsFolders.folders: HorizontalLayout {
+        padding-left: Measures.row-horizontal;
+        padding-right: Measures.row-horizontal;
+        spacing: Measures.space-m;
+        min-height: Measures.touch-row;
+        Text {
+            text: folder.label;
+            color: Theme.text-secondary;
+            font-size: Measures.type-small;
+            vertical-alignment: center;
+            overflow: elide;
+            horizontal-stretch: 1;
+        }
+        VerticalLayout {
+            alignment: center;
+            TextButton {
+                label: LyricsFolders.words.remove;
+                accessible-label: folder.remove-said;
+                clicked => {
+                    LyricsFolders.remove(i);
+                }
+            }
+        }
+    }
+    if LyricsFolders.folders.length > 0: HorizontalLayout {
+        padding-left: Measures.row-horizontal - Measures.space-s;
+        padding-bottom: Measures.space-xs;
+        alignment: start;
+        TextButton {
+            label: LyricsFolders.words.add;
+            clicked => {
+                LyricsFolders.add();
+            }
+        }
+    }
+}

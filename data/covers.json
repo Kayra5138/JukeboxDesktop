@@ -1,0 +1,1196 @@
+{
+  "songs": [
+    [
+      "q1",
+      "Bohemian Rhapsody",
+      "Queen",
+      "Greatest Hits",
+      "Queen",
+      1,
+      "Queen"
+    ],
+    [
+      "q2",
+      "Another One Bites the Dust",
+      "Queen",
+      "Greatest Hits",
+      "Queen",
+      2,
+      "Queen"
+    ],
+    [
+      "q3",
+      "Killer Queen",
+      "Queen",
+      "Greatest Hits",
+      "Queen",
+      3,
+      "Queen"
+    ],
+    [
+      "q4",
+      "Fat Bottomed Girls",
+      "Queen",
+      "Greatest Hits",
+      "Queen",
+      4,
+      "Queen"
+    ],
+    [
+      "q5",
+      "Bicycle Race",
+      "Queen",
+      "Greatest Hits",
+      "Queen",
+      5,
+      "Queen"
+    ],
+    [
+      "q6",
+      "You're My Best Friend",
+      "Queen",
+      "Greatest Hits",
+      "Queen",
+      6,
+      "Queen"
+    ],
+    [
+      "q7",
+      "Don't Stop Me Now",
+      "Queen",
+      "Greatest Hits",
+      "Queen",
+      7,
+      "Queen"
+    ],
+    [
+      "q8",
+      "Save Me",
+      "Queen",
+      "Greatest Hits",
+      "Queen",
+      8,
+      "Queen"
+    ],
+    [
+      "a1",
+      "Dancing Queen",
+      "ABBA",
+      "Greatest Hits",
+      "ABBA",
+      1,
+      "ABBA"
+    ],
+    [
+      "a2",
+      "Waterloo",
+      "ABBA",
+      "Greatest Hits",
+      "ABBA",
+      2,
+      "ABBA"
+    ],
+    [
+      "c1",
+      "Magic",
+      "Coldplay",
+      "Ghost Stories",
+      null,
+      1,
+      "Coldplay"
+    ],
+    [
+      "c2",
+      "Ink",
+      "Coldplay",
+      "Ghost Stories",
+      null,
+      2,
+      "Coldplay"
+    ],
+    [
+      "c3",
+      "Fix You",
+      "Someone Else",
+      "Ghost Stories",
+      null,
+      3,
+      "Coldplay"
+    ],
+    [
+      "n1",
+      "Midnight City",
+      "M83",
+      "Now 2012",
+      null,
+      1,
+      "Now"
+    ],
+    [
+      "n2",
+      "Pumped Up Kicks",
+      "Foster the People",
+      "Now 2012",
+      null,
+      2,
+      "Now"
+    ],
+    [
+      "n3",
+      "Somebody",
+      "Gotye",
+      "Now 2012",
+      null,
+      3,
+      "Now"
+    ],
+    [
+      "t1",
+      "One",
+      "Tie",
+      "Tie",
+      null,
+      1,
+      "Tie"
+    ],
+    [
+      "t2",
+      "Two",
+      "Tie",
+      "Tie",
+      null,
+      2,
+      "Tie"
+    ],
+    [
+      "t3",
+      "Three",
+      "Tie",
+      "Tie",
+      null,
+      3,
+      "Tie"
+    ],
+    [
+      "m1",
+      "One",
+      "Most",
+      "Most",
+      null,
+      1,
+      "Most"
+    ],
+    [
+      "m2",
+      "Two",
+      "Most",
+      "Most",
+      null,
+      2,
+      "Most"
+    ],
+    [
+      "m3",
+      "Three",
+      "Most",
+      "Most",
+      null,
+      3,
+      "Most"
+    ],
+    [
+      "m4",
+      "Four",
+      "Most",
+      "Most",
+      null,
+      4,
+      "Most"
+    ],
+    [
+      "r1",
+      "Found One",
+      "Finder",
+      null,
+      null,
+      1,
+      "Found"
+    ],
+    [
+      "r2",
+      "Found Two",
+      "Finder",
+      "Found Record",
+      null,
+      2,
+      "Found"
+    ],
+    [
+      "e1",
+      "Gone One",
+      "Goer",
+      "Gone",
+      null,
+      1,
+      "Gone"
+    ],
+    [
+      "e2",
+      "Gone Two",
+      "Goer",
+      "Gone",
+      null,
+      2,
+      "Gone"
+    ],
+    [
+      "e3",
+      "Gone Three",
+      "Goer",
+      "Gone",
+      null,
+      3,
+      "Gone"
+    ],
+    [
+      "p1",
+      "Pictured One",
+      "Painter",
+      "Pictures",
+      null,
+      1,
+      "Pictures"
+    ],
+    [
+      "p2",
+      "Pictured Two",
+      "Painter",
+      "Pictures",
+      null,
+      2,
+      "Pictures"
+    ],
+    [
+      "p3",
+      "Pictured Three",
+      "Painter",
+      "Pictures",
+      null,
+      3,
+      "Pictures"
+    ],
+    [
+      "s1",
+      "Alone",
+      "Single",
+      "Alone",
+      null,
+      1,
+      "Single"
+    ],
+    [
+      "x1",
+      "Nowhere",
+      "Nobody",
+      null,
+      null,
+      null,
+      ""
+    ]
+  ],
+  "rows": [
+    [
+      "q1",
+      "matched",
+      "Greatest Hits",
+      null,
+      "Queen",
+      "file:///data/user/0/app/files/album-artwork/qa.jpg",
+      null,
+      null
+    ],
+    [
+      "q2",
+      "manual",
+      "Greatest Hits",
+      null,
+      null,
+      "file:///data/user/0/app/files/album-artwork/qa.jpg",
+      null,
+      null
+    ],
+    [
+      "q4",
+      "matched",
+      null,
+      null,
+      null,
+      "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/aa/cover.jpg/600x600bb.jpg",
+      null,
+      null
+    ],
+    [
+      "q6",
+      "manual",
+      null,
+      null,
+      null,
+      null,
+      5,
+      null
+    ],
+    [
+      "q7",
+      "not_found",
+      null,
+      null,
+      null,
+      "file:///data/user/0/app/files/album-artwork/nf.jpg",
+      null,
+      null
+    ],
+    [
+      "a1",
+      "matched",
+      null,
+      null,
+      null,
+      "file:///data/user/0/app/files/album-artwork/ab.jpg",
+      null,
+      null
+    ],
+    [
+      "c1",
+      "matched",
+      null,
+      null,
+      null,
+      "file:///data/user/0/app/files/album-artwork/gs.jpg",
+      null,
+      null
+    ],
+    [
+      "n1",
+      "matched",
+      null,
+      null,
+      null,
+      "file:///data/user/0/app/files/album-artwork/now.jpg",
+      null,
+      null
+    ],
+    [
+      "t1",
+      "matched",
+      null,
+      null,
+      null,
+      "file:///data/user/0/app/files/album-artwork/x.jpg",
+      null,
+      null
+    ],
+    [
+      "t2",
+      "matched",
+      null,
+      null,
+      null,
+      "file:///data/user/0/app/files/album-artwork/y.jpg",
+      null,
+      null
+    ],
+    [
+      "m1",
+      "matched",
+      null,
+      null,
+      null,
+      "file:///data/user/0/app/files/album-artwork/y.jpg",
+      null,
+      null
+    ],
+    [
+      "m2",
+      "matched",
+      null,
+      null,
+      null,
+      "file:///data/user/0/app/files/album-artwork/z.jpg",
+      null,
+      null
+    ],
+    [
+      "m3",
+      "manual",
+      null,
+      null,
+      null,
+      "file:///data/user/0/app/files/album-artwork/z.jpg",
+      null,
+      null
+    ],
+    [
+      "r1",
+      "matched",
+      "Found Record",
+      null,
+      null,
+      "file:///data/user/0/app/files/album-artwork/fr.jpg",
+      null,
+      1
+    ],
+    [
+      "e1",
+      "manual",
+      "",
+      null,
+      null,
+      "file:///data/user/0/app/files/album-artwork/gone.jpg",
+      null,
+      null
+    ],
+    [
+      "e2",
+      "matched",
+      null,
+      null,
+      null,
+      "file:///data/user/0/app/files/album-artwork/gone.jpg",
+      null,
+      null
+    ],
+    [
+      "x1",
+      "matched",
+      null,
+      null,
+      null,
+      "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/aa/cover.jpg/600x600bb.jpg",
+      null,
+      null
+    ]
+  ],
+  "shared": [
+    [
+      "q8",
+      "file:///data/user/0/app/files/album-artwork/qb.jpg"
+    ],
+    [
+      "q6",
+      "file:///data/user/0/app/files/album-artwork/old.jpg"
+    ],
+    [
+      "q7",
+      "file:///data/user/0/app/files/album-artwork/given.jpg"
+    ],
+    [
+      "x1",
+      "file:///data/user/0/app/files/album-artwork/sh.jpg"
+    ]
+  ],
+  "pictures": [
+    "q5",
+    "p2"
+  ],
+  "held": {
+    "a1": "file:///data/user/0/app/files/album-artwork/ab.jpg",
+    "c1": "file:///data/user/0/app/files/album-artwork/gs.jpg",
+    "e1": "file:///data/user/0/app/files/album-artwork/gone.jpg",
+    "e2": "file:///data/user/0/app/files/album-artwork/gone.jpg",
+    "m1": "file:///data/user/0/app/files/album-artwork/y.jpg",
+    "m2": "file:///data/user/0/app/files/album-artwork/z.jpg",
+    "m3": "file:///data/user/0/app/files/album-artwork/z.jpg",
+    "n1": "file:///data/user/0/app/files/album-artwork/now.jpg",
+    "q1": "file:///data/user/0/app/files/album-artwork/qa.jpg",
+    "q2": "file:///data/user/0/app/files/album-artwork/qa.jpg",
+    "q4": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/aa/cover.jpg/600x600bb.jpg",
+    "q7": "file:///data/user/0/app/files/album-artwork/given.jpg",
+    "q8": "file:///data/user/0/app/files/album-artwork/qb.jpg",
+    "r1": "file:///data/user/0/app/files/album-artwork/fr.jpg",
+    "t1": "file:///data/user/0/app/files/album-artwork/x.jpg",
+    "t2": "file:///data/user/0/app/files/album-artwork/y.jpg",
+    "x1": "file:///data/user/0/app/files/album-artwork/sh.jpg"
+  },
+  "merged": [
+    {
+      "id": "q1",
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen",
+      "album": "Greatest Hits",
+      "albumArtist": "Queen",
+      "trackNumber": 1,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/qa.jpg"
+    },
+    {
+      "id": "q2",
+      "title": "Another One Bites the Dust",
+      "artist": "Queen",
+      "album": "Greatest Hits",
+      "albumArtist": "Queen",
+      "trackNumber": 2,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/qa.jpg"
+    },
+    {
+      "id": "q3",
+      "title": "Killer Queen",
+      "artist": "Queen",
+      "album": "Greatest Hits",
+      "albumArtist": "Queen",
+      "trackNumber": 3,
+      "artworkUri": null
+    },
+    {
+      "id": "q4",
+      "title": "Fat Bottomed Girls",
+      "artist": "Queen",
+      "album": "Greatest Hits",
+      "albumArtist": "Queen",
+      "trackNumber": 4,
+      "artworkUri": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/aa/cover.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "q5",
+      "title": "Bicycle Race",
+      "artist": "Queen",
+      "album": "Greatest Hits",
+      "albumArtist": "Queen",
+      "trackNumber": 5,
+      "artworkUri": null
+    },
+    {
+      "id": "q6",
+      "title": "You're My Best Friend",
+      "artist": "Queen",
+      "album": "Greatest Hits",
+      "albumArtist": "Queen",
+      "trackNumber": 6,
+      "artworkUri": null
+    },
+    {
+      "id": "q7",
+      "title": "Don't Stop Me Now",
+      "artist": "Queen",
+      "album": "Greatest Hits",
+      "albumArtist": "Queen",
+      "trackNumber": 7,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/given.jpg"
+    },
+    {
+      "id": "q8",
+      "title": "Save Me",
+      "artist": "Queen",
+      "album": "Greatest Hits",
+      "albumArtist": "Queen",
+      "trackNumber": 8,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/qb.jpg"
+    },
+    {
+      "id": "a1",
+      "title": "Dancing Queen",
+      "artist": "ABBA",
+      "album": "Greatest Hits",
+      "albumArtist": "ABBA",
+      "trackNumber": 1,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/ab.jpg"
+    },
+    {
+      "id": "a2",
+      "title": "Waterloo",
+      "artist": "ABBA",
+      "album": "Greatest Hits",
+      "albumArtist": "ABBA",
+      "trackNumber": 2,
+      "artworkUri": null
+    },
+    {
+      "id": "c1",
+      "title": "Magic",
+      "artist": "Coldplay",
+      "album": "Ghost Stories",
+      "albumArtist": null,
+      "trackNumber": 1,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/gs.jpg"
+    },
+    {
+      "id": "c2",
+      "title": "Ink",
+      "artist": "Coldplay",
+      "album": "Ghost Stories",
+      "albumArtist": null,
+      "trackNumber": 2,
+      "artworkUri": null
+    },
+    {
+      "id": "c3",
+      "title": "Fix You",
+      "artist": "Someone Else",
+      "album": "Ghost Stories",
+      "albumArtist": null,
+      "trackNumber": 3,
+      "artworkUri": null
+    },
+    {
+      "id": "n1",
+      "title": "Midnight City",
+      "artist": "M83",
+      "album": "Now 2012",
+      "albumArtist": null,
+      "trackNumber": 1,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/now.jpg"
+    },
+    {
+      "id": "n2",
+      "title": "Pumped Up Kicks",
+      "artist": "Foster the People",
+      "album": "Now 2012",
+      "albumArtist": null,
+      "trackNumber": 2,
+      "artworkUri": null
+    },
+    {
+      "id": "n3",
+      "title": "Somebody",
+      "artist": "Gotye",
+      "album": "Now 2012",
+      "albumArtist": null,
+      "trackNumber": 3,
+      "artworkUri": null
+    },
+    {
+      "id": "t1",
+      "title": "One",
+      "artist": "Tie",
+      "album": "Tie",
+      "albumArtist": null,
+      "trackNumber": 1,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/x.jpg"
+    },
+    {
+      "id": "t2",
+      "title": "Two",
+      "artist": "Tie",
+      "album": "Tie",
+      "albumArtist": null,
+      "trackNumber": 2,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/y.jpg"
+    },
+    {
+      "id": "t3",
+      "title": "Three",
+      "artist": "Tie",
+      "album": "Tie",
+      "albumArtist": null,
+      "trackNumber": 3,
+      "artworkUri": null
+    },
+    {
+      "id": "m1",
+      "title": "One",
+      "artist": "Most",
+      "album": "Most",
+      "albumArtist": null,
+      "trackNumber": 1,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/y.jpg"
+    },
+    {
+      "id": "m2",
+      "title": "Two",
+      "artist": "Most",
+      "album": "Most",
+      "albumArtist": null,
+      "trackNumber": 2,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/z.jpg"
+    },
+    {
+      "id": "m3",
+      "title": "Three",
+      "artist": "Most",
+      "album": "Most",
+      "albumArtist": null,
+      "trackNumber": 3,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/z.jpg"
+    },
+    {
+      "id": "m4",
+      "title": "Four",
+      "artist": "Most",
+      "album": "Most",
+      "albumArtist": null,
+      "trackNumber": 4,
+      "artworkUri": null
+    },
+    {
+      "id": "r1",
+      "title": "Found One",
+      "artist": "Finder",
+      "album": "Found Record",
+      "albumArtist": null,
+      "trackNumber": 1,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/fr.jpg"
+    },
+    {
+      "id": "r2",
+      "title": "Found Two",
+      "artist": "Finder",
+      "album": "Found Record",
+      "albumArtist": null,
+      "trackNumber": 2,
+      "artworkUri": null
+    },
+    {
+      "id": "e1",
+      "title": "Gone One",
+      "artist": "Goer",
+      "album": null,
+      "albumArtist": null,
+      "trackNumber": 1,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/gone.jpg"
+    },
+    {
+      "id": "e2",
+      "title": "Gone Two",
+      "artist": "Goer",
+      "album": "Gone",
+      "albumArtist": null,
+      "trackNumber": 2,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/gone.jpg"
+    },
+    {
+      "id": "e3",
+      "title": "Gone Three",
+      "artist": "Goer",
+      "album": "Gone",
+      "albumArtist": null,
+      "trackNumber": 3,
+      "artworkUri": null
+    },
+    {
+      "id": "p1",
+      "title": "Pictured One",
+      "artist": "Painter",
+      "album": "Pictures",
+      "albumArtist": null,
+      "trackNumber": 1,
+      "artworkUri": null
+    },
+    {
+      "id": "p2",
+      "title": "Pictured Two",
+      "artist": "Painter",
+      "album": "Pictures",
+      "albumArtist": null,
+      "trackNumber": 2,
+      "artworkUri": null
+    },
+    {
+      "id": "p3",
+      "title": "Pictured Three",
+      "artist": "Painter",
+      "album": "Pictures",
+      "albumArtist": null,
+      "trackNumber": 3,
+      "artworkUri": null
+    },
+    {
+      "id": "s1",
+      "title": "Alone",
+      "artist": "Single",
+      "album": "Alone",
+      "albumArtist": null,
+      "trackNumber": 1,
+      "artworkUri": null
+    },
+    {
+      "id": "x1",
+      "title": "Nowhere",
+      "artist": "Nobody",
+      "album": null,
+      "albumArtist": null,
+      "trackNumber": null,
+      "artworkUri": "file:///data/user/0/app/files/album-artwork/sh.jpg"
+    }
+  ],
+  "plans": [
+    {
+      "key": "now 2012",
+      "cover": "file:///data/user/0/app/files/album-artwork/now.jpg",
+      "wanting": [
+        "n2",
+        "n3"
+      ]
+    },
+    {
+      "key": "greatest hits\u001fabba",
+      "cover": "file:///data/user/0/app/files/album-artwork/ab.jpg",
+      "wanting": [
+        "a2"
+      ]
+    },
+    {
+      "key": "ghost stories",
+      "cover": "file:///data/user/0/app/files/album-artwork/gs.jpg",
+      "wanting": [
+        "c2"
+      ]
+    },
+    {
+      "key": "found record",
+      "cover": "file:///data/user/0/app/files/album-artwork/fr.jpg",
+      "wanting": [
+        "r2"
+      ]
+    },
+    {
+      "key": "gone",
+      "cover": "file:///data/user/0/app/files/album-artwork/gone.jpg",
+      "wanting": [
+        "e3"
+      ]
+    },
+    {
+      "key": "most",
+      "cover": "file:///data/user/0/app/files/album-artwork/z.jpg",
+      "wanting": [
+        "m4"
+      ]
+    },
+    {
+      "key": "greatest hits\u001fqueen",
+      "cover": "file:///data/user/0/app/files/album-artwork/qa.jpg",
+      "wanting": [
+        "q3",
+        "q4",
+        "q5"
+      ]
+    },
+    {
+      "key": "tie",
+      "cover": "file:///data/user/0/app/files/album-artwork/x.jpg",
+      "wanting": [
+        "t3"
+      ]
+    }
+  ],
+  "plansEmbedded": [
+    {
+      "key": "now 2012",
+      "cover": "file:///data/user/0/app/files/album-artwork/now.jpg",
+      "wanting": [
+        "n2",
+        "n3"
+      ]
+    },
+    {
+      "key": "greatest hits\u001fabba",
+      "cover": "file:///data/user/0/app/files/album-artwork/ab.jpg",
+      "wanting": [
+        "a2"
+      ]
+    },
+    {
+      "key": "ghost stories",
+      "cover": "file:///data/user/0/app/files/album-artwork/gs.jpg",
+      "wanting": [
+        "c2"
+      ]
+    },
+    {
+      "key": "found record",
+      "cover": "file:///data/user/0/app/files/album-artwork/fr.jpg",
+      "wanting": [
+        "r2"
+      ]
+    },
+    {
+      "key": "gone",
+      "cover": "file:///data/user/0/app/files/album-artwork/gone.jpg",
+      "wanting": [
+        "e3"
+      ]
+    },
+    {
+      "key": "most",
+      "cover": "file:///data/user/0/app/files/album-artwork/z.jpg",
+      "wanting": [
+        "m4"
+      ]
+    },
+    {
+      "key": "pictures",
+      "cover": null,
+      "wanting": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    {
+      "key": "greatest hits\u001fqueen",
+      "cover": "file:///data/user/0/app/files/album-artwork/qa.jpg",
+      "wanting": [
+        "q3",
+        "q4",
+        "q5"
+      ]
+    },
+    {
+      "key": "tie",
+      "cover": "file:///data/user/0/app/files/album-artwork/x.jpg",
+      "wanting": [
+        "t3"
+      ]
+    }
+  ],
+  "asked": [
+    {
+      "ids": [
+        "n2",
+        "n3",
+        "a2",
+        "c2",
+        "r2",
+        "e3",
+        "m4",
+        "p1",
+        "p2",
+        "p3",
+        "q3",
+        "q4",
+        "q5",
+        "t3"
+      ],
+      "open": false
+    },
+    {
+      "ids": [
+        "n2",
+        "n3",
+        "a2",
+        "c2",
+        "r2",
+        "e3",
+        "m4",
+        "p1",
+        "p2",
+        "p3",
+        "q3",
+        "q4",
+        "q5",
+        "t3"
+      ],
+      "open": true
+    }
+  ],
+  "filled": [
+    "n2",
+    "n3",
+    "a2",
+    "c2",
+    "r2",
+    "e3",
+    "m4",
+    "p1",
+    "p3",
+    "q3",
+    "q4",
+    "t3"
+  ],
+  "after": {
+    "rows": [
+      {
+        "track_id": "a1",
+        "status": "matched",
+        "album": null,
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/ab.jpg"
+      },
+      {
+        "track_id": "c1",
+        "status": "matched",
+        "album": null,
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/gs.jpg"
+      },
+      {
+        "track_id": "e1",
+        "status": "manual",
+        "album": "",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/gone.jpg"
+      },
+      {
+        "track_id": "e2",
+        "status": "matched",
+        "album": null,
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/gone.jpg"
+      },
+      {
+        "track_id": "m1",
+        "status": "matched",
+        "album": null,
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/y.jpg"
+      },
+      {
+        "track_id": "m2",
+        "status": "matched",
+        "album": null,
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/z.jpg"
+      },
+      {
+        "track_id": "m3",
+        "status": "manual",
+        "album": null,
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/z.jpg"
+      },
+      {
+        "track_id": "n1",
+        "status": "matched",
+        "album": null,
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/now.jpg"
+      },
+      {
+        "track_id": "q1",
+        "status": "matched",
+        "album": "Greatest Hits",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/qa.jpg"
+      },
+      {
+        "track_id": "q2",
+        "status": "manual",
+        "album": "Greatest Hits",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/qa.jpg"
+      },
+      {
+        "track_id": "q4",
+        "status": "matched",
+        "album": null,
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/qa.jpg"
+      },
+      {
+        "track_id": "q6",
+        "status": "manual",
+        "album": null,
+        "artwork_url": null
+      },
+      {
+        "track_id": "q7",
+        "status": "not_found",
+        "album": null,
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/nf.jpg"
+      },
+      {
+        "track_id": "r1",
+        "status": "matched",
+        "album": "Found Record",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/fr.jpg"
+      },
+      {
+        "track_id": "t1",
+        "status": "matched",
+        "album": null,
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/x.jpg"
+      },
+      {
+        "track_id": "t2",
+        "status": "matched",
+        "album": null,
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/y.jpg"
+      },
+      {
+        "track_id": "x1",
+        "status": "matched",
+        "album": null,
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/aa/cover.jpg/600x600bb.jpg"
+      }
+    ],
+    "shared": [
+      {
+        "track_id": "a2",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/ab.jpg"
+      },
+      {
+        "track_id": "c2",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/gs.jpg"
+      },
+      {
+        "track_id": "e3",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/gone.jpg"
+      },
+      {
+        "track_id": "m4",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/z.jpg"
+      },
+      {
+        "track_id": "n2",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/now.jpg"
+      },
+      {
+        "track_id": "n3",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/now.jpg"
+      },
+      {
+        "track_id": "p1",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/from-p2.jpg"
+      },
+      {
+        "track_id": "p3",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/from-p2.jpg"
+      },
+      {
+        "track_id": "q3",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/qa.jpg"
+      },
+      {
+        "track_id": "q6",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/old.jpg"
+      },
+      {
+        "track_id": "q7",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/given.jpg"
+      },
+      {
+        "track_id": "q8",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/qb.jpg"
+      },
+      {
+        "track_id": "r2",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/fr.jpg"
+      },
+      {
+        "track_id": "t3",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/x.jpg"
+      },
+      {
+        "track_id": "x1",
+        "artwork_url": "file:///data/user/0/app/files/album-artwork/sh.jpg"
+      }
+    ],
+    "held": {
+      "a1": "file:///data/user/0/app/files/album-artwork/ab.jpg",
+      "a2": "file:///data/user/0/app/files/album-artwork/ab.jpg",
+      "c1": "file:///data/user/0/app/files/album-artwork/gs.jpg",
+      "c2": "file:///data/user/0/app/files/album-artwork/gs.jpg",
+      "e1": "file:///data/user/0/app/files/album-artwork/gone.jpg",
+      "e2": "file:///data/user/0/app/files/album-artwork/gone.jpg",
+      "e3": "file:///data/user/0/app/files/album-artwork/gone.jpg",
+      "m1": "file:///data/user/0/app/files/album-artwork/y.jpg",
+      "m2": "file:///data/user/0/app/files/album-artwork/z.jpg",
+      "m3": "file:///data/user/0/app/files/album-artwork/z.jpg",
+      "m4": "file:///data/user/0/app/files/album-artwork/z.jpg",
+      "n1": "file:///data/user/0/app/files/album-artwork/now.jpg",
+      "n2": "file:///data/user/0/app/files/album-artwork/now.jpg",
+      "n3": "file:///data/user/0/app/files/album-artwork/now.jpg",
+      "p1": "file:///data/user/0/app/files/album-artwork/from-p2.jpg",
+      "p3": "file:///data/user/0/app/files/album-artwork/from-p2.jpg",
+      "q1": "file:///data/user/0/app/files/album-artwork/qa.jpg",
+      "q2": "file:///data/user/0/app/files/album-artwork/qa.jpg",
+      "q3": "file:///data/user/0/app/files/album-artwork/qa.jpg",
+      "q4": "file:///data/user/0/app/files/album-artwork/qa.jpg",
+      "q7": "file:///data/user/0/app/files/album-artwork/given.jpg",
+      "q8": "file:///data/user/0/app/files/album-artwork/qb.jpg",
+      "r1": "file:///data/user/0/app/files/album-artwork/fr.jpg",
+      "r2": "file:///data/user/0/app/files/album-artwork/fr.jpg",
+      "t1": "file:///data/user/0/app/files/album-artwork/x.jpg",
+      "t2": "file:///data/user/0/app/files/album-artwork/y.jpg",
+      "t3": "file:///data/user/0/app/files/album-artwork/x.jpg",
+      "x1": "file:///data/user/0/app/files/album-artwork/sh.jpg"
+    }
+  }
+}

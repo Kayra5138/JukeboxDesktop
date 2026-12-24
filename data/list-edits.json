@@ -1,0 +1,5324 @@
+{
+  "steps": [
+    {
+      "op": "create",
+      "args": [
+        "Road trip",
+        1000.4
+      ],
+      "answer": 1,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 1000,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [],
+      "aside": []
+    },
+    {
+      "op": "create",
+      "args": [
+        "  Spaced  ",
+        1100
+      ],
+      "answer": 2,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 1000,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [],
+      "aside": []
+    },
+    {
+      "op": "ensureFavorites",
+      "args": [
+        " Favorites ",
+        1200
+      ],
+      "answer": 3,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 1000,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 1200,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [],
+      "aside": []
+    },
+    {
+      "op": "ensureFavorites",
+      "args": [
+        "Other",
+        1300
+      ],
+      "answer": 3,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 1000,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 1200,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [],
+      "aside": []
+    },
+    {
+      "op": "add",
+      "args": [
+        1,
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        2000
+      ],
+      "answer": 3,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2000,
+          "used_at": 2000,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 1200,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 0,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "add",
+      "args": [
+        1,
+        [
+          "b",
+          "d"
+        ],
+        2100
+      ],
+      "answer": 1,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2100,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 1200,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 0,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 3,
+          "added_at": 2100
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "add",
+      "args": [
+        1,
+        [],
+        2150
+      ],
+      "answer": 0,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2100,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 1200,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 0,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 3,
+          "added_at": 2100
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "add",
+      "args": [
+        3,
+        [
+          "a"
+        ],
+        2200
+      ],
+      "answer": 1,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2100,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2200,
+          "used_at": 2200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 0,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 3,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 0,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "add",
+      "args": [
+        3,
+        [
+          "b",
+          "c"
+        ],
+        2300
+      ],
+      "answer": 2,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2100,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2300,
+          "used_at": 2300,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 0,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 3,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "b",
+          "position": 0,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "add",
+      "args": [
+        3,
+        [
+          "a",
+          "e"
+        ],
+        2350
+      ],
+      "answer": 1,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2100,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2350,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 0,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 3,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "remove",
+      "args": [
+        1,
+        "b",
+        2400
+      ],
+      "answer": {
+        "position": 1,
+        "addedAt": 2000
+      },
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2400,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2350,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 0,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 2,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "remove",
+      "args": [
+        1,
+        "zz",
+        2450
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2450,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2350,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 0,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 2,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "remove",
+      "args": [
+        3,
+        "b",
+        2460
+      ],
+      "answer": {
+        "position": 1,
+        "addedAt": 2300
+      },
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2450,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 0,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 2,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "putBack",
+      "args": [
+        1,
+        "b",
+        {
+          "position": 1,
+          "addedAt": 2000
+        },
+        2500
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2500,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 0,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 3,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "putBack",
+      "args": [
+        1,
+        "b",
+        {
+          "position": 1,
+          "addedAt": 2000
+        },
+        2550
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2500,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 0,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 3,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "putBack",
+      "args": [
+        999,
+        "b",
+        {
+          "position": 1,
+          "addedAt": 2000
+        },
+        2560
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2500,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 0,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 3,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "reorder",
+      "args": [
+        1,
+        "d",
+        "a",
+        2600
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2600,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "reorder",
+      "args": [
+        1,
+        "a",
+        "c",
+        2650
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2650,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "reorder",
+      "args": [
+        1,
+        "a",
+        "a",
+        2700
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2650,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "reorder",
+      "args": [
+        1,
+        "a",
+        "zz",
+        2710
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road trip",
+          "created_at": 1000,
+          "updated_at": 2650,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "rename",
+      "args": [
+        1,
+        "  Road  ",
+        2800
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "pin",
+      "args": [
+        1,
+        true,
+        2900
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": 2900,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "pin",
+      "args": [
+        2,
+        true,
+        2950
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": 2900,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": 2950,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "pin",
+      "args": [
+        1,
+        false,
+        3000
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": 2950,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": 0,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "pin",
+      "args": [
+        3,
+        false,
+        3010
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": 2950,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "played",
+      "args": [
+        2,
+        3100
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": 3100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": 2950,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "copy",
+      "args": [
+        1,
+        "Road (copy)",
+        3200
+      ],
+      "answer": 4,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": 3100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": 2950,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "copy",
+      "args": [
+        999,
+        "Nothing",
+        3210
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": 3100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": 2950,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "listOf",
+      "args": [
+        "Queue",
+        [
+          "c",
+          "a",
+          "c",
+          "b"
+        ],
+        3300
+      ],
+      "answer": 5,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 2,
+          "name": "Spaced",
+          "created_at": 1100,
+          "updated_at": 1100,
+          "used_at": 3100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": 2950,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 5,
+          "name": "Queue",
+          "created_at": 3300,
+          "updated_at": 3300,
+          "used_at": 3300,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "c",
+          "position": 0,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "a",
+          "position": 1,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "b",
+          "position": 2,
+          "added_at": 3300
+        }
+      ],
+      "aside": []
+    },
+    {
+      "op": "delete",
+      "args": [
+        2
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 5,
+          "name": "Queue",
+          "created_at": 3300,
+          "updated_at": 3300,
+          "used_at": 3300,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "c",
+          "position": 0,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "a",
+          "position": 1,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "b",
+          "position": 2,
+          "added_at": 3300
+        }
+      ],
+      "aside": [
+        "77"
+      ]
+    },
+    {
+      "op": "delete",
+      "args": [
+        3
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 5,
+          "name": "Queue",
+          "created_at": 3300,
+          "updated_at": 3300,
+          "used_at": 3300,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "c",
+          "position": 0,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "a",
+          "position": 1,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "b",
+          "position": 2,
+          "added_at": 3300
+        }
+      ],
+      "aside": [
+        "77"
+      ]
+    },
+    {
+      "op": "createSmart",
+      "args": [
+        " Loud ",
+        "{\"v\":1,\"match\":\"all\",\"rules\":[],\"limit\":null,\"order\":\"title\"}",
+        4000.6
+      ],
+      "answer": 6,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 5,
+          "name": "Queue",
+          "created_at": 3300,
+          "updated_at": 3300,
+          "used_at": 3300,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 6,
+          "name": "Loud",
+          "created_at": 4001,
+          "updated_at": 4001,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "smart",
+          "rules": "{\"v\":1,\"match\":\"all\",\"rules\":[],\"limit\":null,\"order\":\"title\"}",
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "c",
+          "position": 0,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "a",
+          "position": 1,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "b",
+          "position": 2,
+          "added_at": 3300
+        }
+      ],
+      "aside": [
+        "77"
+      ]
+    },
+    {
+      "op": "setRules",
+      "args": [
+        6,
+        "{\"v\":1,\"match\":\"any\",\"rules\":[],\"limit\":null,\"order\":\"title\"}",
+        4100
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 5,
+          "name": "Queue",
+          "created_at": 3300,
+          "updated_at": 3300,
+          "used_at": 3300,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 6,
+          "name": "Loud",
+          "created_at": 4001,
+          "updated_at": 4100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "smart",
+          "rules": "{\"v\":1,\"match\":\"any\",\"rules\":[],\"limit\":null,\"order\":\"title\"}",
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "c",
+          "position": 0,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "a",
+          "position": 1,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "b",
+          "position": 2,
+          "added_at": 3300
+        }
+      ],
+      "aside": [
+        "77"
+      ]
+    },
+    {
+      "op": "setRules",
+      "args": [
+        1,
+        "{\"v\":1,\"match\":\"all\",\"rules\":[],\"limit\":null,\"order\":\"title\"}",
+        4150
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 5,
+          "name": "Queue",
+          "created_at": 3300,
+          "updated_at": 3300,
+          "used_at": 3300,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 6,
+          "name": "Loud",
+          "created_at": 4001,
+          "updated_at": 4100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "smart",
+          "rules": "{\"v\":1,\"match\":\"any\",\"rules\":[],\"limit\":null,\"order\":\"title\"}",
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "c",
+          "position": 0,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "a",
+          "position": 1,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "b",
+          "position": 2,
+          "added_at": 3300
+        }
+      ],
+      "aside": [
+        "77"
+      ]
+    },
+    {
+      "op": "createTag",
+      "args": [
+        "rock",
+        "rock",
+        4200
+      ],
+      "answer": 7,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 5,
+          "name": "Queue",
+          "created_at": 3300,
+          "updated_at": 3300,
+          "used_at": 3300,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 6,
+          "name": "Loud",
+          "created_at": 4001,
+          "updated_at": 4100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "smart",
+          "rules": "{\"v\":1,\"match\":\"any\",\"rules\":[],\"limit\":null,\"order\":\"title\"}",
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 7,
+          "name": "rock",
+          "created_at": 4200,
+          "updated_at": 4200,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": "rock",
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "c",
+          "position": 0,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "a",
+          "position": 1,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "b",
+          "position": 2,
+          "added_at": 3300
+        }
+      ],
+      "aside": [
+        "77"
+      ]
+    },
+    {
+      "op": "cover",
+      "args": [
+        1,
+        "c"
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": "c",
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 5,
+          "name": "Queue",
+          "created_at": 3300,
+          "updated_at": 3300,
+          "used_at": 3300,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 6,
+          "name": "Loud",
+          "created_at": 4001,
+          "updated_at": 4100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "smart",
+          "rules": "{\"v\":1,\"match\":\"any\",\"rules\":[],\"limit\":null,\"order\":\"title\"}",
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 7,
+          "name": "rock",
+          "created_at": 4200,
+          "updated_at": 4200,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": "rock",
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "c",
+          "position": 0,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "a",
+          "position": 1,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "b",
+          "position": 2,
+          "added_at": 3300
+        }
+      ],
+      "aside": [
+        "77"
+      ]
+    },
+    {
+      "op": "image",
+      "args": [
+        1,
+        "file:///x/album-artwork/ab.jpg"
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": "file:///x/album-artwork/ab.jpg",
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 5,
+          "name": "Queue",
+          "created_at": 3300,
+          "updated_at": 3300,
+          "used_at": 3300,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 6,
+          "name": "Loud",
+          "created_at": 4001,
+          "updated_at": 4100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "smart",
+          "rules": "{\"v\":1,\"match\":\"any\",\"rules\":[],\"limit\":null,\"order\":\"title\"}",
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 7,
+          "name": "rock",
+          "created_at": 4200,
+          "updated_at": 4200,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": "rock",
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "c",
+          "position": 0,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "a",
+          "position": 1,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "b",
+          "position": 2,
+          "added_at": 3300
+        }
+      ],
+      "aside": [
+        "77"
+      ]
+    },
+    {
+      "op": "cover",
+      "args": [
+        1,
+        null
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 5,
+          "name": "Queue",
+          "created_at": 3300,
+          "updated_at": 3300,
+          "used_at": 3300,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 6,
+          "name": "Loud",
+          "created_at": 4001,
+          "updated_at": 4100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "smart",
+          "rules": "{\"v\":1,\"match\":\"any\",\"rules\":[],\"limit\":null,\"order\":\"title\"}",
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 7,
+          "name": "rock",
+          "created_at": 4200,
+          "updated_at": 4200,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": "rock",
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "c",
+          "position": 0,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "a",
+          "position": 1,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "b",
+          "position": 2,
+          "added_at": 3300
+        }
+      ],
+      "aside": [
+        "77"
+      ]
+    },
+    {
+      "op": "image",
+      "args": [
+        7,
+        "file:///y.jpg"
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 5,
+          "name": "Queue",
+          "created_at": 3300,
+          "updated_at": 3300,
+          "used_at": 3300,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 6,
+          "name": "Loud",
+          "created_at": 4001,
+          "updated_at": 4100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "smart",
+          "rules": "{\"v\":1,\"match\":\"any\",\"rules\":[],\"limit\":null,\"order\":\"title\"}",
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 7,
+          "name": "rock",
+          "created_at": 4200,
+          "updated_at": 4200,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": "file:///y.jpg",
+          "tag": "rock",
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "c",
+          "position": 0,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "a",
+          "position": 1,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "b",
+          "position": 2,
+          "added_at": 3300
+        }
+      ],
+      "aside": [
+        "77"
+      ]
+    },
+    {
+      "op": "image",
+      "args": [
+        7,
+        null
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 5,
+          "name": "Queue",
+          "created_at": 3300,
+          "updated_at": 3300,
+          "used_at": 3300,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 6,
+          "name": "Loud",
+          "created_at": 4001,
+          "updated_at": 4100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "smart",
+          "rules": "{\"v\":1,\"match\":\"any\",\"rules\":[],\"limit\":null,\"order\":\"title\"}",
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 7,
+          "name": "rock",
+          "created_at": 4200,
+          "updated_at": 4200,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": "rock",
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "c",
+          "position": 0,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "a",
+          "position": 1,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "b",
+          "position": 2,
+          "added_at": 3300
+        }
+      ],
+      "aside": [
+        "77"
+      ]
+    },
+    {
+      "op": "positions",
+      "args": [
+        [
+          7,
+          1,
+          6
+        ]
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": 1
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 5,
+          "name": "Queue",
+          "created_at": 3300,
+          "updated_at": 3300,
+          "used_at": 3300,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 6,
+          "name": "Loud",
+          "created_at": 4001,
+          "updated_at": 4100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "smart",
+          "rules": "{\"v\":1,\"match\":\"any\",\"rules\":[],\"limit\":null,\"order\":\"title\"}",
+          "pinned_at": null,
+          "position": 2
+        },
+        {
+          "id": 7,
+          "name": "rock",
+          "created_at": 4200,
+          "updated_at": 4200,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": "rock",
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": 0
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "c",
+          "position": 0,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "a",
+          "position": 1,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "b",
+          "position": 2,
+          "added_at": 3300
+        }
+      ],
+      "aside": [
+        "77"
+      ]
+    },
+    {
+      "op": "positions",
+      "args": [
+        [
+          6,
+          7
+        ]
+      ],
+      "answer": null,
+      "lists": [
+        {
+          "id": 1,
+          "name": "Road",
+          "created_at": 1000,
+          "updated_at": 2800,
+          "used_at": 2100,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": 1
+        },
+        {
+          "id": 3,
+          "name": "Favorites",
+          "created_at": 1200,
+          "updated_at": 2460,
+          "used_at": 2350,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "favorites",
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 4,
+          "name": "Road (copy)",
+          "created_at": 3200,
+          "updated_at": 3200,
+          "used_at": 3200,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 5,
+          "name": "Queue",
+          "created_at": 3300,
+          "updated_at": 3300,
+          "used_at": 3300,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": null
+        },
+        {
+          "id": 6,
+          "name": "Loud",
+          "created_at": 4001,
+          "updated_at": 4100,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": null,
+          "kind": "smart",
+          "rules": "{\"v\":1,\"match\":\"any\",\"rules\":[],\"limit\":null,\"order\":\"title\"}",
+          "pinned_at": null,
+          "position": 0
+        },
+        {
+          "id": 7,
+          "name": "rock",
+          "created_at": 4200,
+          "updated_at": 4200,
+          "used_at": null,
+          "cover_track_id": null,
+          "cover_uri": null,
+          "tag": "rock",
+          "kind": null,
+          "rules": null,
+          "pinned_at": null,
+          "position": 1
+        }
+      ],
+      "members": [
+        {
+          "playlist_id": 1,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 2100
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 1,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 2000
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "e",
+          "position": 0,
+          "added_at": 2350
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "c",
+          "position": 1,
+          "added_at": 2300
+        },
+        {
+          "playlist_id": 3,
+          "track_id": "a",
+          "position": 2,
+          "added_at": 2200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "d",
+          "position": 0,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "b",
+          "position": 1,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "c",
+          "position": 2,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 4,
+          "track_id": "a",
+          "position": 3,
+          "added_at": 3200
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "c",
+          "position": 0,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "a",
+          "position": 1,
+          "added_at": 3300
+        },
+        {
+          "playlist_id": 5,
+          "track_id": "b",
+          "position": 2,
+          "added_at": 3300
+        }
+      ],
+      "aside": [
+        "77"
+      ]
+    }
+  ],
+  "held": [
+    {
+      "id": 3,
+      "holds": [
+        [
+          "a",
+          true
+        ],
+        [
+          "b",
+          false
+        ],
+        [
+          "zz",
+          false
+        ]
+      ]
+    },
+    {
+      "id": 1,
+      "holds": [
+        [
+          "a",
+          true
+        ],
+        [
+          "b",
+          true
+        ],
+        [
+          "zz",
+          false
+        ]
+      ]
+    }
+  ],
+  "recent": {
+    "read": [
+      [
+        null,
+        []
+      ],
+      [
+        "",
+        []
+      ],
+      [
+        "not json",
+        []
+      ],
+      [
+        "{\"a\":1}",
+        []
+      ],
+      [
+        "[3, \"4\", 5.5, 6, null, 7]",
+        [
+          3,
+          6,
+          7
+        ]
+      ],
+      [
+        "[1,2,3]",
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    ],
+    "used": [
+      [
+        [],
+        4,
+        [
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        2,
+        [
+          2,
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        9,
+        [
+          9,
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        31,
+        [
+          31,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      ]
+    ],
+    "ordered": [
+      [
+        [],
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      [
+        [
+          3
+        ],
+        [
+          3,
+          1,
+          2,
+          4,
+          5
+        ]
+      ],
+      [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      [
+        [
+          9,
+          2,
+          4
+        ],
+        [
+          2,
+          4,
+          1,
+          3,
+          5
+        ]
+      ]
+    ]
+  },
+  "moves": [
+    [
+      [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "a",
+      "c",
+      [
+        "b",
+        "c",
+        "a",
+        "d"
+      ]
+    ],
+    [
+      [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "d",
+      "a",
+      [
+        "d",
+        "a",
+        "b",
+        "c"
+      ]
+    ],
+    [
+      [
+        "a",
+        "b",
+        "c"
+      ],
+      "b",
+      "b",
+      null
+    ],
+    [
+      [
+        "a",
+        "b"
+      ],
+      "x",
+      "a",
+      null
+    ],
+    [
+      [
+        "a",
+        "b",
+        "c"
+      ],
+      "c",
+      "b",
+      [
+        "a",
+        "c",
+        "b"
+      ]
+    ]
+  ]
+}

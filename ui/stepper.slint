@@ -1,0 +1,111 @@
+// A whole number chosen from a range a step at a time (the phone's NumberStepper): one less,
+// the number, one more; a step past either end is not offered. The phone also lets the number
+// be pressed and typed in a prompt of its own; the desktop has no prompt yet, and offers the
+// steps, the arrow keys over the number and a screen reader's own steps.
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Pressable } from "presses.slint";
+import { StrokeMark, Strokes } from "strokes.slint";
+
+// One of its two round buttons.
+component StepButton inherits Pressable {
+    in property <StrokeMark> mark;
+    in property <string> label;
+    width: Sizes.stepper-button;
+    height: Sizes.stepper-button;
+    border-radius: Measures.round;
+    background: Theme.surface-raised;
+    border-width: Theme.outline.alpha > 0 ? Sizes.hairline : 0px;
+    border-color: Theme.outline;
+    accessible-label: root.label;
+    Strokes {
+        mark: root.mark;
+        size: Sizes.stepper-mark;
+        ink: Theme.text;
+    }
+}
+
+export component NumberStepper inherits HorizontalLayout {
+    in property <int> value;
+    in property <int> minimum;
+    in property <int> maximum;
+    // The setting's own name, for a screen reader.
+    in property <string> name;
+    // The number as it is written with what it counts ("5 times", "30 days"), where it counts
+    // something: the phone's stepper `label`. The bare number where there is none.
+    in property <string> said;
+    in property <bool> enabled: true;
+    callback chose(int);
+
+    spacing: Measures.space-s;
+    alignment: start;
+
+    function step(by: int) {
+        let next = clamp(root.value + by, root.minimum, root.maximum);
+        if next != root.value && root.enabled {
+            root.chose(next);
+        }
+    }
+
+    StepButton {
+        mark: StrokeMark.minus;
+        label: root.name + " −";
+        enabled: root.enabled && root.value > root.minimum;
+        clicked => {
+            root.step(-1);
+        }
+    }
+    // Sized itself: a FocusScope hands its layout nothing of the size of what is in it.
+    FocusScope {
+        min-width: max(Sizes.stepper-value, number.preferred-width + 2 * Measures.space-m);
+        height: Sizes.stepper-button;
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if event.text == Key.RightArrow || event.text == Key.UpArrow {
+                root.step(1);
+                return accept;
+            }
+            if event.text == Key.LeftArrow || event.text == Key.DownArrow {
+                root.step(-1);
+                return accept;
+            }
+            reject
+        }
+        Rectangle {
+            min-width: max(Sizes.stepper-value, number.preferred-width + 2 * Measures.space-m);
+            height: Sizes.stepper-button;
+            border-radius: Theme.radius-control;
+            background: Theme.surface;
+            border-width: Theme.outline.alpha > 0 ? Sizes.hairline : 0px;
+            border-color: Theme.outline;
+            opacity: root.enabled ? 1 : Measures.disabled;
+            accessible-role: spinbox;
+            accessible-label: root.name;
+            accessible-value: root.said != "" ? root.said : root.value;
+            accessible-value-minimum: root.minimum;
+            accessible-value-maximum: root.maximum;
+            accessible-action-increment => {
+                root.step(1);
+            }
+            accessible-action-decrement => {
+                root.step(-1);
+            }
+            number := Text {
+                text: root.said != "" ? root.said : root.value;
+                color: Theme.text;
+                font-size: Measures.type-heading;
+                font-weight: 600;
+            }
+        }
+    }
+    StepButton {
+        mark: StrokeMark.plus;
+        label: root.name + " +";
+        enabled: root.enabled && root.value < root.maximum;
+        clicked => {
+            root.step(1);
+        }
+    }
+}

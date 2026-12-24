@@ -1,0 +1,629 @@
+{
+  "jobs": [
+    {
+      "id": "1",
+      "status": "done",
+      "progress": 0,
+      "trackId": "desktop:1",
+      "error": null,
+      "described": false,
+      "format": "mp3",
+      "folder": "Music/Jukebox",
+      "video": {
+        "id": "video00001x",
+        "url": "",
+        "title": "Song 1",
+        "channel": "Artist",
+        "thumbnail": null,
+        "duration": 200
+      },
+      "finishedAt": 300
+    },
+    {
+      "id": "2",
+      "status": "downloading",
+      "progress": 41,
+      "trackId": null,
+      "error": null,
+      "described": false,
+      "format": "mp3",
+      "folder": "Music/Jukebox",
+      "video": {
+        "id": "video00002x",
+        "url": "",
+        "title": "Song 2",
+        "channel": "Artist",
+        "thumbnail": null,
+        "duration": 200
+      }
+    },
+    {
+      "id": "3",
+      "status": "queued",
+      "progress": 0,
+      "trackId": null,
+      "error": null,
+      "described": false,
+      "format": "mp3",
+      "folder": "Music/Jukebox",
+      "video": {
+        "id": "video00003x",
+        "url": "",
+        "title": "Song 3",
+        "channel": "Artist",
+        "thumbnail": null,
+        "duration": 200
+      },
+      "retrying": true,
+      "retryText": "Could not reach YouTube."
+    },
+    {
+      "id": "4",
+      "status": "queued",
+      "progress": 0,
+      "trackId": null,
+      "error": null,
+      "described": false,
+      "format": "mp3",
+      "folder": "Music/Jukebox",
+      "video": {
+        "id": "video00004x",
+        "url": "",
+        "title": "Song 4",
+        "channel": "Artist",
+        "thumbnail": null,
+        "duration": 200
+      },
+      "automatic": true,
+      "discoverKey": "1b4e28ba-2fa1-11d2-883f-0016d3cca427"
+    },
+    {
+      "id": "5",
+      "status": "failed",
+      "progress": 0,
+      "trackId": null,
+      "error": "x",
+      "described": false,
+      "format": "mp3",
+      "folder": "Music/Jukebox",
+      "video": {
+        "id": "video00005x",
+        "url": "",
+        "title": "Song 5",
+        "channel": "Artist",
+        "thumbnail": null,
+        "duration": 200,
+        "sourcePlaylist": {
+          "id": "PL1",
+          "name": " Rock "
+        }
+      },
+      "finishedAt": 500
+    },
+    {
+      "id": "6",
+      "status": "cancelled",
+      "progress": 0,
+      "trackId": null,
+      "error": null,
+      "described": false,
+      "format": "mp3",
+      "folder": "Music/Jukebox",
+      "video": {
+        "id": "video00006x",
+        "url": "",
+        "title": "Song 6",
+        "channel": "Artist",
+        "thumbnail": null,
+        "duration": 200
+      },
+      "finishedAt": 100,
+      "cleared": true
+    },
+    {
+      "id": "7",
+      "status": "done",
+      "progress": 0,
+      "trackId": "desktop:1",
+      "error": null,
+      "described": false,
+      "format": "mp3",
+      "folder": "Music/Jukebox",
+      "video": {
+        "id": "video00007x",
+        "url": "",
+        "title": "Song 7",
+        "channel": "Artist",
+        "thumbnail": null,
+        "duration": 200,
+        "discoveryTitle": "Named",
+        "discoveryArtist": "Someone"
+      },
+      "finishedAt": 400
+    },
+    {
+      "id": "8",
+      "status": "missing",
+      "progress": 0,
+      "trackId": null,
+      "error": null,
+      "described": false,
+      "format": "mp3",
+      "folder": "Music/Jukebox",
+      "video": {
+        "id": "video00008x",
+        "url": "",
+        "title": "Song 8",
+        "channel": "Artist",
+        "thumbnail": null,
+        "duration": 200
+      }
+    },
+    {
+      "id": "9",
+      "status": "done",
+      "progress": 0,
+      "trackId": "listen:9",
+      "error": null,
+      "described": false,
+      "format": "mp3",
+      "folder": "Music/Jukebox",
+      "video": {
+        "id": "video00009x",
+        "url": "",
+        "title": "Song 9",
+        "channel": "Artist",
+        "thumbnail": null,
+        "duration": 200,
+        "listen": true
+      },
+      "discoverKey": "2b4e28ba-2fa1-11d2-883f-0016d3cca427"
+    },
+    {
+      "id": "10",
+      "status": "saving",
+      "progress": 0,
+      "trackId": null,
+      "error": null,
+      "described": false,
+      "format": "mp3",
+      "folder": "Music/Jukebox",
+      "video": {
+        "id": "video00010x",
+        "url": "",
+        "title": "Song 10",
+        "channel": "Artist",
+        "thumbnail": null,
+        "duration": 200,
+        "placement": {
+          "album": "Record",
+          "title": "Placed",
+          "artist": "Placer"
+        }
+      }
+    },
+    {
+      "id": "11",
+      "status": "found",
+      "progress": 0,
+      "trackId": null,
+      "error": null,
+      "described": false,
+      "format": "mp3",
+      "folder": "Music/Jukebox",
+      "video": {
+        "id": "video00011x",
+        "url": "",
+        "title": "Song 11",
+        "channel": "Artist",
+        "thumbnail": null,
+        "duration": 200
+      },
+      "hold": true,
+      "discoverKey": "3b4e28ba-2fa1-11d2-883f-0016d3cca427"
+    },
+    {
+      "id": "12",
+      "status": "preparing",
+      "progress": 0,
+      "trackId": null,
+      "error": null,
+      "described": false,
+      "format": "mp3",
+      "folder": "Music/Jukebox",
+      "video": {
+        "id": "video00012x",
+        "url": "",
+        "title": "Song 12",
+        "channel": "Artist",
+        "thumbnail": null,
+        "duration": 200,
+        "tape": {
+          "name": "Book"
+        }
+      }
+    }
+  ],
+  "per": [
+    {
+      "id": "1",
+      "active": false,
+      "listen": false,
+      "state": "In library",
+      "action": {
+        "state": "done",
+        "percent": null
+      },
+      "source": {
+        "kind": "search"
+      },
+      "names": {
+        "title": "Song 1",
+        "artist": "Artist"
+      },
+      "retry": null,
+      "canMove": false,
+      "canRetry": false,
+      "canCancel": false
+    },
+    {
+      "id": "2",
+      "active": true,
+      "listen": false,
+      "state": "Downloading · 41%",
+      "action": {
+        "state": "busy",
+        "percent": 41
+      },
+      "source": {
+        "kind": "search"
+      },
+      "names": {
+        "title": "Song 2",
+        "artist": "Artist"
+      },
+      "retry": null,
+      "canMove": false,
+      "canRetry": false,
+      "canCancel": true
+    },
+    {
+      "id": "3",
+      "active": true,
+      "listen": false,
+      "state": "Queued",
+      "action": {
+        "state": "busy",
+        "percent": null
+      },
+      "source": {
+        "kind": "search"
+      },
+      "names": {
+        "title": "Song 3",
+        "artist": "Artist"
+      },
+      "retry": {
+        "why": "Could not reach YouTube."
+      },
+      "canMove": true,
+      "canRetry": false,
+      "canCancel": true
+    },
+    {
+      "id": "4",
+      "active": true,
+      "listen": false,
+      "state": "Queued",
+      "action": {
+        "state": "busy",
+        "percent": null
+      },
+      "source": {
+        "kind": "discover"
+      },
+      "names": {
+        "title": "Song 4",
+        "artist": "Artist"
+      },
+      "retry": null,
+      "canMove": false,
+      "canRetry": false,
+      "canCancel": true
+    },
+    {
+      "id": "5",
+      "active": false,
+      "listen": false,
+      "state": "Download failed",
+      "action": {
+        "state": null,
+        "percent": null
+      },
+      "source": {
+        "kind": "playlist",
+        "name": "Rock"
+      },
+      "names": {
+        "title": "Song 5",
+        "artist": "Artist"
+      },
+      "retry": null,
+      "canMove": false,
+      "canRetry": true,
+      "canCancel": false
+    },
+    {
+      "id": "6",
+      "active": false,
+      "listen": false,
+      "state": "Cancelled",
+      "action": {
+        "state": null,
+        "percent": null
+      },
+      "source": {
+        "kind": "search"
+      },
+      "names": {
+        "title": "Song 6",
+        "artist": "Artist"
+      },
+      "retry": null,
+      "canMove": false,
+      "canRetry": true,
+      "canCancel": false
+    },
+    {
+      "id": "7",
+      "active": false,
+      "listen": false,
+      "state": "In library",
+      "action": {
+        "state": "done",
+        "percent": null
+      },
+      "source": {
+        "kind": "search"
+      },
+      "names": {
+        "title": "Named",
+        "artist": "Someone"
+      },
+      "retry": null,
+      "canMove": false,
+      "canRetry": false,
+      "canCancel": false
+    },
+    {
+      "id": "8",
+      "active": false,
+      "listen": false,
+      "state": "File removed",
+      "action": {
+        "state": null,
+        "percent": null
+      },
+      "source": {
+        "kind": "search"
+      },
+      "names": {
+        "title": "Song 8",
+        "artist": "Artist"
+      },
+      "retry": null,
+      "canMove": false,
+      "canRetry": false,
+      "canCancel": false
+    },
+    {
+      "id": "9",
+      "active": false,
+      "listen": true,
+      "state": "Ready to play, not kept",
+      "action": {
+        "state": "done",
+        "percent": null
+      },
+      "source": {
+        "kind": "listen"
+      },
+      "names": {
+        "title": "Song 9",
+        "artist": "Artist"
+      },
+      "retry": null,
+      "canMove": false,
+      "canRetry": false,
+      "canCancel": false
+    },
+    {
+      "id": "10",
+      "active": true,
+      "listen": false,
+      "state": "Adding to library…",
+      "action": {
+        "state": "busy",
+        "percent": null
+      },
+      "source": {
+        "kind": "album",
+        "name": "Record"
+      },
+      "names": {
+        "title": "Placed",
+        "artist": "Placer"
+      },
+      "retry": null,
+      "canMove": false,
+      "canRetry": false,
+      "canCancel": false
+    },
+    {
+      "id": "11",
+      "active": false,
+      "listen": false,
+      "state": "Queued",
+      "action": {
+        "state": null,
+        "percent": null
+      },
+      "source": {
+        "kind": "discover"
+      },
+      "names": {
+        "title": "Song 11",
+        "artist": "Artist"
+      },
+      "retry": null,
+      "canMove": false,
+      "canRetry": false,
+      "canCancel": false
+    },
+    {
+      "id": "12",
+      "active": true,
+      "listen": false,
+      "state": "Preparing…",
+      "action": {
+        "state": "busy",
+        "percent": null
+      },
+      "source": {
+        "kind": "tape",
+        "name": "Book"
+      },
+      "names": {
+        "title": "Song 12",
+        "artist": "Artist"
+      },
+      "retry": null,
+      "canMove": false,
+      "canRetry": false,
+      "canCancel": true
+    }
+  ],
+  "jobForVideo": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+  ],
+  "tally": {
+    "underWay": 3,
+    "waiting": 2,
+    "automatic": 1
+  },
+  "queue": [
+    "2",
+    "10",
+    "12",
+    "3",
+    "4"
+  ],
+  "history": [
+    "5",
+    "7",
+    "1",
+    "8",
+    "9"
+  ],
+  "durations": [
+    [
+      null,
+      ""
+    ],
+    [
+      -1,
+      ""
+    ],
+    [
+      0,
+      "0:00"
+    ],
+    [
+      59.9,
+      "0:59"
+    ],
+    [
+      61,
+      "1:01"
+    ],
+    [
+      3599,
+      "59:59"
+    ],
+    [
+      3600,
+      "1:00:00"
+    ],
+    [
+      3723.4,
+      "1:02:03"
+    ]
+  ],
+  "owned": {
+    "videos": [
+      {
+        "id": "dQw4w9WgXcQ",
+        "title": "Anything at all",
+        "duration": 10
+      },
+      {
+        "id": "aaaaaaaaaaa",
+        "title": "Barış Manço - Dağlar Dağlar (Official Video)",
+        "duration": 203
+      },
+      {
+        "id": "bbbbbbbbbbb",
+        "title": "Dağlar Dağlar",
+        "duration": 260
+      },
+      {
+        "id": "ccccccccccc",
+        "title": "Jojo bizarre adventure - sono chi no sadame",
+        "duration": 240
+      },
+      {
+        "id": "ddddddddddd",
+        "title": "Unknown Song",
+        "duration": null
+      }
+    ],
+    "tracks": [
+      {
+        "id": "desktop:1",
+        "title": "Never",
+        "filename": "Never Gonna [dQw4w9WgXcQ].mp3",
+        "durationSec": 212
+      },
+      {
+        "id": "desktop:2",
+        "title": "Dağlar Dağlar",
+        "filename": "Barış Manço - Dağlar Dağlar.mp3",
+        "durationSec": 202,
+        "artist": "Barış Manço"
+      },
+      {
+        "id": "desktop:3",
+        "title": "Sono Chi no Sadame",
+        "filename": "Sono Chi no Sadame.mp3",
+        "durationSec": 240,
+        "artist": "Shoko Nakagawa"
+      }
+    ],
+    "owned": {
+      "dQw4w9WgXcQ": "desktop:1",
+      "aaaaaaaaaaa": "desktop:2",
+      "ccccccccccc": "desktop:3"
+    }
+  }
+}

@@ -1,0 +1,171 @@
+// The Recap, on a page of the Stats tab as the phone opens it (ReportViewer: OnAPage in the tab
+// it was opened from, the bars kept): one card at a time as large as the page leaves it, the
+// way to the one before and the next beside it, the dots that say which it is under it, and
+// Save, which writes the card out as a picture. The card is drawn by Rust (src/recap/draw) at the
+// size it is shown at and handed here as that picture, the same design as the one written out.
+// Paged by the arrows, the keys (← → Home End, in app.slint) and the wheel. Customize, at the
+// other end of the foot from Save, puts the recap's own choices in the cards' place (the phone's
+// pencil, a card above them took too much of the room) and the cards back, drawn again as
+// chosen; Escape puts the choices away first.
+
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { Sizes } from "../sizes.slint";
+import { Page } from "../page.slint";
+import { Pressable, MarkButton, Marks, Button, ButtonKind } from "../controls.slint";
+import { RecapSettings } from "recap-settings.slint";
+
+export global Recap {
+    // Whether the period shown has enough in it for a recap (worthReporting): its button shown.
+    in property <bool> offered;
+    // The recap open in place of the statistics.
+    in-out property <bool> open;
+    in property <string> label;
+    in property <string> open-label;
+    in property <string> save-label;
+    in property <string> previous-label;
+    in property <string> next-label;
+    // Which card is showing, said aloud (`Card 3 of 12`).
+    in property <string> which-label;
+    in property <int> count;
+    in property <int> at;
+    in property <image> card;
+    // The cards' shape, tall over wide (RECAP_SIZES): a story's, a post's or a square's.
+    in property <float> shape: 1;
+    in property <bool> saving;
+    // The recap's own choices open in the cards' place, and the button that opens them.
+    in-out property <bool> editing;
+    in property <string> customize-label;
+    callback customize();
+    callback show();
+    callback close();
+    callback go(int);
+    callback save();
+    // How tall the page shows a card: the card is drawn at that size, in the window's pixels.
+    callback room(length);
+}
+
+// The dots that say which card is showing: the one showing long, the rest round (the phone's
+// dots, DOT across, the one showing three of them long).
+component Dots inherits HorizontalLayout {
+    alignment: center;
+    spacing: Measures.space-xs;
+    for i in Recap.count: VerticalLayout {
+        alignment: center;
+        Rectangle {
+            width: i == Recap.at ? 3 * Sizes.recap-dot : Sizes.recap-dot;
+            height: Sizes.recap-dot;
+            border-radius: Measures.round;
+            background: i == Recap.at ? Theme.text : Theme.border-strong;
+        }
+    }
+}
+
+export component RecapPage inherits Rectangle {
+    in property <length> room-bottom;
+    property <length> top: Page.top;
+    property <length> foot: Measures.touch-normal + Measures.space-m;
+    property <length> side: Measures.touch-normal + Measures.space-m;
+    // The card's shape, tall over wide, as the recap made says before a card is drawn: taken
+    // from the picture drawn, the page had no room until a card came, and the first cards were
+    // drawn the size they are written out to find it.
+    property <float> shape: Recap.shape;
+    property <length> room-height: root.height - root.top - root.room-bottom - root.foot;
+    property <length> card-height: max(0px, min(root.room-height, (root.width - 2 * root.side) * root.shape));
+    property <length> card-width: root.card-height / max(0.01, root.shape);
+    init => {
+        Recap.room(root.card-height);
+    }
+    changed card-height => {
+        Recap.room(root.card-height);
+    }
+
+    // The wheel pages through the cards, a turn of it a card.
+    if !Recap.editing: Pressable {
+        // No ripple: the wheel's ground over the cards.
+        ripples: false;
+        wheel: true;
+        accessible-role: none;
+        wheeled(delta) => {
+            if delta < 0 {
+                Recap.go(Recap.at + 1);
+            } else if delta > 0 {
+                Recap.go(Recap.at - 1);
+            }
+        }
+    }
+    if !Recap.editing: Image {
+        x: (root.width - self.width) / 2;
+        y: root.top + (root.room-height - self.height) / 2;
+        width: root.card-width;
+        height: root.card-height;
+        source: Recap.card;
+        image-fit: contain;
+        image-rendering: smooth;
+        accessible-role: image;
+        accessible-label: Recap.which-label;
+    }
+    if Recap.at > 0 && !Recap.editing: MarkButton {
+        x: (root.width - root.card-width) / 2 - self.width - Measures.space-m;
+        y: root.top + (root.room-height - self.height) / 2;
+        filled: true;
+        mark: Marks.back;
+        label: Recap.previous-label;
+        clicked => {
+            Recap.go(Recap.at - 1);
+        }
+    }
+    if Recap.at < Recap.count - 1 && !Recap.editing: MarkButton {
+        x: (root.width + root.card-width) / 2 + Measures.space-m;
+        y: root.top + (root.room-height - self.height) / 2;
+        filled: true;
+        mark: Marks.onwards;
+        label: Recap.next-label;
+        clicked => {
+            Recap.go(Recap.at + 1);
+        }
+    }
+    // The choices in the cards' place, over the foot; kept while put away is not needed here, as
+    // the page is laid out from the choices kept in Rust.
+    if Recap.editing: RecapSettings {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.top + root.room-height;
+    }
+    // Under the card: what it is made of on the left, which it is in the middle, keeping it on
+    // the right.
+    Button {
+        x: (root.width - root.card-width) / 2;
+        y: root.top + root.room-height + Measures.space-m;
+        width: self.preferred-width;
+        height: self.preferred-height;
+        kind: Recap.editing ? ButtonKind.primary : ButtonKind.secondary;
+        large: true;
+        label: Recap.customize-label;
+        clicked => {
+            Recap.customize();
+        }
+    }
+    if !Recap.editing: Dots {
+        x: 0;
+        y: root.top + root.room-height + Measures.space-m;
+        width: root.width;
+        height: Measures.touch-normal;
+        accessible-role: text;
+        accessible-label: Recap.which-label;
+    }
+    if !Recap.editing: Button {
+        x: (root.width + root.card-width) / 2 - self.width;
+        y: root.top + root.room-height + Measures.space-m;
+        width: self.preferred-width;
+        height: self.preferred-height;
+        kind: ButtonKind.secondary;
+        large: true;
+        busy: Recap.saving;
+        label: Recap.save-label;
+        clicked => {
+            Recap.save();
+        }
+    }
+}

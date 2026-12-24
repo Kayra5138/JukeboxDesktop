@@ -1,0 +1,506 @@
+{
+  "links": [
+    [
+      "https://music.youtube.com/watch?v=dQw4w9WgXcQ&si=abc",
+      {
+        "kind": "youtube",
+        "video": "dQw4w9WgXcQ"
+      }
+    ],
+    [
+      "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      {
+        "kind": "youtube",
+        "video": "dQw4w9WgXcQ"
+      }
+    ],
+    [
+      "https://youtube.com/watch?feature=x&v=dQw4w9WgXcQ",
+      {
+        "kind": "youtube",
+        "video": "dQw4w9WgXcQ"
+      }
+    ],
+    [
+      "https://m.youtube.com/watch?v=dQw4w9WgXcQ",
+      {
+        "kind": "youtube",
+        "video": "dQw4w9WgXcQ"
+      }
+    ],
+    [
+      "https://youtu.be/dQw4w9WgXcQ?t=12",
+      {
+        "kind": "youtube",
+        "video": "dQw4w9WgXcQ"
+      }
+    ],
+    [
+      "https://youtu.be/",
+      {
+        "kind": "unsupported",
+        "service": "YouTube"
+      }
+    ],
+    [
+      "https://youtu.be/short",
+      {
+        "kind": "unsupported",
+        "service": "YouTube"
+      }
+    ],
+    [
+      "https://music.youtube.com/playlist?list=PL123",
+      {
+        "kind": "unsupported",
+        "service": "YouTube"
+      }
+    ],
+    [
+      "https://music.youtube.com/channel/UC123",
+      {
+        "kind": "unsupported",
+        "service": "YouTube"
+      }
+    ],
+    [
+      "https://www.youtube.com/watch?v=dQw4w9WgXc",
+      {
+        "kind": "unsupported",
+        "service": "YouTube"
+      }
+    ],
+    [
+      "HTTPS://MUSIC.YOUTUBE.COM/watch?v=dQw4w9WgXcQ",
+      {
+        "kind": "youtube",
+        "video": "dQw4w9WgXcQ"
+      }
+    ],
+    [
+      "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT?si=1",
+      {
+        "kind": "spotify",
+        "track": "4cOdK2wGLETKBW3PvgPWqT"
+      }
+    ],
+    [
+      "https://open.spotify.com/intl-tr/track/4cOdK2wGLETKBW3PvgPWqT",
+      {
+        "kind": "spotify",
+        "track": "4cOdK2wGLETKBW3PvgPWqT"
+      }
+    ],
+    [
+      "https://open.spotify.com/album/4cOdK2wGLETKBW3PvgPWqT",
+      {
+        "kind": "unsupported",
+        "service": "Spotify"
+      }
+    ],
+    [
+      "https://open.spotify.com/track/short",
+      {
+        "kind": "unsupported",
+        "service": "Spotify"
+      }
+    ],
+    [
+      "https://open.spotify.com/",
+      {
+        "kind": "unsupported",
+        "service": "Spotify"
+      }
+    ],
+    [
+      "ftp://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT",
+      null
+    ],
+    [
+      "https://example.com/watch?v=dQw4w9WgXcQ",
+      null
+    ],
+    [
+      "not a link",
+      null
+    ],
+    [
+      "",
+      null
+    ],
+    [
+      "  https://youtu.be/dQw4w9WgXcQ  ",
+      {
+        "kind": "youtube",
+        "video": "dQw4w9WgXcQ"
+      }
+    ],
+    [
+      "https://jukeboxandroid.github.io/s#2.abc",
+      null
+    ],
+    [
+      "http://youtu.be/dQw4w9WgXcQ",
+      {
+        "kind": "youtube",
+        "video": "dQw4w9WgXcQ"
+      }
+    ],
+    [
+      "https://music.youtube.com/watch?v=dQw4w9WgXcQ+",
+      {
+        "kind": "unsupported",
+        "service": "YouTube"
+      }
+    ]
+  ],
+  "within": [
+    [
+      "Listen to this https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT?si=1 now",
+      "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT?si=1"
+    ],
+    [
+      "Rick Astley - Never Gonna Give You Up\nhttps://youtu.be/dQw4w9WgXcQ",
+      "https://youtu.be/dQw4w9WgXcQ"
+    ],
+    [
+      "nothing here",
+      null
+    ],
+    [
+      "https://example.com and https://music.youtube.com/watch?v=dQw4w9WgXcQ",
+      "https://music.youtube.com/watch?v=dQw4w9WgXcQ"
+    ],
+    [
+      "www.youtube.com/watch?v=dQw4w9WgXcQ",
+      null
+    ]
+  ],
+  "spotify": [
+    [
+      "<!doctype html><html><head><meta property=\"og:title\" content=\"Smooth Criminal - 2012 Remaster\"/><meta property=\"music:musician_description\" content=\"Michael Jackson\"/><meta property=\"og:description\" content=\"Michael Jackson · Bad 25th Anniversary · Song · 1987\"/><meta property=\"music:duration\" content=\"257\"/></head></html>",
+      {
+        "title": "Smooth Criminal",
+        "artist": "Michael Jackson",
+        "album": "Bad 25th Anniversary",
+        "durationSec": 257,
+        "video": null
+      }
+    ],
+    [
+      "<!doctype html><html><head><meta property=\"og:title\" content=\"Rock &amp; Roll &quot;Live&quot; &#39;77\"/><meta property=\"og:description\" content=\"Led Zeppelin\"/><meta property=\"music:duration\" content=\"abc\"/></head></html>",
+      {
+        "title": "Rock & Roll \"Live\" '77",
+        "artist": null,
+        "album": null,
+        "durationSec": null,
+        "video": null
+      }
+    ],
+    [
+      "<meta name=\"og:title\" content=\"  Değeri Bilinmemiş Çocuk \"><META NAME=\"music:duration\" CONTENT=\"0\">",
+      {
+        "title": "Değeri Bilinmemiş Çocuk",
+        "artist": null,
+        "album": null,
+        "durationSec": null,
+        "video": null
+      }
+    ],
+    [
+      "<!doctype html><html><head><meta property=\"og:description\" content=\"No title · here\"/></head></html>",
+      null
+    ],
+    [
+      "<!doctype html><html><head><meta property=\"og:title\" content=\"\"/></head></html>",
+      null
+    ],
+    [
+      "",
+      null
+    ]
+  ],
+  "videos": [
+    [
+      "Rick Astley - Never Gonna Give You Up (Official Music Video)",
+      "Rick Astley",
+      {
+        "title": "Never Gonna Give You Up",
+        "artist": "Rick Astley"
+      }
+    ],
+    [
+      "Numb",
+      "Linkin Park - Topic",
+      {
+        "title": "Numb",
+        "artist": "Linkin Park"
+      }
+    ],
+    [
+      "Thriller",
+      "MichaelJacksonVEVO",
+      {
+        "title": "Thriller",
+        "artist": "MichaelJackson"
+      }
+    ],
+    [
+      "Bury the Light",
+      "Casey Edwards",
+      {
+        "title": "Bury the Light",
+        "artist": "Casey Edwards"
+      }
+    ],
+    [
+      "Anything",
+      "",
+      {
+        "title": "Anything",
+        "artist": ""
+      }
+    ],
+    [
+      "  ",
+      "Someone",
+      {
+        "title": "",
+        "artist": "Someone"
+      }
+    ],
+    [
+      "Tarkan - Şımarık (feat. Nobody)",
+      "TarkanVEVO",
+      {
+        "title": "Şımarık",
+        "artist": "Tarkan"
+      }
+    ],
+    [
+      "Song",
+      "VEVO",
+      {
+        "title": "Song",
+        "artist": "VEVO"
+      }
+    ]
+  ],
+  "library": [
+    {
+      "id": "a",
+      "title": "Numb",
+      "artist": "Linkin Park",
+      "durationSec": 185
+    },
+    {
+      "id": "b",
+      "title": "Numb (2011 Remaster)",
+      "artist": "Linkin Park",
+      "durationSec": 186
+    },
+    {
+      "id": "c",
+      "title": "Numb (Live)",
+      "artist": "Linkin Park",
+      "durationSec": 200
+    },
+    {
+      "id": "d",
+      "title": "Numb",
+      "artist": "Linkin Park feat. Jay-Z",
+      "durationSec": 205
+    },
+    {
+      "id": "e",
+      "title": "Numb",
+      "artist": null,
+      "durationSec": 185
+    },
+    {
+      "id": "f",
+      "title": "Şımarık",
+      "artist": "Tarkan",
+      "durationSec": 230
+    },
+    {
+      "id": "g",
+      "title": "Tarkan - Şımarık",
+      "artist": "Tarkan",
+      "durationSec": 231
+    },
+    {
+      "id": "h",
+      "title": "Smooth Criminal (2012 Remaster)",
+      "artist": "Michael Jackson",
+      "durationSec": 257
+    }
+  ],
+  "matches": [
+    [
+      {
+        "title": "Numb",
+        "artist": "Linkin Park",
+        "album": null,
+        "durationSec": 185,
+        "video": null
+      },
+      [
+        [
+          "a",
+          "same"
+        ],
+        [
+          "b",
+          "same"
+        ],
+        [
+          "d",
+          "version"
+        ]
+      ]
+    ],
+    [
+      {
+        "title": "Numb",
+        "artist": "Linkin Park",
+        "album": null,
+        "durationSec": null,
+        "video": null
+      },
+      [
+        [
+          "a",
+          "same"
+        ],
+        [
+          "d",
+          "same"
+        ],
+        [
+          "b",
+          "same"
+        ]
+      ]
+    ],
+    [
+      {
+        "title": "NUMB",
+        "artist": "linkin park",
+        "album": null,
+        "durationSec": 300,
+        "video": null
+      },
+      [
+        [
+          "a",
+          "version"
+        ],
+        [
+          "d",
+          "version"
+        ],
+        [
+          "b",
+          "version"
+        ]
+      ]
+    ],
+    [
+      {
+        "title": "Numb",
+        "artist": null,
+        "album": null,
+        "durationSec": 185,
+        "video": null
+      },
+      []
+    ],
+    [
+      {
+        "title": "Simarik",
+        "artist": "TARKAN",
+        "album": null,
+        "durationSec": 228,
+        "video": null
+      },
+      [
+        [
+          "f",
+          "same"
+        ],
+        [
+          "g",
+          "same"
+        ]
+      ]
+    ],
+    [
+      {
+        "title": "Smooth Criminal",
+        "artist": "Michael Jackson",
+        "album": "Bad",
+        "durationSec": 257,
+        "video": null
+      },
+      [
+        [
+          "h",
+          "same"
+        ]
+      ]
+    ],
+    [
+      {
+        "title": "Nothing",
+        "artist": "Nobody",
+        "album": null,
+        "durationSec": 1,
+        "video": null
+      },
+      []
+    ]
+  ],
+  "keys": [
+    [
+      "Numb",
+      "Linkin Park",
+      "linkin park|numb"
+    ],
+    [
+      "Numb (2011 Remaster)",
+      "Linkin Park",
+      "linkin park|numb"
+    ],
+    [
+      "Numb (Live)",
+      "Linkin Park",
+      "linkin park|numb live"
+    ],
+    [
+      "Numb",
+      "Linkin Park feat. Jay-Z",
+      "linkin park|numb"
+    ],
+    [
+      "Numb",
+      null,
+      "|numb"
+    ],
+    [
+      "Şımarık",
+      "Tarkan",
+      "tarkan|simarik"
+    ],
+    [
+      "Tarkan - Şımarık",
+      "Tarkan",
+      "tarkan|simarik"
+    ],
+    [
+      "Smooth Criminal (2012 Remaster)",
+      "Michael Jackson",
+      "michael jackson|smooth criminal"
+    ]
+  ]
+}

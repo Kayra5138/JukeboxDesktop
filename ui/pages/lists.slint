@@ -1,0 +1,407 @@
+// The Lists tab, as the phone's (PlaylistsScreen): the lists people made, Favorites and the
+// pinned ones first, the rest in the order chosen on the bar, or the lists made from listening;
+// a name looked for. Sideways, as the desktop always is, two rows to a line where each has the
+// room. A list opened is its page in the tab's place, as the library's records are (MediaHead
+// over its songs), with the way back on its bar. What is shown is worked out in src/lists and
+// put in the global Lists.
+
+import { Words } from "../words.slint";
+import { EdgePull, ListView, ScrollView } from "../scrolls.slint";
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { Sizes } from "../sizes.slint";
+import { Page, PageBar, PageNote } from "../page.slint";
+import { ControlIcon, HaloText, LabelButton, Marks, MoreButton, SearchField, Segmented } from "../controls.slint";
+import { Tabs } from "../tabs.slint";
+import { MediaRow, MediaRowFrame, Reorder, Song, TableHead, TableLayout } from "../media-row.slint";
+import { HeadLink, MediaHead, Opened } from "../media-page.slint";
+import { ListArt, ListArtData } from "../list-art.slint";
+import { SongMenu } from "../menus.slint";
+import { FootBar, FootBarData } from "../card-list.slint";
+import { Selecting } from "library.slint";
+import { ListPages, ListPagesView } from "list-pages.slint";
+
+// A row of the tab: a list, or one made from listening.
+export struct ListEntry {
+    name: string,
+    detail: string,
+    // What kind it is, said by a sign before its name: 1 a list read from a tag, 2 a smart list.
+    kind: int,
+    art: ListArtData,
+    // Ticked, while lists are being chosen.
+    on: bool,
+    // Where it stands in an order of somebody's own, moved by the buttons at its end: -1 where
+    // it cannot be (pinned, or the order is another), else whether it is the first or the last.
+    place: int,
+    first: bool,
+    last: bool,
+}
+
+export global Lists {
+    // Which lists the bar shows: 0 the lists people made, 1 those made from listening.
+    in-out property <int> view;
+    // A list's songs as the song table: their columns, kept for lists, chosen with
+    // the other button on the heads, which sort nothing (a list has its own order).
+    in property <TableLayout> table;
+    callback table-columns(length, length);
+    // The keyboard's row on the list open (↑ ↓ Home End, Enter: crates/app/src/lists/tab.rs).
+    in property <int> cursor: -1;
+    in property <[ListEntry]> rows;
+    // What the tab says where it has no rows to show, "" for nothing.
+    in property <string> empty;
+    // What is looked for among them, kept while a list is open.
+    in-out property <string> query;
+    // The order the lists are in, as OrderIcon names its sign, and in words.
+    in property <string> order;
+    in property <string> order-said;
+    // The list open: its head (its cover drawn by `art`), its songs, the one playing (-1 none),
+    // and what its page says where it has no songs.
+    in property <Opened> opened;
+    in property <ListArtData> art;
+    in property <[Song]> songs;
+    in property <int> playing: -1;
+    in property <string> nothing;
+    // The tab shown: its lists read again, as the phone reads them on coming to the tab.
+    callback shown();
+    callback search(string);
+    callback choose-view(int);
+    callback next-order();
+    callback open-row(int);
+    callback shuffle-row(int);
+    callback back();
+    callback play(int);
+    callback play-all();
+    callback shuffle-all();
+    // A list's menu, asked for on its row (which row, where in the window) or on its page's bar;
+    // the ways a list is made, from the plus on the tab's bar (`new-list`), and what each says.
+    callback ask-menu(int, length, length);
+    callback page-menu(length, length);
+    callback new-list(length, length);
+    in property <string> menu-said: Words.say.list-menu;
+    in property <string> new-said: Words.say.new-list;
+    // Whether the list open has a menu (one people made) and is an order somebody chose, its
+    // songs moved by their handles (`move`: from a row onto another; `step`: a row up or down).
+    in property <bool> page-menu-shown;
+    in property <bool> arranged;
+    in property <string> grip-said: Words.say.move;
+    callback move(int, int);
+    callback step(int, int);
+    // What else can be done to the list open, under its head (Add tracks, Edit rules, Pin,
+    // Rename, Cover, Delete list), and its cover pressed, which chooses another.
+    in property <[HeadLink]> links;
+    callback link-at(int);
+    // Lists ticked to be done something to together (`ticking`, begun from the box on the bar or a
+    // list's menu): the bar along the foot that says how many and does it; a row's tick.
+    in property <bool> ticking;
+    in property <string> select-said;
+    in property <FootBarData> foot;
+    callback select();
+    callback tick(int);
+    callback foot-pressed(int);
+    // A list moved a place earlier or later in an order of somebody's own (row, -1 or 1).
+    callback order-moved(int, int);
+    // Escape: back from a page the tab opened, from choosing, or from a list's page; whether
+    // there was anywhere to go back from.
+    callback escape() -> bool;
+    in property <string> up-said: Words.say.move;
+    in property <string> down-said: Words.say.move;
+}
+
+// The head of the list open, its art in the cover's place.
+component ListHead inherits MediaHead {
+    opened: Lists.opened;
+    links: Lists.links;
+    link-at(i) => {
+        Lists.link-at(i);
+    }
+    play-all => {
+        Lists.play-all();
+    }
+    shuffle-all => {
+        Lists.shuffle-all();
+    }
+    ListArt {
+        art: Lists.art;
+        size: Measures.head-cover;
+    }
+}
+
+export component ListsPage inherits Rectangle {
+    in property <length> room-bottom;
+    property <bool> paged: Lists.opened.open;
+    // A page the tab opens over both (the rules, a tag, a cover, songs fetched).
+    property <bool> elsewhere: ListPages.page != 0;
+    // The song in the hand, how far it has been dragged, and the row it would land on.
+    // The table where the page is wide enough for it; the rows of two lines else.
+    property <bool> tabled: Lists.table.columns.length > 0 && root.width >= Sizes.table-least;
+    property <TableLayout> no-table;
+    reorder := Reorder {
+        count: Lists.songs.length;
+        step: root.tabled ? Sizes.table-row : Sizes.media-row;
+        moved(from, to) => {
+            Lists.move(from, to);
+        }
+    }
+    // Two rows to a line where each has the room (the phone's grid held sideways).
+    property <int> columns: root.width >= 2 * Sizes.list-cell-least ? 2 : 1;
+    property <length> cell: root.width / root.columns;
+    init => {
+        Lists.shown();
+    }
+    if !root.paged && !root.elsewhere: ScrollView {
+        hides-bar: true;
+        content-height: Page.top + ceil(Lists.rows.length / root.columns) * Sizes.media-row + root.room-bottom
+            + (Lists.ticking ? foot.height + Measures.card-gap : 0);
+        for entry[i] in Lists.rows: MediaRowFrame {
+            x: mod(i, root.columns) * root.cell;
+            y: Page.top + floor(i / root.columns) * Sizes.media-row;
+            width: root.cell;
+            title: entry.name;
+            subtitle: entry.detail;
+            title-mark: entry.kind == 1 ? @image-url("../icons/tag.svg") : @image-url("../icons/smart.svg");
+            title-mark-label: entry.kind == 1 ? Words.say.follows-tag : entry.kind == 2 ? Words.say.smart-list : "";
+            trailing: @image-url("../icons/shuffle.svg");
+            trailing-label: Lists.ticking ? "" : Words.say.shuffle-list-before + entry.name + Words.say.shuffle-list-after;
+            opens: true;
+            menu: Lists.view == 0 && !Lists.ticking;
+            checking: Lists.ticking;
+            checked: entry.on;
+            ordered: entry.place >= 0 && !Lists.ticking;
+            order-first: entry.first;
+            order-last: entry.last;
+            up-said: Lists.up-said + ", " + entry.name;
+            down-said: Lists.down-said + ", " + entry.name;
+            order-moved(by) => {
+                Lists.order-moved(i, by);
+            }
+            open => {
+                if Lists.ticking {
+                    Lists.tick(i);
+                } else {
+                    Lists.open-row(i);
+                }
+            }
+            ask-menu(x, y) => {
+                Lists.ask-menu(i, x, y);
+            }
+            trailing-clicked => {
+                Lists.shuffle-row(i);
+            }
+            ListArt {
+                art: entry.art;
+                y: (parent.height - self.height) / 2;
+            }
+        }
+    }
+    if !root.paged && !root.elsewhere && Lists.rows.length == 0 && Lists.empty != "": PageNote {
+        x: Measures.page-side;
+        y: Page.top + Measures.space-s;
+        width: root.width - 2 * Measures.page-side;
+        text: Lists.empty;
+        color: Theme.text-faint;
+        font-size: Measures.type-small;
+    }
+    // The list open: its head over its songs, as a record's page.
+    if root.paged && !root.elsewhere && Lists.songs.length > 0: Rectangle {
+        songs := ListView {
+            hides-bar: true;
+            // The keyboard's row kept in sight, the list moved the least for it.
+            property <length> step: root.tabled ? Sizes.table-row : Sizes.media-row;
+            property <int> cursor: Lists.cursor;
+            changed cursor => {
+                if self.cursor < 0 {
+                    return;
+                }
+                let below = root.room-bottom + (Selecting.on ? songs-foot.height + Measures.card-gap : 0);
+                let top = self.content-height - below - (Lists.songs.length - self.cursor) * self.step;
+                if top - Page.top < -self.content-y {
+                    self.content-y = -(top - Page.top);
+                } else if top + self.step > -self.content-y + self.visible-height - root.room-bottom {
+                    self.content-y = -(top + self.step - self.visible-height + root.room-bottom);
+                }
+            }
+            for song[i] in Lists.songs: VerticalLayout {
+                padding-top: i == 0 ? Page.top : 0;
+                if i == 0: ListHead { }
+                if i == 0 && root.tabled: VerticalLayout {
+                    TableHead {
+                        layout: Lists.table;
+                        checking: Selecting.on;
+                        grip: Lists.arranged;
+                        asked(x, y) => {
+                            Lists.table-columns(x, y);
+                        }
+                    }
+                    Rectangle {
+                        height: Sizes.hairline;
+                        background: Theme.border;
+                    }
+                }
+                MediaRow {
+                    song: song;
+                    table: root.tabled ? Lists.table : root.no-table;
+                    cursor: i == Lists.cursor;
+                    playing: i == Lists.playing;
+                    below: i == Lists.songs.length - 1 ? root.room-bottom + (Selecting.on ? songs-foot.height + Measures.card-gap : 0) : 0;
+                    menu: true;
+                    // Chosen among as the Library's songs are, the same bar along the foot.
+                    pickable: true;
+                    checking: Selecting.on;
+                    pick(control, shift) => {
+                        Selecting.pick("list", i, control, shift);
+                    }
+                    hold => {
+                        Selecting.hold("list", i);
+                    }
+                    grip: Lists.arranged;
+                    grip-said: Lists.grip-said;
+                    hand-down(y, on-row) => {
+                        reorder.drag(i, 0);
+                        pull.take(y);
+                    }
+                    hand-at(y) => {
+                        pull.hold(y);
+                    }
+                    hand-up => {
+                        pull.let-go();
+                    }
+                    lifted: i == reorder.dragging;
+                    landing: reorder.line(i);
+                    step(by) => {
+                        Lists.step(i, by);
+                    }
+                    play => {
+                        Lists.play(i);
+                    }
+                    ask-menu(x, y) => {
+                        SongMenu.ask("list", i, x, y);
+                    }
+                    queue-asked => {
+                        SongMenu.queue("list", i);
+                    }
+                    carry-asked => {
+                        SongMenu.carry("list", i);
+                    }
+                }
+            }
+        }
+        // Pulled past its top or its foot while a song is in the hand, which it follows.
+        pull := EdgePull {
+            x: 0;
+            y: 0;
+            width: parent.width;
+            height: parent.height;
+            content-y <=> songs.content-y;
+            content-height: songs.content-height;
+            visible-height: songs.visible-height;
+            top: songs.absolute-position.y;
+            went(by) => {
+                reorder.drag(reorder.dragging, by);
+            }
+            ended(by) => {
+                reorder.drop(reorder.dragging, by);
+            }
+        }
+    }
+    if root.paged && !root.elsewhere && Lists.songs.length == 0: VerticalLayout {
+        padding-top: Page.top;
+        alignment: start;
+        ListHead { }
+        VerticalLayout {
+            padding-left: Measures.page-side;
+            padding-right: Measures.page-side;
+            PageNote {
+                text: Lists.nothing;
+                color: Theme.text-faint;
+                font-size: Measures.type-small;
+            }
+        }
+    }
+    if root.elsewhere: ListPagesView {
+        room-bottom: root.room-bottom;
+    }
+    // What is done to the lists ticked, along the foot: put together, or deleted.
+    foot := FootBar {
+        visible: Lists.ticking && !root.paged && !root.elsewhere;
+        x: 0;
+        width: root.width;
+        y: root.height - root.room-bottom + Measures.space-m - Measures.card-gap - self.height;
+        bar: Lists.foot;
+        pressed(i) => {
+            Lists.foot-pressed(i);
+        }
+    }
+    // What is done to the songs of the list chosen, as in the Library (Selecting, the same bar).
+    songs-foot := FootBar {
+        visible: Selecting.on && root.paged && !root.elsewhere;
+        x: 0;
+        width: root.width;
+        y: root.height - root.room-bottom + Measures.space-m - Measures.card-gap - self.height;
+        bar: Selecting.foot;
+        pressed(i) => {
+            Selecting.foot-pressed(i, self.absolute-position.x + self.width / 2, self.absolute-position.y);
+        }
+    }
+    if !root.elsewhere: PageBar {
+        // On a page: the way back, and what kind of page it is (the phone's bar over a page).
+        if root.paged: ControlIcon {
+            mark: Marks.back;
+            label: Words.say.back;
+            clicked => {
+                Lists.back();
+            }
+        }
+        if root.paged: HaloText {
+            text: Lists.opened.kind;
+            color: Theme.text-secondary;
+            font-size: Measures.type-body;
+            font-weight: 600;
+            horizontal-stretch: 1;
+        }
+        if root.paged && Lists.page-menu-shown: MoreButton {
+            label: Lists.menu-said;
+            y: (parent.height - self.height) / 2;
+            clicked => {
+                Lists.page-menu(self.absolute-position.x + self.width / 2, self.absolute-position.y + self.height / 2);
+            }
+        }
+        // Every way a list is made, behind the plus (the phone's New).
+        if !root.paged: LabelButton {
+            sign: Marks.plus;
+            label: Lists.new-said;
+            clicked => {
+                Lists.new-list(self.absolute-position.x + self.width / 2, self.absolute-position.y + self.height / 2);
+            }
+        }
+        if !root.paged: SearchField {
+            hint: Words.say.search-lists;
+            text <=> Lists.query;
+            focus-asked: Tabs.box-asked;
+            focus-here: Tabs.box-tab == 1;
+            focus-chooses: !Tabs.box-typed;
+            horizontal-stretch: 1;
+            edited(text) => {
+                Lists.search(text);
+            }
+        }
+        if !root.paged: LabelButton {
+            mark: @image-url("../icons/sort.svg");
+            order: Lists.order;
+            label: Lists.order-said;
+            enabled: Lists.view == 0;
+            clicked => {
+                Lists.next-order();
+            }
+        }
+        // Lists ticked to be done something to together, and back from that.
+        if !root.paged: ControlIcon {
+            label: Lists.select-said;
+            on: Lists.ticking;
+            enabled: Lists.view == 0;
+            mark: Marks.select;
+            clicked => {
+                Lists.select();
+            }
+        }
+    }
+}

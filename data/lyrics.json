@@ -1,0 +1,3500 @@
+{
+  "parsed": [
+    {
+      "text": "[ar:Nobody]\n[ti:Made Up]\n[00:01.00]First line\n[00:04.50][01:10.25]Chorus again\n[00:08.123]Third\n[00:12.00]\n[00:13.00]After a pause [00:20.00] inside\n[1:02:50]Long one\nno stamp at all\n  [00:30.00]indented stamp",
+      "lines": [
+        {
+          "at": 1,
+          "text": "First line"
+        },
+        {
+          "at": 4.5,
+          "text": "Chorus again"
+        },
+        {
+          "at": 8.123,
+          "text": "Third"
+        },
+        {
+          "at": 12,
+          "text": ""
+        },
+        {
+          "at": 13,
+          "text": "After a pause [00:20.00] inside"
+        },
+        {
+          "at": 62.5,
+          "text": "Long one"
+        },
+        {
+          "at": 70.25,
+          "text": "Chorus again"
+        }
+      ],
+      "synced": true,
+      "at": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0.99,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4.5,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          8.123,
+          2
+        ],
+        [
+          62.5,
+          5
+        ],
+        [
+          70.25,
+          6
+        ],
+        [
+          100,
+          6
+        ],
+        [
+          6000,
+          6
+        ]
+      ]
+    },
+    {
+      "text": "[00:02.5]Tenths\r\n[00:01:7]Colon fraction\r\n[100:00]Hundred minutes\r\n[0:3]short\r\n[00:05.00]  spaced words  ",
+      "lines": [
+        {
+          "at": 1.7,
+          "text": "Colon fraction"
+        },
+        {
+          "at": 2.5,
+          "text": "Tenths"
+        },
+        {
+          "at": 3,
+          "text": "short"
+        },
+        {
+          "at": 5,
+          "text": "spaced words"
+        },
+        {
+          "at": 6000,
+          "text": "Hundred minutes"
+        }
+      ],
+      "synced": true,
+      "at": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0.99,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          4.5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          8.123,
+          3
+        ],
+        [
+          62.5,
+          3
+        ],
+        [
+          70.25,
+          3
+        ],
+        [
+          100,
+          3
+        ],
+        [
+          6000,
+          4
+        ]
+      ]
+    },
+    {
+      "text": "Plain words\nwith no times",
+      "lines": [],
+      "synced": false,
+      "at": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0.99,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          4.5,
+          -1
+        ],
+        [
+          5,
+          -1
+        ],
+        [
+          8.123,
+          -1
+        ],
+        [
+          62.5,
+          -1
+        ],
+        [
+          70.25,
+          -1
+        ],
+        [
+          100,
+          -1
+        ],
+        [
+          6000,
+          -1
+        ]
+      ]
+    },
+    {
+      "text": "",
+      "lines": [],
+      "synced": false,
+      "at": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0.99,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          4.5,
+          -1
+        ],
+        [
+          5,
+          -1
+        ],
+        [
+          8.123,
+          -1
+        ],
+        [
+          62.5,
+          -1
+        ],
+        [
+          70.25,
+          -1
+        ],
+        [
+          100,
+          -1
+        ],
+        [
+          6000,
+          -1
+        ]
+      ]
+    },
+    {
+      "text": "[00:03.00]Same time\n[00:03.00]Same time again\n[00:01.00]Earlier",
+      "lines": [
+        {
+          "at": 1,
+          "text": "Earlier"
+        },
+        {
+          "at": 3,
+          "text": "Same time"
+        },
+        {
+          "at": 3,
+          "text": "Same time again"
+        }
+      ],
+      "synced": true,
+      "at": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0.99,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4.5,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          8.123,
+          2
+        ],
+        [
+          62.5,
+          2
+        ],
+        [
+          70.25,
+          2
+        ],
+        [
+          100,
+          2
+        ],
+        [
+          6000,
+          2
+        ]
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "text": "﻿a\r\nb\rc\nd",
+      "clean": "a\nb\nc\nd",
+      "timed": false,
+      "offset": 0,
+      "lyrics": {
+        "synced": null,
+        "plain": "a\nb\nc\nd"
+      }
+    },
+    {
+      "text": "\n\nfirst  \n\nsecond\t\n\n",
+      "clean": "first\n\nsecond",
+      "timed": false,
+      "offset": 0,
+      "lyrics": {
+        "synced": null,
+        "plain": "first\n\nsecond"
+      }
+    },
+    {
+      "text": "[ar:LiSA]\n[ti:Gurenge]\n[00:01.00]One\n[00:05.00]Two",
+      "clean": "[ar:LiSA]\n[ti:Gurenge]\n[00:01.00]One\n[00:05.00]Two",
+      "timed": true,
+      "offset": 0,
+      "lyrics": {
+        "synced": "[ar:LiSA]\n[ti:Gurenge]\n[00:01.00]One\n[00:05.00]Two",
+        "plain": null
+      }
+    },
+    {
+      "text": "[00:01.00]One\n[00:04.00]\n[00:05.00]Two",
+      "clean": "[00:01.00]One\n[00:04.00]\n[00:05.00]Two",
+      "timed": true,
+      "offset": 0,
+      "lyrics": {
+        "synced": "[00:01.00]One\n[00:04.00]\n[00:05.00]Two",
+        "plain": null
+      }
+    },
+    {
+      "text": "[0:30] slowly\nThe first line\nThe second line\nThe third",
+      "clean": "[0:30] slowly\nThe first line\nThe second line\nThe third",
+      "timed": false,
+      "offset": 0,
+      "lyrics": {
+        "synced": null,
+        "plain": "[0:30] slowly\nThe first line\nThe second line\nThe third"
+      }
+    },
+    {
+      "text": "Just words\nand more",
+      "clean": "Just words\nand more",
+      "timed": false,
+      "offset": 0,
+      "lyrics": {
+        "synced": null,
+        "plain": "Just words\nand more"
+      }
+    },
+    {
+      "text": "[ar:Somebody]\n[ti:Something]",
+      "clean": "[ar:Somebody]\n[ti:Something]",
+      "timed": false,
+      "offset": 0,
+      "lyrics": {
+        "synced": null,
+        "plain": "[ar:Somebody]\n[ti:Something]"
+      }
+    },
+    {
+      "text": "[00:01.00]One\r\n[00:02.00]Two\r\n",
+      "clean": "[00:01.00]One\n[00:02.00]Two",
+      "timed": true,
+      "offset": 0,
+      "lyrics": {
+        "synced": "[00:01.00]One\n[00:02.00]Two",
+        "plain": null
+      }
+    },
+    {
+      "text": "[00:01.00]<00:01.00>One <00:01.50>two",
+      "clean": "[00:01.00]<00:01.00>One <00:01.50>two",
+      "timed": true,
+      "offset": 0,
+      "lyrics": {
+        "synced": "[00:01.00]One two",
+        "plain": null
+      }
+    },
+    {
+      "text": "Words\r\nMore words",
+      "clean": "Words\nMore words",
+      "timed": false,
+      "offset": 0,
+      "lyrics": {
+        "synced": null,
+        "plain": "Words\nMore words"
+      }
+    },
+    {
+      "text": " \r\n\t",
+      "clean": "",
+      "timed": false,
+      "offset": 0,
+      "lyrics": null
+    },
+    {
+      "text": "[offset:+500]\n[00:01.00]a",
+      "clean": "[offset:+500]\n[00:01.00]a",
+      "timed": true,
+      "offset": -500,
+      "lyrics": {
+        "synced": "[offset:+500]\n[00:01.00]a",
+        "plain": null
+      }
+    },
+    {
+      "text": "[offset: -250]\n[00:01.00]a",
+      "clean": "[offset: -250]\n[00:01.00]a",
+      "timed": true,
+      "offset": 250,
+      "lyrics": {
+        "synced": "[offset: -250]\n[00:01.00]a",
+        "plain": null
+      }
+    },
+    {
+      "text": "[OFFSET:+0]\n[00:01.00]a",
+      "clean": "[OFFSET:+0]\n[00:01.00]a",
+      "timed": true,
+      "offset": 0,
+      "lyrics": {
+        "synced": "[OFFSET:+0]\n[00:01.00]a",
+        "plain": null
+      }
+    },
+    {
+      "text": "[00:01.00]a\n[Offset:  120 ]",
+      "clean": "[00:01.00]a\n[Offset:  120 ]",
+      "timed": true,
+      "offset": -120,
+      "lyrics": {
+        "synced": "[00:01.00]a\n[Offset:  120 ]",
+        "plain": null
+      }
+    },
+    {
+      "text": "[offset:1.5]\n[00:01.00]a",
+      "clean": "[offset:1.5]\n[00:01.00]a",
+      "timed": true,
+      "offset": 0,
+      "lyrics": {
+        "synced": "[offset:1.5]\n[00:01.00]a",
+        "plain": null
+      }
+    },
+    {
+      "text": "[#a comment]\n[00:01.00]a\nb",
+      "clean": "[#a comment]\n[00:01.00]a\nb",
+      "timed": true,
+      "offset": 0,
+      "lyrics": {
+        "synced": "[#a comment]\n[00:01.00]a\nb",
+        "plain": null
+      }
+    },
+    {
+      "text": "[00:01.00]a\nb\nc",
+      "clean": "[00:01.00]a\nb\nc",
+      "timed": false,
+      "offset": 0,
+      "lyrics": {
+        "synced": null,
+        "plain": "[00:01.00]a\nb\nc"
+      }
+    },
+    {
+      "text": "  [00:01.00]  a  \n[00:02.00]b",
+      "clean": "  [00:01.00]  a\n[00:02.00]b",
+      "timed": true,
+      "offset": 0,
+      "lyrics": {
+        "synced": "  [00:01.00]  a\n[00:02.00]b",
+        "plain": null
+      }
+    }
+  ],
+  "sylt": [
+    {
+      "entries": [
+        {
+          "ms": 1000,
+          "text": "Hello there"
+        },
+        {
+          "ms": 3000,
+          "text": "Second\nline"
+        },
+        {
+          "ms": 2000,
+          "text": "Between"
+        }
+      ],
+      "lrc": "[00:01.00]Hello there\n[00:02.00]Between\n[00:03.00]Second line"
+    },
+    {
+      "entries": [
+        {
+          "ms": 500,
+          "text": "Ka"
+        },
+        {
+          "ms": 700,
+          "text": "ra"
+        },
+        {
+          "ms": 900,
+          "text": "o"
+        },
+        {
+          "ms": 2000,
+          "text": "\nke"
+        },
+        {
+          "ms": 2300,
+          "text": "\r\nNext "
+        }
+      ],
+      "lrc": "[00:00.50]Karao\n[00:02.00]ke\n[00:02.30]Next"
+    },
+    {
+      "entries": [
+        {
+          "ms": -5,
+          "text": "gone"
+        },
+        {
+          "ms": 1234.5,
+          "text": "kept"
+        },
+        {
+          "ms": 61005,
+          "text": "minute"
+        }
+      ],
+      "lrc": "[00:01.23]kept\n[01:01.01]minute"
+    },
+    {
+      "entries": [
+        {
+          "ms": 10,
+          "text": "  "
+        },
+        {
+          "ms": 20,
+          "text": ""
+        }
+      ],
+      "lrc": null
+    },
+    {
+      "entries": [
+        {
+          "ms": 3725999,
+          "text": "past the hour"
+        }
+      ],
+      "lrc": "[62:06.00]past the hour"
+    }
+  ],
+  "embedded": [
+    {
+      "said": null,
+      "lyrics": null
+    },
+    {
+      "said": [],
+      "lyrics": null
+    },
+    {
+      "said": [
+        "text",
+        "[00:01.00]a\n[00:02.00]b",
+        "text",
+        "plain words"
+      ],
+      "lyrics": {
+        "synced": "[00:01.00]a\n[00:02.00]b",
+        "plain": "plain words"
+      }
+    },
+    {
+      "said": [
+        "text",
+        "plain first",
+        "text",
+        "plain second",
+        "text",
+        "[00:01.00]timed"
+      ],
+      "lyrics": {
+        "synced": "[00:01.00]timed",
+        "plain": "plain first"
+      }
+    },
+    {
+      "said": [
+        "sylt",
+        "1000\tHello",
+        "sylt",
+        "2000\tWorld",
+        "text",
+        "[00:05.00]from a field",
+        "text",
+        "words too"
+      ],
+      "lyrics": {
+        "synced": "[00:01.00]Hello\n[00:02.00]World",
+        "plain": "words too"
+      }
+    },
+    {
+      "said": [
+        "text",
+        "  "
+      ],
+      "lyrics": null
+    },
+    {
+      "said": [
+        "sylt",
+        "bad",
+        "sylt",
+        "\tno time",
+        "text",
+        "kept"
+      ],
+      "lyrics": {
+        "synced": null,
+        "plain": "kept"
+      }
+    },
+    {
+      "said": [
+        "sylt",
+        "100\t ",
+        "text",
+        "[00:09.00]field"
+      ],
+      "lyrics": {
+        "synced": "[00:09.00]field",
+        "plain": null
+      }
+    },
+    {
+      "said": [
+        "text"
+      ],
+      "lyrics": null
+    }
+  ],
+  "siblings": [
+    {
+      "song": "Song.mp3",
+      "files": [
+        "song.LRC",
+        "Song.lrc",
+        "Song.mp3.lrc",
+        "Song.txt",
+        "Other.lrc"
+      ],
+      "chosen": "Song.lrc"
+    },
+    {
+      "song": "Song.mp3",
+      "files": [
+        "song.LRC",
+        "Song.txt"
+      ],
+      "chosen": "song.LRC"
+    },
+    {
+      "song": "Song.mp3",
+      "files": [
+        "Song.mp3.lrc",
+        "SONG.MP3.LRC",
+        "Song.txt"
+      ],
+      "chosen": "Song.mp3.lrc"
+    },
+    {
+      "song": "Song.mp3",
+      "files": [
+        "Song.txt",
+        "song.txt"
+      ],
+      "chosen": "Song.txt"
+    },
+    {
+      "song": "Song.mp3",
+      "files": [
+        ".lrc",
+        "Song",
+        "Song.lyrics",
+        "Song.mp3"
+      ],
+      "chosen": null
+    },
+    {
+      "song": "Café.flac",
+      "files": [
+        "Café.lrc"
+      ],
+      "chosen": "Café.lrc"
+    },
+    {
+      "song": "noext",
+      "files": [
+        "noext.lrc",
+        "noext.txt"
+      ],
+      "chosen": "noext.lrc"
+    },
+    {
+      "song": ".hidden",
+      "files": [
+        ".hidden.lrc"
+      ],
+      "chosen": ".hidden.lrc"
+    },
+    {
+      "song": "İz.opus",
+      "files": [
+        "iz.lrc",
+        "İz.lrc"
+      ],
+      "chosen": "İz.lrc"
+    }
+  ],
+  "settled": [
+    {
+      "kept": null,
+      "found": null,
+      "settled": {
+        "kind": "ask"
+      }
+    },
+    {
+      "kept": null,
+      "found": {
+        "lyrics": {
+          "synced": "[00:01.00]a",
+          "plain": null
+        },
+        "source": "file"
+      },
+      "settled": {
+        "kind": "write",
+        "found": {
+          "lyrics": {
+            "synced": "[00:01.00]a",
+            "plain": null
+          },
+          "source": "file"
+        }
+      }
+    },
+    {
+      "kept": {
+        "lyrics": {
+          "synced": "[00:01.00]a",
+          "plain": null
+        },
+        "source": "manual"
+      },
+      "found": {
+        "lyrics": {
+          "synced": null,
+          "plain": "b"
+        },
+        "source": "lrc"
+      },
+      "settled": {
+        "kind": "keep"
+      }
+    },
+    {
+      "kept": {
+        "lyrics": {
+          "synced": "[00:01.00]a",
+          "plain": null
+        },
+        "source": "manual"
+      },
+      "found": null,
+      "settled": {
+        "kind": "keep"
+      }
+    },
+    {
+      "kept": {
+        "lyrics": {
+          "synced": "[00:01.00]a",
+          "plain": null
+        },
+        "source": "file"
+      },
+      "found": {
+        "lyrics": {
+          "synced": "[00:01.00]a",
+          "plain": null
+        },
+        "source": "file"
+      },
+      "settled": {
+        "kind": "keep"
+      }
+    },
+    {
+      "kept": {
+        "lyrics": {
+          "synced": "[00:01.00]a",
+          "plain": null
+        },
+        "source": "file"
+      },
+      "found": {
+        "lyrics": {
+          "synced": "[00:01.00]a",
+          "plain": null
+        },
+        "source": "lrc"
+      },
+      "settled": {
+        "kind": "write",
+        "found": {
+          "lyrics": {
+            "synced": "[00:01.00]a",
+            "plain": null
+          },
+          "source": "lrc"
+        }
+      }
+    },
+    {
+      "kept": {
+        "lyrics": {
+          "synced": "[00:01.00]a",
+          "plain": null
+        },
+        "source": "lrc"
+      },
+      "found": {
+        "lyrics": {
+          "synced": null,
+          "plain": "b"
+        },
+        "source": "lrc"
+      },
+      "settled": {
+        "kind": "write",
+        "found": {
+          "lyrics": {
+            "synced": null,
+            "plain": "b"
+          },
+          "source": "lrc"
+        }
+      }
+    },
+    {
+      "kept": {
+        "lyrics": {
+          "synced": "[00:01.00]a",
+          "plain": null
+        },
+        "source": "lookup"
+      },
+      "found": {
+        "lyrics": {
+          "synced": "[00:01.00]a",
+          "plain": null
+        },
+        "source": "file"
+      },
+      "settled": {
+        "kind": "write",
+        "found": {
+          "lyrics": {
+            "synced": "[00:01.00]a",
+            "plain": null
+          },
+          "source": "file"
+        }
+      }
+    },
+    {
+      "kept": {
+        "lyrics": {
+          "synced": "[00:01.00]a",
+          "plain": null
+        },
+        "source": "file"
+      },
+      "found": null,
+      "settled": {
+        "kind": "forget"
+      }
+    },
+    {
+      "kept": {
+        "lyrics": {
+          "synced": "[00:01.00]a",
+          "plain": null
+        },
+        "source": "lrc"
+      },
+      "found": null,
+      "settled": {
+        "kind": "forget"
+      }
+    },
+    {
+      "kept": {
+        "lyrics": {
+          "synced": "[00:01.00]a",
+          "plain": null
+        },
+        "source": "lookup"
+      },
+      "found": null,
+      "settled": {
+        "kind": "keep"
+      }
+    }
+  ],
+  "folders": [
+    {
+      "raw": null,
+      "folders": [],
+      "written": "[]"
+    },
+    {
+      "raw": "",
+      "folders": [],
+      "written": "[]"
+    },
+    {
+      "raw": "not json",
+      "folders": [],
+      "written": "[]"
+    },
+    {
+      "raw": "{}",
+      "folders": [],
+      "written": "[]"
+    },
+    {
+      "raw": "[]",
+      "folders": [],
+      "written": "[]"
+    },
+    {
+      "raw": "[{\"uri\":\"a\",\"label\":\"A\"},{\"uri\":\"a\"},{\"uri\":\"\"},5,null,{\"uri\":\"b\"},{\"uri\":\"c\",\"label\":\"\"},{\"label\":\"x\"}]",
+      "folders": [
+        {
+          "uri": "a",
+          "label": "A"
+        },
+        {
+          "uri": "b",
+          "label": "b"
+        },
+        {
+          "uri": "c",
+          "label": "c"
+        }
+      ],
+      "written": "[{\"uri\":\"a\",\"label\":\"A\"},{\"uri\":\"b\",\"label\":\"b\"},{\"uri\":\"c\",\"label\":\"c\"}]"
+    },
+    {
+      "raw": "[{\"uri\":\"file:///home/k/M%C3%BCzik/\",\"label\":\"~/Müzik \\\"Ü\\\" / €\"},{\"label\":\"no uri\",\"uri\":\"/abs/path\"}]",
+      "folders": [
+        {
+          "uri": "file:///home/k/M%C3%BCzik/",
+          "label": "~/Müzik \"Ü\" / €"
+        },
+        {
+          "uri": "/abs/path",
+          "label": "no uri"
+        }
+      ],
+      "written": "[{\"uri\":\"file:///home/k/M%C3%BCzik/\",\"label\":\"~/Müzik \\\"Ü\\\" / €\"},{\"uri\":\"/abs/path\",\"label\":\"no uri\"}]"
+    }
+  ],
+  "decoded": [
+    {
+      "bytes": [
+        239,
+        187,
+        191,
+        91,
+        48,
+        48,
+        58,
+        48,
+        49,
+        46,
+        48,
+        48,
+        93,
+        197,
+        158,
+        97,
+        114,
+        107,
+        196,
+        177,
+        10
+      ],
+      "text": "[00:01.00]Şarkı\n"
+    },
+    {
+      "bytes": [
+        91,
+        48,
+        48,
+        58,
+        48,
+        49,
+        46,
+        48,
+        48,
+        93,
+        195,
+        156,
+        110,
+        108,
+        195,
+        188,
+        32,
+        226,
+        128,
+        148,
+        32,
+        115,
+        195,
+        182,
+        122,
+        10
+      ],
+      "text": "[00:01.00]Ünlü — söz\n"
+    },
+    {
+      "bytes": [
+        255,
+        254,
+        91,
+        0,
+        48,
+        0,
+        48,
+        0,
+        58,
+        0,
+        48,
+        0,
+        49,
+        0,
+        46,
+        0,
+        48,
+        0,
+        48,
+        0,
+        93,
+        0,
+        199,
+        0,
+        97,
+        0,
+        32,
+        0,
+        118,
+        0,
+        97,
+        0,
+        13,
+        0,
+        10,
+        0
+      ],
+      "text": "[00:01.00]Ça va\r\n"
+    },
+    {
+      "bytes": [
+        254,
+        255,
+        0,
+        91,
+        0,
+        48,
+        0,
+        48,
+        0,
+        58,
+        0,
+        48,
+        0,
+        49,
+        0,
+        46,
+        0,
+        48,
+        0,
+        48,
+        0,
+        93,
+        0,
+        199,
+        0,
+        97,
+        0,
+        32,
+        0,
+        118,
+        0,
+        97,
+        0,
+        13,
+        0,
+        10
+      ],
+      "text": "[00:01.00]Ça va\r\n"
+    },
+    {
+      "bytes": [
+        91,
+        0,
+        48,
+        0,
+        48,
+        0,
+        58,
+        0,
+        48,
+        0,
+        49,
+        0,
+        46,
+        0,
+        48,
+        0,
+        48,
+        0,
+        93,
+        0,
+        112,
+        0,
+        108,
+        0,
+        97,
+        0,
+        105,
+        0,
+        110,
+        0,
+        32,
+        0,
+        97,
+        0,
+        115,
+        0,
+        99,
+        0,
+        105,
+        0,
+        105,
+        0,
+        32,
+        0,
+        119,
+        0,
+        111,
+        0,
+        114,
+        0,
+        100,
+        0,
+        115,
+        0,
+        10,
+        0
+      ],
+      "text": "[00:01.00]plain ascii words\n"
+    },
+    {
+      "bytes": [
+        0,
+        91,
+        0,
+        48,
+        0,
+        48,
+        0,
+        58,
+        0,
+        48,
+        0,
+        49,
+        0,
+        46,
+        0,
+        48,
+        0,
+        48,
+        0,
+        93,
+        0,
+        112,
+        0,
+        108,
+        0,
+        97,
+        0,
+        105,
+        0,
+        110,
+        0,
+        32,
+        0,
+        97,
+        0,
+        115,
+        0,
+        99,
+        0,
+        105,
+        0,
+        105,
+        0,
+        32,
+        0,
+        119,
+        0,
+        111,
+        0,
+        114,
+        0,
+        100,
+        0,
+        115,
+        0,
+        10
+      ],
+      "text": "[00:01.00]plain ascii words\n"
+    },
+    {
+      "bytes": [
+        99,
+        97,
+        102,
+        233,
+        32,
+        147,
+        113,
+        117,
+        111,
+        116,
+        101,
+        100,
+        148,
+        32,
+        128
+      ],
+      "text": "café “quoted” €"
+    },
+    {
+      "bytes": [
+        91,
+        48,
+        48,
+        58,
+        48,
+        49,
+        46,
+        48,
+        48,
+        93,
+        196,
+        227,
+        186,
+        195,
+        202,
+        192,
+        189,
+        231,
+        10
+      ],
+      "text": null
+    },
+    {
+      "bytes": [
+        119,
+        111,
+        114,
+        100,
+        115,
+        1,
+        109,
+        111,
+        114,
+        101
+      ],
+      "text": null
+    },
+    {
+      "bytes": [
+        101,
+        110,
+        100,
+        115,
+        32,
+        105,
+        110,
+        32,
+        110,
+        111,
+        116,
+        104,
+        105,
+        110,
+        103,
+        0,
+        0
+      ],
+      "text": "ends in nothing"
+    },
+    {
+      "bytes": [
+        192,
+        128,
+        65
+      ],
+      "text": null
+    },
+    {
+      "bytes": [
+        237,
+        160,
+        128
+      ],
+      "text": null
+    },
+    {
+      "bytes": [
+        244,
+        144,
+        128,
+        128
+      ],
+      "text": null
+    },
+    {
+      "bytes": [
+        226,
+        130
+      ],
+      "text": null
+    },
+    {
+      "bytes": [
+        116,
+        97,
+        98,
+        9,
+        97,
+        110,
+        100,
+        12,
+        102,
+        111,
+        114,
+        109
+      ],
+      "text": "tab\tand\fform"
+    },
+    {
+      "bytes": [],
+      "text": ""
+    },
+    {
+      "bytes": [
+        65,
+        0
+      ],
+      "text": "A"
+    }
+  ],
+  "offsets": [
+    [
+      "1,5",
+      1500
+    ],
+    [
+      "-0.25",
+      -250
+    ],
+    [
+      "+2",
+      2000
+    ],
+    [
+      ".5",
+      500
+    ],
+    [
+      "5.",
+      5000
+    ],
+    [
+      "",
+      null
+    ],
+    [
+      " ",
+      null
+    ],
+    [
+      "abc",
+      null
+    ],
+    [
+      "0x10",
+      null
+    ],
+    [
+      "1e3",
+      null
+    ],
+    [
+      "61",
+      60000
+    ],
+    [
+      "-75",
+      -60000
+    ],
+    [
+      "1.234",
+      1230
+    ],
+    [
+      "0.005",
+      10
+    ],
+    [
+      "-0.005",
+      0
+    ],
+    [
+      "0.015",
+      20
+    ],
+    [
+      "1,5,0",
+      null
+    ],
+    [
+      " 2 ",
+      2000
+    ],
+    [
+      "+-1",
+      null
+    ],
+    [
+      "-.5",
+      -500
+    ]
+  ],
+  "ranked": [
+    {
+      "duration": 240,
+      "order": [
+        3,
+        2,
+        6,
+        4,
+        5,
+        7,
+        1
+      ],
+      "same": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "duration": null,
+      "order": [
+        3,
+        4,
+        5,
+        7,
+        1,
+        2,
+        6
+      ],
+      "same": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "duration": 0,
+      "order": [
+        3,
+        4,
+        5,
+        7,
+        1,
+        2,
+        6
+      ],
+      "same": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "duration": 300,
+      "order": [
+        7,
+        3,
+        4,
+        5,
+        1,
+        2,
+        6
+      ],
+      "same": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    }
+  ],
+  "fetches": [
+    {
+      "name": "exact",
+      "track": {
+        "title": "A Made Up Song",
+        "artist": "Nobody Real",
+        "album": "Some Record",
+        "durationSec": 200.4
+      },
+      "rules": [
+        {
+          "path": "get",
+          "when": {
+            "album_name": "Some Record",
+            "duration": "200"
+          },
+          "body": {
+            "id": 1,
+            "trackName": "A Made Up Song",
+            "artistName": "Nobody Real",
+            "albumName": null,
+            "duration": 200,
+            "instrumental": false,
+            "plainLyrics": "One made up line\nAnother",
+            "syncedLyrics": "[00:01.00]One made up line\n[00:03.00]Another"
+          }
+        }
+      ],
+      "asked": [
+        "https://lrclib.net/api/get?artist_name=Nobody%20Real&track_name=A%20Made%20Up%20Song&album_name=Some%20Record&duration=200"
+      ],
+      "found": {
+        "plain": "One made up line\nAnother",
+        "synced": "[00:01.00]One made up line\n[00:03.00]Another"
+      }
+    },
+    {
+      "name": "no album",
+      "track": {
+        "title": "A Made Up Song",
+        "artist": "Nobody Real",
+        "album": "Wrong Record",
+        "durationSec": 199.5
+      },
+      "rules": [
+        {
+          "path": "get",
+          "when": {
+            "album_name": "Wrong Record"
+          },
+          "status": 404
+        },
+        {
+          "path": "get",
+          "when": {
+            "duration": "200"
+          },
+          "body": {
+            "id": 1,
+            "trackName": "A Made Up Song",
+            "artistName": "Nobody Real",
+            "albumName": null,
+            "duration": 200,
+            "instrumental": false,
+            "plainLyrics": "Plain only",
+            "syncedLyrics": null
+          }
+        }
+      ],
+      "asked": [
+        "https://lrclib.net/api/get?artist_name=Nobody%20Real&track_name=A%20Made%20Up%20Song&album_name=Wrong%20Record&duration=200",
+        "https://lrclib.net/api/get?artist_name=Nobody%20Real&track_name=A%20Made%20Up%20Song&duration=200"
+      ],
+      "found": {
+        "plain": "Plain only",
+        "synced": null
+      }
+    },
+    {
+      "name": "packaging",
+      "track": {
+        "title": "Nobody Real - A Made Up Song (Official Video)",
+        "artist": "Nobody Real",
+        "album": null,
+        "durationSec": 210
+      },
+      "rules": [
+        {
+          "path": "get",
+          "body": {
+            "id": 1,
+            "trackName": "A Made Up Song",
+            "artistName": "Nobody Real",
+            "albumName": null,
+            "duration": 200,
+            "instrumental": true,
+            "plainLyrics": null,
+            "syncedLyrics": null
+          }
+        },
+        {
+          "path": "search",
+          "body": [
+            {
+              "id": 2,
+              "trackName": "A Made Up Song",
+              "artistName": "Nobody Real",
+              "albumName": null,
+              "duration": 230,
+              "instrumental": false,
+              "plainLyrics": "too long",
+              "syncedLyrics": null
+            },
+            {
+              "id": 3,
+              "trackName": "A Made Up Song",
+              "artistName": "Nobody Real",
+              "albumName": null,
+              "duration": null,
+              "instrumental": false,
+              "plainLyrics": "no length",
+              "syncedLyrics": null
+            },
+            {
+              "id": 4,
+              "trackName": "Something Else Entirely",
+              "artistName": "Nobody Real",
+              "albumName": null,
+              "duration": 211,
+              "instrumental": false,
+              "plainLyrics": "other song",
+              "syncedLyrics": null
+            },
+            {
+              "id": 5,
+              "trackName": "A Made Up Song",
+              "artistName": "Nobody Real",
+              "albumName": null,
+              "duration": 208,
+              "instrumental": true,
+              "plainLyrics": null,
+              "syncedLyrics": null
+            },
+            {
+              "id": 6,
+              "trackName": "A Made Up Song",
+              "artistName": "Nobody Real",
+              "albumName": null,
+              "duration": 212.5,
+              "instrumental": false,
+              "plainLyrics": "the words",
+              "syncedLyrics": "not timed at all"
+            }
+          ]
+        }
+      ],
+      "asked": [
+        "https://lrclib.net/api/get?artist_name=Nobody%20Real&track_name=A%20Made%20Up%20Song&duration=210",
+        "https://lrclib.net/api/get?artist_name=Nobody%20Real&track_name=A%20Made%20Up%20Song%20(Official%20Video)&duration=210",
+        "https://lrclib.net/api/get?artist_name=Nobody%20Real&track_name=Nobody%20Real%20-%20A%20Made%20Up%20Song%20(Official%20Video)&duration=210",
+        "https://lrclib.net/api/get?artist_name=Nobody%20Real&track_name=A%20Made%20Up%20Song",
+        "https://lrclib.net/api/get?artist_name=Nobody%20Real&track_name=A%20Made%20Up%20Song%20(Official%20Video)",
+        "https://lrclib.net/api/get?artist_name=Nobody%20Real&track_name=Nobody%20Real%20-%20A%20Made%20Up%20Song%20(Official%20Video)",
+        "https://lrclib.net/api/search?artist_name=Nobody%20Real&track_name=A%20Made%20Up%20Song"
+      ],
+      "found": {
+        "plain": "the words",
+        "synced": null
+      }
+    },
+    {
+      "name": "named in the title",
+      "track": {
+        "title": "Nobody Real - Another Made Up Song",
+        "artist": null,
+        "album": null,
+        "durationSec": 180
+      },
+      "rules": [
+        {
+          "path": "get",
+          "when": {
+            "artist_name": "Nobody Real",
+            "track_name": "Another Made Up Song"
+          },
+          "body": {
+            "id": 1,
+            "trackName": "A Made Up Song",
+            "artistName": "Nobody Real",
+            "albumName": null,
+            "duration": 200,
+            "instrumental": false,
+            "plainLyrics": null,
+            "syncedLyrics": "[00:01.00]One made up line\n[00:03.00]Another"
+          }
+        }
+      ],
+      "asked": [
+        "https://lrclib.net/api/get?artist_name=Nobody%20Real&track_name=Another%20Made%20Up%20Song&duration=180"
+      ],
+      "found": {
+        "plain": null,
+        "synced": "[00:01.00]One made up line\n[00:03.00]Another"
+      }
+    },
+    {
+      "name": "no artist at all",
+      "track": {
+        "title": "Lonely Made Up Title",
+        "artist": null,
+        "album": null,
+        "durationSec": null
+      },
+      "rules": [
+        {
+          "path": "search",
+          "body": [
+            {
+              "id": 1,
+              "trackName": "Lonely Made Up Title",
+              "artistName": "Whoever",
+              "albumName": null,
+              "duration": 99,
+              "instrumental": false,
+              "plainLyrics": "found by name",
+              "syncedLyrics": null
+            }
+          ]
+        }
+      ],
+      "asked": [
+        "https://lrclib.net/api/search?q=Lonely%20Made%20Up%20Title"
+      ],
+      "found": {
+        "plain": "found by name",
+        "synced": null
+      }
+    },
+    {
+      "name": "nothing to narrow by",
+      "track": {
+        "title": "Bare Song",
+        "artist": "Bare Artist",
+        "album": null,
+        "durationSec": null
+      },
+      "rules": [],
+      "asked": [
+        "https://lrclib.net/api/get?artist_name=Bare%20Artist&track_name=Bare%20Song",
+        "https://lrclib.net/api/search?artist_name=Bare%20Artist&track_name=Bare%20Song"
+      ],
+      "found": null
+    },
+    {
+      "name": "empty record",
+      "track": {
+        "title": "Gaps",
+        "artist": "Nobody Real",
+        "album": "R",
+        "durationSec": 100
+      },
+      "rules": [
+        {
+          "path": "get",
+          "when": {
+            "album_name": "R"
+          },
+          "body": {
+            "id": 1,
+            "trackName": "A Made Up Song",
+            "artistName": "Nobody Real",
+            "albumName": null,
+            "duration": 200,
+            "instrumental": false,
+            "plainLyrics": null,
+            "syncedLyrics": null
+          }
+        },
+        {
+          "path": "get",
+          "body": {
+            "id": 1,
+            "trackName": "A Made Up Song",
+            "artistName": "Nobody Real",
+            "albumName": null,
+            "duration": 200,
+            "instrumental": false,
+            "plainLyrics": "second entry",
+            "syncedLyrics": null
+          }
+        }
+      ],
+      "asked": [
+        "https://lrclib.net/api/get?artist_name=Nobody%20Real&track_name=Gaps&album_name=R&duration=100",
+        "https://lrclib.net/api/get?artist_name=Nobody%20Real&track_name=Gaps&duration=100"
+      ],
+      "found": {
+        "plain": "second entry",
+        "synced": null
+      }
+    },
+    {
+      "name": "unreachable",
+      "track": {
+        "title": "Offline Song",
+        "artist": "Nobody Real",
+        "album": null,
+        "durationSec": 100
+      },
+      "rules": [
+        {
+          "path": "get",
+          "fail": "network"
+        }
+      ],
+      "asked": [
+        "https://lrclib.net/api/get?artist_name=Nobody%20Real&track_name=Offline%20Song&duration=100"
+      ],
+      "failed": "unreachable"
+    },
+    {
+      "name": "server error",
+      "track": {
+        "title": "Broken Song",
+        "artist": "Nobody Real",
+        "album": null,
+        "durationSec": 100
+      },
+      "rules": [
+        {
+          "path": "get",
+          "status": 500
+        }
+      ],
+      "asked": [
+        "https://lrclib.net/api/get?artist_name=Nobody%20Real&track_name=Broken%20Song&duration=100"
+      ],
+      "failed": "other"
+    },
+    {
+      "name": "unicode",
+      "track": {
+        "title": "Şarkı & Söz / 歌 (Live)",
+        "artist": "Sanatçı+Co",
+        "album": "Albüm?",
+        "durationSec": 61
+      },
+      "rules": [],
+      "asked": [
+        "https://lrclib.net/api/get?artist_name=Sanat%C3%A7%C4%B1%2BCo&track_name=%C5%9Eark%C4%B1%20%26%20S%C3%B6z%20%2F%20%E6%AD%8C%20(Live)&album_name=Alb%C3%BCm%3F&duration=61",
+        "https://lrclib.net/api/get?artist_name=Sanat%C3%A7%C4%B1%2BCo&track_name=%C5%9Eark%C4%B1%20%26%20S%C3%B6z%20%2F%20%E6%AD%8C%20(Live)&duration=61",
+        "https://lrclib.net/api/get?artist_name=Sanat%C3%A7%C4%B1%2BCo&track_name=%C5%9Eark%C4%B1%20%26%20S%C3%B6z%20%2F%20%E6%AD%8C%20(Live)",
+        "https://lrclib.net/api/search?artist_name=Sanat%C3%A7%C4%B1%2BCo&track_name=%C5%9Eark%C4%B1%20%26%20S%C3%B6z%20%2F%20%E6%AD%8C%20(Live)"
+      ],
+      "found": null
+    }
+  ],
+  "searches": [
+    {
+      "query": "  Nobody Real Made Up  ",
+      "rules": [
+        {
+          "path": "search",
+          "when": {
+            "q": "Nobody Real Made Up"
+          },
+          "body": [
+            {
+              "id": 11,
+              "trackName": "A Made Up Song",
+              "artistName": "Nobody Real",
+              "albumName": "Some Record",
+              "duration": 200,
+              "instrumental": false,
+              "plainLyrics": "One made up line\nAnother",
+              "syncedLyrics": "[00:01.00]One made up line\n[00:03.00]Another"
+            },
+            {
+              "id": 12,
+              "trackName": "A Made Up Song",
+              "artistName": "Nobody Real",
+              "albumName": null,
+              "duration": 200,
+              "instrumental": true,
+              "plainLyrics": "hummed",
+              "syncedLyrics": null
+            },
+            {
+              "id": 13,
+              "trackName": "Made Up (Live)",
+              "artistName": "Nobody Real",
+              "albumName": null,
+              "duration": null,
+              "instrumental": false,
+              "plainLyrics": "only plain",
+              "syncedLyrics": null
+            },
+            {
+              "id": 14,
+              "trackName": "A Made Up Song",
+              "artistName": "Nobody Real",
+              "albumName": null,
+              "duration": 200,
+              "instrumental": false,
+              "plainLyrics": null,
+              "syncedLyrics": null
+            },
+            {
+              "id": 15,
+              "trackName": "A Made Up Song",
+              "artistName": "Somebody Else",
+              "albumName": null,
+              "duration": 238.5,
+              "instrumental": false,
+              "plainLyrics": "plain beside",
+              "syncedLyrics": "not timed at all"
+            },
+            {
+              "id": 16,
+              "trackName": "A Made Up Song",
+              "artistName": "Nobody Real",
+              "albumName": null,
+              "duration": 199.6,
+              "instrumental": false,
+              "plainLyrics": null,
+              "syncedLyrics": "[00:01.00]One made up line\n[00:03.00]Another"
+            }
+          ]
+        }
+      ],
+      "asked": [
+        "https://lrclib.net/api/search?q=Nobody%20Real%20Made%20Up"
+      ],
+      "found": [
+        {
+          "id": 11,
+          "title": "A Made Up Song",
+          "artist": "Nobody Real",
+          "album": "Some Record",
+          "durationSec": 200,
+          "synced": true,
+          "lyrics": {
+            "plain": "One made up line\nAnother",
+            "synced": "[00:01.00]One made up line\n[00:03.00]Another"
+          }
+        },
+        {
+          "id": 13,
+          "title": "Made Up (Live)",
+          "artist": "Nobody Real",
+          "album": null,
+          "durationSec": null,
+          "synced": false,
+          "lyrics": {
+            "plain": "only plain",
+            "synced": null
+          }
+        },
+        {
+          "id": 15,
+          "title": "A Made Up Song",
+          "artist": "Somebody Else",
+          "album": null,
+          "durationSec": 238.5,
+          "synced": false,
+          "lyrics": {
+            "plain": "plain beside",
+            "synced": null
+          }
+        },
+        {
+          "id": 16,
+          "title": "A Made Up Song",
+          "artist": "Nobody Real",
+          "album": null,
+          "durationSec": 199.6,
+          "synced": true,
+          "lyrics": {
+            "plain": null,
+            "synced": "[00:01.00]One made up line\n[00:03.00]Another"
+          }
+        }
+      ]
+    },
+    {
+      "query": "   ",
+      "rules": [],
+      "asked": [],
+      "found": []
+    },
+    {
+      "query": "Şarkı & Söz / 歌",
+      "rules": [],
+      "asked": [
+        "https://lrclib.net/api/search?q=%C5%9Eark%C4%B1%20%26%20S%C3%B6z%20%2F%20%E6%AD%8C"
+      ],
+      "found": []
+    },
+    {
+      "query": "Offline",
+      "rules": [
+        {
+          "path": "search",
+          "fail": "network"
+        }
+      ],
+      "asked": [
+        "https://lrclib.net/api/search?q=Offline"
+      ],
+      "failed": "unreachable"
+    },
+    {
+      "query": "Broken",
+      "rules": [
+        {
+          "path": "search",
+          "status": 500
+        }
+      ],
+      "asked": [
+        "https://lrclib.net/api/search?q=Broken"
+      ],
+      "failed": "other"
+    }
+  ],
+  "names": [
+    {
+      "title": "Numb Official Video (Live)",
+      "packaged": "Numb (Live)",
+      "featured": {
+        "title": "Numb Official Video (Live)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Numb (Live)"
+      },
+      "bare": [
+        "Numb Official Video (Live)",
+        "Numb Official Video (Live)",
+        "Numb Official Video (Live)",
+        "Numb Official Video (Live)",
+        "Numb Official Video (Live)",
+        "Numb Official Video (Live)"
+      ]
+    },
+    {
+      "title": "Video Games (Remix)",
+      "packaged": "Video Games (Remix)",
+      "featured": {
+        "title": "Video Games (Remix)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Video Games (Remix)"
+      },
+      "bare": [
+        "Video Games (Remix)",
+        "Video Games (Remix)",
+        "Video Games (Remix)",
+        "Video Games (Remix)",
+        "Video Games (Remix)",
+        "Video Games (Remix)"
+      ]
+    },
+    {
+      "title": "Lyrics (Acoustic)",
+      "packaged": "Lyrics (Acoustic)",
+      "featured": {
+        "title": "Lyrics (Acoustic)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Lyrics (Acoustic)"
+      },
+      "bare": [
+        "Lyrics (Acoustic)",
+        "Lyrics (Acoustic)",
+        "Lyrics (Acoustic)",
+        "Lyrics (Acoustic)",
+        "Lyrics (Acoustic)",
+        "Lyrics (Acoustic)"
+      ]
+    },
+    {
+      "title": "The Monster (Explicit) [Official Video]",
+      "packaged": "The Monster",
+      "featured": {
+        "title": "The Monster (Explicit) [Official Video]",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "The Monster"
+      },
+      "bare": [
+        "The Monster (Explicit) [Official Video]",
+        "The Monster (Explicit) [Official Video]",
+        "The Monster (Explicit) [Official Video]",
+        "The Monster (Explicit) [Official Video]",
+        "The Monster (Explicit) [Official Video]",
+        "The Monster (Explicit) [Official Video]"
+      ]
+    },
+    {
+      "title": "Yetmez (Official Video)",
+      "packaged": "Yetmez",
+      "featured": {
+        "title": "Yetmez (Official Video)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Yetmez"
+      },
+      "bare": [
+        "Yetmez (Official Video)",
+        "Yetmez (Official Video)",
+        "Yetmez (Official Video)",
+        "Yetmez (Official Video)",
+        "Yetmez (Official Video)",
+        "Yetmez (Official Video)"
+      ]
+    },
+    {
+      "title": "Shatter Me (Official Music Video)",
+      "packaged": "Shatter Me",
+      "featured": {
+        "title": "Shatter Me (Official Music Video)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Shatter Me"
+      },
+      "bare": [
+        "Shatter Me (Official Music Video)",
+        "Shatter Me (Official Music Video)",
+        "Shatter Me (Official Music Video)",
+        "Shatter Me (Official Music Video)",
+        "Shatter Me (Official Music Video)",
+        "Shatter Me (Official Music Video)"
+      ]
+    },
+    {
+      "title": "Snake Eyes [Monstercat Release]",
+      "packaged": "Snake Eyes",
+      "featured": {
+        "title": "Snake Eyes [Monstercat Release]",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Snake Eyes"
+      },
+      "bare": [
+        "Snake Eyes [Monstercat Release]",
+        "Snake Eyes [Monstercat Release]",
+        "Snake Eyes [Monstercat Release]",
+        "Snake Eyes [Monstercat Release]",
+        "Snake Eyes [Monstercat Release]",
+        "Snake Eyes [Monstercat Release]"
+      ]
+    },
+    {
+      "title": "Kingslayer (Lyric Video)",
+      "packaged": "Kingslayer",
+      "featured": {
+        "title": "Kingslayer (Lyric Video)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Kingslayer"
+      },
+      "bare": [
+        "Kingslayer (Lyric Video)",
+        "Kingslayer (Lyric Video)",
+        "Kingslayer (Lyric Video)",
+        "Kingslayer (Lyric Video)",
+        "Kingslayer (Lyric Video)",
+        "Kingslayer (Lyric Video)"
+      ]
+    },
+    {
+      "title": "Stan (Long Version)",
+      "packaged": "Stan (Long Version)",
+      "featured": {
+        "title": "Stan (Long Version)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Stan (Long Version)"
+      },
+      "bare": [
+        "Stan (Long Version)",
+        "Stan (Long Version)",
+        "Stan (Long Version)",
+        "Stan (Long Version)",
+        "Stan (Long Version)",
+        "Stan (Long Version)"
+      ]
+    },
+    {
+      "title": "Hikaru Nara (TV Size)",
+      "packaged": "Hikaru Nara (TV Size)",
+      "featured": {
+        "title": "Hikaru Nara (TV Size)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Hikaru Nara (TV Size)"
+      },
+      "bare": [
+        "Hikaru Nara (TV Size)",
+        "Hikaru Nara (TV Size)",
+        "Hikaru Nara (TV Size)",
+        "Hikaru Nara (TV Size)",
+        "Hikaru Nara (TV Size)",
+        "Hikaru Nara (TV Size)"
+      ]
+    },
+    {
+      "title": "Numb (Live)",
+      "packaged": "Numb (Live)",
+      "featured": {
+        "title": "Numb (Live)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Numb (Live)"
+      },
+      "bare": [
+        "Numb (Live)",
+        "Numb (Live)",
+        "Numb (Live)",
+        "Numb (Live)",
+        "Numb (Live)",
+        "Numb (Live)"
+      ]
+    },
+    {
+      "title": "(Official Video)",
+      "packaged": "(Official Video)",
+      "featured": {
+        "title": "(Official Video)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "(Official Video)"
+      },
+      "bare": [
+        "(Official Video)",
+        "(Official Video)",
+        "(Official Video)",
+        "(Official Video)",
+        "(Official Video)",
+        "(Official Video)"
+      ]
+    },
+    {
+      "title": "Numb - Official Audio",
+      "packaged": "Numb",
+      "featured": {
+        "title": "Numb - Official Audio",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Numb"
+      },
+      "bare": [
+        "Numb - Official Audio",
+        "Numb - Official Audio",
+        "Numb - Official Audio",
+        "Numb - Official Audio",
+        "Numb - Official Audio",
+        "Numb - Official Audio"
+      ]
+    },
+    {
+      "title": "Numb | Lyrics",
+      "packaged": "Numb",
+      "featured": {
+        "title": "Numb | Lyrics",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Numb"
+      },
+      "bare": [
+        "Numb | Lyrics",
+        "Numb | Lyrics",
+        "Numb | Lyrics",
+        "Numb | Lyrics",
+        "Numb | Lyrics",
+        "Numb | Lyrics"
+      ]
+    },
+    {
+      "title": "Numb Official Music Video",
+      "packaged": "Numb",
+      "featured": {
+        "title": "Numb Official Music Video",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Numb"
+      },
+      "bare": [
+        "Numb Official Music Video",
+        "Numb Official Music Video",
+        "Numb Official Music Video",
+        "Numb Official Music Video",
+        "Numb Official Music Video",
+        "Numb Official Music Video"
+      ]
+    },
+    {
+      "title": "Berzerk (Official) (Explicit)",
+      "packaged": "Berzerk",
+      "featured": {
+        "title": "Berzerk (Official) (Explicit)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Berzerk"
+      },
+      "bare": [
+        "Berzerk (Official) (Explicit)",
+        "Berzerk (Official) (Explicit)",
+        "Berzerk (Official) (Explicit)",
+        "Berzerk (Official) (Explicit)",
+        "Berzerk (Official) (Explicit)",
+        "Berzerk (Official) (Explicit)"
+      ]
+    },
+    {
+      "title": "Lemon 【MV】",
+      "packaged": "Lemon",
+      "featured": {
+        "title": "Lemon 【MV】",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Lemon"
+      },
+      "bare": [
+        "Lemon 【MV】",
+        "Lemon 【MV】",
+        "Lemon 【MV】",
+        "Lemon 【MV】",
+        "Lemon 【MV】",
+        "Lemon 【MV】"
+      ]
+    },
+    {
+      "title": "Dernière Danse (Clip Officiel)",
+      "packaged": "Dernière Danse",
+      "featured": {
+        "title": "Dernière Danse (Clip Officiel)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Dernière Danse"
+      },
+      "bare": [
+        "Dernière Danse (Clip Officiel)",
+        "Dernière Danse (Clip Officiel)",
+        "Dernière Danse (Clip Officiel)",
+        "Dernière Danse (Clip Officiel)",
+        "Dernière Danse (Clip Officiel)",
+        "Dernière Danse (Clip Officiel)"
+      ]
+    },
+    {
+      "title": "Gülümse (Resmi Video)",
+      "packaged": "Gülümse",
+      "featured": {
+        "title": "Gülümse (Resmi Video)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Gülümse"
+      },
+      "bare": [
+        "Gülümse (Resmi Video)",
+        "Gülümse (Resmi Video)",
+        "Gülümse (Resmi Video)",
+        "Gülümse (Resmi Video)",
+        "Gülümse (Resmi Video)",
+        "Gülümse (Resmi Video)"
+      ]
+    },
+    {
+      "title": "Yalnızlık (Şarkı Sözleri)",
+      "packaged": "Yalnızlık",
+      "featured": {
+        "title": "Yalnızlık (Şarkı Sözleri)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Yalnızlık"
+      },
+      "bare": [
+        "Yalnızlık (Şarkı Sözleri)",
+        "Yalnızlık (Şarkı Sözleri)",
+        "Yalnızlık (Şarkı Sözleri)",
+        "Yalnızlık (Şarkı Sözleri)",
+        "Yalnızlık (Şarkı Sözleri)",
+        "Yalnızlık (Şarkı Sözleri)"
+      ]
+    },
+    {
+      "title": "Numb (Official Live Video)",
+      "packaged": "Numb (Live)",
+      "featured": {
+        "title": "Numb (Official Live Video)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Numb (Live)"
+      },
+      "bare": [
+        "Numb (Official Live Video)",
+        "Numb (Official Live Video)",
+        "Numb (Official Live Video)",
+        "Numb (Official Live Video)",
+        "Numb (Official Live Video)",
+        "Numb (Official Live Video)"
+      ]
+    },
+    {
+      "title": "Zitti E Buoni (Official Video – Sanremo 2021 Winners)",
+      "packaged": "Zitti E Buoni (Official Video – Sanremo 2021 Winners)",
+      "featured": {
+        "title": "Zitti E Buoni (Official Video – Sanremo 2021 Winners)",
+        "featured": []
+      },
+      "identity": {
+        "artist": "Zitti E Buoni (Official Video",
+        "title": "Sanremo 2021 Winners)"
+      },
+      "bare": [
+        "Zitti E Buoni (Official Video – Sanremo 2021 Winners)",
+        "Zitti E Buoni (Official Video – Sanremo 2021 Winners)",
+        "Zitti E Buoni (Official Video – Sanremo 2021 Winners)",
+        "Zitti E Buoni (Official Video – Sanremo 2021 Winners)",
+        "Zitti E Buoni (Official Video – Sanremo 2021 Winners)",
+        "Zitti E Buoni (Official Video – Sanremo 2021 Winners)"
+      ]
+    },
+    {
+      "title": "Video Games",
+      "packaged": "Video Games",
+      "featured": {
+        "title": "Video Games",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Video Games"
+      },
+      "bare": [
+        "Video Games",
+        "Video Games",
+        "Video Games",
+        "Video Games",
+        "Video Games",
+        "Video Games"
+      ]
+    },
+    {
+      "title": "Music",
+      "packaged": "Music",
+      "featured": {
+        "title": "Music",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Music"
+      },
+      "bare": [
+        "Music",
+        "Music",
+        "Music",
+        "Music",
+        "Music",
+        "Music"
+      ]
+    },
+    {
+      "title": "Video Killed the Radio Star",
+      "packaged": "Video Killed the Radio Star",
+      "featured": {
+        "title": "Video Killed the Radio Star",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Video Killed the Radio Star"
+      },
+      "bare": [
+        "Video Killed the Radio Star",
+        "Video Killed the Radio Star",
+        "Video Killed the Radio Star",
+        "Video Killed the Radio Star",
+        "Video Killed the Radio Star",
+        "Video Killed the Radio Star"
+      ]
+    },
+    {
+      "title": "Lose Yourself - Live",
+      "packaged": "Lose Yourself - Live",
+      "featured": {
+        "title": "Lose Yourself - Live",
+        "featured": []
+      },
+      "identity": {
+        "artist": "Lose Yourself",
+        "title": "Live"
+      },
+      "bare": [
+        "Lose Yourself - Live",
+        "Lose Yourself - Live",
+        "Lose Yourself - Live",
+        "Lose Yourself - Live",
+        "Lose Yourself - Live",
+        "Lose Yourself - Live"
+      ]
+    },
+    {
+      "title": "『Lemon』- Kenshi Yonezu",
+      "packaged": "『Lemon』 - Kenshi Yonezu",
+      "featured": {
+        "title": "『Lemon』- Kenshi Yonezu",
+        "featured": []
+      },
+      "identity": {
+        "artist": "Kenshi Yonezu",
+        "title": "Lemon"
+      },
+      "bare": [
+        "『Lemon』- Kenshi Yonezu",
+        "『Lemon』- Kenshi Yonezu",
+        "『Lemon』- Kenshi Yonezu",
+        "『Lemon』- Kenshi Yonezu",
+        "『Lemon』- Kenshi Yonezu",
+        "『Lemon』- Kenshi Yonezu"
+      ]
+    },
+    {
+      "title": "Song (Official Live Video)",
+      "packaged": "Song (Live)",
+      "featured": {
+        "title": "Song (Official Live Video)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Song (Live)"
+      },
+      "bare": [
+        "Song (Official Live Video)",
+        "Song (Official Live Video)",
+        "Song (Official Live Video)",
+        "Song (Official Live Video)",
+        "Song (Official Live Video)",
+        "Song (Official Live Video)"
+      ]
+    },
+    {
+      "title": "Ashley's Song with lyrics (Super Smash Bros. Version)",
+      "packaged": "Ashley's Song (Super Smash Bros. Version)",
+      "featured": {
+        "title": "Ashley's Song with lyrics (Super Smash Bros. Version)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Ashley's Song (Super Smash Bros. Version)"
+      },
+      "bare": [
+        "Ashley's Song with lyrics (Super Smash Bros. Version)",
+        "Ashley's Song with lyrics (Super Smash Bros. Version)",
+        "Ashley's Song with lyrics (Super Smash Bros. Version)",
+        "Ashley's Song with lyrics (Super Smash Bros. Version)",
+        "Ashley's Song with lyrics (Super Smash Bros. Version)",
+        "Ashley's Song with lyrics (Super Smash Bros. Version)"
+      ]
+    },
+    {
+      "title": "「chase」MUSIC VIDEO",
+      "packaged": "「chase」",
+      "featured": {
+        "title": "「chase」MUSIC VIDEO",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "chase"
+      },
+      "bare": [
+        "「chase」MUSIC VIDEO",
+        "「chase」MUSIC VIDEO",
+        "「chase」MUSIC VIDEO",
+        "「chase」MUSIC VIDEO",
+        "「chase」MUSIC VIDEO",
+        "「chase」MUSIC VIDEO"
+      ]
+    },
+    {
+      "title": "Akuma no Ko M/V",
+      "packaged": "Akuma no Ko",
+      "featured": {
+        "title": "Akuma no Ko M/V",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Akuma no Ko"
+      },
+      "bare": [
+        "Akuma no Ko M/V",
+        "Akuma no Ko M/V",
+        "Akuma no Ko M/V",
+        "Akuma no Ko M/V",
+        "Akuma no Ko M/V",
+        "Akuma no Ko M/V"
+      ]
+    },
+    {
+      "title": "Kaikai Kitan [Kan/Rom/Eng]",
+      "packaged": "Kaikai Kitan",
+      "featured": {
+        "title": "Kaikai Kitan [Kan/Rom/Eng]",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Kaikai Kitan"
+      },
+      "bare": [
+        "Kaikai Kitan [Kan/Rom/Eng]",
+        "Kaikai Kitan [Kan/Rom/Eng]",
+        "Kaikai Kitan [Kan/Rom/Eng]",
+        "Kaikai Kitan [Kan/Rom/Eng]",
+        "Kaikai Kitan [Kan/Rom/Eng]",
+        "Kaikai Kitan [Kan/Rom/Eng]"
+      ]
+    },
+    {
+      "title": "＜ノラガミARAGOTO＞OPテーマ THE ORAL CIGARETTES「狂乱 Hey Kids!!」",
+      "packaged": "THE ORAL CIGARETTES 「狂乱 Hey Kids!!」",
+      "featured": {
+        "title": "＜ノラガミARAGOTO＞OPテーマ THE ORAL CIGARETTES「狂乱 Hey Kids!!」",
+        "featured": []
+      },
+      "identity": {
+        "artist": "THE ORAL CIGARETTES",
+        "title": "狂乱 Hey Kids!!"
+      },
+      "bare": [
+        "＜ノラガミARAGOTO＞OPテーマ THE ORAL CIGARETTES「狂乱 Hey Kids!!」",
+        "＜ノラガミARAGOTO＞OPテーマ THE ORAL CIGARETTES「狂乱 Hey Kids!!」",
+        "＜ノラガミARAGOTO＞OPテーマ THE ORAL CIGARETTES「狂乱 Hey Kids!!」",
+        "＜ノラガミARAGOTO＞OPテーマ THE ORAL CIGARETTES「狂乱 Hey Kids!!」",
+        "＜ノラガミARAGOTO＞OPテーマ THE ORAL CIGARETTES「狂乱 Hey Kids!!」",
+        "＜ノラガミARAGOTO＞OPテーマ THE ORAL CIGARETTES「狂乱 Hey Kids!!」"
+      ]
+    },
+    {
+      "title": "Unravel 歌詞付き",
+      "packaged": "Unravel 歌詞付き",
+      "featured": {
+        "title": "Unravel 歌詞付き",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Unravel 歌詞付き"
+      },
+      "bare": [
+        "Unravel 歌詞付き",
+        "Unravel 歌詞付き",
+        "Unravel 歌詞付き",
+        "Unravel 歌詞付き",
+        "Unravel 歌詞付き",
+        "Unravel 歌詞付き"
+      ]
+    },
+    {
+      "title": "Gurenge (TVアニメ「鬼滅の刃」オープニングテーマ)",
+      "packaged": "Gurenge",
+      "featured": {
+        "title": "Gurenge (TVアニメ「鬼滅の刃」オープニングテーマ)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Gurenge"
+      },
+      "bare": [
+        "Gurenge (TVアニメ「鬼滅の刃」オープニングテーマ)",
+        "Gurenge (TVアニメ「鬼滅の刃」オープニングテーマ)",
+        "Gurenge (TVアニメ「鬼滅の刃」オープニングテーマ)",
+        "Gurenge (TVアニメ「鬼滅の刃」オープニングテーマ)",
+        "Gurenge (TVアニメ「鬼滅の刃」オープニングテーマ)",
+        "Gurenge (TVアニメ「鬼滅の刃」オープニングテーマ)"
+      ]
+    },
+    {
+      "title": "Love The Way You Lie ft. Rihanna",
+      "packaged": "Love The Way You Lie ft. Rihanna",
+      "featured": {
+        "title": "Love The Way You Lie",
+        "featured": [
+          "Rihanna"
+        ]
+      },
+      "identity": {
+        "artist": null,
+        "title": "Love The Way You Lie"
+      },
+      "bare": [
+        "Love The Way You Lie ft. Rihanna",
+        "Love The Way You Lie ft. Rihanna",
+        "Love The Way You Lie ft. Rihanna",
+        "Love The Way You Lie ft. Rihanna",
+        "Love The Way You Lie ft. Rihanna",
+        "Love The Way You Lie ft. Rihanna"
+      ]
+    },
+    {
+      "title": "The Monster (feat. Rihanna)",
+      "packaged": "The Monster (feat. Rihanna)",
+      "featured": {
+        "title": "The Monster",
+        "featured": [
+          "Rihanna"
+        ]
+      },
+      "identity": {
+        "artist": null,
+        "title": "The Monster"
+      },
+      "bare": [
+        "The Monster (feat. Rihanna)",
+        "The Monster (feat. Rihanna)",
+        "The Monster (feat. Rihanna)",
+        "The Monster (feat. Rihanna)",
+        "The Monster (feat. Rihanna)",
+        "The Monster (feat. Rihanna)"
+      ]
+    },
+    {
+      "title": "Eminem ft. Rihanna - The Monster (Explicit) [Official Video]",
+      "packaged": "Eminem ft. Rihanna - The Monster",
+      "featured": {
+        "title": "Eminem - The Monster (Explicit) [Official Video]",
+        "featured": [
+          "Rihanna"
+        ]
+      },
+      "identity": {
+        "artist": "Eminem ft. Rihanna",
+        "title": "The Monster"
+      },
+      "bare": [
+        "Eminem ft. Rihanna - The Monster (Explicit) [Official Video]",
+        "Eminem ft. Rihanna - The Monster (Explicit) [Official Video]",
+        "Eminem ft. Rihanna - The Monster (Explicit) [Official Video]",
+        "Eminem ft. Rihanna - The Monster (Explicit) [Official Video]",
+        "Eminem ft. Rihanna - The Monster (Explicit) [Official Video]",
+        "Eminem ft. Rihanna - The Monster (Explicit) [Official Video]"
+      ]
+    },
+    {
+      "title": "Eminem - Stan (Long Version) ft. Dido",
+      "packaged": "Eminem - Stan (Long Version) ft. Dido",
+      "featured": {
+        "title": "Eminem - Stan (Long Version)",
+        "featured": [
+          "Dido"
+        ]
+      },
+      "identity": {
+        "artist": "Eminem",
+        "title": "Stan (Long Version)"
+      },
+      "bare": [
+        "Eminem - Stan (Long Version) ft. Dido",
+        "Stan (Long Version) ft. Dido",
+        "Eminem - Stan (Long Version) ft. Dido",
+        "Eminem - Stan (Long Version) ft. Dido",
+        "Eminem - Stan (Long Version) ft. Dido",
+        "Eminem - Stan (Long Version) ft. Dido"
+      ]
+    },
+    {
+      "title": "Atiye feat. İskender Paydaş - Yetmez (Official Video)",
+      "packaged": "Atiye feat. İskender Paydaş - Yetmez",
+      "featured": {
+        "title": "Atiye - Yetmez (Official Video)",
+        "featured": [
+          "İskender Paydaş"
+        ]
+      },
+      "identity": {
+        "artist": "Atiye feat. İskender Paydaş",
+        "title": "Yetmez"
+      },
+      "bare": [
+        "Atiye feat. İskender Paydaş - Yetmez (Official Video)",
+        "Atiye feat. İskender Paydaş - Yetmez (Official Video)",
+        "Atiye feat. İskender Paydaş - Yetmez (Official Video)",
+        "Atiye feat. İskender Paydaş - Yetmez (Official Video)",
+        "Atiye feat. İskender Paydaş - Yetmez (Official Video)",
+        "Atiye feat. İskender Paydaş - Yetmez (Official Video)"
+      ]
+    },
+    {
+      "title": "[DnB] - Feint - Snake Eyes (feat. CoMa) [Monstercat Release]",
+      "packaged": "[DnB] - Feint - Snake Eyes (feat. CoMa)",
+      "featured": {
+        "title": "[DnB] - Feint - Snake Eyes [Monstercat Release]",
+        "featured": [
+          "CoMa"
+        ]
+      },
+      "identity": {
+        "artist": "Feint",
+        "title": "Snake Eyes"
+      },
+      "bare": [
+        "[DnB] - Feint - Snake Eyes (feat. CoMa) [Monstercat Release]",
+        "[DnB] - Feint - Snake Eyes (feat. CoMa) [Monstercat Release]",
+        "[DnB] - Feint - Snake Eyes (feat. CoMa) [Monstercat Release]",
+        "[DnB] - Feint - Snake Eyes (feat. CoMa) [Monstercat Release]",
+        "[DnB] - Feint - Snake Eyes (feat. CoMa) [Monstercat Release]",
+        "[DnB] - Feint - Snake Eyes (feat. CoMa) [Monstercat Release]"
+      ]
+    },
+    {
+      "title": "September",
+      "packaged": "September",
+      "featured": {
+        "title": "September",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "September"
+      },
+      "bare": [
+        "September",
+        "September",
+        "September",
+        "September",
+        "September",
+        "September"
+      ]
+    },
+    {
+      "title": "???",
+      "packaged": "???",
+      "featured": {
+        "title": "???",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "???"
+      },
+      "bare": [
+        "???",
+        "???",
+        "???",
+        "???",
+        "???",
+        "???"
+      ]
+    },
+    {
+      "title": "【Ado】ルル (RuLe)",
+      "packaged": "【Ado】 ルル (RuLe)",
+      "featured": {
+        "title": "【Ado】ルル (RuLe)",
+        "featured": []
+      },
+      "identity": {
+        "artist": "Ado",
+        "title": "ルル (RuLe)"
+      },
+      "bare": [
+        "【Ado】ルル (RuLe)",
+        "【Ado】ルル (RuLe)",
+        "【Ado】ルル (RuLe)",
+        "【Ado】ルル (RuLe)",
+        "【Ado】ルル (RuLe)",
+        "【Ado】ルル (RuLe)"
+      ]
+    },
+    {
+      "title": "YOASOBI「勇者」",
+      "packaged": "YOASOBI 「勇者」",
+      "featured": {
+        "title": "YOASOBI「勇者」",
+        "featured": []
+      },
+      "identity": {
+        "artist": "YOASOBI",
+        "title": "勇者"
+      },
+      "bare": [
+        "YOASOBI「勇者」",
+        "YOASOBI「勇者」",
+        "YOASOBI「勇者」",
+        "YOASOBI「勇者」",
+        "YOASOBI「勇者」",
+        "YOASOBI「勇者」"
+      ]
+    },
+    {
+      "title": "和楽器バンド / 千本桜",
+      "packaged": "和楽器バンド / 千本桜",
+      "featured": {
+        "title": "和楽器バンド / 千本桜",
+        "featured": []
+      },
+      "identity": {
+        "artist": "和楽器バンド",
+        "title": "千本桜"
+      },
+      "bare": [
+        "和楽器バンド / 千本桜",
+        "和楽器バンド / 千本桜",
+        "和楽器バンド / 千本桜",
+        "和楽器バンド / 千本桜",
+        "和楽器バンド / 千本桜",
+        "和楽器バンド / 千本桜"
+      ]
+    },
+    {
+      "title": "青のすみか / キタニタツヤ - Where Our Blue Is / Tatsuya Kitani",
+      "packaged": "青のすみか / キタニタツヤ - Where Our Blue Is / Tatsuya Kitani",
+      "featured": {
+        "title": "青のすみか / キタニタツヤ - Where Our Blue Is / Tatsuya Kitani",
+        "featured": []
+      },
+      "identity": {
+        "artist": "キタニタツヤ",
+        "title": "青のすみか"
+      },
+      "bare": [
+        "青のすみか / キタニタツヤ - Where Our Blue Is / Tatsuya Kitani",
+        "青のすみか / キタニタツヤ - Where Our Blue Is / Tatsuya Kitani",
+        "青のすみか / キタニタツヤ - Where Our Blue Is / Tatsuya Kitani",
+        "青のすみか / キタニタツヤ - Where Our Blue Is / Tatsuya Kitani",
+        "青のすみか / キタニタツヤ - Where Our Blue Is / Tatsuya Kitani",
+        "青のすみか / キタニタツヤ - Where Our Blue Is / Tatsuya Kitani"
+      ]
+    },
+    {
+      "title": "Hologram (ホログラム)",
+      "packaged": "Hologram (ホログラム)",
+      "featured": {
+        "title": "Hologram (ホログラム)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Hologram (ホログラム)"
+      },
+      "bare": [
+        "Hologram (ホログラム)",
+        "Hologram (ホログラム)",
+        "Hologram (ホログラム)",
+        "Hologram (ホログラム)",
+        "Hologram (ホログラム)",
+        "Hologram (ホログラム)"
+      ]
+    },
+    {
+      "title": "Kyomu Densen - 凶夢伝染",
+      "packaged": "Kyomu Densen - 凶夢伝染",
+      "featured": {
+        "title": "Kyomu Densen - 凶夢伝染",
+        "featured": []
+      },
+      "identity": {
+        "artist": "Kyomu Densen",
+        "title": "凶夢伝染"
+      },
+      "bare": [
+        "Kyomu Densen - 凶夢伝染",
+        "Kyomu Densen - 凶夢伝染",
+        "Kyomu Densen - 凶夢伝染",
+        "Kyomu Densen - 凶夢伝染",
+        "Kyomu Densen - 凶夢伝染",
+        "Kyomu Densen - 凶夢伝染"
+      ]
+    },
+    {
+      "title": "アイナ・ジ・エンド 革命道中 - On The Way",
+      "packaged": "アイナ・ジ・エンド 革命道中 - On The Way",
+      "featured": {
+        "title": "アイナ・ジ・エンド 革命道中 - On The Way",
+        "featured": []
+      },
+      "identity": {
+        "artist": "アイナ・ジ・エンド 革命道中",
+        "title": "On The Way"
+      },
+      "bare": [
+        "アイナ・ジ・エンド 革命道中 - On The Way",
+        "アイナ・ジ・エンド 革命道中 - On The Way",
+        "アイナ・ジ・エンド 革命道中 - On The Way",
+        "アイナ・ジ・エンド 革命道中 - On The Way",
+        "アイナ・ジ・エンド 革命道中 - On The Way",
+        "アイナ・ジ・エンド 革命道中 - On The Way"
+      ]
+    },
+    {
+      "title": "『Lemon』 - Kenshi Yonezu",
+      "packaged": "『Lemon』 - Kenshi Yonezu",
+      "featured": {
+        "title": "『Lemon』 - Kenshi Yonezu",
+        "featured": []
+      },
+      "identity": {
+        "artist": "Kenshi Yonezu",
+        "title": "Lemon"
+      },
+      "bare": [
+        "『Lemon』 - Kenshi Yonezu",
+        "『Lemon』 - Kenshi Yonezu",
+        "『Lemon』 - Kenshi Yonezu",
+        "『Lemon』 - Kenshi Yonezu",
+        "『Lemon』 - Kenshi Yonezu",
+        "『Lemon』 - Kenshi Yonezu"
+      ]
+    },
+    {
+      "title": "緑黄色社会『花になって』 Official Video / Ryokuoushoku Shakai – Be a flower",
+      "packaged": "緑黄色社会 『花になって』 Official Video / Ryokuoushoku Shakai – Be a flower",
+      "featured": {
+        "title": "緑黄色社会『花になって』 Official Video / Ryokuoushoku Shakai – Be a flower",
+        "featured": []
+      },
+      "identity": {
+        "artist": "緑黄色社会",
+        "title": "花になって"
+      },
+      "bare": [
+        "緑黄色社会『花になって』 Official Video / Ryokuoushoku Shakai – Be a flower",
+        "緑黄色社会『花になって』 Official Video / Ryokuoushoku Shakai – Be a flower",
+        "緑黄色社会『花になって』 Official Video / Ryokuoushoku Shakai – Be a flower",
+        "緑黄色社会『花になって』 Official Video / Ryokuoushoku Shakai – Be a flower",
+        "緑黄色社会『花になって』 Official Video / Ryokuoushoku Shakai – Be a flower",
+        "緑黄色社会『花になって』 Official Video / Ryokuoushoku Shakai – Be a flower"
+      ]
+    },
+    {
+      "title": "Ai Higuchi - Akuma no Ko",
+      "packaged": "Ai Higuchi - Akuma no Ko",
+      "featured": {
+        "title": "Ai Higuchi - Akuma no Ko",
+        "featured": []
+      },
+      "identity": {
+        "artist": "Ai Higuchi",
+        "title": "Akuma no Ko"
+      },
+      "bare": [
+        "Ai Higuchi - Akuma no Ko",
+        "Ai Higuchi - Akuma no Ko",
+        "Akuma no Ko",
+        "Ai Higuchi - Akuma no Ko",
+        "Ai Higuchi - Akuma no Ko",
+        "Ai Higuchi - Akuma no Ko"
+      ]
+    },
+    {
+      "title": "Hikaru Nara - TV Size",
+      "packaged": "Hikaru Nara - TV Size",
+      "featured": {
+        "title": "Hikaru Nara - TV Size",
+        "featured": []
+      },
+      "identity": {
+        "artist": "Hikaru Nara",
+        "title": "TV Size"
+      },
+      "bare": [
+        "Hikaru Nara - TV Size",
+        "Hikaru Nara - TV Size",
+        "Hikaru Nara - TV Size",
+        "Hikaru Nara - TV Size",
+        "Hikaru Nara - TV Size",
+        "TV Size"
+      ]
+    },
+    {
+      "title": "AC - DC - Thunderstruck",
+      "packaged": "AC - DC - Thunderstruck",
+      "featured": {
+        "title": "AC - DC - Thunderstruck",
+        "featured": []
+      },
+      "identity": {
+        "artist": "AC",
+        "title": "DC - Thunderstruck"
+      },
+      "bare": [
+        "AC - DC - Thunderstruck",
+        "AC - DC - Thunderstruck",
+        "AC - DC - Thunderstruck",
+        "Thunderstruck",
+        "AC - DC - Thunderstruck",
+        "AC - DC - Thunderstruck"
+      ]
+    },
+    {
+      "title": "Numb  -  Video",
+      "packaged": "Numb",
+      "featured": {
+        "title": "Numb - Video",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Numb"
+      },
+      "bare": [
+        "Numb  -  Video",
+        "Numb  -  Video",
+        "Numb  -  Video",
+        "Numb  -  Video",
+        "Numb  -  Video",
+        "Numb  -  Video"
+      ]
+    },
+    {
+      "title": "Something ／ Official Video",
+      "packaged": "Something",
+      "featured": {
+        "title": "Something ／ Official Video",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Something"
+      },
+      "bare": [
+        "Something ／ Official Video",
+        "Something ／ Official Video",
+        "Something ／ Official Video",
+        "Something ／ Official Video",
+        "Something ／ Official Video",
+        "Something ／ Official Video"
+      ]
+    },
+    {
+      "title": "Song x Other — Official Lyric Video",
+      "packaged": "Song x Other",
+      "featured": {
+        "title": "Song x Other — Official Lyric Video",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Song x Other"
+      },
+      "bare": [
+        "Song x Other — Official Lyric Video",
+        "Song x Other — Official Lyric Video",
+        "Song x Other — Official Lyric Video",
+        "Song x Other — Official Lyric Video",
+        "Song x Other — Official Lyric Video",
+        "Song x Other — Official Lyric Video"
+      ]
+    },
+    {
+      "title": "Tune [HD] [Lyrics]",
+      "packaged": "Tune",
+      "featured": {
+        "title": "Tune [HD] [Lyrics]",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Tune"
+      },
+      "bare": [
+        "Tune [HD] [Lyrics]",
+        "Tune [HD] [Lyrics]",
+        "Tune [HD] [Lyrics]",
+        "Tune [HD] [Lyrics]",
+        "Tune [HD] [Lyrics]",
+        "Tune [HD] [Lyrics]"
+      ]
+    },
+    {
+      "title": "Mix (2011 Remaster)",
+      "packaged": "Mix",
+      "featured": {
+        "title": "Mix (2011 Remaster)",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Mix"
+      },
+      "bare": [
+        "Mix (2011 Remaster)",
+        "Mix (2011 Remaster)",
+        "Mix (2011 Remaster)",
+        "Mix (2011 Remaster)",
+        "Mix (2011 Remaster)",
+        "Mix (2011 Remaster)"
+      ]
+    },
+    {
+      "title": "Title 4K",
+      "packaged": "Title 4K",
+      "featured": {
+        "title": "Title 4K",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Title 4K"
+      },
+      "bare": [
+        "Title 4K",
+        "Title 4K",
+        "Title 4K",
+        "Title 4K",
+        "Title 4K",
+        "Title 4K"
+      ]
+    },
+    {
+      "title": "Title MV",
+      "packaged": "Title",
+      "featured": {
+        "title": "Title MV",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Title"
+      },
+      "bare": [
+        "Title MV",
+        "Title MV",
+        "Title MV",
+        "Title MV",
+        "Title MV",
+        "Title MV"
+      ]
+    },
+    {
+      "title": "Title Video Official",
+      "packaged": "Title",
+      "featured": {
+        "title": "Title Video Official",
+        "featured": []
+      },
+      "identity": {
+        "artist": null,
+        "title": "Title"
+      },
+      "bare": [
+        "Title Video Official",
+        "Title Video Official",
+        "Title Video Official",
+        "Title Video Official",
+        "Title Video Official",
+        "Title Video Official"
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "query": "Nobody Real A Made Up Song",
+      "candidate": {
+        "title": "A Made Up Song",
+        "artist": "Nobody Real"
+      },
+      "score": 1
+    },
+    {
+      "query": "Nobody Real A Made Up Song",
+      "candidate": {
+        "title": "A Made Up Song (Live)",
+        "artist": "Nobody Real"
+      },
+      "score": 0
+    },
+    {
+      "query": "Nobody Real A Made Up Song Live",
+      "candidate": {
+        "title": "A Made Up Song (Live)",
+        "artist": "Nobody Real"
+      },
+      "score": 1
+    },
+    {
+      "query": "Shakra song",
+      "candidate": {
+        "title": "Shakra",
+        "artist": "Someone"
+      },
+      "score": 0
+    },
+    {
+      "query": "Yousei Teikoku Filament",
+      "candidate": {
+        "title": "Teikoku",
+        "artist": "Yousei Teikoku"
+      },
+      "score": 0
+    },
+    {
+      "query": "Iron Maiden Iron Maiden",
+      "candidate": {
+        "title": "Iron Maiden",
+        "artist": "Iron Maiden"
+      },
+      "score": 1
+    },
+    {
+      "query": "妖精帝國 歌",
+      "candidate": {
+        "title": "妖精帝國"
+      },
+      "score": 0.8571428571428571
+    },
+    {
+      "query": "妖精帝國",
+      "candidate": {
+        "title": "妖精帝國 歌"
+      },
+      "score": 0.8571428571428571
+    },
+    {
+      "query": "妖精帝國",
+      "candidate": {
+        "title": "全然違う"
+      },
+      "score": 0
+    },
+    {
+      "query": "Sonic theme",
+      "candidate": {
+        "title": "Sonic",
+        "artist": "Sega"
+      },
+      "score": 0
+    },
+    {
+      "query": "Şımarık Tarkan",
+      "candidate": {
+        "title": "Simarik",
+        "artist": "Tarkan"
+      },
+      "score": 1
+    },
+    {
+      "query": "ab cd",
+      "candidate": {
+        "title": "ab cd"
+      },
+      "score": 0
+    },
+    {
+      "query": "Gothic Lolita Agitator Yousei Teikoku",
+      "candidate": {
+        "title": "Gothic Lolita Agitator",
+        "artist": "Yousei Teikoku",
+        "album": "Gothic"
+      },
+      "score": 1
+    },
+    {
+      "query": "",
+      "candidate": {
+        "title": ""
+      },
+      "score": 0
+    }
+  ]
+}

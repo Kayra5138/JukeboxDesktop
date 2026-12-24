@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <atom:link href="https://feeds.example.com/talk" rel="self" type="application/rss+xml"/>
+    <title>  Talk &amp; Tea  </title>
+    <link>https://talk.example.com/</link>
+    <itunes:author>Ada &amp; Grace</itunes:author>
+    <itunes:image href="http://talk.example.com/cover.jpg"/>
+    <image>
+      <url>https://talk.example.com/small.png</url>
+      <title>Not the show's title</title>
+      <link>https://talk.example.com/</link>
+    </image>
+    <description><![CDATA[<p>A show about <b>tea</b>&nbsp;and talk.</p><p>Second   paragraph.<br/>New line &amp; more &lt;stuff&gt; &quot;quoted&quot; &#39;single&#39;</p>]]></description>
+    <itunes:summary>The itunes summary comes second.</itunes:summary>
+    <item>
+      <title>Episode 3: The Third</title>
+      <itunes:title>Not this one</itunes:title>
+      <guid isPermaLink="false">talk-3</guid>
+      <pubDate>Tue, 03 Dec 2024 10:00:00 +0000</pubDate>
+      <enclosure url="https://cdn.example.com/talk/3.mp3?source=feed" type="audio/mpeg" length="34567890"/>
+      <itunes:duration>1:02:03</itunes:duration>
+      <itunes:episode>3</itunes:episode>
+      <itunes:season>2</itunes:season>
+      <itunes:image href="https://talk.example.com/3.jpg"/>
+      <description><![CDATA[<p>Third <i>episode</i>.</p>]]></description>
+      <podcast:chapters url="https://talk.example.com/3/chapters.json" type="application/json+chapters"/>
+      <podcast:transcript url="https://talk.example.com/3.html" type="text/html"/>
+      <podcast:transcript url="https://talk.example.com/3.vtt" type="text/vtt"/>
+      <podcast:transcript url="https://talk.example.com/3.json" type="application/json; charset=utf-8"/>
+      <podcast:transcript url="https://talk.example.com/3.srt" type="application/srt"/>
+    </item>
+    <item>
+      <title>Episode 2</title>
+      <guid>talk-2</guid>
+      <pubDate>Mon, 4 Nov 2024 09:30 +0100</pubDate>
+      <enclosure url="http://cdn.example.com/talk/2.m4a" type="audio/x-m4a" length="0"/>
+      <itunes:duration>62:03</itunes:duration>
+      <itunes:summary>Summary of two.</itunes:summary>
+      <description>Description of two.</description>
+      <podcast:transcript url="https://talk.example.com/2.srt" type="application/x-subrip"/>
+    </item>
+    <item>
+      <title>Episode 1 with a wrong weekday</title>
+      <guid>talk-1</guid>
+      <pubDate>Fri, 01 Oct 2024 08:00:00 GMT</pubDate>
+      <enclosure url="https://cdn.example.com/talk/1.mp3" length="abc"/>
+      <itunes:duration>3723</itunes:duration>
+    </item>
+    <item>
+      <title>No file, not an episode</title>
+      <guid>talk-0</guid>
+      <pubDate>Sun, 01 Sep 2024 08:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title></title>
+      <pubDate>Sat, 31 Aug 2024 23:15:00 -0500</pubDate>
+      <enclosure url="https://cdn.example.com/talk/bonus%20one.mp3?x=1" type="audio/mpeg"/>
+      <itunes:duration>3723.5</itunes:duration>
+    </item>
+    <item>
+      <title>Twice named</title>
+      <guid>talk-3</guid>
+      <pubDate>Thursday, 05 Dec 2024 10:00:00 PST</pubDate>
+      <enclosure url="https://cdn.example.com/talk/3-again.mp3" type="audio/mpeg"/>
+      <itunes:duration>0</itunes:duration>
+    </item>
+    <item>
+      <title>Odd dates and lengths</title>
+      <guid>talk-odd</guid>
+      <pubDate>2024-07-15</pubDate>
+      <enclosure url="https://cdn.example.com/talk/odd.mp3"/>
+      <itunes:duration>1:2:3:4</itunes:duration>
+    </item>
+    <item>
+      <title>Two digit year</title>
+      <guid>talk-yy</guid>
+      <pubDate>15 Jun 24 12:00:00 +0000</pubDate>
+      <enclosure url="ftp://cdn.example.com/talk/yy.mp3"/>
+    </item>
+    <item>
+      <title>Unreadable date</title>
+      <guid>talk-bad-date</guid>
+      <pubDate>sometime last week</pubDate>
+      <enclosure url="https://cdn.example.com/talk/bad.mp3"/>
+      <itunes:duration>abc</itunes:duration>
+    </item>
+    <item>
+      <title>Full month name</title>
+      <guid>talk-month</guid>
+      <pubDate>Wed, 15 January 2025 07:05:09 EST</pubDate>
+      <enclosure url="https://cdn.example.com/talk/month.mp3"/>
+      <itunes:duration> 45:00 </itunes:duration>
+    </item>
+  </channel>
+</rss>

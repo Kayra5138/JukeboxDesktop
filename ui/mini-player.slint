@@ -1,0 +1,158 @@
+// What the bar of what is playing along the foot left behind, now that the player is the column
+// down the right (three columns; its bar itself taken away): its choices
+// (MiniLook, the phone's ui/miniPlayer.ts, filled by src/next/pages.rs from the shared settings,
+// which the hand-over strip measures its cover by), what the wheel over the player does
+// (MiniSwipe, src/mini), and the button beside the player (BesidePlayer).
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Pane, PaneSide } from "glass.slint";
+import { Icon, Pressable } from "controls.slint";
+import { Song } from "media-row.slint";
+
+// The bar's choices: `progress` 0 none, 1 a line along its foot, 2 the bar filling; `cover` 0
+// as the covers' corners have it, 1 round, 2 a record turning as the song plays; the buttons
+// by the phone's names, in their order, any number of them; the line under the name, worked
+// out for the song playing; and what each button is called.
+export global MiniLook {
+    in property <int> progress: 1;
+    in property <int> cover: 1;
+    in property <[string]> buttons: ["previous", "playPause", "next"];
+    in property <string> second;
+    // The cover's size on the bar, its room above and below it, and whether its shape is round
+    // (round, or a record): what stands where the cover is takes these too (the strip of what a
+    // phone plays, handoff.slint).
+    out property <length> cover-size: Sizes.mini-height - 2 * Measures.space-m;
+    out property <bool> round-cover: MiniLook.cover != 0;
+    // The song on it held, the pointer's long press being the other button:
+    // where, in the window, for a menu to open round it. What it opens is Settings › Mini
+    // player's (the phone's miniHold, src/mini Hold): nothing, the song's menu, the player with
+    // its queue or with its words.
+    callback held(length, length);
+}
+
+// The strip of songs the bar's song is the middle card of, and what pulling it does, as
+// src/mini/bar.rs has it: `does` is what a pull sideways does (MINI_SWIPES: 0 nothing, 1
+// another song, 2 through the song, 3 the volume); the songs either side, pulled into sight,
+// with the line under each name; where the strip is, held by the pointer (`held`) or springing
+// home once let go (`spring-at` the spring numbered `spring`, let go at `sprung`, React
+// Native's spring as the phone's strip has it: drawn at every frame while it runs); and a pull
+// through the song or of the volume under way, what it says in place of the line under the
+// name and how far along the line it is, faded out a second after it is let go (`seen`, over
+// `fade`).
+export global MiniSwipe {
+    in property <int> does: 1;
+    in property <Song> before;
+    in property <bool> has-before;
+    in property <string> before-second;
+    in property <Song> after;
+    in property <bool> has-after;
+    in property <string> after-second;
+    in property <length> held;
+    in property <bool> springing;
+    in property <int> spring;
+    in property <duration> sprung;
+    pure callback spring-at(int, duration) -> length;
+    out property <length> shift: MiniSwipe.springing ? MiniSwipe.spring-at(MiniSwipe.spring, animation-tick() - MiniSwipe.sprung) : MiniSwipe.held;
+    in property <bool> pulled;
+    in property <float> pulled-share;
+    in property <string> pulled-said;
+    in property <float> seen: 1;
+    in property <duration> fade;
+    // The pointer pressed on the strip, where along the bar and when, with the strip's width
+    // (a card's) and the bar's; moved while pressed; let go. Coordinates are the bar's.
+    callback pressed(length, length, duration, length, length);
+    callback dragged(length, length, duration);
+    callback let-go(length, length, duration);
+    // The wheel over the bar, where a pull is through the song or for the volume.
+    callback wheeled(length);
+}
+
+// How tall BesidePlayer stands: a control with a step of room above and below it, and its edge
+// (besideFloating's minHeight); for the window to keep the room under it as well (app.slint).
+export global Beside {
+    out property <length> height: Measures.control-height + 2 * Measures.space-s + 2 * Sizes.hairline;
+}
+
+// What the tab open puts over the bar of what is playing (the phone's `besidePlayer` and
+// `BesidePlayer`, NowPlayingBar.tsx): the library's Shuffle all, which sideways on the phone left
+// the one row of the bar along the top and stands over the panel of what is playing instead.
+// The desktop's bar runs along the foot: a pane of its own at the bar's right
+// end, over it, a card's gap clear of it where the bars float; where they do not, standing on it
+// against the window's edge, the bar's frame running on up round it (the phone's column edge).
+// As tall as `Beside` has it; as wide as what is put in it, a step of room either side. A tab
+// gives what it puts there as children; the window places it (app.slint).
+export component BesidePlayer inherits Pane {
+    docks: true;
+    inner: PaneSide.left;
+    out property <length> wide: row.preferred-width;
+    height: Beside.height;
+    // The bar's own edge along its top runs on up over this.
+    if root.docked: Rectangle {
+        x: 0;
+        y: 0;
+        width: parent.width;
+        height: Sizes.hairline;
+        background: Theme.border;
+    }
+    // In its middle both ways, whatever height what is put in it has.
+    VerticalLayout {
+        x: 0;
+        y: 0;
+        width: parent.width;
+        height: parent.height;
+        alignment: center;
+        row := HorizontalLayout {
+            padding-left: Measures.space-m;
+            padding-right: Measures.space-m;
+            alignment: center;
+            @children
+        }
+    }
+}
+
+// A button beside the mini player that is an icon alone, in the accent, as the library's
+// Shuffle all is (shuffleAll): the Tapes view's marks and settings (LibraryScreen's tapeActions).
+export component BesideButton inherits Pressable {
+    in property <image> icon;
+    in property <string> label;
+    // A drawn mark in place of the icon, and words beside it (the phone's Add tapes: PlusIcon and
+    // its label).
+    in property <string> mark;
+    in property <string> words;
+    ripples: true;
+    border-radius: Theme.radius-check;
+    accessible-label: root.label;
+    width: row.preferred-width + 2 * Measures.space-s;
+    height: Sizes.shuffle-all-icon + 2 * Measures.space-s;
+    row := HorizontalLayout {
+        x: Measures.space-s;
+        width: self.preferred-width;
+        spacing: Measures.space-xs;
+        alignment: center;
+        if root.mark == "": Icon {
+            y: (parent.height - self.height) / 2;
+            source: root.icon;
+            ink: Theme.accent;
+            width: Sizes.shuffle-all-icon;
+            height: Sizes.shuffle-all-icon;
+        }
+        if root.mark != "": Path {
+            y: (parent.height - self.height) / 2;
+            width: Sizes.shuffle-all-icon;
+            height: Sizes.shuffle-all-icon;
+            viewbox-width: 24;
+            viewbox-height: 24;
+            fill: Theme.accent;
+            commands: root.mark;
+        }
+        if root.words != "": Text {
+            text: root.words;
+            color: Theme.accent;
+            font-size: Measures.type-small;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+    }
+}

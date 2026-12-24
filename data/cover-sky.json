@@ -1,0 +1,898 @@
+{
+  "skies": [
+    {
+      "hues": [],
+      "day": true,
+      "sky": {
+        "backdrop": [
+          "radial-gradient(circle at 10% 8%, #cacacaeb 0%, #cacaca00 58%)",
+          "radial-gradient(circle at 95% 30%, #d7d7d7eb 0%, #d7d7d700 58%)",
+          "radial-gradient(circle at 12% 62%, #c4c4c4eb 0%, #c4c4c400 58%)",
+          "radial-gradient(circle at 90% 90%, #dededeeb 0%, #dedede00 58%)",
+          "radial-gradient(circle at 50% 45%, #d1d1d1eb 0%, #d1d1d100 58%)",
+          "linear-gradient(180deg, #eeeeee 0%, #eeeeee 100%)"
+        ],
+        "pattern": {
+          "beams": [
+            {
+              "at": 0.17621052118483932,
+              "width": 0.08429329181089998,
+              "lean": 18.74793976172805,
+              "colour": "#f5f5f533"
+            },
+            {
+              "at": 0.6162628097226843,
+              "width": 0.16341756720095874,
+              "lean": 18.74793976172805,
+              "colour": "#f5f5f533"
+            }
+          ],
+          "ribbons": [
+            {
+              "at": 0.6276713828742504,
+              "rise": 0.14904075008817017,
+              "swell": 0.06623778467066585,
+              "waves": 2.2019747929181905,
+              "phase": 4.929540451215075,
+              "depth": 0.05130423563532532,
+              "from": "#eeeeee8c",
+              "to": "#eeeeee8c",
+              "edge": "#ffffffb3"
+            },
+            {
+              "at": 0.700672333939001,
+              "rise": 0.14904075008817017,
+              "swell": 0.06320835994556546,
+              "waves": 2.2019747929181905,
+              "phase": 2.382716742927772,
+              "depth": 0.05167905670125038,
+              "from": "#eeeeee8c",
+              "to": "#eeeeee8c",
+              "edge": "#ffffffb3"
+            },
+            {
+              "at": 0.7808974011056126,
+              "rise": 0.14904075008817017,
+              "swell": 0.04907221020199359,
+              "waves": 2.2019747929181905,
+              "phase": 3.496490436826991,
+              "depth": 0.07281837793532758,
+              "from": "#eeeeee8c",
+              "to": "#eeeeee8c",
+              "edge": "#ffffffb3"
+            }
+          ]
+        }
+      },
+      "plain": [
+        "radial-gradient(circle at 10% 8%, #dbdbdbeb 0%, #dbdbdb00 58%)",
+        "radial-gradient(circle at 95% 30%, #e8e8e8eb 0%, #e8e8e800 58%)",
+        "radial-gradient(circle at 12% 62%, #d4d4d4eb 0%, #d4d4d400 58%)",
+        "radial-gradient(circle at 90% 90%, #eeeeeeeb 0%, #eeeeee00 58%)",
+        "radial-gradient(circle at 50% 45%, #e1e1e1eb 0%, #e1e1e100 58%)",
+        "linear-gradient(180deg, #eeeeee 0%, #eeeeee 100%)"
+      ],
+      "palette": {
+        "bg": "#eeeeee",
+        "ink": [
+          "#14161f",
+          "#30343f",
+          "#3d414d",
+          "#464a57",
+          "#14161f"
+        ]
+      }
+    },
+    {
+      "hues": [],
+      "day": false,
+      "sky": {
+        "backdrop": [
+          "radial-gradient(circle at 10% 8%, #2e2e2eeb 0%, #2e2e2e00 58%)",
+          "radial-gradient(circle at 95% 30%, #222222eb 0%, #22222200 58%)",
+          "radial-gradient(circle at 12% 62%, #383838eb 0%, #38383800 58%)",
+          "radial-gradient(circle at 90% 90%, #1b1b1beb 0%, #1b1b1b00 58%)",
+          "radial-gradient(circle at 50% 45%, #292929eb 0%, #29292900 58%)",
+          "linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 100%)"
+        ],
+        "pattern": {
+          "beams": [
+            {
+              "at": 0.17621052118483932,
+              "width": 0.08429329181089998,
+              "lean": 18.74793976172805,
+              "colour": "#63636329"
+            },
+            {
+              "at": 0.6162628097226843,
+              "width": 0.16341756720095874,
+              "lean": 18.74793976172805,
+              "colour": "#63636329"
+            }
+          ],
+          "ribbons": [
+            {
+              "at": 0.6276713828742504,
+              "rise": 0.14904075008817017,
+              "swell": 0.06623778467066585,
+              "waves": 2.2019747929181905,
+              "phase": 4.929540451215075,
+              "depth": 0.05130423563532532,
+              "from": "#52525299",
+              "to": "#52525299",
+              "edge": "#aeaeae8c"
+            },
+            {
+              "at": 0.700672333939001,
+              "rise": 0.14904075008817017,
+              "swell": 0.06320835994556546,
+              "waves": 2.2019747929181905,
+              "phase": 2.382716742927772,
+              "depth": 0.05167905670125038,
+              "from": "#52525299",
+              "to": "#52525299",
+              "edge": "#aeaeae8c"
+            },
+            {
+              "at": 0.7808974011056126,
+              "rise": 0.14904075008817017,
+              "swell": 0.04907221020199359,
+              "waves": 2.2019747929181905,
+              "phase": 3.496490436826991,
+              "depth": 0.07281837793532758,
+              "from": "#52525299",
+              "to": "#52525299",
+              "edge": "#aeaeae8c"
+            }
+          ]
+        }
+      },
+      "plain": [
+        "radial-gradient(circle at 10% 8%, #1c1c1ceb 0%, #1c1c1c00 58%)",
+        "radial-gradient(circle at 95% 30%, #131313eb 0%, #13131300 58%)",
+        "radial-gradient(circle at 12% 62%, #232323eb 0%, #23232300 58%)",
+        "radial-gradient(circle at 90% 90%, #0e0e0eeb 0%, #0e0e0e00 58%)",
+        "radial-gradient(circle at 50% 45%, #181818eb 0%, #18181800 58%)",
+        "linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 100%)"
+      ],
+      "palette": {
+        "bg": "#0b0b0b",
+        "ink": [
+          "#f4f4f6",
+          "#e2e2e8",
+          "#d2d2da",
+          "#c8c8d2",
+          "#f4f4f6"
+        ]
+      }
+    },
+    {
+      "hues": [
+        {
+          "hue": 250,
+          "chroma": 0.07,
+          "weight": 0.6
+        },
+        {
+          "hue": 320,
+          "chroma": 0.06,
+          "weight": 0.4
+        }
+      ],
+      "day": true,
+      "sky": {
+        "backdrop": [
+          "radial-gradient(circle at 10% 8%, #a8cff7eb 0%, #a8cff700 58%)",
+          "radial-gradient(circle at 95% 30%, #eacbf1eb 0%, #eacbf100 58%)",
+          "radial-gradient(circle at 12% 62%, #a2c8f0eb 0%, #a2c8f000 58%)",
+          "radial-gradient(circle at 90% 90%, #f0d2f7eb 0%, #f0d2f700 58%)",
+          "radial-gradient(circle at 50% 45%, #afd5feeb 0%, #afd5fe00 58%)",
+          "linear-gradient(180deg, #eeeeee 0%, #eeeeee 100%)"
+        ],
+        "pattern": {
+          "beams": [
+            {
+              "at": 0.5280289568938316,
+              "width": 0.18663987651234493,
+              "lean": -31.728639179375023,
+              "colour": "#eef6ff33"
+            },
+            {
+              "at": 0.3591980383498594,
+              "width": 0.11870352626545355,
+              "lean": -31.728639179375023,
+              "colour": "#fcf0ff33"
+            }
+          ],
+          "ribbons": [
+            {
+              "at": 0.5440910792397335,
+              "rise": -0.09415321692358702,
+              "swell": 0.06609145491383969,
+              "waves": 3.0715067232027646,
+              "phase": 0.045300776833473874,
+              "depth": 0.06604233225807549,
+              "from": "#e2f0ff8c",
+              "to": "#fbe7ff8c",
+              "edge": "#ffffffb3"
+            },
+            {
+              "at": 0.6170779605023563,
+              "rise": -0.09415321692358702,
+              "swell": 0.05588730662129819,
+              "waves": 3.0715067232027646,
+              "phase": 3.844212955059887,
+              "depth": 0.06404782088939101,
+              "from": "#fbe7ff8c",
+              "to": "#e2f0ff8c",
+              "edge": "#ffffffb3"
+            }
+          ]
+        }
+      },
+      "plain": [
+        "radial-gradient(circle at 10% 8%, #c0deffeb 0%, #c0deff00 58%)",
+        "radial-gradient(circle at 95% 30%, #f9ddffeb 0%, #f9ddff00 58%)",
+        "radial-gradient(circle at 12% 62%, #b4d8ffeb 0%, #b4d8ff00 58%)",
+        "radial-gradient(circle at 90% 90%, #fbe7ffeb 0%, #fbe7ff00 58%)",
+        "radial-gradient(circle at 50% 45%, #cbe4ffeb 0%, #cbe4ff00 58%)",
+        "linear-gradient(180deg, #eeeeee 0%, #eeeeee 100%)"
+      ],
+      "palette": {
+        "bg": "#eeeeee",
+        "ink": [
+          "#14161f",
+          "#30343f",
+          "#3d414d",
+          "#464a57",
+          "#14161f"
+        ]
+      }
+    },
+    {
+      "hues": [
+        {
+          "hue": 250,
+          "chroma": 0.07,
+          "weight": 0.6
+        },
+        {
+          "hue": 320,
+          "chroma": 0.06,
+          "weight": 0.4
+        }
+      ],
+      "day": false,
+      "sky": {
+        "backdrop": [
+          "radial-gradient(circle at 10% 8%, #0d2f4feb 0%, #0d2f4f00 58%)",
+          "radial-gradient(circle at 95% 30%, #2e1733eb 0%, #2e173300 58%)",
+          "radial-gradient(circle at 12% 62%, #183a5beb 0%, #183a5b00 58%)",
+          "radial-gradient(circle at 90% 90%, #26102ceb 0%, #26102c00 58%)",
+          "radial-gradient(circle at 50% 45%, #072a4aeb 0%, #072a4a00 58%)",
+          "linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 100%)"
+        ],
+        "pattern": {
+          "beams": [
+            {
+              "at": 0.5280289568938316,
+              "width": 0.18663987651234493,
+              "lean": -31.728639179375023,
+              "colour": "#3c669129"
+            },
+            {
+              "at": 0.3591980383498594,
+              "width": 0.11870352626545355,
+              "lean": -31.728639179375023,
+              "colour": "#76567d29"
+            }
+          ],
+          "ribbons": [
+            {
+              "at": 0.5440910792397335,
+              "rise": -0.09415321692358702,
+              "swell": 0.06609145491383969,
+              "waves": 3.0715067232027646,
+              "phase": 0.045300776833473874,
+              "depth": 0.06604233225807549,
+              "from": "#2b557f99",
+              "to": "#64456b99",
+              "edge": "#85b2e28c"
+            },
+            {
+              "at": 0.6170779605023563,
+              "rise": -0.09415321692358702,
+              "swell": 0.05588730662129819,
+              "waves": 3.0715067232027646,
+              "phase": 3.844212955059887,
+              "depth": 0.06404782088939101,
+              "from": "#64456b99",
+              "to": "#2b557f99",
+              "edge": "#c3a0cb8c"
+            }
+          ]
+        }
+      },
+      "plain": [
+        "radial-gradient(circle at 10% 8%, #001c39eb 0%, #001c3900 58%)",
+        "radial-gradient(circle at 95% 30%, #1e0823eb 0%, #1e082300 58%)",
+        "radial-gradient(circle at 12% 62%, #012443eb 0%, #01244300 58%)",
+        "radial-gradient(circle at 90% 90%, #19041eeb 0%, #19041e00 58%)",
+        "radial-gradient(circle at 50% 45%, #001934eb 0%, #00193400 58%)",
+        "linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 100%)"
+      ],
+      "palette": {
+        "bg": "#0b0b0b",
+        "ink": [
+          "#f4f4f6",
+          "#e2e2e8",
+          "#d2d2da",
+          "#c8c8d2",
+          "#f4f4f6"
+        ]
+      }
+    },
+    {
+      "hues": [
+        {
+          "hue": 28.4,
+          "chroma": 0.19,
+          "weight": 1
+        }
+      ],
+      "day": true,
+      "sky": {
+        "backdrop": [
+          "radial-gradient(circle at 10% 8%, #ffb5aaeb 0%, #ffb5aa00 58%)",
+          "radial-gradient(circle at 95% 30%, #ffc8c0eb 0%, #ffc8c000 58%)",
+          "radial-gradient(circle at 12% 62%, #ffab9feb 0%, #ffab9f00 58%)",
+          "radial-gradient(circle at 90% 90%, #ffd2cbeb 0%, #ffd2cb00 58%)",
+          "radial-gradient(circle at 50% 45%, #ffbfb5eb 0%, #ffbfb500 58%)",
+          "linear-gradient(180deg, #eeeeee 0%, #eeeeee 100%)"
+        ],
+        "pattern": {
+          "beams": [
+            {
+              "at": 0.5930736107518897,
+              "width": 0.19121888013090937,
+              "lean": 33.3305876981467,
+              "colour": "#fff2f033"
+            },
+            {
+              "at": 0.5963939708890393,
+              "width": 0.1880053489166312,
+              "lean": 33.3305876981467,
+              "colour": "#fff2f033"
+            }
+          ],
+          "ribbons": [
+            {
+              "at": 0.5088894549803809,
+              "rise": -0.11231944009196013,
+              "swell": 0.06026866034604609,
+              "waves": 2.583319481974468,
+              "phase": 6.269512596856321,
+              "depth": 0.07334054569248111,
+              "from": "#ffe9e58c",
+              "to": "#ffe9e58c",
+              "edge": "#ffffffb3"
+            },
+            {
+              "at": 0.5945935782324523,
+              "rise": -0.11231944009196013,
+              "swell": 0.0685588645748794,
+              "waves": 2.583319481974468,
+              "phase": 3.624240366672917,
+              "depth": 0.07243581947870553,
+              "from": "#ffe9e58c",
+              "to": "#ffe9e58c",
+              "edge": "#ffffffb3"
+            },
+            {
+              "at": 0.6726967117609457,
+              "rise": -0.11231944009196013,
+              "swell": 0.0498297165799886,
+              "waves": 2.583319481974468,
+              "phase": 2.595251397906389,
+              "depth": 0.04622331793420017,
+              "from": "#ffe9e58c",
+              "to": "#ffe9e58c",
+              "edge": "#ffffffb3"
+            }
+          ]
+        }
+      },
+      "plain": [
+        "radial-gradient(circle at 10% 8%, #ffcdc5eb 0%, #ffcdc500 58%)",
+        "radial-gradient(circle at 95% 30%, #ffe0dbeb 0%, #ffe0db00 58%)",
+        "radial-gradient(circle at 12% 62%, #ffc4bbeb 0%, #ffc4bb00 58%)",
+        "radial-gradient(circle at 90% 90%, #ffe9e5eb 0%, #ffe9e500 58%)",
+        "radial-gradient(circle at 50% 45%, #ffd6d0eb 0%, #ffd6d000 58%)",
+        "linear-gradient(180deg, #eeeeee 0%, #eeeeee 100%)"
+      ],
+      "palette": {
+        "bg": "#eeeeee",
+        "ink": [
+          "#14161f",
+          "#30343f",
+          "#3d414d",
+          "#464a57",
+          "#14161f"
+        ]
+      }
+    },
+    {
+      "hues": [
+        {
+          "hue": 28.4,
+          "chroma": 0.19,
+          "weight": 1
+        }
+      ],
+      "day": false,
+      "sky": {
+        "backdrop": [
+          "radial-gradient(circle at 10% 8%, #590b08eb 0%, #590b0800 58%)",
+          "radial-gradient(circle at 95% 30%, #480000eb 0%, #48000000 58%)",
+          "radial-gradient(circle at 12% 62%, #651913eb 0%, #65191300 58%)",
+          "radial-gradient(circle at 90% 90%, #3b0000eb 0%, #3b000000 58%)",
+          "radial-gradient(circle at 50% 45%, #520303eb 0%, #52030300 58%)",
+          "linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 100%)"
+        ],
+        "pattern": {
+          "beams": [
+            {
+              "at": 0.5930736107518897,
+              "width": 0.19121888013090937,
+              "lean": 33.3305876981467,
+              "colour": "#a13f3529"
+            },
+            {
+              "at": 0.5963939708890393,
+              "width": 0.1880053489166312,
+              "lean": 33.3305876981467,
+              "colour": "#a13f3529"
+            }
+          ],
+          "ribbons": [
+            {
+              "at": 0.5088894549803809,
+              "rise": -0.11231944009196013,
+              "swell": 0.06026866034604609,
+              "waves": 2.583319481974468,
+              "phase": 6.269512596856321,
+              "depth": 0.07334054569248111,
+              "from": "#8d2d2599",
+              "to": "#8d2d2599",
+              "edge": "#f68c7e8c"
+            },
+            {
+              "at": 0.5945935782324523,
+              "rise": -0.11231944009196013,
+              "swell": 0.0685588645748794,
+              "waves": 2.583319481974468,
+              "phase": 3.624240366672917,
+              "depth": 0.07243581947870553,
+              "from": "#8d2d2599",
+              "to": "#8d2d2599",
+              "edge": "#f68c7e8c"
+            },
+            {
+              "at": 0.6726967117609457,
+              "rise": -0.11231944009196013,
+              "swell": 0.0498297165799886,
+              "waves": 2.583319481974468,
+              "phase": 2.595251397906389,
+              "depth": 0.04622331793420017,
+              "from": "#8d2d2599",
+              "to": "#8d2d2599",
+              "edge": "#f68c7e8c"
+            }
+          ]
+        }
+      },
+      "plain": [
+        "radial-gradient(circle at 10% 8%, #3d0000eb 0%, #3d000000 58%)",
+        "radial-gradient(circle at 95% 30%, #2f0000eb 0%, #2f000000 58%)",
+        "radial-gradient(circle at 12% 62%, #4a0000eb 0%, #4a000000 58%)",
+        "radial-gradient(circle at 90% 90%, #260000eb 0%, #26000000 58%)",
+        "radial-gradient(circle at 50% 45%, #370000eb 0%, #37000000 58%)",
+        "linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 100%)"
+      ],
+      "palette": {
+        "bg": "#0b0b0b",
+        "ink": [
+          "#f4f4f6",
+          "#e2e2e8",
+          "#d2d2da",
+          "#c8c8d2",
+          "#f4f4f6"
+        ]
+      }
+    },
+    {
+      "hues": [
+        {
+          "hue": 140.2,
+          "chroma": 0.02,
+          "weight": 0.7
+        },
+        {
+          "hue": 60.5,
+          "chroma": 0.15,
+          "weight": 0.2
+        },
+        {
+          "hue": 300.9,
+          "chroma": 0.08,
+          "weight": 0.1
+        }
+      ],
+      "day": true,
+      "sky": {
+        "backdrop": [
+          "radial-gradient(circle at 10% 8%, #bcd2b7eb 0%, #bcd2b700 58%)",
+          "radial-gradient(circle at 95% 30%, #ffcca3eb 0%, #ffcca300 58%)",
+          "radial-gradient(circle at 12% 62%, #ccb9f0eb 0%, #ccb9f000 58%)",
+          "radial-gradient(circle at 90% 90%, #cfe6caeb 0%, #cfe6ca00 58%)",
+          "radial-gradient(circle at 50% 45%, #ffc392eb 0%, #ffc39200 58%)",
+          "linear-gradient(180deg, #eeeeee 0%, #eeeeee 100%)"
+        ],
+        "pattern": {
+          "beams": [
+            {
+              "at": 0.4109393551014364,
+              "width": 0.09042197536211462,
+              "lean": 18.679341851267964,
+              "colour": "#e3ffdd33"
+            },
+            {
+              "at": 0.7393384144408629,
+              "width": 0.16566846647998318,
+              "lean": 18.679341851267964,
+              "colour": "#fff3e933"
+            }
+          ],
+          "ribbons": [
+            {
+              "at": 0.6407857030630112,
+              "rise": 0.05886823730543256,
+              "swell": 0.03596510727889836,
+              "waves": 2.3289653916843234,
+              "phase": 0.45792356806895784,
+              "depth": 0.09681054889690131,
+              "from": "#dcf8d68c",
+              "to": "#ffeada8c",
+              "edge": "#ffffffb3"
+            },
+            {
+              "at": 0.7268923592148349,
+              "rise": 0.05886823730543256,
+              "swell": 0.04390593151561916,
+              "waves": 2.3289653916843234,
+              "phase": 2.5559164434247905,
+              "depth": 0.08465535669121892,
+              "from": "#ffeada8c",
+              "to": "#f1ebff8c",
+              "edge": "#ffffffb3"
+            }
+          ]
+        }
+      },
+      "plain": [
+        "radial-gradient(circle at 10% 8%, #cce3c7eb 0%, #cce3c700 58%)",
+        "radial-gradient(circle at 95% 30%, #ffe2cbeb 0%, #ffe2cb00 58%)",
+        "radial-gradient(circle at 12% 62%, #c5dcc0eb 0%, #c5dcc000 58%)",
+        "radial-gradient(circle at 90% 90%, #ffeadaeb 0%, #ffeada00 58%)",
+        "radial-gradient(circle at 50% 45%, #d2e9cdeb 0%, #d2e9cd00 58%)",
+        "linear-gradient(180deg, #eeeeee 0%, #eeeeee 100%)"
+      ],
+      "palette": {
+        "bg": "#eeeeee",
+        "ink": [
+          "#14161f",
+          "#30343f",
+          "#3d414d",
+          "#464a57",
+          "#14161f"
+        ]
+      }
+    },
+    {
+      "hues": [
+        {
+          "hue": 140.2,
+          "chroma": 0.02,
+          "weight": 0.7
+        },
+        {
+          "hue": 60.5,
+          "chroma": 0.15,
+          "weight": 0.2
+        },
+        {
+          "hue": 300.9,
+          "chroma": 0.08,
+          "weight": 0.1
+        }
+      ],
+      "day": false,
+      "sky": {
+        "backdrop": [
+          "radial-gradient(circle at 10% 8%, #20341beb 0%, #20341b00 58%)",
+          "radial-gradient(circle at 95% 30%, #361900eb 0%, #36190000 58%)",
+          "radial-gradient(circle at 12% 62%, #3f2d5aeb 0%, #3f2d5a00 58%)",
+          "radial-gradient(circle at 90% 90%, #0d2008eb 0%, #0d200800 58%)",
+          "radial-gradient(circle at 50% 45%, #401f00eb 0%, #401f0000 58%)",
+          "linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 100%)"
+        ],
+        "pattern": {
+          "beams": [
+            {
+              "at": 0.4109393551014364,
+              "width": 0.09042197536211462,
+              "lean": 18.679341851267964,
+              "colour": "#516c4b29"
+            },
+            {
+              "at": 0.7393384144408629,
+              "width": 0.16566846647998318,
+              "lean": 18.679341851267964,
+              "colour": "#92500029"
+            }
+          ],
+          "ribbons": [
+            {
+              "at": 0.6407857030630112,
+              "rise": 0.05886823730543256,
+              "swell": 0.03596510727889836,
+              "waves": 2.3289653916843234,
+              "phase": 0.45792356806895784,
+              "depth": 0.09681054889690131,
+              "from": "#405b3b99",
+              "to": "#7b420099",
+              "edge": "#9ab8948c"
+            },
+            {
+              "at": 0.7268923592148349,
+              "rise": 0.05886823730543256,
+              "swell": 0.04390593151561916,
+              "waves": 2.3289653916843234,
+              "phase": 2.5559164434247905,
+              "depth": 0.08465535669121892,
+              "from": "#7b420099",
+              "to": "#5c457f99",
+              "edge": "#ea994f8c"
+            }
+          ]
+        }
+      },
+      "plain": [
+        "radial-gradient(circle at 10% 8%, #0e210aeb 0%, #0e210a00 58%)",
+        "radial-gradient(circle at 95% 30%, #220d00eb 0%, #220d0000 58%)",
+        "radial-gradient(circle at 12% 62%, #152911eb 0%, #15291100 58%)",
+        "radial-gradient(circle at 90% 90%, #1c0800eb 0%, #1c080000 58%)",
+        "radial-gradient(circle at 50% 45%, #0a1e06eb 0%, #0a1e0600 58%)",
+        "linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 100%)"
+      ],
+      "palette": {
+        "bg": "#0b0b0b",
+        "ink": [
+          "#f4f4f6",
+          "#e2e2e8",
+          "#d2d2da",
+          "#c8c8d2",
+          "#f4f4f6"
+        ]
+      }
+    },
+    {
+      "hues": [
+        {
+          "hue": 10,
+          "chroma": 0.12,
+          "weight": 0.4
+        },
+        {
+          "hue": 95,
+          "chroma": 0.05,
+          "weight": 0.3
+        },
+        {
+          "hue": 200,
+          "chroma": 0.2,
+          "weight": 0.2
+        },
+        {
+          "hue": 280,
+          "chroma": 0.1,
+          "weight": 0.1
+        }
+      ],
+      "day": true,
+      "sky": {
+        "backdrop": [
+          "radial-gradient(circle at 10% 8%, #ffb2bdeb 0%, #ffb2bd00 58%)",
+          "radial-gradient(circle at 95% 30%, #e2d8b3eb 0%, #e2d8b300 58%)",
+          "radial-gradient(circle at 12% 62%, #4cdbe3eb 0%, #4cdbe300 58%)",
+          "radial-gradient(circle at 90% 90%, #d7dbffeb 0%, #d7dbff00 58%)",
+          "radial-gradient(circle at 50% 45%, #ffbcc5eb 0%, #ffbcc500 58%)",
+          "linear-gradient(180deg, #eeeeee 0%, #eeeeee 100%)"
+        ],
+        "pattern": {
+          "beams": [
+            {
+              "at": 0.4543251976603643,
+              "width": 0.12156042475020513,
+              "lean": 24.46175616281107,
+              "colour": "#fff1f333"
+            },
+            {
+              "at": 0.603010362922214,
+              "width": 0.181396351933945,
+              "lean": 24.46175616281107,
+              "colour": "#fff6d133"
+            }
+          ],
+          "ribbons": [
+            {
+              "at": 0.6386613266728819,
+              "rise": 0.13643195121549068,
+              "swell": 0.06456379570998251,
+              "waves": 2.749058195017278,
+              "phase": 3.22622009454811,
+              "depth": 0.06497031101025641,
+              "from": "#ffe8ea8c",
+              "to": "#fbefc28c",
+              "edge": "#ffffffb3"
+            },
+            {
+              "at": 0.7136503597581759,
+              "rise": 0.13643195121549068,
+              "swell": 0.040036113699898124,
+              "waves": 2.749058195017278,
+              "phase": 5.612023256689059,
+              "depth": 0.08829745794646443,
+              "from": "#fbefc28c",
+              "to": "#bdfcff8c",
+              "edge": "#ffffffb3"
+            },
+            {
+              "at": 0.8007616420369595,
+              "rise": 0.13643195121549068,
+              "swell": 0.06499219227582216,
+              "waves": 2.749058195017278,
+              "phase": 3.72176406540642,
+              "depth": 0.06176674242131412,
+              "from": "#bdfcff8c",
+              "to": "#ebedff8c",
+              "edge": "#ffffffb3"
+            }
+          ]
+        }
+      },
+      "plain": [
+        "radial-gradient(circle at 10% 8%, #ffcbd2eb 0%, #ffcbd200 58%)",
+        "radial-gradient(circle at 95% 30%, #f2e8c3eb 0%, #f2e8c300 58%)",
+        "radial-gradient(circle at 12% 62%, #ffc1c9eb 0%, #ffc1c900 58%)",
+        "radial-gradient(circle at 90% 90%, #f9efc9eb 0%, #f9efc900 58%)",
+        "radial-gradient(circle at 50% 45%, #ffd5daeb 0%, #ffd5da00 58%)",
+        "linear-gradient(180deg, #eeeeee 0%, #eeeeee 100%)"
+      ],
+      "palette": {
+        "bg": "#eeeeee",
+        "ink": [
+          "#14161f",
+          "#30343f",
+          "#3d414d",
+          "#464a57",
+          "#14161f"
+        ]
+      }
+    },
+    {
+      "hues": [
+        {
+          "hue": 10,
+          "chroma": 0.12,
+          "weight": 0.4
+        },
+        {
+          "hue": 95,
+          "chroma": 0.05,
+          "weight": 0.3
+        },
+        {
+          "hue": 200,
+          "chroma": 0.2,
+          "weight": 0.2
+        },
+        {
+          "hue": 280,
+          "chroma": 0.1,
+          "weight": 0.1
+        }
+      ],
+      "day": false,
+      "sky": {
+        "backdrop": [
+          "radial-gradient(circle at 10% 8%, #570821eb 0%, #57082100 58%)",
+          "radial-gradient(circle at 95% 30%, #292101eb 0%, #29210100 58%)",
+          "radial-gradient(circle at 12% 62%, #004144eb 0%, #00414400 58%)",
+          "radial-gradient(circle at 90% 90%, #150e47eb 0%, #150e4700 58%)",
+          "radial-gradient(circle at 50% 45%, #51011ceb 0%, #51011c00 58%)",
+          "linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 100%)"
+        ],
+        "pattern": {
+          "beams": [
+            {
+              "at": 0.4543251976603643,
+              "width": 0.12156042475020513,
+              "lean": 24.46175616281107,
+              "colour": "#9f3c5229"
+            },
+            {
+              "at": 0.603010362922214,
+              "width": 0.181396351933945,
+              "lean": 24.46175616281107,
+              "colour": "#6e633a29"
+            }
+          ],
+          "ribbons": [
+            {
+              "at": 0.6386613266728819,
+              "rise": 0.13643195121549068,
+              "swell": 0.06456379570998251,
+              "waves": 2.749058195017278,
+              "phase": 3.22622009454811,
+              "depth": 0.06497031101025641,
+              "from": "#8b2a4299",
+              "to": "#5d522a99",
+              "edge": "#f4899b8c"
+            },
+            {
+              "at": 0.7136503597581759,
+              "rise": 0.13643195121549068,
+              "swell": 0.040036113699898124,
+              "waves": 2.749058195017278,
+              "phase": 5.612023256689059,
+              "depth": 0.08829745794646443,
+              "from": "#5d522a99",
+              "to": "#005f6399",
+              "edge": "#baae838c"
+            },
+            {
+              "at": 0.8007616420369595,
+              "rise": 0.13643195121549068,
+              "swell": 0.06499219227582216,
+              "waves": 2.749058195017278,
+              "phase": 3.72176406540642,
+              "depth": 0.06176674242131412,
+              "from": "#005f6399",
+              "to": "#47489399",
+              "edge": "#00c6ce8c"
+            }
+          ]
+        }
+      },
+      "plain": [
+        "radial-gradient(circle at 10% 8%, #3c0011eb 0%, #3c001100 58%)",
+        "radial-gradient(circle at 95% 30%, #191300eb 0%, #19130000 58%)",
+        "radial-gradient(circle at 12% 62%, #480017eb 0%, #48001700 58%)",
+        "radial-gradient(circle at 90% 90%, #140e00eb 0%, #140e0000 58%)",
+        "radial-gradient(circle at 50% 45%, #36000feb 0%, #36000f00 58%)",
+        "linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 100%)"
+      ],
+      "palette": {
+        "bg": "#0b0b0b",
+        "ink": [
+          "#f4f4f6",
+          "#e2e2e8",
+          "#d2d2da",
+          "#c8c8d2",
+          "#f4f4f6"
+        ]
+      }
+    }
+  ]
+}

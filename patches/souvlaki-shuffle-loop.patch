@@ -1,0 +1,304 @@
+diff -ruN a/souvlaki/src/lib.rs b/souvlaki/src/lib.rs
+--- a/souvlaki/src/lib.rs
++++ b/souvlaki/src/lib.rs
+@@ -62,8 +62,15 @@
+     /// Publish the resulting state with `MediaControls::set_shuffle`
+     /// after handling the request.
+     ///
+-    /// **NOTE**: currently only emitted on macOS/iOS
++    /// **NOTE**: emitted on macOS/iOS and by MPRIS (the `Shuffle` property)
+     SetShuffle(bool),
++    /// Set how the player repeats.
++    ///
++    /// Publish the resulting state with `MediaControls::set_loop`
++    /// after handling the request.
++    ///
++    /// **NOTE**: currently only emitted by MPRIS (the `LoopStatus` property)
++    SetLoop(LoopStatus),
+     /// Open the URI in the media player.
+     OpenUri(String),
+ 
+@@ -73,6 +80,39 @@
+     Quit,
+ }
+ 
++/// How the player repeats, as MPRIS's `LoopStatus` says it.
++#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
++pub enum LoopStatus {
++    /// Playback stops when there are no more items to play.
++    #[default]
++    None,
++    /// The current item plays again and again.
++    Track,
++    /// The whole list plays again from the start once it ends.
++    Playlist,
++}
++
++impl LoopStatus {
++    /// The name MPRIS gives it.
++    pub fn as_str(self) -> &'static str {
++        match self {
++            LoopStatus::None => "None",
++            LoopStatus::Track => "Track",
++            LoopStatus::Playlist => "Playlist",
++        }
++    }
++
++    /// The status MPRIS names, none for a name it does not have.
++    pub fn from_name(name: &str) -> Option<LoopStatus> {
++        match name {
++            "None" => Some(LoopStatus::None),
++            "Track" => Some(LoopStatus::Track),
++            "Playlist" => Some(LoopStatus::Playlist),
++            _ => None,
++        }
++    }
++}
++
+ /// An instant in a media item.
+ #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+ pub struct MediaPosition(pub Duration);
+diff -ruN a/souvlaki/src/platform/empty/mod.rs b/souvlaki/src/platform/empty/mod.rs
+--- a/souvlaki/src/platform/empty/mod.rs
++++ b/souvlaki/src/platform/empty/mod.rs
+@@ -39,6 +39,16 @@
+         Ok(())
+     }
+ 
++    /// Publish the current shuffle state. Not shown by this platform's controls.
++    pub fn set_shuffle(&mut self, _shuffle: Option<bool>) -> Result<(), Error> {
++        Ok(())
++    }
++
++    /// Publish how the player repeats. Not shown by this platform's controls.
++    pub fn set_loop(&mut self, _status: crate::LoopStatus) -> Result<(), Error> {
++        Ok(())
++    }
++
+     /// Set the metadata of the currently playing media item.
+     pub fn set_metadata(&mut self, _metadata: MediaMetadata) -> Result<(), Error> {
+         Ok(())
+diff -ruN a/souvlaki/src/platform/macos/mod.rs b/souvlaki/src/platform/macos/mod.rs
+--- a/souvlaki/src/platform/macos/mod.rs
++++ b/souvlaki/src/platform/macos/mod.rs
+@@ -69,6 +69,11 @@
+         Ok(())
+     }
+ 
++    /// Publish how the player repeats. Not shown by this platform's controls.
++    pub fn set_loop(&mut self, _status: crate::LoopStatus) -> Result<(), Error> {
++        Ok(())
++    }
++
+     /// Set the metadata of the currently playing media item.
+     pub fn set_metadata(&mut self, metadata: MediaMetadata) -> Result<(), Error> {
+         unsafe { set_playback_metadata(metadata) };
+diff -ruN a/souvlaki/src/platform/mpris/dbus/controls.rs b/souvlaki/src/platform/mpris/dbus/controls.rs
+--- a/souvlaki/src/platform/mpris/dbus/controls.rs
++++ b/souvlaki/src/platform/mpris/dbus/controls.rs
+@@ -12,7 +12,7 @@
+ use std::time::Duration;
+ 
+ use super::super::Error;
+-use crate::{MediaControlEvent, MediaMetadata, MediaPlayback, PlatformConfig};
++use crate::{LoopStatus, MediaControlEvent, MediaMetadata, MediaPlayback, PlatformConfig};
+ 
+ /// A handle to OS media controls.
+ pub struct MediaControls {
+@@ -32,6 +32,8 @@
+     ChangeMetadata(OwnedMetadata),
+     ChangePlayback(MediaPlayback),
+     ChangeVolume(f64),
++    ChangeShuffle(bool),
++    ChangeLoop(LoopStatus),
+     Kill,
+ }
+ 
+@@ -41,6 +43,8 @@
+     pub metadata_dict: HashMap<String, Variant<Box<dyn RefArg>>>,
+     pub playback_status: MediaPlayback,
+     pub volume: f64,
++    pub shuffle: bool,
++    pub loop_status: LoopStatus,
+ }
+ 
+ impl ServiceState {
+@@ -194,6 +198,16 @@
+         self.send_internal_event(InternalEvent::ChangeVolume(volume))
+     }
+ 
++    /// Publish whether the player shuffles (MPRIS `Shuffle`; `None` is published as off).
++    pub fn set_shuffle(&mut self, shuffle: Option<bool>) -> Result<(), Error> {
++        self.send_internal_event(InternalEvent::ChangeShuffle(shuffle.unwrap_or(false)))
++    }
++
++    /// Publish how the player repeats (MPRIS `LoopStatus`).
++    pub fn set_loop(&mut self, status: LoopStatus) -> Result<(), Error> {
++        self.send_internal_event(InternalEvent::ChangeLoop(status))
++    }
++
+     fn send_internal_event(&mut self, event: InternalEvent) -> Result<(), Error> {
+         let thread = &self.thread.as_ref().ok_or(Error::ThreadNotRunning)?;
+         thread
+@@ -218,6 +232,8 @@
+         metadata_dict: create_metadata_dict(&Default::default()),
+         playback_status: MediaPlayback::Stopped,
+         volume: 1.0,
++        shuffle: false,
++        loop_status: LoopStatus::None,
+     }));
+     let event_handler = Arc::new(Mutex::new(event_handler));
+     let seeked_signal = Arc::new(Mutex::new(None));
+@@ -233,14 +249,19 @@
+         }),
+     );
+ 
+-    loop {
+-        if let Ok(event) = event_channel.recv_timeout(Duration::from_millis(10)) {
++    // Every change waiting is taken at each turn and told in one PropertiesChanged: taking one
++    // a turn, with a second's wait on the bus between turns, left the published state further
++    // behind the more often it was set (a Get read the one before). The wait on the bus is short
++    // so that a change asked for over the bus (Shuffle, LoopStatus) is shown soon after the
++    // player publishes it, which it does from its own thread while this one waits.
++    'service: loop {
++        let mut changed_properties = HashMap::new();
++        let mut next = event_channel.recv_timeout(Duration::from_millis(10)).ok();
++        while let Some(event) = next {
+             if event == InternalEvent::Kill {
+-                break;
++                break 'service;
+             }
+ 
+-            let mut changed_properties = HashMap::new();
+-
+             match event {
+                 InternalEvent::ChangeMetadata(metadata) => {
+                     let mut state = state.lock().unwrap();
+@@ -263,9 +284,25 @@
+                     state.volume = volume;
+                     changed_properties.insert("Volume".to_owned(), Variant(Box::new(volume)));
+                 }
++                InternalEvent::ChangeShuffle(shuffle) => {
++                    let mut state = state.lock().unwrap();
++                    state.shuffle = shuffle;
++                    changed_properties.insert("Shuffle".to_owned(), Variant(Box::new(shuffle)));
++                }
++                InternalEvent::ChangeLoop(status) => {
++                    let mut state = state.lock().unwrap();
++                    state.loop_status = status;
++                    changed_properties.insert(
++                        "LoopStatus".to_owned(),
++                        Variant(Box::new(status.as_str().to_string())),
++                    );
++                }
+                 _ => (),
+             }
++            next = event_channel.try_recv().ok();
++        }
+ 
++        if !changed_properties.is_empty() {
+             let properties_changed = PropertiesPropertiesChanged {
+                 interface_name: "org.mpris.MediaPlayer2.Player".to_owned(),
+                 changed_properties,
+@@ -277,7 +314,7 @@
+             )
+             .ok();
+         }
+-        conn.process(Duration::from_millis(1000))?;
++        conn.process(Duration::from_millis(100))?;
+     }
+ 
+     Ok(())
+diff -ruN a/souvlaki/src/platform/mpris/dbus/interfaces.rs b/souvlaki/src/platform/mpris/dbus/interfaces.rs
+--- a/souvlaki/src/platform/mpris/dbus/interfaces.rs
++++ b/souvlaki/src/platform/mpris/dbus/interfaces.rs
+@@ -7,7 +7,7 @@
+ use dbus::Path;
+ use dbus_crossroads::{Crossroads, IfaceBuilder};
+ 
+-use crate::{MediaControlEvent, MediaPlayback, MediaPosition, SeekDirection};
++use crate::{LoopStatus, MediaControlEvent, MediaPlayback, MediaPosition, SeekDirection};
+ 
+ use super::controls::{ServiceState, create_metadata_dict};
+ 
+@@ -166,6 +166,40 @@
+                 }
+             })
+             .emits_changed_true();
++
++        // Shuffle and LoopStatus: a write is passed on as a request, and the property is
++        // changed (and PropertiesChanged sent) only when the player publishes what it did
++        // with it (`MediaControls::set_shuffle`/`set_loop`), which may not be what was asked.
++        b.property("Shuffle")
++            .get({
++                let state = state.clone();
++                move |_, _| Ok(state.lock().unwrap().shuffle)
++            })
++            .set({
++                let event_handler = event_handler.clone();
++                move |_, _, shuffle: bool| {
++                    (event_handler.lock().unwrap())(MediaControlEvent::SetShuffle(shuffle));
++                    Ok(None)
++                }
++            })
++            .emits_changed_true();
++
++        b.property("LoopStatus")
++            .get({
++                let state = state.clone();
++                move |_, _| Ok(state.lock().unwrap().loop_status.as_str().to_string())
++            })
++            .set({
++                let event_handler = event_handler.clone();
++                move |_, _, name: String| {
++                    let status = LoopStatus::from_name(&name).ok_or_else(|| {
++                        dbus_crossroads::MethodErr::invalid_arg(&format!("no such LoopStatus: {name}"))
++                    })?;
++                    (event_handler.lock().unwrap())(MediaControlEvent::SetLoop(status));
++                    Ok(None)
++                }
++            })
++            .emits_changed_true();
+ 
+         b.property("Position").get({
+             let state = state.clone();
+diff -ruN a/souvlaki/src/platform/mpris/zbus.rs b/souvlaki/src/platform/mpris/zbus.rs
+--- a/souvlaki/src/platform/mpris/zbus.rs
++++ b/souvlaki/src/platform/mpris/zbus.rs
+@@ -121,6 +121,16 @@
+         Ok(())
+     }
+ 
++    /// Publish the current shuffle state. Not shown by this platform's controls.
++    pub fn set_shuffle(&mut self, _shuffle: Option<bool>) -> Result<(), Error> {
++        Ok(())
++    }
++
++    /// Publish how the player repeats. Not shown by this platform's controls.
++    pub fn set_loop(&mut self, _status: crate::LoopStatus) -> Result<(), Error> {
++        Ok(())
++    }
++
+     /// Set the metadata of the currently playing media item.
+     pub fn set_metadata(&mut self, metadata: MediaMetadata) -> Result<(), Error> {
+         self.send_internal_event(InternalEvent::ChangeMetadata(metadata.into()))?;
+diff -ruN a/souvlaki/src/platform/windows/mod.rs b/souvlaki/src/platform/windows/mod.rs
+--- a/souvlaki/src/platform/windows/mod.rs
++++ b/souvlaki/src/platform/windows/mod.rs
+@@ -177,6 +177,16 @@
+         Ok(())
+     }
+ 
++    /// Publish the current shuffle state. Not shown by this platform's controls.
++    pub fn set_shuffle(&mut self, _shuffle: Option<bool>) -> Result<(), Error> {
++        Ok(())
++    }
++
++    /// Publish how the player repeats. Not shown by this platform's controls.
++    pub fn set_loop(&mut self, _status: crate::LoopStatus) -> Result<(), Error> {
++        Ok(())
++    }
++
+     /// Set the metadata of the currently playing media item.
+     pub fn set_metadata(&mut self, metadata: MediaMetadata) -> Result<(), Error> {
+         let properties = self.display_updater.MusicProperties()?;

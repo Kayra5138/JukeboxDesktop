@@ -1,0 +1,442 @@
+// What stands where the cover is in the player when it is not the cover alone (the phone's
+// CoverFace.tsx, chosen in its Look tab, CoverLookSettings.tsx): for a song a record with the
+// cover for its label, turning while it plays, an arm over it if asked for; for a tape a
+// cassette with the cover for its label and its reels in the window, the tape wound from the one
+// on the left onto the one on the right as the part goes on. Drawn of plain shapes as the phone
+// draws it of plain views, in its colours (data/face.json, src/face fills `Face`); its measures
+// within it are CoverFace's shares of the square it is given. The arm is the phone's drawing too
+// (TonearmView.kt), made by src/face/arm.rs. Only the label and the reels' hubs turn, each by a
+// `Turning` that src/face hands its stretches (the phone's useSongTurn and useTurning): held still,
+// the record stands upright and the reels where they are.
+
+import { Theme } from "theme.slint";
+import { Sizes } from "sizes.slint";
+import { Measures } from "generated/measures.slint";
+import { Motion } from "look.slint";
+import { Turning, Stretch } from "moments.slint";
+import { Chip } from "controls.slint";
+import { LinkRow, Row, RowCard, RowHint, RowTitle, Rule, SwitchRow } from "rows.slint";
+import { Spectrum } from "spectrum.slint";
+
+// The record's and the cassette's paint, the phone's styles by their names there.
+export struct FacePaint {
+    disc: color,
+    groove: color,
+    run-out: color,
+    run-out-edge: length,
+    body: color,
+    body-edge: color,
+    screw: color,
+    label: color,
+    head: color,
+    hole: color,
+    slot: color,
+    slot-round: length,
+    window: color,
+    window-edge: color,
+    window-edge-width: length,
+    pack: color,
+    hub: color,
+    hub-hole: color,
+    spoke: color,
+    spoke-round: length,
+    // The light on the record, which stays where it is as the record goes round under it.
+    sheen: brush,
+}
+
+// What is chosen and what is drawn: for songs 0 the cover and 1 a record, for tapes 0 the cover
+// and 1 a cassette, and the arm over a record (the phone's `player:songLook`, `player:tapeLook`,
+// `player:tonearm`); the Look tab's words; and what src/face works out for the drawing.
+export global Face {
+    in-out property <int> song-look;
+    in-out property <int> tape-look;
+    in-out property <bool> tonearm;
+    callback choose-song(int);
+    callback choose-tape(int);
+    callback choose-tonearm(bool);
+
+    in property <string> songs;
+    in property <string> tapes;
+    in property <string> cover;
+    in property <string> record;
+    in property <string> cassette;
+    in property <string> note;
+    in property <string> tonearm-title;
+    in property <string> tonearm-note;
+
+    in property <FacePaint> paint;
+    // Where the grooves are and how wide the label is, as shares of the record across; how tall a
+    // cassette is for how wide, its window for how tall, and a reel's hub for how much tape it
+    // can hold; a paper sleeve's round label for how wide it is (STAND_IN_LABEL).
+    in property <[float]> grooves;
+    in property <float> label;
+    in property <float> cassette-tall;
+    in property <float> window-tall;
+    in property <float> hub;
+    in property <float> stand-in-label;
+    // The cover is a paper sleeve standing in for none: brought in close on its own label, so
+    // that the record or the tape wears that label rather than a picture of another record.
+    in property <bool> stand-in;
+    // How the record and the reels turn, and how far each reel is wound (woundTo).
+    in property <Stretch> record-turn;
+    in property <Stretch> reels-turn;
+    in property <float> left-wound;
+    in property <float> right-wound;
+    // The arm, turned to where the needle is (src/face/arm.rs).
+    in property <image> arm;
+
+    // The player as it is, read again for every change of it: what stands there (1 a record, 2 a
+    // cassette), where the song is, whether it plays, and whether the player is in sight; `began`
+    // as one comes to stand there, put where the song is. How wide the record is drawn, for the
+    // arm's picture. The seek bar held at a time, or let go (below nought).
+    callback read(int, float, bool, bool);
+    callback began(int);
+    callback sized(length);
+    callback scrubbed(float);
+}
+
+// A picture of the cover on a label [wide] by [tall]: as it is, or where it is a paper sleeve,
+// brought in close on the sleeve's round label (CoverFace's `labelled`), [across] being as wide as
+// a round label, or as far as a square-cornered one's corners are apart.
+component Labelled inherits Image {
+    in property <length> wide;
+    in property <length> tall;
+    in property <length> across;
+    property <length> side: root.across / Face.stand-in-label;
+    width: Face.stand-in ? root.side : root.wide;
+    height: Face.stand-in ? root.side : root.tall;
+    x: (root.wide - self.width) / 2;
+    y: (root.tall - self.height) / 2;
+    image-fit: cover;
+}
+
+// A circle [side] across, in the middle of its parent [room] across.
+component Circle inherits Rectangle {
+    in property <length> side;
+    in property <length> room;
+    width: root.side;
+    height: root.side;
+    x: (root.room - root.side) / 2;
+    y: (root.room - root.side) / 2;
+    border-radius: root.side / 2;
+}
+
+// A record, the cover its label: grooves evenly from its edge to the label, the label's edge a
+// little brighter where the needle runs out, the hole in the middle in the page's colour, the
+// light over it, and the arm.
+component Record inherits Rectangle {
+    in property <length> size;
+    in property <image> cover;
+    in property <float> turn;
+    width: root.size;
+    height: root.size;
+    Circle {
+        side: root.size;
+        room: root.size;
+        background: Face.paint.disc;
+    }
+    for share in Face.grooves: Circle {
+        side: root.size * share;
+        room: root.size;
+        border-width: Sizes.hairline;
+        border-color: Face.paint.groove;
+    }
+    Circle {
+        side: root.size * Face.label * 1.12;
+        room: root.size;
+        border-width: Face.paint.run-out-edge;
+        border-color: Face.paint.run-out;
+    }
+    // Rounded by what holds it, the picture turned inside.
+    Rectangle {
+        property <length> side: root.size * Face.label;
+        x: (root.size - self.side) / 2;
+        y: (root.size - self.side) / 2;
+        width: self.side;
+        height: self.side;
+        border-radius: self.side / 2;
+        clip: true;
+        background: root.cover.width == 0 ? Theme.accent : transparent;
+        Labelled {
+            source: root.cover;
+            wide: parent.side;
+            tall: parent.side;
+            across: parent.side;
+            transform-rotation: root.turn * 360deg;
+        }
+    }
+    Circle {
+        side: root.size * 0.035;
+        room: root.size;
+        background: Theme.bg;
+    }
+    Circle {
+        side: root.size;
+        room: root.size;
+        background: Face.paint.sheen;
+    }
+    if Face.tonearm: Image {
+        x: 0;
+        y: 0;
+        width: root.size;
+        height: root.size;
+        source: Face.arm;
+    }
+}
+
+// A reel seen through the window, as much tape on it as [wound] says, its hub and spokes turned.
+component Reel inherits Rectangle {
+    in property <length> most;
+    in property <float> wound;
+    in property <float> turn;
+    property <length> hub: root.most * Face.hub;
+    width: root.most * 2;
+    height: root.most * 2;
+    Circle {
+        side: root.most * 2 * root.wound;
+        room: root.most * 2;
+        background: Face.paint.pack;
+    }
+    Circle {
+        side: root.hub * 2;
+        room: root.most * 2;
+        background: Face.paint.hub;
+        transform-rotation: root.turn * 360deg;
+        Circle {
+            side: root.hub * 1.1;
+            room: root.hub * 2;
+            background: Face.paint.hub-hole;
+        }
+        for angle in [0, 60, 120]: Rectangle {
+            width: root.hub * 1.1;
+            height: root.hub * 0.2;
+            x: (root.hub * 2 - self.width) / 2;
+            y: (root.hub * 2 - self.height) / 2;
+            border-radius: Face.paint.spoke-round;
+            background: Face.paint.spoke;
+            transform-rotation: angle * 1deg;
+        }
+    }
+}
+
+// A cassette, as wide as the square it is in: its screws, the cover for its label, the window
+// with the reels in it over the label, and the step at its foot where the head meets the tape.
+component Cassette inherits Rectangle {
+    in property <length> size;
+    in property <image> cover;
+    in property <float> turn;
+    property <length> wide: root.size;
+    property <length> tall: root.size * Face.cassette-tall;
+    property <length> screw: root.tall * 0.045;
+    property <length> label-inset: root.wide * 0.055;
+    property <length> label-tall: root.tall * 0.6;
+    property <length> window-tall: root.tall * Face.window-tall;
+    property <length> window-wide: root.wide * 0.6;
+    property <length> most: root.window-tall * 0.46;
+    width: root.size;
+    height: root.size;
+    Rectangle {
+        y: (root.size - root.tall) / 2;
+        width: root.wide;
+        height: root.tall;
+        border-radius: root.tall * 0.08;
+        background: Face.paint.body;
+        border-width: Sizes.hairline;
+        border-color: Face.paint.body-edge;
+        for corner in [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 0, y: 1 }, { x: 1, y: 1 }]: Circle {
+            side: root.screw;
+            room: root.screw;
+            x: corner.x == 0 ? root.tall * 0.05 : root.wide - root.tall * 0.05 - root.screw;
+            y: corner.y == 0 ? root.tall * 0.05 : root.tall - root.tall * 0.05 - root.screw;
+            background: Face.paint.screw;
+        }
+        Rectangle {
+            x: root.label-inset;
+            y: root.tall * 0.075;
+            width: root.wide - 2 * root.label-inset;
+            height: root.label-tall;
+            border-radius: root.tall * 0.05;
+            clip: true;
+            background: root.cover.width == 0 ? Theme.accent : Face.paint.label;
+            Labelled {
+                source: root.cover;
+                wide: parent.width;
+                tall: parent.height;
+                // As far as its corners are apart, as shares of the cassette across.
+                across: root.size * sqrt((1 - 2 * 0.055) * (1 - 2 * 0.055) + Face.cassette-tall * 0.6 * Face.cassette-tall * 0.6);
+            }
+        }
+        // Over the label and not in it, as on the phone.
+        Rectangle {
+            x: (root.wide - self.width) / 2;
+            y: root.tall * 0.075 + (root.label-tall - root.window-tall) / 2;
+            width: root.window-wide;
+            height: root.window-tall;
+            border-radius: root.window-tall * 0.18;
+            background: Face.paint.window;
+            border-width: Face.paint.window-edge-width;
+            border-color: Face.paint.window-edge;
+            Reel {
+                x: root.window-wide * 0.22 - root.most;
+                y: root.window-tall / 2 - root.most;
+                most: root.most;
+                wound: Face.left-wound;
+                turn: root.turn;
+            }
+            Reel {
+                x: root.window-wide * 0.78 - root.most;
+                y: root.window-tall / 2 - root.most;
+                most: root.most;
+                wound: Face.right-wound;
+                turn: root.turn;
+            }
+        }
+        Rectangle {
+            x: (root.wide - self.width) / 2;
+            y: root.tall - self.height;
+            width: root.wide * 0.56;
+            height: root.tall * 0.17;
+            border-top-left-radius: root.tall * 0.05;
+            border-top-right-radius: root.tall * 0.05;
+            background: Face.paint.head;
+            HorizontalLayout {
+                alignment: space-evenly;
+                for hole in [0, 1, 2, 3]: VerticalLayout {
+                    alignment: center;
+                    Rectangle {
+                        width: root.tall * 0.05;
+                        height: root.tall * 0.05;
+                        border-radius: hole == 0 || hole == 3 ? self.width / 2 : Face.paint.slot-round;
+                        background: hole == 0 || hole == 3 ? Face.paint.hole : Face.paint.slot;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// The record or the cassette in the cover's place, [size] across, read from the player it is in:
+// [look] 1 a record, 2 a cassette.
+export component CoverFace inherits Rectangle {
+    in property <int> look;
+    in property <length> size;
+    in property <image> cover;
+    in property <float> position;
+    in property <bool> playing;
+    in property <bool> live;
+    // Anything about the song changed, which may be another song.
+    in property <string> song;
+    property <bool> still: Motion.still;
+    width: root.size;
+    height: root.size;
+
+    function read() {
+        Face.read(root.look, root.position, root.playing, root.live);
+    }
+
+    init => {
+        Face.began(root.look);
+        Face.sized(root.size);
+        root.read();
+    }
+    changed size => {
+        Face.sized(root.size);
+    }
+    changed position => {
+        root.read();
+    }
+    changed playing => {
+        root.read();
+    }
+    changed live => {
+        root.read();
+    }
+    changed song => {
+        root.read();
+    }
+    changed still => {
+        root.read();
+    }
+
+    record-turning := Turning {
+        stretch: Face.record-turn;
+    }
+    reels-turning := Turning {
+        stretch: Face.reels-turn;
+    }
+    if root.look == 1: record := Record {
+        x: 0;
+        y: 0;
+        size: root.size;
+        cover: root.cover;
+        // Held still, upright: not at the angle the song has it.
+        turn: Motion.still ? 0 : record-turning.turn;
+    }
+    if root.look == 2: cassette := Cassette {
+        x: 0;
+        y: 0;
+        size: root.size;
+        cover: root.cover;
+        turn: reels-turning.turn;
+    }
+}
+
+// How the player looks (the phone's LookSettings, CoverLookSettings): what stands where the cover
+// is, for songs and for tapes, the arm over a record, where there is a record for it to be over,
+// and what moves with the music round it, its choices in a card (ui/spectrum.slint). In the
+// player's card and on Settings › Player look alike.
+export component CoverLookCard inherits RowCard {
+    VerticalLayout {
+        padding-left: Measures.row-horizontal;
+        padding-right: Measures.row-horizontal;
+        padding-top: Measures.row-vertical;
+        padding-bottom: Measures.row-vertical;
+        spacing: Measures.space-s;
+        for line[i] in [
+            { title: Face.songs, other: Face.record, chosen: Face.song-look },
+            { title: Face.tapes, other: Face.cassette, chosen: Face.tape-look },
+        ]: HorizontalLayout {
+            spacing: Measures.space-m;
+            min-height: Measures.touch-row;
+            RowTitle {
+                text: line.title;
+                horizontal-stretch: 1;
+            }
+            for word[at] in [Face.cover, line.other]: VerticalLayout {
+                alignment: center;
+                Chip {
+                    label: word;
+                    on: line.chosen == at;
+                    clicked => {
+                        if i == 0 {
+                            Face.choose-song(at);
+                        } else {
+                            Face.choose-tape(at);
+                        }
+                    }
+                }
+            }
+        }
+        RowHint {
+            text: Face.note;
+        }
+    }
+    if Face.song-look == 1: Rule { }
+    if Face.song-look == 1: SwitchRow {
+        title: Face.tonearm-title;
+        hint: Face.tonearm-note;
+        checked: Face.tonearm;
+        toggled(on) => {
+            Face.choose-tonearm(on);
+        }
+    }
+    Rule { }
+    LinkRow {
+        title: Spectrum.title;
+        value: Spectrum.chosen-said;
+        hint: Spectrum.note;
+        clicked => {
+            Spectrum.ask();
+        }
+    }
+}

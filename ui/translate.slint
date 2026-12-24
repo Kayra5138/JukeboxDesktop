@@ -1,0 +1,28 @@
+// The words translated and a tape's captions, as the phone's player has them (PlayerSheet's
+// translate button, useTranslation, the transcript's button and words), filled from
+// src/lyrics/translate and src/tapes/captions.
+
+export global Translate {
+    // Whether a translation is shown under each line: off at the start of every run, as on the
+    // phone (its first translation into a language fetches a model).
+    in-out property <bool> on;
+    // Whether there are words to translate: a song's words shown, not a tape's.
+    in property <bool> offered;
+    // One for every line of the words, "" for a line with none.
+    in property <[string]> lines;
+    // Said once above the words: "Translating…", or why there is no translation.
+    in property <string> aside;
+    in property <string> button-said;
+    // A tape's captions: whether the tape playing has some to have (a video it was fetched
+    // from, or some kept), and the words for its button, its heading and for none.
+    in property <bool> captions;
+    in property <string> captions-said;
+    in property <string> captions-heading;
+    in property <string> captions-none;
+    // The language lyrics are put into, on the Language page: its row and the choice.
+    in property <string> target-title;
+    in property <string> target-name;
+    in property <string> target-note;
+    callback turn(bool);
+    callback choose-target();
+}

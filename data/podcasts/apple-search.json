@@ -1,0 +1,8 @@
+{
+  "resultCount": 3,
+  "results": [
+    {"wrapperType": "track", "kind": "podcast", "collectionName": "Talk & Tea", "artistName": "Ada & Grace", "feedUrl": "https://feeds.example.com/talk", "artworkUrl100": "https://is1.example.com/100x100bb.jpg", "artworkUrl600": "https://is1.example.com/600x600bb.jpg"},
+    {"wrapperType": "track", "kind": "podcast", "collectionName": "No feed of its own", "artistName": "Somebody", "artworkUrl600": "https://is1.example.com/x.jpg"},
+    {"wrapperType": "track", "kind": "podcast", "feedUrl": "https://feeds.example.com/other", "artworkUrl100": "https://is1.example.com/100x100bb.jpg"}
+  ]
+}

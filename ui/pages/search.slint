@@ -1,0 +1,527 @@
+// The Search tab, as the phone's (app/(tabs)/(search)/search.tsx): two screens on one tray,
+// Discover and Download. Download looks on YouTube for videos or for playlists with the box on
+// the bar, its button beside it while it is typed in; under the bar, what it does, the format
+// the songs are saved in and what that means, what went wrong, the search under way with the way
+// to stop it, and the results: a video's row heard or fetched from its marks at its end (the
+// phone's VideoRow and VideoAction: busy with how far, a tick once in), a playlist's row opening
+// its videos in the results' place with the way back over them, and all of a playlist fetched at
+// once. The queue they wait in is a page of its own (`DownloadsList`), opened from the foot of
+// the results and from Settings. What is shown is worked out in src/youtube/page.rs.
+
+import { Words } from "../words.slint";
+import { ScrollView } from "../scrolls.slint";
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { Sizes } from "../sizes.slint";
+import { Page, PageBar, PageNote, PageScroll, SectionLabel } from "../page.slint";
+import { Busy, Button, ButtonKind, ControlIcon, HaloText, Marks, SearchField, Segmented, TextButton, TextTone } from "../controls.slint";
+import { MediaRowFrame, RowAction } from "../media-row.slint";
+import { StrokeMark } from "../strokes.slint";
+import { LinkRow, Note, NoteTone, Rule, RowCard, Section, SwitchRow } from "../rows.slint";
+import { Settings } from "settings-pages.slint";
+import { Tabs } from "../tabs.slint";
+import { Discover, DiscoverPage, DiscoverSettings, ListenDays, RefreshButton, SlideToRefresh } from "discover.slint";
+
+export struct VideoEntry {
+    title: string,
+    subtitle: string,
+    picture: image,
+    playlist: bool,
+    open-said: string,
+    actions: [RowAction],
+    // Ticked while videos are chosen to be downloaded together.
+    chosen: bool,
+}
+
+// A job of the queue as its row shows it, and the heading over it where a section starts.
+export struct JobEntry {
+    heading: string,
+    title: string,
+    subtitle: string,
+    detail: string,
+    picture: image,
+    bad: bool,
+    actions: [RowAction],
+}
+
+export struct SearchWords {
+    discover: string,
+    download: string,
+    videos: string,
+    playlists: string,
+    go: string,
+    cancel: string,
+    searching: string,
+    back-to-results: string,
+    mp3: string,
+    original: string,
+    downloads: string,
+    downloads-note: string,
+    pause: string,
+    resume: string,
+    cancel-all: string,
+    clear: string,
+    clear-said: string,
+    empty-heading: string,
+    empty-body: string,
+}
+
+export global Search {
+    in property <SearchWords> words;
+    // The floating downloads button wanted (src/youtube/button.rs), and its row's words.
+    in-out property <bool> floating-button: true;
+    in property <string> floating-title;
+    in property <string> floating-note;
+    callback floating-turned(bool);
+    // 0 Discover, 1 videos, 2 playlists: the phone's mode.
+    in-out property <int> mode: 0;
+    in-out property <string> query;
+    // 0 MP3, 1 the original audio.
+    in-out property <int> format;
+    in property <bool> searching;
+    in property <bool> adding;
+    in property <string> message;
+    in property <bool> message-bad: true;
+    in property <string> intro;
+    in property <string> hint;
+    in property <string> box-said;
+    in property <string> box-read;
+    in property <string> empty;
+    in property <string> results-said;
+    in property <[VideoEntry]> results;
+    in property <bool> opened-from;
+    in property <string> batch-said;
+    in property <string> batch-hint;
+    // The queue: whether its page is open, what the way to it says of it, its rows.
+    in-out property <bool> queue-open;
+    in property <string> queue-said;
+    in property <string> queue-state;
+    in property <string> queue-note;
+    in property <bool> paused;
+    in property <bool> any-waiting;
+    in property <bool> any-finished;
+    in property <[JobEntry]> jobs;
+    callback shown();
+    callback search();
+    callback cancel-search();
+    callback choose-mode(int);
+    callback choose-format(int);
+    callback open(int);
+    callback action(int, int);
+    callback back();
+    callback download-all();
+    // Videos chosen among the results to be downloaded together (choosing
+    // everywhere): choosing on or off, a video ticked or let go, the ones chosen downloaded.
+    in property <bool> choosing;
+    in property <string> choose-said;
+    in property <string> chosen-said;
+    in property <bool> any-chosen;
+    callback choose(bool);
+    callback tick(int);
+    callback download-chosen();
+    callback open-queue();
+    callback job-action(int, int);
+    callback pause();
+    callback cancel-all();
+    callback clear();
+}
+
+// The queue: how it stands and what can be done to all of it, then what is being fetched, what
+// waits and what has finished, each row with what can be done to it (the phone's DownloadsList).
+export component DownloadsList inherits VerticalLayout {
+    in property <length> room-bottom;
+    alignment: start;
+    spacing: Measures.space-m;
+    VerticalLayout {
+        padding-left: Measures.page-side;
+        padding-right: Measures.page-side;
+        spacing: Measures.space-s;
+        PageNote {
+            text: Search.queue-state;
+        }
+        if Search.queue-note != "": Note {
+            text: Search.queue-note;
+        }
+        HorizontalLayout {
+            alignment: start;
+            spacing: Measures.space-s;
+            Button {
+                label: Search.paused ? Search.words.resume : Search.words.pause;
+                kind: ButtonKind.secondary;
+                clicked => {
+                    Search.pause();
+                }
+            }
+            if Search.any-waiting: Button {
+                label: Search.words.cancel-all;
+                kind: ButtonKind.danger;
+                clicked => {
+                    Search.cancel-all();
+                }
+            }
+            if Search.any-finished: TextButton {
+                label: Search.words.clear;
+                accessible-label: Search.words.clear-said;
+                clicked => {
+                    Search.clear();
+                }
+            }
+        }
+    }
+    if Search.jobs.length == 0: VerticalLayout {
+        padding-left: Measures.page-side;
+        padding-right: Measures.page-side;
+        spacing: Measures.space-xs;
+        Text {
+            text: Search.words.empty-heading;
+            color: Theme.text;
+            font-size: Measures.type-heading;
+            font-weight: 600;
+            wrap: word-wrap;
+        }
+        PageNote {
+            text: Search.words.empty-body;
+            font-size: Measures.type-small;
+        }
+    }
+    for job[i] in Search.jobs: VerticalLayout {
+        if job.heading != "": HorizontalLayout {
+            padding-left: Measures.page-side;
+            padding-top: Measures.space-m;
+            SectionLabel {
+                text: job.heading;
+            }
+        }
+        MediaRowFrame {
+            title: job.title;
+            subtitle: job.subtitle;
+            detail: job.detail;
+            detail-bad: job.bad;
+            still: true;
+            actions: job.actions;
+            below: i == Search.jobs.length - 1 ? root.room-bottom : 0;
+            action(n) => {
+                Search.job-action(i, n);
+            }
+            // The picture cropped to a row's cover, an empty tile until it comes (VideoRow's thumbnail).
+            Rectangle {
+                width: Measures.row-cover;
+                height: Measures.row-cover;
+                y: (Sizes.media-row-tall - self.height) / 2;
+                border-radius: Theme.radius-cover;
+                background: Theme.surface-raised;
+                clip: true;
+                Image {
+                    width: parent.width;
+                    height: parent.height;
+                    source: job.picture;
+                    image-fit: cover;
+                }
+            }
+        }
+    }
+}
+
+export component SearchPage inherits Rectangle {
+    in property <length> room-bottom;
+    init => {
+        Search.shown();
+    }
+    if Search.mode == 0 && !Search.queue-open: DiscoverPage {
+        room-bottom: root.room-bottom;
+    }
+    if Search.queue-open: ScrollView {
+        VerticalLayout {
+            padding-top: Page.top;
+            alignment: start;
+            DownloadsList {
+                room-bottom: root.room-bottom;
+            }
+        }
+    }
+    if Search.mode != 0 && !Search.queue-open: ScrollView {
+        VerticalLayout {
+            padding-top: Page.top;
+            alignment: start;
+            VerticalLayout {
+                padding-left: Measures.page-side;
+                padding-right: Measures.page-side;
+                padding-bottom: Measures.space-s;
+                spacing: Measures.space-s;
+                if Search.opened-from: HorizontalLayout {
+                    alignment: start;
+                    TextButton {
+                        label: "‹ " + Search.words.back-to-results;
+                        body: true;
+                        clicked => {
+                            Search.back();
+                        }
+                    }
+                }
+                PageNote {
+                    text: Search.intro;
+                    color: Theme.text-muted;
+                    font-size: Measures.type-small;
+                }
+                HorizontalLayout {
+                    alignment: start;
+                    Segmented {
+                        options: [Search.words.mp3, Search.words.original];
+                        chosen: Search.format;
+                        picked(i) => {
+                            Search.choose-format(i);
+                        }
+                    }
+                }
+                Text {
+                    text: Search.hint;
+                    color: Theme.text-faint;
+                    font-size: Measures.type-label;
+                    wrap: word-wrap;
+                }
+                if Search.message != "": Note {
+                    text: Search.message;
+                    tone: Search.message-bad ? NoteTone.bad : NoteTone.muted;
+                }
+                if Search.searching: HorizontalLayout {
+                    spacing: Measures.space-m;
+                    alignment: start;
+                    Busy {
+                        ink: Theme.text;
+                        y: (parent.height - self.height) / 2;
+                    }
+                    Text {
+                        text: Search.words.searching;
+                        color: Theme.text-muted;
+                        font-size: Measures.type-hint;
+                        vertical-alignment: center;
+                    }
+                    TextButton {
+                        label: Search.words.cancel;
+                        strong: true;
+                        clicked => {
+                            Search.cancel-search();
+                        }
+                    }
+                }
+                if Search.results-said != "": HorizontalLayout {
+                    spacing: Measures.space-s;
+                    SectionLabel {
+                        text: Search.results-said;
+                        horizontal-stretch: 1;
+                    }
+                    // Several videos chosen to be downloaded together.
+                    if Search.mode == 1: TextButton {
+                        label: Search.choose-said;
+                        clicked => {
+                            Search.choose(!Search.choosing);
+                        }
+                    }
+                }
+                if Search.choosing: HorizontalLayout {
+                    alignment: start;
+                    Button {
+                        label: Search.chosen-said;
+                        kind: ButtonKind.primary;
+                        enabled: Search.any-chosen;
+                        clicked => {
+                            Search.download-chosen();
+                        }
+                    }
+                }
+                if Search.batch-said != "": HorizontalLayout {
+                    alignment: start;
+                    Button {
+                        label: Search.batch-said;
+                        kind: ButtonKind.secondary;
+                        busy: Search.adding;
+                        clicked => {
+                            Search.download-all();
+                        }
+                    }
+                }
+                if Search.batch-said != "": Text {
+                    text: Search.batch-hint;
+                    color: Theme.text-faint;
+                    font-size: Measures.type-label;
+                    wrap: word-wrap;
+                }
+                if !Search.searching && Search.results.length == 0: PageNote {
+                    text: Search.empty;
+                    color: Theme.text-faint;
+                    font-size: Measures.type-small;
+                }
+            }
+            for video[i] in Search.results: MediaRowFrame {
+                pickable: !video.playlist;
+                checking: Search.choosing && !video.playlist;
+                checked: video.chosen;
+                box-down => {
+                    Search.tick(i);
+                }
+                title: video.title;
+                subtitle: video.subtitle;
+                opens: video.playlist;
+                still: !video.playlist;
+                actions: video.actions;
+                open => {
+                    Search.open(i);
+                }
+                action(n) => {
+                    Search.action(i, n);
+                }
+                // The picture cropped to a row's cover, an empty tile until it comes (VideoRow's thumbnail).
+                Rectangle {
+                    width: Measures.row-cover;
+                    height: Measures.row-cover;
+                    y: (Sizes.media-row - self.height) / 2;
+                    border-radius: Theme.radius-cover;
+                    background: Theme.surface-raised;
+                    clip: true;
+                    Image {
+                        width: parent.width;
+                        height: parent.height;
+                        source: video.picture;
+                        image-fit: cover;
+                    }
+                }
+            }
+            // The queue has a page of its own; this is the way to it (QueueLink).
+            VerticalLayout {
+                padding-left: Measures.page-side;
+                padding-right: Measures.page-side;
+                padding-top: Measures.space-m;
+                padding-bottom: root.room-bottom;
+                RowCard {
+                    LinkRow {
+                        title: Search.words.downloads;
+                        value: Search.queue-said;
+                        clicked => {
+                            Search.open-queue();
+                        }
+                    }
+                }
+            }
+        }
+    }
+    PageBar {
+        if Search.queue-open: ControlIcon {
+            mark: Marks.back;
+            label: Words.say.back;
+            clicked => {
+                Search.queue-open = false;
+            }
+        }
+        if Search.queue-open: HaloText {
+            text: Search.words.downloads;
+            color: Theme.text-secondary;
+            font-size: Measures.type-body;
+            font-weight: 600;
+            horizontal-stretch: 1;
+        }
+        // Discover and Download, its two screens, are the tree's (columns.slint): Download opens on
+        // the way of downloading last used.
+        // Discover's share of the bar (DiscoverBar, as the phone lays it sideways in one row): the
+        // way to a new list, then what Discover is and its settings. When the list was made is
+        // said on the track, where a phone held upright gives it a line of its own.
+        if !Search.queue-open && Search.mode == 0 && Discover.has-list: SlideToRefresh {
+            horizontal-stretch: 1;
+            off: Discover.refresh-off;
+            ready: Discover.ready-said;
+        }
+        if !Search.queue-open && Search.mode == 0 && !Discover.has-list: RefreshButton {
+            horizontal-stretch: 1;
+            busy: Discover.building;
+        }
+        if !Search.queue-open && Search.mode == 0: Text {
+            text: Discover.updated;
+            color: Theme.text-muted;
+            font-size: Measures.type-label;
+            vertical-alignment: center;
+            horizontal-stretch: 0;
+        }
+        if !Search.queue-open && Search.mode == 0: ControlIcon {
+            mark: Marks.info;
+            label: Discover.words.about;
+            clicked => {
+                Discover.about();
+            }
+        }
+        if !Search.queue-open && Search.mode == 0: ControlIcon {
+            icon: @image-url("../icons/settings.svg");
+            label: Discover.words.settings;
+            clicked => {
+                Discover.settings();
+            }
+        }
+        if !Search.queue-open && Search.mode != 0: SearchField {
+            hint: Search.box-said;
+            said: Search.box-read;
+            text <=> Search.query;
+            focus-asked: Tabs.box-asked;
+            focus-here: Tabs.box-tab == 4;
+            focus-chooses: !Tabs.box-typed;
+            go: Search.words.go;
+            horizontal-stretch: 1;
+            accepted => {
+                Search.search();
+            }
+        }
+        if !Search.queue-open && Search.mode != 0: Segmented {
+            options: [Search.words.videos, Search.words.playlists];
+            chosen: Search.mode - 1;
+            horizontal-stretch: 0;
+            picked(i) => {
+                Search.choose-mode(i + 1);
+            }
+        }
+    }
+}
+
+// Settings › Downloads & Discover (the phone's settings-downloads.tsx and DownloadsSettings): the
+// way to the queue, saying how it stands, and Discover's settings with how long a song listened to
+// stays, and the floating downloads button turned on or off.
+export component DownloadsSettings inherits PageScroll {
+    init => {
+        Search.shown();
+        Discover.shown();
+    }
+    Section {
+        RowCard {
+            LinkRow {
+                title: Search.words.downloads;
+                value: Search.queue-said;
+                hint: Search.words.downloads-note;
+                clicked => {
+                    Settings.open("downloads");
+                }
+            }
+            Rule { }
+            SwitchRow {
+                title: Search.floating-title;
+                hint: Search.floating-note;
+                checked: Search.floating-button;
+                toggled(on) => {
+                    Search.floating-turned(on);
+                }
+            }
+        }
+    }
+    DiscoverSettings { }
+    ListenDays { }
+}
+
+// The queue as a page of Settings (the phone's /downloads opened from there).
+export component DownloadsSettingsPage inherits ScrollView {
+    in property <length> room-bottom;
+    init => {
+        Search.shown();
+    }
+    VerticalLayout {
+        padding-top: Page.top + Measures.space-s;
+        alignment: start;
+        DownloadsList {
+            room-bottom: root.room-bottom;
+        }
+    }
+}

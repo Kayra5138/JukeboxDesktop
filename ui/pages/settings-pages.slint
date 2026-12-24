@@ -1,0 +1,396 @@
+// The pages Settings opens, each a page of the phone's settings tree (PAGES in its
+// scripts/settings-index.mjs, data/settings.json here) under the same name, in the same words,
+// made of the same rows (rows.slint). Which page is open, and what the pages show of the app,
+// is the `Settings` global's, which src/settings.rs fills.
+
+import { Theme } from "../theme.slint";
+import { Measures } from "../generated/measures.slint";
+import { PageNote, PageScroll } from "../page.slint";
+import { Sizes } from "../sizes.slint";
+import { Pressable, Segmented } from "../controls.slint";
+import { Aside, LinkRow, Note, NoteTone, Row, RowCard, RowHint, RowTitle, RowValue, Rule, Section, SegmentedRow } from "../rows.slint";
+import { TidyRows } from "upkeep.slint";
+import { Translate } from "../translate.slint";
+import { ShuffleAll } from "../shuffle-all.slint";
+
+// The words Settings says, the phone's own in the language in use (src/words).
+export struct SettingsWords {
+    search: string,
+    language: string,
+    language-name: string,
+    language-note: string,
+    look: string,
+    listening: string,
+    other: string,
+    theme: string,
+    layout: string,
+    rows: string,
+    motion: string,
+    sound: string,
+    player: string,
+    mini-player: string,
+    queue: string,
+    tapes: string,
+    library: string,
+    lists: string,
+    storage: string,
+    downloads: string,
+    data: string,
+    about: string,
+    credits: string,
+    version: string,
+    corners: string,
+    corners-note: string,
+    cover-corners: string,
+    cover-corners-note: string,
+    corner-steps: [string],
+    library-folder: string,
+    folders-note: string,
+    credits-note: string,
+    // Your data's rows, the phone's: everything taken out, a backup brought in.
+    export-backup: string,
+    export-backup-note: string,
+    import-backup: string,
+    import-backup-note: string,
+    // The desktop's own: the third-party notices' page, the folder chosen with the system's
+    // dialog, a page still to come.
+    notices: string,
+    // The desktop's own page of the sync with the phone (sync-pages.slint).
+    sync: string,
+    choose-folder: string,
+    comes-later: string,
+}
+
+// What the app carries that others made, as Settings › Credits lists it: what it is used
+// for, its licence, who made it and where it is from, and its page.
+export struct Credit {
+    title: string,
+    licence: string,
+    about: string,
+    url: string,
+}
+
+// A part of the third-party notices: its heading and its lines, each a name and what is said
+// of it (either may be empty).
+export struct NoticeLine {
+    title: string,
+    text: string,
+}
+
+export struct NoticeBlock {
+    heading: string,
+    lines: [NoticeLine],
+}
+
+// A word the search found: the page it is on, the word, and where it is, by the pages' names.
+export struct SettingsHit {
+    page: string,
+    text: string,
+    trail: string,
+}
+
+// A row of the tab that opens one of its pages.
+export struct PageLink {
+    title: string,
+    value: string,
+    page: string,
+}
+
+// Settings as it stands: the page open, and what the pages say of the app. The tree, each
+// page's name and the page it is opened from, is the phone's, answered by src/settings.rs.
+export global Settings {
+    in-out property <string> page: "settings";
+    // Whether the page open has something unfolded in it that Back folds away before it leaves
+    // (the phone's useBack on a page: Crossfade's other transitions).
+    in-out property <bool> unfolded;
+    in property <SettingsWords> words;
+    in property <string> theme-name;
+    in property <string> version;
+    // The music folder, how reading it went, and whether that went wrong.
+    in property <string> folder;
+    in property <string> folder-note;
+    in property <NoteTone> folder-tone;
+    in property <[Credit]> credits;
+    in property <[NoticeBlock]> notices;
+    in-out property <int> cover-roundness: 2;
+    // What is typed into the search, what it found, and what is said when it found nothing.
+    in-out property <string> query;
+    in property <[SettingsHit]> hits;
+    in property <string> nothing;
+    // The languages, each written in itself, and the one spoken (its place among them).
+    in property <[string]> languages;
+    in property <int> language;
+    // A page's name, in the language given (Words.tag: asked again when it changes).
+    pure callback title-of(string, string) -> string;
+    callback choose-language();
+    pure callback parent-of(string) -> string;
+    callback choose-folder();
+    callback open-link(string);
+    callback choose-cover-roundness(int);
+    callback search(string);
+
+    public function open(page: string) {
+        self.unfolded = false;
+        self.page = page;
+    }
+
+    // A word the search found: its page opened, the search put away (on the tab's own page,
+    // the categories back).
+    public function open-found(page: string) {
+        self.query = "";
+        self.search("");
+        self.unfolded = false;
+        self.page = page;
+    }
+
+    // Back to the page this one was opened from; false on the tab's own page, which has none.
+    public function back() -> bool {
+        if self.unfolded {
+            self.unfolded = false;
+            return true;
+        }
+        if self.page == "settings" {
+            return false;
+        }
+        let up = self.parent-of(self.page);
+        self.page = up == "" ? "settings" : up;
+        return true;
+    }
+
+    // The pages the desktop has; the others say they are still to come.
+    public pure function ready(page: string) -> bool {
+        return page == "settings" || page == "settings-language" || page == "settings-look" || page == "settings-layout"
+            || page == "theme" || page == "settings-rows" || page == "settings-haptics"
+            || page == "settings-library" || page == "settings-data" || page == "settings-sync" || page == "sync-songs" || page == "settings-about"
+            || page == "settings-credits" || page == "settings-notices"
+            || page == "settings-sound" || page == "transitions" || page == "settings-player" || page == "player-look"
+            || page == "equalizer" || page == "effects" || page == "autoeq"
+            || page == "settings-queue" || page == "settings-miniplayer" || page == "settings-tapes"
+            || page == "settings-storage" || page == "set-aside" || page == "duplicates" || page == "free-space"
+            || page == "metadata" || page == "settings-downloads" || page == "downloads";
+    }
+}
+
+// Rows of a card that each open a page, ruled off from each other.
+export component PageLinks inherits RowCard {
+    in property <[PageLink]> links;
+    for link[i] in root.links: VerticalLayout {
+        if i > 0: Rule { }
+        LinkRow {
+            title: link.title;
+            value: link.value;
+            clicked => {
+                Settings.open(link.page);
+            }
+        }
+    }
+}
+
+// Library › Library (settings-library): the music folder, chosen with the system's own
+// dialog in place of the phone's list of folders, and how reading it again went; the shuffle
+// button's two rows; under them, apart, the tools for putting the library in order.
+export component LibrarySettings inherits PageScroll {
+    Section {
+        RowCard {
+            LinkRow {
+                title: Settings.words.library-folder;
+                value: Settings.words.choose-folder;
+                hint: Settings.folder;
+                clicked => {
+                    Settings.choose-folder();
+                }
+            }
+        }
+        Note {
+            text: Settings.folder-note;
+            tone: Settings.folder-tone;
+        }
+        Aside {
+            text: Settings.words.folders-note;
+        }
+    }
+    // The shuffle button over the music: what it plays, each choice with how many songs, and
+    // what it says (ShuffleSettingsRows).
+    Section {
+        label: ShuffleAll.section;
+        RowCard {
+            LinkRow {
+                title: ShuffleAll.plays-title;
+                value: ShuffleAll.plays;
+                hint: ShuffleAll.plays-note;
+                clicked => {
+                    ShuffleAll.choose-source();
+                }
+            }
+            Rule { }
+            LinkRow {
+                title: ShuffleAll.says-title;
+                value: ShuffleAll.says;
+                clicked => {
+                    ShuffleAll.choose-label();
+                }
+            }
+        }
+    }
+    TidyRows {
+        open-tags => {
+            Settings.open("metadata");
+        }
+        open-aside => {
+            Settings.open("set-aside");
+        }
+        open-copies => {
+            Settings.open("duplicates");
+        }
+    }
+}
+
+// Language (settings-language), alone at the top of Settings as on the phone: the language the
+// app speaks, its name written in itself, its choices on a card (the phone's OptionSheet).
+// Below it, the language lyrics are translated into, its choices on a card too. The phone's
+// third row, the writing of a name a lookup found in two, is for what the desktop does not do yet.
+export component LanguageSettings inherits PageScroll {
+    Section {
+        RowCard {
+            LinkRow {
+                title: Settings.words.language;
+                value: Settings.words.language-name;
+                hint: Settings.words.language-note;
+                clicked => {
+                    Settings.choose-language();
+                }
+            }
+            Rule { }
+            LinkRow {
+                title: Translate.target-title;
+                value: Translate.target-name;
+                hint: Translate.target-note;
+                clicked => {
+                    Translate.choose-target();
+                }
+            }
+        }
+    }
+}
+
+// Other › Your data (settings-data), the phone's rows: everything taken out into one file, a
+// backup brought in (the phone's or this computer's), and under the card what came of either,
+// good or not.
+export component DataSettings inherits PageScroll {
+    in property <string> notice;
+    in property <bool> notice-bad;
+    callback export-backup();
+    callback import-backup();
+    Section {
+        RowCard {
+            LinkRow {
+                title: Settings.words.export-backup;
+                hint: Settings.words.export-backup-note;
+                clicked => {
+                    root.export-backup();
+                }
+            }
+            Rule { }
+            LinkRow {
+                title: Settings.words.import-backup;
+                hint: Settings.words.import-backup-note;
+                clicked => {
+                    root.import-backup();
+                }
+            }
+        }
+        Note {
+            text: root.notice;
+            tone: root.notice-bad ? NoteTone.bad : NoteTone.good;
+        }
+    }
+}
+
+// Other › About (settings-about): which version this is, and who made what it carries.
+export component AboutSettings inherits PageScroll {
+    RowCard {
+        Row {
+            title: Settings.words.version;
+            RowValue {
+                text: Settings.version;
+            }
+        }
+        Rule { }
+        LinkRow {
+            title: Settings.words.credits;
+            clicked => {
+                Settings.open("settings-credits");
+            }
+        }
+        Rule { }
+        LinkRow {
+            title: Settings.words.notices;
+            clicked => {
+                Settings.open("settings-notices");
+            }
+        }
+    }
+}
+
+// About › Credits (settings-credits): each thing the app carries that others made, its page
+// opened by the system a press away.
+export component CreditsSettings inherits PageScroll {
+    Section {
+        Aside {
+            text: Settings.words.credits-note;
+        }
+        RowCard {
+            for credit[i] in Settings.credits: VerticalLayout {
+                if i > 0: Rule { }
+                if credit.url != "": LinkRow {
+                    title: credit.title;
+                    value: credit.licence;
+                    hint: credit.about;
+                    clicked => {
+                        Settings.open-link(credit.url);
+                    }
+                }
+                // A photograph a friend gave the app, its maker not named: no link to follow.
+                if credit.url == "": Row {
+                    title: credit.title;
+                    hint: credit.about;
+                    RowValue {
+                        text: credit.licence;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// About › Third-party notices (settings-notices, the desktop's own): THIRD_PARTY_NOTICES.md
+// as the app carries it, a card for each part of it.
+export component NoticesSettings inherits PageScroll {
+    for block in Settings.notices: Section {
+        label: block.heading;
+        RowCard {
+            for line[i] in block.lines: VerticalLayout {
+                if i > 0: Rule { }
+                VerticalLayout {
+                    padding-left: Measures.row-horizontal;
+                    padding-right: Measures.row-horizontal;
+                    padding-top: Measures.row-vertical;
+                    padding-bottom: Measures.row-vertical;
+                    spacing: Measures.space-xs;
+                    if line.title != "": RowTitle {
+                        text: line.title;
+                    }
+                    if line.text != "": RowHint {
+                        text: line.text;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// A page of the phone's the desktop does not have yet.
+export component LaterSettings inherits PageScroll {
+    PageNote {
+        text: Settings.words.comes-later;
+    }}

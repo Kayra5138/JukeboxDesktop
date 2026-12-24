@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+  <link rel="self" href="https://www.youtube.com/feeds/videos.xml?channel_id=UCabcdefghijklmnopqrstuv"/>
+  <id>yt:channel:abcdefghijklmnopqrstuv</id>
+  <yt:channelId>abcdefghijklmnopqrstuv</yt:channelId>
+  <title>A Channel</title>
+  <link rel="alternate" href="https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv"/>
+  <author>
+    <name>The Channel's Person</name>
+    <uri>https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv</uri>
+  </author>
+  <published>2015-03-01T10:00:00+00:00</published>
+  <entry>
+    <id>yt:video:dQw4w9WgXcQ</id>
+    <yt:videoId>dQw4w9WgXcQ</yt:videoId>
+    <title>A video</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"/>
+    <published>2024-11-05T10:00:00.123456+01:00</published>
+    <updated>2024-11-06T10:00:00+00:00</updated>
+    <media:group>
+      <media:title>A video (media)</media:title>
+      <media:thumbnail url="https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" width="480" height="360"/>
+      <media:description>What the video says of itself.</media:description>
+    </media:group>
+  </entry>
+  <entry>
+    <id>yt:video:shortsAbcde</id>
+    <yt:videoId>shortsAbcde</yt:videoId>
+    <title>A short</title>
+    <link rel="alternate" href="https://www.youtube.com/shorts/shortsAbcde"/>
+    <published>2024-11-04T10:00:00Z</published>
+  </entry>
+  <entry>
+    <id>yt:video:Zz9_-yY8xX7</id>
+    <yt:videoId>Zz9_-yY8xX7</yt:videoId>
+    <title>Older video</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=Zz9_-yY8xX7"/>
+    <published>2024-10-01T08:00:00-04:00</published>
+    <media:group>
+      <media:thumbnail url="https://i.ytimg.com/vi/Zz9_-yY8xX7/hqdefault.jpg"/>
+    </media:group>
+  </entry>
+  <entry>
+    <id>tag:example.com,2024:post-1</id>
+    <title>A post with no file</title>
+    <published>2024-09-01T08:00:00Z</published>
+  </entry>
+</feed>

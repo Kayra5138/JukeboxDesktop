@@ -1,0 +1,350 @@
+// The Tracks view's shelves (the phone's components/looks/Shelves.tsx): over the
+// list, rows of covers to choose from without knowing what is wanted. Each shelf straight on the
+// page, no card round it (as on the phone): its heading close over its covers, the next shelf
+// further off; its sign, how much it holds and its buttons at the heading's right. Its covers go
+// sideways to the window's edge: dragged, Shift and the wheel, or the middle button's autoscroll
+// (Slint's Flickable, patched). A cover clicked plays the shelf from it; the other button opens
+// its song's menu (the phone's long press). What is on each is the logic's (src/shelves.rs), the
+// covers and the buttons the window's (crates/app/src/shelves.rs).
+
+import { Carry } from "carry.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Pressable, Panning } from "presses.slint";
+import { Icon, Marks } from "controls.slint";
+import { Song } from "media-row.slint";
+import { PlayButtons } from "play-buttons.slint";
+import { SongMenu } from "menus.slint";
+
+// A shelf as it is drawn: its key (`new`, `hour`, `repeat`, `while`, `never`, `genre:<name>`), which
+// gives its sign; its name; how much it holds; its covers, as many as are up (the first few until it
+// is scrolled); and what its three buttons say they do.
+export struct ShelfData {
+    key: string,
+    name: string,
+    held: string,
+    covers: [Song],
+    play-said: string,
+    shuffle-said: string,
+    queue-said: string,
+}
+
+export global Shelves {
+    // How large a cover is drawn, for the pixels it is made at: as many across as fit
+    // Sizes.shelf-across on a full screen (ten), never under the phone's
+    // SHELF_COVER; set by ShelvesHead from its width.
+    in-out property <length> cover: Measures.shelf-cover;
+    // Over the list now: Tracks in its shelves' look, nothing searched for, nothing being chosen.
+    in property <bool> shown;
+    in property <[ShelfData]> shelves;
+    // The heading of the songs under them (All songs).
+    in property <string> all;
+    // A cover clicked: its shelf played from it; a shelf's buttons. A cover's menu is the song's
+    // (SongMenu, its list `shelf:<n>`).
+    callback play(int, int);
+    callback shuffle(int);
+    callback queue(int);
+    // A shelf scrolled: all its covers put up, and left up.
+    callback opened(int);
+    // How many covers stand across the window, for the first few put up to be those seen and a
+    // few more (the phone's FIRST was its screen's).
+    callback sized(int);
+    // Shelf [int] came into sight or went out of it, down the page: only those in sight have
+    // their covers made sharp (the grown covers of every shelf, 15 MB).
+    callback sighted(int, bool);
+}
+
+// The sign before a shelf's name (ShelfSign): the one the list made the same way has on the Lists
+// tab, in the accent.
+component ShelfSign inherits Rectangle {
+    in property <string> key;
+    width: Measures.icon;
+    height: Measures.icon;
+    if root.key == "new": Path {
+        width: root.width;
+        height: root.height;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        fill: Theme.accent;
+        commands: Marks.plus;
+    }
+    if root.key != "new": Icon {
+        ink: Theme.accent;
+        source: root.key == "hour" ? @image-url("icons/clock.svg")
+            : root.key == "repeat" ? @image-url("icons/flame.svg")
+            : root.key == "while" ? @image-url("icons/hourglass.svg")
+            : root.key == "never" ? @image-url("icons/unplayed.svg")
+            : @image-url("icons/tag.svg");
+    }
+}
+
+// One shelf: its heading, and under it its covers going sideways, each named under it with who it
+// is by.
+export component ShelfRow inherits VerticalLayout {
+    in property <ShelfData> shelf;
+    // Room at either side for the columns it runs on under (Page.bleed-*), its heading and its
+    // first cover at the page's own edge.
+    in property <length> side-left;
+    in property <length> side-right;
+    callback play(int);
+    callback shuffle();
+    callback queue();
+    callback ask(int, length, length);
+    // Ctrl and a drag on a cover: its song carried (ui/carry.slint).
+    callback carry(int);
+    callback opened();
+    // A cover, its name and who it is by under it (title in TYPE.small, artist TYPE.label).
+    property <length> card-height: Shelves.cover + Measures.space-xs + Measures.line-small + Measures.line-label;
+    property <bool> told;
+    spacing: Measures.space-s;
+    HorizontalLayout {
+        padding-left: Measures.page-side + root.side-left;
+        padding-right: Measures.page-side + root.side-right;
+        spacing: Measures.space-s;
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 0;
+            ShelfSign {
+                key: root.shelf.key;
+            }
+        }
+        // All the room the buttons leave, so that they stand at the right whatever the shelf is
+        // called.
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            Text {
+                text: root.shelf.name;
+                color: Theme.text;
+                font-size: Measures.type-heading;
+                font-weight: 700;
+                overflow: elide;
+                accessible-role: text;
+            }
+            Text {
+                text: root.shelf.held;
+                color: Theme.text-muted;
+                font-size: Measures.type-hint;
+                overflow: elide;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 0;
+            PlayButtons {
+                small: true;
+                play-said: root.shelf.play-said;
+                shuffle-said: root.shelf.shuffle-said;
+                queue-said: root.shelf.queue-said;
+                play => {
+                    root.play(0);
+                }
+                shuffle => {
+                    root.shuffle();
+                }
+                queue => {
+                    root.queue();
+                }
+            }
+        }
+    }
+    // From the page's margin, and on past the other to the window's edge; going round:
+    // the shelf's end comes back to its beginning, a line where they meet, so that the room
+    // to the left of its first cover, under the column there, holds its last ones. Drawn three
+    // times over, the middle one at the page's margin; moved a whole shelf's length either way,
+    // it is put back by that length, which shows the same.
+    Rectangle {
+        height: root.card-height;
+        covers := Flickable {
+            // One shelf's length, its line after it.
+            property <length> once: root.shelf.covers.length * (Shelves.cover + Measures.space-s) + Sizes.shelf-seam + Measures.space-s;
+            // Where the middle one begins at the page's margin.
+            property <length> home: -(self.once - Measures.page-side - root.side-left);
+            x: 0;
+            y: 0;
+            width: parent.width;
+            height: parent.height;
+            content-width: 3 * self.once;
+            content-height: self.height;
+            mouse-drag-pan-enabled: Panning.allowed;
+            // The length it was last put home for: a shelf put up whole, or its covers grown with the
+            // window, is put home again once it is laid out at its new length (a moment later, so
+            // that its new length is the one it may be moved within).
+            property <length> homed;
+            init => {
+                // All of it at once, going round: what stands to the left is its end.
+                if !root.told {
+                    root.told = true;
+                    root.opened();
+                }
+            }
+            home-again := Timer {
+                interval: 1ms;
+                running: covers.homed != covers.once;
+                triggered => {
+                    covers.homed = covers.once;
+                    covers.content-x = covers.home;
+                }
+            }
+            // Past a whole shelf either way, back by one: the same covers in the same places.
+            changed content-x => {
+                if self.once > 0 {
+                    if -self.content-x < self.once / 2 {
+                        self.content-x -= self.once;
+                    } else if -self.content-x > 1.5 * self.once {
+                        self.content-x += self.once;
+                    }
+                }
+            }
+            row := HorizontalLayout {
+                x: 0;
+                y: 0;
+                height: root.card-height;
+                spacing: Measures.space-s;
+                alignment: start;
+                for round in 3: HorizontalLayout {
+                    spacing: Measures.space-s;
+                    for cover[j] in root.shelf.covers: Pressable {
+                        width: Shelves.cover;
+                        height: root.card-height;
+                        // Pressed as everything that plays is (a ripple, held a wash).
+                        ripples: true;
+                        border-radius: Theme.cover-at-step(max(Sizes.track-cover-least, Shelves.cover * 0.06));
+                        // Named in the middle one only: a screen reader hears the shelf once.
+                        accessible-label: round == 1 ? cover.title + ", " + cover.artist : "";
+                        clicked => {
+                            root.play(j);
+                        }
+                        asked(x, y) => {
+                            root.ask(j, x, y);
+                        }
+                        carries: Carry.control;
+                        carry-asked => {
+                            root.carry(j);
+                        }
+                        VerticalLayout {
+                            alignment: start;
+                            Rectangle {
+                                width: Shelves.cover;
+                                height: Shelves.cover;
+                                border-radius: Theme.cover-at-step(max(Sizes.track-cover-least, Shelves.cover * 0.06));
+                                // The tile in the theme's own raised colour where there is no cover.
+                                background: Theme.surface-raised;
+                                // Cut round only where covers have corners.
+                                clip: Theme.radius-cover > 0;
+                                Image {
+                                    width: parent.width;
+                                    height: parent.height;
+                                    source: cover.cover;
+                                }
+                            }
+                            Rectangle {
+                                height: Measures.space-xs;
+                            }
+                            Text {
+                                text: cover.title;
+                                color: Theme.text;
+                                font-size: Measures.type-small;
+                                font-weight: 600;
+                                overflow: elide;
+                            }
+                            Text {
+                                text: cover.artist;
+                                color: Theme.text-muted;
+                                font-size: Measures.type-label;
+                                overflow: elide;
+                            }
+                        }
+                    }
+                    // Where the end meets the beginning.
+                    VerticalLayout {
+                        alignment: start;
+                        Rectangle {
+                            width: Sizes.shelf-seam;
+                            height: root.card-height;
+                            border-radius: self.width / 2;
+                            background: Theme.text-muted;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Every shelf, one under another, and the heading of the songs under them: what stands at the top
+// of the Tracks view's page and scrolls away with its rows (the phone's ZoomPage's heading), drawn
+// once and left alone while the rows under it change level.
+export component ShelvesHead inherits VerticalLayout {
+    // How far down from this head's top the page shows now, and from where: what is in sight.
+    in property <length> seen-from;
+    in property <length> seen-to;
+    // Room at either side for the columns the shelves run on under (ShelfRow).
+    in property <length> side-left;
+    in property <length> side-right;
+    // The page's own width, between the columns: what the covers are sized by.
+    property <length> page-width: self.width - self.side-left - self.side-right;
+    // Shelves further apart than a heading is from its covers, so that each reads as one.
+    padding-top: Measures.space-xs;
+    spacing: Measures.card-gap + Measures.space-s;
+    // The covers sized so that Sizes.shelf-across stand across the row, the page's sides and the
+    // gaps between them taken off, never smaller than the phone's.
+    property <length> fitted: max(Measures.shelf-cover,
+        (self.page-width - 2 * Measures.page-side - (Sizes.shelf-across - 1) * Measures.space-s) / Sizes.shelf-across);
+    changed fitted => {
+        Shelves.cover = self.fitted;
+        Shelves.sized(ceil(self.width / (Shelves.cover + Measures.space-s)));
+    }
+    changed width => {
+        Shelves.sized(ceil(self.width / (Shelves.cover + Measures.space-s)));
+    }
+    init => {
+        Shelves.cover = self.fitted;
+        Shelves.sized(ceil(self.width / (Shelves.cover + Measures.space-s)));
+    }
+    for shelf[i] in Shelves.shelves: ShelfRow {
+        shelf: shelf;
+        side-left: root.side-left;
+        side-right: root.side-right;
+        property <bool> in-sight: self.y < root.seen-to && self.y + self.height > root.seen-from;
+        changed in-sight => {
+            Shelves.sighted(i, self.in-sight);
+        }
+        init => {
+            Shelves.sighted(i, self.in-sight);
+        }
+        play(at) => {
+            Shelves.play(i, at);
+        }
+        shuffle => {
+            Shelves.shuffle(i);
+        }
+        queue => {
+            Shelves.queue(i);
+        }
+        ask(at, x, y) => {
+            SongMenu.ask("shelf:" + i, at, x, y);
+        }
+        carry(at) => {
+            SongMenu.carry("shelf:" + i, at);
+        }
+        opened => {
+            Shelves.opened(i);
+        }
+    }
+    HorizontalLayout {
+        padding-left: Measures.page-side + root.side-left;
+        padding-right: Measures.page-side + root.side-right;
+        padding-top: Measures.space-xs;
+        padding-bottom: Measures.space-xs;
+        Text {
+            text: Shelves.all;
+            color: Theme.text;
+            font-size: Measures.type-heading;
+            font-weight: 700;
+            overflow: elide;
+            accessible-role: text;
+        }
+    }
+}

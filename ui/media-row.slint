@@ -1,0 +1,1117 @@
+// The row of something to be played: a song, an album, a tape, a list (MediaRow on the phone).
+
+import { Carry } from "carry.slint";
+import { Words } from "words.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { BarsIcon, Busy, Icon, Marks, MoreButton, Pressable } from "controls.slint";
+import { ProgressRing, Ringed, StrokeMark, Strokes } from "strokes.slint";
+import { Check } from "check.slint";
+import { Chevron, OrderButtons, Turned } from "rows.slint";
+import { Motion } from "look.slint";
+import { Echo } from "echo.slint";
+
+// How a row chosen among others looks, in every list of songs (of three tried,
+// "B"): its ground filled faintly in the accent, a thin stripe of it down its left; a row standing
+// for songs some of which are chosen (an artist, a record), only fainter, no stripe. Drawn as the
+// ground of what is already there (the row's press), no element of its own.
+export global Chosen {
+    public pure function ground(on: bool, mixed: bool, width: length) -> brush {
+        let stripe = width > 0 ? Sizes.chosen-stripe / width : 0;
+        let fill = Theme.accent.with-alpha(0.14);
+        if on {
+            return @linear-gradient(90deg, Theme.accent 0, Theme.accent stripe, fill stripe, fill 1);
+        }
+        if mixed {
+            return Theme.accent.with-alpha(0.07);
+        }
+        return transparent;
+    }
+}
+
+export struct Song {
+    // Which song it is (the track's id), for what is done to it to answer in every row that
+    // shows it (Echo); empty where a row stands for no one song.
+    key: string,
+    title: string,
+    artist: string,
+    length: string,
+    // What the song table's other columns say (TableCells): its record, year, how many times it
+    // was played, when it came, and its place in a record or a list.
+    album: string,
+    year: string,
+    plays: string,
+    added: string,
+    number: string,
+    cover: image,
+    // How far into a tape it is, 0–1, along the foot of its cover; nought for a song, or a tape
+    // not begun or heard (progressOf).
+    progress: float,
+    // While songs are being chosen: ticked; and, for a row that stands for several (a record, an
+    // artist, a folder), half ticked where only some of its songs are (markOf).
+    checked: bool,
+    mixed: bool,
+}
+
+// Who a song is by and the record it is on, as the player says it under its name
+// (the record's name in the mini player and the player too): `Artist · Album`, either alone where
+// the other is not known.
+export global SongSaid {
+    public pure function by-on(song: Song) -> string {
+        return song.album == "" ? song.artist : song.artist == "" ? song.album : song.artist + " · " + song.album;
+    }
+    // A press on the name of who the song playing is by, or of its record (ByOn): their page.
+    callback artist();
+    callback album();
+}
+
+// Who the song playing is by and its record, each pressed to open its page (in the
+// player and the mini mode, as the phone's player names lead to them).
+export component ByOn inherits HorizontalLayout {
+    in property <Song> song;
+    in property <length> font-size: Measures.type-hint;
+    in property <color> color: Theme.text-muted;
+    in property <bool> centred;
+    alignment: root.centred ? center : start;
+    if root.song.artist != "": Pressable {
+        dims: false;
+        min-width: 0;
+        horizontal-stretch: 1;
+        max-width: by.preferred-width;
+        height: by.preferred-height;
+        accessible-role: button;
+        accessible-label: root.song.artist;
+        clicked => {
+            SongSaid.artist();
+        }
+        by := Text {
+            width: parent.width;
+            text: root.song.artist;
+            color: root.color;
+            font-size: root.font-size;
+            overflow: elide;
+        }
+    }
+    if root.song.artist != "" && root.song.album != "": Text {
+        text: " · ";
+        color: root.color;
+        font-size: root.font-size;
+    }
+    if root.song.album != "": Pressable {
+        dims: false;
+        min-width: 0;
+        horizontal-stretch: 1;
+        max-width: on.preferred-width;
+        height: on.preferred-height;
+        accessible-role: button;
+        accessible-label: root.song.album;
+        clicked => {
+            SongSaid.album();
+        }
+        on := Text {
+            width: parent.width;
+            text: root.song.album;
+            color: root.color;
+            font-size: root.font-size;
+            overflow: elide;
+        }
+    }
+}
+
+// The same names one under the other where there is room for them whole (the player:
+// side by side each had half the line, an artist cut short beside an empty half where a
+// song has no record): each on its own line, in the middle, going on to the next line rather
+// than cut, pressed for its page as ByOn's are; a song with no record has no second line.
+export component ByOnStacked inherits VerticalLayout {
+    in property <Song> song;
+    in property <length> font-size: Measures.type-hint;
+    in property <color> color: Theme.text-muted;
+    spacing: Measures.space-xs;
+    // Each across the player's whole width, the name in its middle: on one line wherever it fits
+    // (a narrower press, sized to the name, made a wrapping name as narrow as its longest word:
+    // "Linkin Park" on two lines in all that room).
+    if root.song.artist != "": HorizontalLayout {
+        Pressable {
+            dims: false;
+            horizontal-stretch: 1;
+            height: by.preferred-height;
+            accessible-role: button;
+            accessible-label: root.song.artist;
+            clicked => {
+                SongSaid.artist();
+            }
+            by := Text {
+                width: parent.width;
+                text: root.song.artist;
+                color: root.color;
+                font-size: root.font-size;
+                horizontal-alignment: center;
+                wrap: word-wrap;
+            }
+        }
+    }
+    if root.song.album != "": HorizontalLayout {
+        Pressable {
+            dims: false;
+            horizontal-stretch: 1;
+            height: on.preferred-height;
+            accessible-role: button;
+            accessible-label: root.song.album;
+            clicked => {
+                SongSaid.album();
+            }
+            on := Text {
+                width: parent.width;
+                text: root.song.album;
+                color: root.color;
+                font-size: root.font-size;
+                horizontal-alignment: center;
+                wrap: word-wrap;
+            }
+        }
+    }
+}
+
+// One column of the song table (SongTable, one list of songs on every screen):
+// its key (`cover`, `title`, `artist`, `album`, `year`, `length`, `plays`, `added`, `number`),
+// its head, a width of its own (`fixed`) or a share of what the fixed leave (`stretch`); where
+// it begins, as the widths of the fixed and the shares before it (`before-*`); ending at its
+// right (`end`: figures), and whether a press on its head sorts by it.
+export struct TableColumn {
+    key: string,
+    label: string,
+    fixed: length,
+    stretch: float,
+    before-fixed: length,
+    before-stretch: float,
+    end: bool,
+    sorts: bool,
+}
+
+// The columns a screen shows (crates/app/src/table.rs), the width of the fixed ones together
+// and the shares together; the column it is sorted by and whether downwards.
+export struct TableLayout {
+    columns: [TableColumn],
+    fixed: length,
+    stretch: float,
+    sort: string,
+    down: bool,
+}
+
+// A song's cells along a row of the table, or the heads over them (`head`): each column where
+// the layout puts it, the same for both, so that a head stands over its column.
+export component TableCells inherits Rectangle {
+    in property <TableLayout> layout;
+    in property <Song> song;
+    in property <bool> playing;
+    in property <float> grown: 1;
+    in property <bool> head;
+    // A head pressed: sorted by its column; the other button on the heads: which columns.
+    callback sort(string);
+    callback asked(length, length);
+    property <length> gap: Sizes.table-gap * root.grown;
+    property <length> title-size: Measures.type-body * root.grown;
+    property <length> cell-size: Measures.type-small * root.grown;
+    property <length> free: max(0px, root.width - root.layout.fixed * root.grown - max(0, root.layout.columns.length - 1) * root.gap);
+    pure function cell(key: string) -> string {
+        return key == "title" ? root.song.title
+            : key == "artist" ? root.song.artist
+            : key == "album" ? root.song.album
+            : key == "year" ? root.song.year
+            : key == "length" ? root.song.length
+            : key == "plays" ? root.song.plays
+            : key == "added" ? root.song.added
+            : key == "number" ? root.song.number
+            : "";
+    }
+    if root.head: Pressable {
+        dims: false;
+        asked(x, y) => {
+            root.asked(x, y);
+        }
+    }
+    for column[i] in root.layout.columns: Rectangle {
+        x: column.before-fixed * root.grown + (root.layout.stretch > 0 ? root.free * column.before-stretch / root.layout.stretch : 0) + i * root.gap;
+        width: column.fixed > 0 ? column.fixed * root.grown : root.layout.stretch > 0 ? root.free * column.stretch / root.layout.stretch : 0;
+        height: root.height;
+        if !root.head && column.key == "cover": Rectangle {
+            width: Sizes.table-cover * root.grown;
+            height: self.width;
+            y: (parent.height - self.height) / 2;
+            border-radius: Theme.radius-cover;
+            clip: true;
+            Image {
+                width: parent.width;
+                height: parent.height;
+                source: root.song.cover;
+            }
+        }
+        // The name the larger, in the accent and bold while it plays.
+        if !root.head && column.key == "title": Text {
+            width: parent.width;
+            text: root.song.title;
+            color: root.playing ? Theme.accent : Theme.text;
+            font-size: root.title-size;
+            font-weight: root.playing ? 700 : 400;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+        if !root.head && column.key != "cover" && column.key != "title": Text {
+            width: parent.width;
+            text: root.cell(column.key);
+            color: column.end ? Theme.text-faint : Theme.text-muted;
+            font-size: root.cell-size;
+            horizontal-alignment: column.end ? right : left;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+        if root.head && column.label != "": Pressable {
+            enabled: column.sorts;
+            dims: false;
+            accessible-role: button;
+            accessible-label: column.label;
+            clicked => {
+                root.sort(column.key);
+            }
+            asked(x, y) => {
+                root.asked(x, y);
+            }
+            HorizontalLayout {
+                alignment: column.end ? end : start;
+                spacing: Measures.space-xxs;
+                Text {
+                    text: column.label;
+                    color: root.layout.sort == column.key ? Theme.text : Theme.text-muted;
+                    font-size: Measures.type-hint * root.grown;
+                    font-weight: root.layout.sort == column.key ? 600 : 400;
+                    vertical-alignment: center;
+                    overflow: elide;
+                }
+                if root.layout.sort == column.key: Chevron {
+                    turned: root.layout.down ? Turned.down : Turned.up;
+                }
+            }
+        }
+    }
+}
+
+// The heads over the table's columns, standing as a row of it stands: its sides, the box while
+// songs are being chosen, and room at the end for the dots of a row's menu.
+export component TableHead inherits HorizontalLayout {
+    in property <TableLayout> layout;
+    in property <bool> checking;
+    in property <bool> dots: RowLook.dots;
+    // Room for the handle at the rows' end where they are moved by hand (a list in its own order).
+    in property <bool> grip;
+    in property <float> grown: 1;
+    callback sort(string);
+    callback asked(length, length);
+    padding-left: Measures.row-horizontal * root.grown;
+    padding-right: Measures.row-horizontal * root.grown;
+    spacing: Measures.space-m * root.grown;
+    height: Sizes.table-head * root.grown;
+    if root.checking: Rectangle {
+        width: Measures.check;
+    }
+    TableCells {
+        horizontal-stretch: 1;
+        head: true;
+        layout: root.layout;
+        grown: root.grown;
+        sort(key) => {
+            root.sort(key);
+        }
+        asked(x, y) => {
+            root.asked(x, y);
+        }
+    }
+    if root.dots: Rectangle {
+        width: Measures.touch-row;
+    }
+    if root.grip: Rectangle {
+        width: Measures.touch-row;
+    }
+}
+
+// What a song of Discover's is doing, as a shape at the end of its row in place of a sentence
+// (the phone's RowMark, discover/show.ts): nothing, an empty ring (waiting its turn), turning
+// (being looked for, or a download starting or finishing), a ring filling, a tick (a tap plays at
+// once), the bars of the one playing, or a warning (it failed, and a tap tries again).
+export enum RowMark { none, queued, working, progress, ready, playing, alert }
+
+// The line under a row's name in the tone it is said in: as it is, in the accent (what was
+// asked of it), fainter, or in red (show.ts `tone`).
+export enum LineTone { plain, accent, muted, danger }
+
+// Something done to a row's thing at its end, each pressed on its own (the phone's VideoAction:
+// a video found fetched; a job of the queue tried again or cancelled): its sign while it can be
+// done, how far it has got while it is being done (`state` 1, `percent` as written, or turning
+// where it is not known), a tick once it has (`state` 2); `label` says all of that to a screen
+// reader.
+export enum ActionSign { play, download, retry, cancel, front, keep, exclude }
+
+export struct RowAction {
+    sign: ActionSign,
+    state: int,
+    percent: string,
+    label: string,
+    enabled: bool,
+}
+
+// What pulling a row sideways does (the phone's SwipeAction): said on the panel it uncovers
+// (`label`, none for nothing that way), in the colours of the kind of thing it is: a song put in
+// the queue next (accent), at its end (success), or taken out (danger).
+export enum SwipeTone { accent, success, danger }
+
+export struct Swipe {
+    label: string,
+    tone: SwipeTone,
+}
+
+// How every row is drawn wherever it is: whether a row with a menu ends in the three dots that
+// open it (the phone's ui:moreButton, on unless switched off there).
+export global RowLook {
+    in property <bool> dots: true;
+    in property <string> dots-said: Words.say.track-menu;
+}
+
+// The row itself, whatever it is of: what leads it (a cover, a list's art) is what is put in it,
+// or a place in a chart in its stead ([lead]); then its name, a small sign of what kind of thing
+// it is before the name ([title-mark]: a list read from a tag, a smart list), the line under it,
+// what it says at its end ([meta]: a song's length), and a sign at its very end pressed on its
+// own ([trailing]: a list shuffled, the phone's RowControl).
+export component MediaRowFrame inherits Rectangle {
+    // The keyboard's place among the rows is here: a ring round it.
+    in property <bool> cursor;
+    // Which song it is (Song.key), for what is done to it to answer here (Echo: queued, put in a
+    // list, its heart): its ground lit in the accent at once and let go of slowly; a binding on
+    // the row's own ground, no element of its own (the row is in every list of the window).
+    in property <string> key;
+    background: root.key != "" && root.key == Echo.key && Echo.lit && !Motion.still ? Theme.accent.with-alpha(0.22) : transparent;
+    animate background { duration: Motion.still ? 0ms : Echo.lit ? 90ms : 600ms; }
+    // A row of the song table: its cells in the place of the name and the lines under it, put in
+    // it by MediaRow (TableCells), one line high.
+    in property <bool> tabled;
+    // How tall a row of the table is: its own, or a record's song beside its cover (Albums).
+    in property <length> table-height: Sizes.table-row;
+    in property <string> title;
+    in property <string> subtitle;
+    in property <string> meta;
+    in property <bool> playing;
+    in property <image> title-mark;
+    in property <string> title-mark-label;
+    in property <image> trailing;
+    in property <string> trailing-label;
+    // Room above the first row and below the last, for the panes over them.
+    in property <length> above;
+    in property <length> below;
+    // A row that stands for more than a song (an artist, a folder, a book of tapes, a list) opens
+    // its page; a song's plays. Both at one click, as the phone's at a tap (what a
+    // tap does on the phone is one click here).
+    in property <bool> opens;
+    // Where many are to be seen at once: shorter, a smaller cover (`compact`).
+    in property <bool> compact;
+    // What stands at its start in place of the cover: a place in a chart (`lead`).
+    in property <string> lead;
+    // Made larger than the phone's row, its height, cover, writing and the room in it together,
+    // by this much (the library's list zoomed in with Ctrl and the wheel: LIST_GROWN, src/wall.rs).
+    // Its buttons (the box, the dots, the signs at its end) stay as large as they are pressed.
+    in property <float> grown: 1;
+    // The room and writing of the row at its size.
+    property <length> side-room: Measures.row-horizontal * root.grown;
+    property <length> gap: Measures.space-m * root.grown;
+    property <length> line-gap: Measures.space-xxs * root.grown;
+    property <length> type-title: Measures.type-body * root.grown;
+    property <length> type-under: Measures.type-small * root.grown;
+    property <length> type-lead: Measures.type-hint * root.grown;
+    // How much of the most it is, 0–1, drawn as a bar behind it; -1 for none (`share`).
+    in property <float> share: -1;
+    // Only read, with nothing to press (a row with no onPress).
+    in property <bool> still;
+    // It has a menu: opened by the other button anywhere on it, and by its three dots at its very
+    // end (a song's, TrackMenu), where in the window it was asked for told.
+    in property <bool> menu;
+    // It can be moved up or down its list by the handle at its very end (QueueList's grip, ≡):
+    // the drag told as it goes (`hand-down`, `hand-at`, `hand-up`, below), for the list's
+    // EdgePull to follow and Reorder to land; a screen reader moves it a row at a time (`step`,
+    // -1 or 1).
+    in property <bool> grip;
+    in property <string> grip-said;
+    callback step(int);
+    // While a row is dragged: this the one in the hand (`lifted`, raised off the list), or where it
+    // would land, a line in the accent along its top (-1) or its foot (1) (`landing`).
+    in property <bool> lifted;
+    in property <int> landing;
+    // It can be taken out of its list by a cross after its dots, before its handle (the phone's
+    // RowControl ×: the queue's rows, where `ui:removeButton:queue` has them), told as `crossed-out`.
+    in property <bool> crossed;
+    in property <string> cross-said;
+    callback crossed-out;
+    // Pulled sideways (the phone's SwipeRow): what pulling it to the right uncovers on its left
+    // (SwipeRow's `left`) and what pulling it to the left uncovers on its right; let go far
+    // enough, `swiped` (true to the right). Only a drag gone mostly sideways is a pull; one up or
+    // down is the list's, which scrolls (the patched Flickable leaves it to the row). None while
+    // ticking or in the hand.
+    in property <Swipe> pull-right;
+    in property <Swipe> pull-left;
+    callback swiped(bool);
+    property <bool> pulls: (root.pull-right.label != "" || root.pull-left.label != "") && !root.checking && !root.lifted && !root.still;
+    // How far it is pulled now, and whether a pull holds it (it goes back by itself once not).
+    property <length> shift;
+    property <bool> pulling;
+    animate shift { duration: Motion.still || root.pulling ? 0ms : Sizes.swipe-back; easing: ease-out-back; }
+    // A drag begun on the handle ≡ or down the boxes, told to the list's EdgePull, which follows
+    // it whatever becomes of this row while the list is pulled on under it: where the pointer went
+    // down in the window and how far down the row's own height, where it is as it goes, and that
+    // it is let go.
+    callback hand-down(length, length);
+    callback hand-at(length);
+    callback hand-up();
+    // It is one of those being chosen, with a box at its start (`checking`), ticked or not
+    // (`checked`): the phone's `check`. A click then ticks it, as whoever draws it says.
+    in property <bool> checking;
+    in property <bool> checked;
+    in property <bool> mixed;
+    // It is one of the library's rows, which choose as the library chooses (src/selection): a
+    // click while choosing, or a click with Ctrl or Shift held as a desktop's list takes one, is
+    // a `pick` (which keys were held), the other button on a row with no menu a `hold` (the
+    // phone's long press on an artist or a folder); and while choosing, a press on its box
+    // (`box-down`), and a drag down the boxes told as the handle's is (`hand-down`…: the list's
+    // EdgePull counts the rows, useDragSelect).
+    in property <bool> pickable;
+    callback pick(bool, bool);
+    callback hold();
+    callback box-down();
+    // It stands in an order of somebody's own, moved a place earlier or later by the two buttons
+    // at its end in the place of the sign there (`ordered`: OrderButtons, the phone's trailing
+    // in the Lists tab's manual order), the one with nowhere to go dimmed.
+    in property <bool> ordered;
+    in property <bool> order-first;
+    in property <bool> order-last;
+    in property <string> up-said;
+    in property <string> down-said;
+    callback order-moved(int);
+    property <KeyboardModifiers> held;
+    // How large what leads it is drawn, for what is put in it.
+    out property <length> cover-size: (root.compact ? Measures.row-cover-compact : Measures.row-cover) * root.grown;
+    callback play;
+    callback open;
+    callback trailing-clicked;
+    in property <[RowAction]> actions;
+    callback action(int);
+    callback ask-menu(length, length);
+    // Ctrl and the middle button on a row with a song's menu: the song to the end of the queue.
+    callback queue-asked;
+    // Ctrl and a drag on such a row: the song carried (Pressable `carries`, ui/carry.slint); on a
+    // row with a handle (the queue's), the row itself moved as its handle moves it (`carried`).
+    callback carry-asked;
+    property <bool> carried;
+    property <bool> carries: Carry.control && root.menu && !root.checking;
+    // The row itself, without the room above and below it: what is put in it is centred in this.
+    // A third line under the two, and the taller row it is in (`tall`, `detail`): how a download
+    // stands, in red where it failed (`detail-bad`).
+    in property <string> detail;
+    in property <bool> detail-bad;
+    // A name that does not fit goes on to a second line rather than being cut short, in the
+    // taller row (Discover's found songs; there was no way to read a whole name).
+    in property <bool> title-wraps;
+    // The tone of the line under the name (Discover's rows: what was asked of the song in the
+    // accent, a failure in red).
+    in property <LineTone> subtitle-tone;
+    // What it is doing, as a mark at its end over its length or how far along it is (Discover's
+    // rows): `mark-chosen` puts the small play of the one that will start in its ring.
+    in property <RowMark> mark;
+    in property <float> mark-progress;
+    in property <string> mark-caption;
+    in property <bool> mark-chosen;
+    in property <string> mark-said;
+    out property <length> row-height: (root.tabled ? root.table-height : root.detail != "" || root.title-wraps ? Sizes.media-row-tall : root.compact ? Sizes.media-row-compact : Sizes.media-row) * root.grown;
+    height: root.row-height + root.above + root.below;
+    clip: root.shift != 0;
+
+    // The press dragged [dx], [dy] from where it went down: a pull once it has gone far enough
+    // and mostly sideways toward something to uncover, then the row following, stiff past the
+    // point where letting go means yes (SwipeRow's `follow`).
+    function follow(dx: length, dy: length) {
+        if !root.pulling {
+            if abs(dx) < Sizes.swipe-claim || abs(dx) < abs(dy) * 1.8 {
+                return;
+            }
+            if (dx > 0 && root.pull-right.label == "") || (dx < 0 && root.pull-left.label == "") {
+                return;
+            }
+            root.pulling = true;
+        }
+        let far = abs(dx);
+        let moved = far <= Sizes.swipe-trigger ? far : Sizes.swipe-trigger + (far - Sizes.swipe-trigger) * 0.28;
+        let way = dx > 0 && root.pull-right.label != "" ? 1 : dx < 0 && root.pull-left.label != "" ? -1 : 0;
+        root.shift = way * min(moved, Sizes.swipe-most);
+    }
+
+    // Let go ([done]: not cancelled): far enough, what was uncovered is done; the row goes back.
+    function let-go-pull(done: bool) {
+        if !root.pulling {
+            return;
+        }
+        let far = abs(root.shift) >= Sizes.swipe-trigger;
+        let right = root.shift > 0;
+        root.pulling = false;
+        root.shift = 0;
+        if done && far {
+            root.swiped(right);
+        }
+    }
+
+    pure function swipe-fill(tone: SwipeTone) -> color {
+        return tone == SwipeTone.accent ? Theme.accent-soft : tone == SwipeTone.success ? Theme.success-soft : Theme.danger-soft;
+    }
+
+    pure function swipe-ink(tone: SwipeTone) -> color {
+        return tone == SwipeTone.accent ? Theme.accent : tone == SwipeTone.success ? Theme.success : Theme.danger;
+    }
+    // Behind the words rather than beside them, so a long name has the whole width and the
+    // share is read under it.
+    if root.share >= 0: Rectangle {
+        x: 0;
+        y: root.above + Measures.space-xxs;
+        width: root.width * max(0.02, root.share);
+        height: root.row-height - 2 * Measures.space-xxs;
+        border-radius: Theme.radius-control;
+        background: Theme.accent-soft;
+    }
+    if root.lifted: Rectangle {
+        y: root.above;
+        height: root.row-height;
+        border-radius: Theme.radius-control;
+        background: Theme.surface-raised;
+    }
+    if root.landing != 0: Rectangle {
+        x: Measures.row-horizontal;
+        width: root.width - 2 * Measures.row-horizontal;
+        height: Sizes.landing-line;
+        y: root.landing < 0 ? root.above - self.height / 2 : root.above + root.row-height - self.height / 2;
+        border-radius: self.height / 2;
+        background: Theme.accent;
+    }
+    // The panel a pull uncovers, only where the row is not: lit as it nears the point where
+    // letting go means yes, its words where they would be were the row over them, cut at its
+    // edge (SwipeRow's panels). Drawn only while pulled.
+    if root.shift > 0: Rectangle {
+        x: 0;
+        y: root.above;
+        width: root.shift;
+        height: root.row-height;
+        clip: true;
+        background: root.swipe-fill(root.pull-right.tone);
+        opacity: min(1, root.shift / (Sizes.swipe-trigger * 0.75));
+        Text {
+            x: Measures.space-m;
+            height: parent.height;
+            text: root.pull-right.label;
+            color: root.swipe-ink(root.pull-right.tone);
+            font-size: Measures.type-small;
+            font-weight: 600;
+            letter-spacing: Sizes.swipe-letters;
+            vertical-alignment: center;
+        }
+    }
+    if root.shift < 0: Rectangle {
+        x: root.width + root.shift;
+        y: root.above;
+        width: -root.shift;
+        height: root.row-height;
+        clip: true;
+        background: root.swipe-fill(root.pull-left.tone);
+        opacity: min(1, -root.shift / (Sizes.swipe-trigger * 0.75));
+        Text {
+            x: root.width - Measures.space-m - self.width - parent.x;
+            width: self.preferred-width;
+            height: parent.height;
+            text: root.pull-left.label;
+            color: root.swipe-ink(root.pull-left.tone);
+            font-size: Measures.type-small;
+            font-weight: 600;
+            letter-spacing: Sizes.swipe-letters;
+            vertical-alignment: center;
+        }
+    }
+    if !root.still: Pressable {
+        y: root.above;
+        height: root.row-height;
+        border-radius: Theme.radius-control;
+        // Chosen: its ground (Chosen).
+        background: root.checking ? Chosen.ground(root.checked, root.mixed, self.width) : transparent;
+        // Tried on a song's row, a menu's entry, a settings row and a chip (to
+        // see the ripple in a few places before it goes everywhere).
+        ripples: true;
+        drags: root.carries && root.grip;
+        carries: root.carries && !root.grip;
+        carry-asked => {
+            root.carry-asked();
+        }
+        accessible-role: list-item;
+        accessible-checkable: root.checking;
+        accessible-checked: root.checked;
+        accessible-label: root.title + (root.subtitle == "" ? "" : ", " + root.subtitle);
+        clicked => {
+            if root.carried {
+                root.carried = false;
+                return;
+            }
+            if root.pickable && (root.checking || root.held.control || root.held.shift) {
+                root.pick(root.held.control, root.held.shift);
+            } else if root.opens {
+                root.open();
+            } else {
+                root.play();
+            }
+        }
+        asked(x, y) => {
+            if root.menu {
+                root.ask-menu(x, y);
+            } else if root.pickable {
+                root.hold();
+            }
+        }
+        middled(keys) => {
+            if keys.control && root.menu && !root.checking {
+                root.queue-asked();
+            }
+        }
+        moved => {
+            if root.carries && root.grip && !root.carried
+                && (abs(self.pointer-x - self.pressed-x) > Sizes.tap-slop || abs(self.pointer-y - self.pressed-y) > Sizes.tap-slop) {
+                root.carried = true;
+                root.hand-down(self.absolute-position.y + self.pressed-y, self.pressed-y);
+            }
+            if root.carried {
+                root.hand-at(self.absolute-position.y + self.pointer-y);
+            } else if root.pulls && !root.carries {
+                root.follow(self.pointer-x - self.pressed-x, self.pointer-y - self.pressed-y);
+            }
+        }
+        // Which keys were held as it went down, for the click that comes of it.
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.down {
+                root.held = event.modifiers;
+                root.carried = false;
+            }
+            if root.carried && (event.kind == PointerEventKind.up || event.kind == PointerEventKind.cancel) {
+                root.hand-up();
+            }
+            if (event.kind == PointerEventKind.up && event.button == PointerEventButton.left) || event.kind == PointerEventKind.cancel {
+                root.let-go-pull(event.kind == PointerEventKind.up);
+            }
+        }
+    }
+    // Over the press rather than in it, for the sign at its end to be pressed on its own: what
+    // is drawn over a Pressable takes its presses first (the mini player's buttons, likewise).
+    HorizontalLayout {
+        x: root.shift;
+        y: root.above;
+        width: root.width;
+        height: root.row-height;
+        padding-left: root.side-room;
+        padding-right: root.side-room;
+        spacing: root.gap;
+        if root.checking: VerticalLayout {
+            alignment: center;
+            Check {
+                on: root.checked;
+                mixed: root.mixed;
+            }
+        }
+        // As wide as two figures, so that the names stand in line whatever the place.
+        if root.lead != "": Text {
+            width: Measures.space-l * root.grown;
+            text: root.lead;
+            color: Theme.text-faint;
+            font-size: root.type-lead;
+            vertical-alignment: center;
+        }
+        @children
+        if !root.tabled: VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: center;
+            spacing: root.line-gap;
+            HorizontalLayout {
+                spacing: Measures.space-xs;
+                if root.title-mark-label != "": Icon {
+                    source: root.title-mark;
+                    ink: Theme.text-secondary;
+                    width: Measures.icon-small;
+                    height: Measures.icon-small;
+                    y: (parent.height - self.height) / 2;
+                    accessible-role: image;
+                    accessible-label: root.title-mark-label;
+                }
+                Text {
+                    horizontal-stretch: 1;
+                    text: root.title;
+                    color: root.playing ? Theme.accent : Theme.text;
+                    font-size: root.type-title;
+                    font-weight: root.playing ? 700 : 400;
+                    overflow: elide;
+                    wrap: root.title-wraps ? word-wrap : no-wrap;
+                    // Two lines at the most, the second cut short where even they do not hold it.
+                    max-height: root.title-wraps ? root.type-title * Sizes.two-lines : root.row-height;
+                }
+            }
+            if root.subtitle != "": Text {
+                text: root.subtitle;
+                color: root.subtitle-tone == LineTone.accent ? Theme.accent
+                    : root.subtitle-tone == LineTone.danger ? Theme.danger
+                    : root.subtitle-tone == LineTone.muted ? Theme.text-faint
+                    : Theme.text-muted;
+                font-size: root.type-under;
+                overflow: elide;
+            }
+            if root.detail != "": Text {
+                text: root.detail;
+                color: root.detail-bad ? Theme.danger : Theme.text-muted;
+                font-size: root.type-under;
+                overflow: elide;
+            }
+        }
+        if root.meta != "" && !root.tabled: Text {
+            text: root.meta;
+            color: Theme.text-faint;
+            font-size: root.type-under;
+            vertical-alignment: center;
+        }
+        // The mark over the length, both to the right edge, so that the lengths stand in a column
+        // down the list as they do in the Library; wide enough for `100%` and a song an hour long.
+        if root.mark != RowMark.none || root.mark-caption != "": VerticalLayout {
+            min-width: Measures.space-xl + Measures.space-s;
+            alignment: center;
+            spacing: Measures.space-xs;
+            accessible-role: text;
+            accessible-label: root.mark-said;
+            HorizontalLayout {
+                alignment: end;
+                if root.mark == RowMark.queued || root.mark == RowMark.progress: ProgressRing {
+                    progress: root.mark == RowMark.progress ? root.mark-progress / 100 : 0;
+                    if root.mark-chosen: Path {
+                        width: Sizes.discover-chosen;
+                        height: Sizes.discover-chosen;
+                        x: (parent.width - self.width) / 2;
+                        y: (parent.height - self.height) / 2;
+                        viewbox-width: 24;
+                        viewbox-height: 24;
+                        fill: Theme.accent;
+                        commands: Marks.play;
+                    }
+                }
+                if root.mark == RowMark.working: Busy {
+                    width: Sizes.discover-mark;
+                    height: Sizes.discover-mark;
+                    ink: root.mark-chosen ? Theme.accent : Theme.text-muted;
+                }
+                if root.mark == RowMark.ready: Strokes {
+                    mark: StrokeMark.tick;
+                    size: Sizes.discover-mark - Sizes.discover-mark-less;
+                    ink: Theme.success;
+                }
+                if root.mark == RowMark.playing: BarsIcon {
+                    width: Sizes.discover-mark - Sizes.discover-mark-less;
+                    height: Sizes.discover-mark - Sizes.discover-mark-less;
+                    ink: Theme.accent;
+                }
+                if root.mark == RowMark.alert: Ringed {
+                    alert: true;
+                    size: Sizes.discover-mark;
+                    ink: Theme.danger;
+                }
+            }
+            if root.mark-caption != "": Text {
+                text: root.mark-caption;
+                color: Theme.text-muted;
+                font-size: Measures.type-hint;
+                horizontal-alignment: right;
+            }
+        }
+        if root.ordered: VerticalLayout {
+            alignment: center;
+            OrderButtons {
+                up-said: root.up-said;
+                down-said: root.down-said;
+                first: root.order-first;
+                last: root.order-last;
+                moved(by) => {
+                    root.order-moved(by);
+                }
+            }
+        }
+        if root.trailing-label != "" && !root.ordered: Pressable {
+            width: Measures.touch-row;
+            height: Measures.touch-small;
+            y: (parent.height - self.height) / 2;
+            border-radius: Measures.round;
+            accessible-label: root.trailing-label;
+            clicked => {
+                root.trailing-clicked();
+            }
+            Icon {
+                source: root.trailing;
+                ink: Theme.text-secondary;
+            }
+        }
+        for action[i] in root.actions: Rectangle {
+            width: Measures.touch-row;
+            height: Measures.touch-small;
+            y: (parent.height - self.height) / 2;
+            if action.state == 0: Pressable {
+                border-radius: Measures.round;
+                enabled: action.enabled;
+                accessible-label: action.label;
+                clicked => {
+                    root.action(i);
+                }
+                if action.sign == ActionSign.play || action.sign == ActionSign.cancel: Path {
+                    width: Measures.icon;
+                    height: Measures.icon;
+                    fill: !action.enabled ? Theme.text-disabled : action.sign == ActionSign.play ? Theme.accent : Theme.text-secondary;
+                    viewbox-width: 24;
+                    viewbox-height: 24;
+                    commands: action.sign == ActionSign.play ? Marks.play : Marks.cross;
+                }
+                if action.sign == ActionSign.retry: Icon {
+                    source: @image-url("icons/refresh.svg");
+                    ink: action.enabled ? Theme.accent : Theme.text-disabled;
+                }
+                if action.sign == ActionSign.download || action.sign == ActionSign.front: Strokes {
+                    mark: action.sign == ActionSign.download ? StrokeMark.download : StrokeMark.front;
+                    ink: action.enabled ? Theme.accent : Theme.text-disabled;
+                }
+                // Keep and exclude, for whoever has not found that a Discover row can be pulled
+                // aside: a plus and a fainter minus (DiscoverRow's RowControls).
+                if action.sign == ActionSign.keep || action.sign == ActionSign.exclude: Strokes {
+                    mark: action.sign == ActionSign.keep ? StrokeMark.plus : StrokeMark.minus;
+                    size: Sizes.discover-mark;
+                    ink: !action.enabled ? Theme.text-disabled : action.sign == ActionSign.keep ? Theme.text : Theme.text-muted;
+                }
+            }
+            if action.state == 1 && action.percent != "": Text {
+                text: action.percent;
+                color: Theme.text-muted;
+                font-size: Measures.type-label;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                accessible-label: action.label;
+            }
+            if action.state == 1 && action.percent == "": Busy {
+                ink: Theme.text-muted;
+                accessible-role: text;
+                accessible-label: action.label;
+            }
+            if action.state == 2: Strokes {
+                mark: StrokeMark.tick;
+                ink: Theme.text-muted;
+                accessible-role: text;
+                accessible-label: action.label;
+            }
+        }
+        if root.menu && RowLook.dots: MoreButton {
+            y: (parent.height - self.height) / 2;
+            label: RowLook.dots-said;
+            // Round the dots as round the pointer that pressed them (MenuCard's place).
+            clicked => {
+                root.ask-menu(self.absolute-position.x + self.width / 2, self.absolute-position.y + self.height / 2);
+            }
+        }
+        if root.crossed: Pressable {
+            width: Measures.touch-row;
+            height: Measures.touch-small;
+            y: (parent.height - self.height) / 2;
+            border-radius: Measures.round;
+            accessible-label: root.cross-said;
+            clicked => {
+                root.crossed-out();
+            }
+            Text {
+                text: "×";
+                color: Theme.text-faint;
+                font-size: Sizes.type-grip;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+        // At the very edge, after the dots, as the phone's.
+        if root.grip: Pressable {
+            // No ripple: the grip a row is carried by.
+            ripples: false;
+            width: Measures.touch-row;
+            height: Measures.touch-small;
+            y: (parent.height - self.height) / 2;
+            border-radius: Measures.round;
+            drags: true;
+            cursor: self.pressed ? MouseCursor.grabbing : MouseCursor.grab;
+            accessible-label: root.grip-said;
+            accessible-action-increment => {
+                root.step(1);
+            }
+            accessible-action-decrement => {
+                root.step(-1);
+            }
+            // Told in the window, so that the list moving under it is counted too (EdgePull).
+            moved => {
+                root.hand-at(self.absolute-position.y + self.pointer-y);
+            }
+            pointer-event(event) => {
+                if event.button == PointerEventButton.left && event.kind == PointerEventKind.down {
+                    root.hand-down(self.absolute-position.y + self.pressed-y, self.pressed-y);
+                }
+                if (event.button == PointerEventButton.left && event.kind == PointerEventKind.up) || event.kind == PointerEventKind.cancel {
+                    root.hand-up();
+                }
+            }
+            Text {
+                text: "≡";
+                color: Theme.text-disabled;
+                font-size: Sizes.type-grip;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+    }
+    // The column of boxes while choosing, over the row's own press: pressed, its row ticked or let
+    // go; dragged, the rows down to where the pointer is with it (useDragSelect, CHECKBOX_COLUMN).
+    // Dragged itself, so that the list does not scroll for a drag begun on it.
+    if root.checking && root.pickable: Pressable {
+        // No ripple: the column of boxes, dragged down to choose.
+        ripples: false;
+        x: 0;
+        y: root.above;
+        width: Measures.row-horizontal + Measures.check + Measures.space-m;
+        height: root.row-height;
+        drags: true;
+        accessible-role: none;
+        pointer-event(event) => {
+            if event.button == PointerEventButton.left && event.kind == PointerEventKind.down {
+                root.box-down();
+                root.hand-down(self.absolute-position.y + self.pressed-y, self.pressed-y);
+            }
+            if (event.button == PointerEventButton.left && event.kind == PointerEventKind.up) || event.kind == PointerEventKind.cancel {
+                root.hand-up();
+            }
+        }
+        moved => {
+            root.hand-at(self.absolute-position.y + self.pointer-y);
+        }
+    }
+    // Where the keyboard is among the rows (↑ ↓, Enter: crates/app/src/sections.rs `cursor_step`):
+    // a ring round it in the accent.
+    if root.cursor: Rectangle {
+        x: Measures.space-xs;
+        y: root.above;
+        width: root.width - 2 * Measures.space-xs;
+        height: root.row-height;
+        border-radius: Theme.radius-control;
+        border-width: Sizes.ring;
+        border-color: Theme.accent;
+    }
+}
+
+// The order of a list changed by its rows' handles (the phone's QueueList drag; a list's page
+// and the player's queue): which row is in the hand (`dragging`, -1 for none), how far from where
+// it was taken, and the row it would land on, every row `step` tall and `count` of them. A row
+// that is no place of the list's own (`heading`: the one over the queue's picks, -1 for none) is
+// not landed on: a row let go there stays on the side it came from, as the phone's queueMove has
+// it. Let go on another row than its own, `moved(from, to)`, both rows as they stand on screen.
+export component Reorder {
+    in property <int> count;
+    in property <length> step;
+    in property <int> heading: -1;
+    out property <int> dragging: -1;
+    out property <length> dragged-by;
+    out property <int> landing: root.dragging < 0 ? -1 : root.landed(clamp(root.dragging + round(root.dragged-by / root.step), 0, root.count - 1));
+    callback moved(int, int);
+
+    pure function landed(row: int) -> int {
+        if row != root.heading {
+            return row;
+        }
+        return root.dragging < root.heading ? row - 1 : row + 1;
+    }
+
+    // Where the line goes on [row]: along its top (-1) or its foot (1), or none (0).
+    public pure function line(row: int) -> int {
+        if root.dragging < 0 || row != root.landing || row == root.dragging {
+            return 0;
+        }
+        return row < root.dragging ? -1 : 1;
+    }
+
+    // The row [row] dragged [by] from where it was taken, as it goes: the row first taken held
+    // to, whatever row on screen tells of it later (the list pulled past its edge draws its
+    // rows anew, the one in the hand among them).
+    public function drag(row: int, by: length) {
+        if root.dragging < 0 {
+            root.dragging = row;
+        }
+        root.dragged-by = by;
+    }
+
+    // And let go there.
+    public function drop(row: int, by: length) {
+        root.dragged-by = by;
+        if root.dragging >= 0 && root.landing >= 0 && root.landing != root.dragging {
+            root.moved(root.dragging, root.landing);
+        }
+        root.dragging = -1;
+    }
+}
+
+// A song's row, or a row drawn as one (a record, an artist, a tape): its cover, its name and
+// who it is by, its length.
+export component MediaRow inherits MediaRowFrame {
+    in property <Song> song;
+    // The columns of the song table where it is one of its rows; none for the row of two lines.
+    in property <TableLayout> table;
+    tabled: root.table.columns.length > 0;
+    key: root.song.key;
+    title: root.song.title;
+    subtitle: root.song.artist;
+    meta: root.song.length;
+    checked: root.song.checked;
+    mixed: root.song.mixed;
+    // Centred in the row itself: the row's layout puts it at the row's top, and a `y` from
+    // `parent.height` would be taken from the whole of this, the room above the first row and
+    // below the last with it.
+    if root.tabled: TableCells {
+        horizontal-stretch: 1;
+        layout: root.table;
+        song: root.song;
+        playing: root.playing;
+        grown: root.grown;
+    }
+    if root.lead == "" && !root.tabled: Rectangle {
+        width: root.cover-size;
+        height: root.cover-size;
+        y: (root.row-height - self.height) / 2;
+        border-radius: Theme.radius-cover;
+        clip: true;
+        Image {
+            width: parent.width;
+            height: parent.height;
+            source: root.song.cover;
+        }
+        // Along the foot of the cover over a darker strip, so that it reads on any picture
+        // (Artwork's progress).
+        if root.song.progress > 0: Rectangle {
+            x: Measures.space-xs;
+            y: root.cover-size - Measures.space-xs - self.height;
+            width: root.cover-size - 2 * Measures.space-xs;
+            height: Measures.space-xs;
+            border-radius: Measures.space-xxs;
+            background: Theme.progress-track;
+            clip: true;
+            Rectangle {
+                x: 0;
+                width: parent.width * min(1, root.song.progress);
+                background: Theme.accent;
+            }
+        }
+    }
+}

@@ -1,0 +1,88 @@
+// The three things to do with all of something, a record, a list or a shelf (the phone's
+// PlayButtons): play it, shuffle it and put it at the end of the queue, as round marks side by
+// side, the same wherever they are: at the head of a page, and small beside a shelf's name
+// (`small`: the phone's small Button, ICON_SMALL), the shelf's not being the page's. Each says what
+// it does in words only to a screen reader (`play-said`…: a shelf's by its name), as marks say it
+// in any language. The queue's sign becomes a tick for a moment once it has done its work
+// (QUEUED_FOR_MS). Not glass-magnify: these scroll with the page over the sky (the phone's note).
+
+import { Words } from "words.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { MarkButton, IconButton, Marks } from "controls.slint";
+
+export component PlayButtons inherits HorizontalLayout {
+    in property <bool> small;
+    // Larger than a page's, where they stand on their own (the record under the rack).
+    in property <bool> large;
+    // A folder of tapes is played in its order, never shuffled; a song shared that the library has
+    // not cannot be queued.
+    in property <bool> shuffles: true;
+    in property <bool> queues: true;
+    in property <string> play-said: Words.say.play;
+    in property <string> shuffle-said: Words.say.shuffle;
+    in property <string> queue-said;
+    callback play();
+    callback shuffle();
+    callback queue();
+    property <length> side: root.small ? Measures.touch-small : root.large ? Sizes.play-large : Measures.touch-normal;
+    property <length> sign: root.small ? Measures.icon-small : root.large ? Sizes.play-large-sign : Measures.icon;
+    property <bool> queued;
+    alignment: start;
+    spacing: root.large ? Measures.space-m : Measures.space-s;
+    // The three alike, Play no different ("the same style"): it had the theme's
+    // own fill for Play (control.go).
+    MarkButton {
+        width: root.side;
+        height: root.side;
+        label: root.play-said;
+        mark: Marks.play;
+        mark-size: root.sign;
+        filled: true;
+        clicked => {
+            root.play();
+        }
+    }
+    if root.shuffles: IconButton {
+        width: root.side;
+        height: root.side;
+        label: root.shuffle-said;
+        icon: @image-url("icons/shuffle.svg");
+        icon-size: root.sign;
+        filled: true;
+        clicked => {
+            root.shuffle();
+        }
+    }
+    if root.queues && !root.queued: IconButton {
+        width: root.side;
+        height: root.side;
+        label: root.queue-said;
+        icon: @image-url("icons/queue.svg");
+        icon-size: root.sign;
+        filled: true;
+        clicked => {
+            root.queued = true;
+            root.queue();
+        }
+    }
+    // Said in its place a moment: the songs are in the queue.
+    if root.queues && root.queued: MarkButton {
+        width: root.side;
+        height: root.side;
+        label: root.queue-said;
+        mark: Marks.tick;
+        mark-size: root.sign;
+        filled: true;
+        clicked => {
+            root.queue();
+        }
+    }
+    Timer {
+        interval: Sizes.queued-for;
+        running: root.queued;
+        triggered => {
+            root.queued = false;
+        }
+    }
+}

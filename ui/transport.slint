@@ -1,0 +1,210 @@
+// The buttons that play, the player's and the mini player's alike (PlayerSheet.tsx,
+// NowPlayingBar.tsx, Shuffle.tsx, Heart.tsx): one block for each, used by both, so that a change
+// here is a change on both. Each moves as the phone's moves at a press, and holds still with
+// the rest of the decoration (Motion.still, through `Moment`); every one ripples as Android does
+// under a finger (Pressable `ripples`, by way of ModeButton, MarkButton and IconButton). Play
+// and pause change at once, as they do on the phone, which has no morph between the two, and
+// the skips and the jumps move nothing but their ripple.
+
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Words } from "words.slint";
+import { Pressable } from "presses.slint";
+import { Icon, ModeButton, LyricsIcon } from "controls.slint";
+import { Moment, Curves } from "moments.slint";
+import { Heart } from "menus.slint";
+import { Fun } from "fun.slint";
+import { Going } from "next.slint";
+
+// How far the jump buttons go for what plays, in seconds (src/jumps.rs, filled by
+// src/playing.rs): the music's one step both ways (Settings › Player › Jump by), a tape's own
+// two (fifteen back and thirty on where none was chosen).
+export global Jumps {
+    in property <int> back: 10;
+    in property <int> forward: 10;
+}
+
+// A step through the record (the phone's JumpIcon): a double chevron with how far it goes
+// beside it, not inside a ring, the chevrons leading on the way back and following on the way
+// forward so that each reads outward from the middle of the row. The figure is drawn rather
+// than cut into the icon because it is a setting: five-ninths of the mark's height, bold, a
+// tenth of it from the chevrons. (The phone asks for figures of one width so that the row does
+// not shift by a digit as the setting changes; Slint has no such choice of figures.)
+export component JumpMark inherits HorizontalLayout {
+    in property <int> seconds;
+    in property <bool> back;
+    in property <length> size: Measures.icon;
+    in property <color> ink: Theme.text;
+    property <length> figure: root.size * 0.56;
+    alignment: center;
+    spacing: root.size * 0.1;
+    if root.back: VerticalLayout {
+        alignment: center;
+        Icon {
+            source: @image-url("icons/jump-back.svg");
+            ink: root.ink;
+            // The double chevron's own shape, 17 by 24 (CHEVRON_ASPECT).
+            width: root.size * 17 / 24;
+            height: root.size;
+        }
+    }
+    Text {
+        text: root.seconds;
+        color: root.ink;
+        font-size: root.figure;
+        font-weight: 700;
+        vertical-alignment: center;
+    }
+    if !root.back: VerticalLayout {
+        alignment: center;
+        Icon {
+            source: @image-url("icons/jump-forward.svg");
+            ink: root.ink;
+            width: root.size * 17 / 24;
+            height: root.size;
+        }
+    }
+}
+
+// A jump button, back or on by as far as `Jumps` says for what plays, and called so.
+export component JumpButton inherits Pressable {
+    in property <bool> forward;
+    in property <length> size: Measures.icon;
+    width: Measures.touch-normal;
+    height: Measures.touch-normal;
+    border-radius: Measures.round;
+    ripples: true;
+    accessible-label: root.forward ? Words.say.forward-seconds : Words.say.back-seconds;
+    JumpMark {
+        back: !root.forward;
+        seconds: root.forward ? Jumps.forward : Jumps.back;
+        size: root.size;
+    }
+}
+
+// The queue shuffled again at each press (the phone's ShuffleButton): a thing done, not a mode
+// left on, so it does not stay lit; at a press it lights up, turns and swells, and is as it was,
+// out of a quadratic: lit over the first 0.15 of it and out from 0.7, larger by 0.3. Pressed again
+// and again it turns the more for it (Fun.turns: once by itself, six times at a run's height),
+// 520 ms and 60 more a turn, and the player shakes the harder (Fun, player.slint).
+export component ShuffleButton inherits ModeButton {
+    label: Going.shuffle-said;
+    accessible-checkable: false;
+    dealt := Moment {
+        length: (520 + 60 * Fun.turns) * 1ms;
+    }
+    property <float> eased: Curves.out-quad(dealt.at);
+    clicked => {
+        Going.shuffle();
+        dealt.start();
+        Fun.shuffle-pressed(dealt.last);
+    }
+    Rectangle {
+        width: Measures.icon;
+        height: Measures.icon;
+        transform-rotation: dealt.going ? root.eased * 360deg * Fun.turns : 0deg;
+        transform-scale: Curves.keys3(root.eased, 0.3, 1, 1 + 0.12 * (Fun.turns + 1), 1);
+        Icon {
+            source: @image-url("icons/shuffle.svg");
+            ink: root.ink;
+        }
+        Icon {
+            source: @image-url("icons/shuffle.svg");
+            ink: Theme.accent;
+            opacity: Curves.keys4(root.eased, 0.15, 0.7, 0, 1, 1, 0);
+        }
+    }
+}
+
+// The repeat, round from off to all to one, its icon with a one in it for one; at a press it
+// turns half round in 480 ms, out past the end by a little and back (Easing.back(1.4)), the
+// other way at every other press of a run, and goes on round to the next whole turn in 260 ms
+// more out of a quadratic, to rest upright. Pressed again and again it turns
+// further (Fun.repeat-turned), and the cover becomes a record that spins (Fun, player.slint).
+export component RepeatButton inherits ModeButton {
+    label: Going.repeat-said;
+    on: Going.repeat != 0;
+    property <bool> goes-on: Fun.repeat-upright != Fun.repeat-turned;
+    turn := Moment {
+        length: (480 + (root.goes-on ? 260 : 0)) * 1ms;
+    }
+    property <float> ms: turn.at * (480 + (root.goes-on ? 260 : 0));
+    clicked => {
+        Going.cycle-repeat();
+        turn.start();
+        Fun.repeat-pressed(turn.last);
+    }
+    Icon {
+        source: Going.repeat == 2 ? @image-url("icons/repeat-one.svg") : @image-url("icons/repeat.svg");
+        ink: root.ink;
+        transform-rotation: !turn.going ? 0deg
+            : root.ms < 480 ? Curves.out-back(root.ms / 480, 1.4) * Fun.repeat-turned * 360deg
+            : (Fun.repeat-turned + (Fun.repeat-upright - Fun.repeat-turned) * Curves.in-out-quad((root.ms - 480) / 260)) * 360deg;
+    }
+}
+
+// The words of the song, shown in place of the songs to come; at a press it wobbles, a turn
+// one way and back smaller twice in 360 ms (the phone's lyricsWobble). Pressed again and again,
+// words of the song rise off it and its name waves (Fun).
+export component LyricsButton inherits ModeButton {
+    in property <bool> shown;
+    callback show(bool);
+    label: Words.say.lyrics;
+    on: root.shown;
+    wobble := Moment {
+        length: 360ms;
+    }
+    clicked => {
+        root.show(!root.shown);
+        wobble.start();
+        Fun.lyrics-pressed(self.absolute-position.x + self.width / 2, self.absolute-position.y, wobble.last);
+    }
+    LyricsIcon {
+        ink: root.ink;
+        transform-rotation: Curves.keys5(wobble.at, 0.25, 0.5, 0.75, 0, -14, 11, -6, 0) * 1deg;
+    }
+}
+
+// The song playing in Favorites or out of it (the phone's HeartButton): full while it is one,
+// in the accent. At a press it beats, to a third larger in 90 ms out of a quadratic and back on
+// React Native's spring (friction 4, tension 140: stiffness 592.2, damping 13, so it rings at
+// 23.45 a second and dies away by e to the 6.5 a second, under a thousandth within a second),
+// and a press that fills it, or any press of a run, lets hearts go up from it, the more and the
+// stranger the longer the run (Fun, fun.slint): drawn over the window and not in the button,
+// which keeps what it holds to its own shape.
+// `rest` is its ink empty; `reach` how far a heart may rise.
+export component HeartButton inherits Rectangle {
+    in property <bool> enabled: true;
+    in property <color> rest: Theme.text-muted;
+    in property <length> reach: Sizes.heart-reach;
+    width: Measures.touch-normal;
+    height: Measures.touch-normal;
+    beat := Moment {
+        length: 1000ms;
+    }
+    // Milliseconds into the beat, and the spring's seconds once it is let go at 90.
+    property <float> ms: beat.at * 1000;
+    property <float> sprung: max(0, root.ms - 90) / 1000;
+    property <float> swell: !beat.going ? 1
+        : root.ms < 90 ? 1 + 0.32 * Curves.out-quad(root.ms / 90)
+        : 1 + 0.32 * exp(-6.5 * root.sprung) * (cos(23.451 * root.sprung * 1rad) + 6.5 / 23.451 * sin(23.451 * root.sprung * 1rad));
+    button := ModeButton {
+        label: Heart.said;
+        enabled: root.enabled;
+        rest: root.rest;
+        accessible-checkable: true;
+        accessible-checked: Heart.on;
+        clicked => {
+            let filling = !Heart.on;
+            Heart.toggle();
+            beat.start();
+            Fun.heart-pressed(self.absolute-position.x + self.width / 2, self.absolute-position.y + self.height / 2, root.reach, filling, beat.last);
+        }
+        Icon {
+            source: Heart.on ? @image-url("icons/heart-full.svg") : @image-url("icons/heart.svg");
+            ink: Heart.on ? Theme.accent : button.ink;
+            transform-scale: root.swell;
+        }
+    }
+}

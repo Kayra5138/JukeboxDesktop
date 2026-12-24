@@ -1,0 +1,1167 @@
+// The window in three columns: the tabs as a tree down the left, the page of the
+// open one in the middle, the player down the right. One whole window: each side a frame against
+// the window's edges in the bar's colour with a hairline where it meets the page, none of them
+// floating (Pane `docks`, Bars.floats off). The line between two columns is dragged to make a side
+// wider or narrower, and kept; a window too narrow for all three takes the tree down to its
+// icons first, then the player to its least (AppWindow).
+
+import { SideButton } from "player-side.slint";
+import { Words } from "words.slint";
+import { Theme } from "theme.slint";
+import { Measures } from "generated/measures.slint";
+import { Sizes } from "sizes.slint";
+import { Pane, PaneSide } from "glass.slint";
+import { Pressable } from "presses.slint";
+import { ScrollView } from "scrolls.slint";
+import { BarsIcon, Icon, IconButton, MarkButton, Marks, ModeButton, SeekBar, Segmented } from "controls.slint";
+import { JumpButton, ShuffleButton, RepeatButton, HeartButton } from "transport.slint";
+import { Heart } from "menus.slint";
+import { Panel, PlayerPanel } from "player-panel.slint";
+import { Sleep } from "next.slint";
+import { ByOn, Song, SongSaid, MediaRow } from "media-row.slint";
+import { Tabs } from "tabs.slint";
+import { Search } from "pages/search.slint";
+import { Lyrics, LyricsView } from "lyrics.slint";
+import { QueueList } from "queue.slint";
+import { Tape } from "tape.slint";
+import { Translate } from "translate.slint";
+import { DownloadsButton } from "downloads-button.slint";
+import { MiniSwipe } from "mini-player.slint";
+import { ListArt, ListArtData } from "list-art.slint";
+import { RunningText } from "running.slint";
+import { CoverFace, Face } from "face.slint";
+import { Spectrum, SpectrumFace, SpectrumPlace } from "spectrum.slint";
+import { Motion } from "look.slint";
+import { Carry } from "carry.slint";
+
+// How wide each side is as chosen (dragged and kept: crates/app/src/columns.rs), and the side
+// let go of after a drag, for it to be kept.
+export global Columns {
+    // The player's button to the mini window and back (crates/app/src/mini_window.rs).
+    in property <string> mini-said;
+    in property <string> big-said;
+    in-out property <length> nav-width: Sizes.nav-width;
+    in-out property <length> player-width: Sizes.player-column;
+    callback kept();
+    // The player column's Artist tab open, in place of what comes next or the words.
+    in-out property <bool> artist;
+}
+
+// The artist of the song playing, for the player column's Artist tab (crates/app/src/artist_tab.rs):
+// their photograph where Commons has one (as the recap finds it), else the song's cover; their name;
+// how much of them has been heard; the songs of theirs listened to most; their name opens their page.
+export global ArtistNow {
+    in property <string> heading;
+    in property <string> name;
+    in property <image> picture;
+    in property <bool> photo;
+    in property <string> credit;
+    in property <string> line;
+    in property <[Song]> songs;
+    // How large the picture is drawn, for it to be made from as many pixels.
+    out property <length> picture-side: Sizes.artist-picture;
+    // Asked for the artist of [key] (the song's title and credit), while the tab is open.
+    callback asked(string);
+    callback go();
+    callback play(int);
+}
+
+// The Artist tab's page.
+export component ArtistView inherits VerticalLayout {
+    spacing: Measures.space-m;
+    alignment: start;
+    HorizontalLayout {
+        spacing: Measures.space-m;
+        Rectangle {
+            width: Sizes.artist-picture;
+            height: Sizes.artist-picture;
+            border-radius: ArtistNow.photo ? self.width / 2 : Theme.radius-cover;
+            background: Theme.surface-raised;
+            clip: true;
+            Image {
+                width: parent.width;
+                height: parent.height;
+                source: ArtistNow.picture;
+                image-fit: ImageFit.cover;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: Measures.space-xxs;
+            // Their name opens their page, as a name in a song's menu does.
+            Pressable {
+                height: name.preferred-height;
+                border-radius: Theme.radius-control;
+                accessible-role: button;
+                accessible-label: ArtistNow.name;
+                clicked => {
+                    ArtistNow.go();
+                }
+                name := Text {
+                    x: 0;
+                    y: 0;
+                    width: parent.width;
+                    text: ArtistNow.name;
+                    color: Theme.accent;
+                    font-size: Measures.type-heading;
+                    font-weight: 600;
+                    wrap: word-wrap;
+                }
+            }
+            if ArtistNow.line != "": Text {
+                text: ArtistNow.line;
+                color: Theme.text-muted;
+                font-size: Measures.type-hint;
+            }
+        }
+    }
+    for song[i] in ArtistNow.songs: MediaRow {
+        song: song;
+        compact: true;
+        play => {
+            ArtistNow.play(i);
+        }
+    }
+    if ArtistNow.credit != "": Text {
+        text: ArtistNow.credit;
+        color: Theme.text-faint;
+        font-size: Measures.type-label;
+        wrap: word-wrap;
+    }
+}
+
+// A way in from the tree to something listened to: a list pinned, a record or a
+// list heard lately, a book or a show half heard. Its picture (a list's art, or a cover), its
+// name, a line under it (how far in, how many new), a press opening its page.
+export struct QuickItem {
+    title: string,
+    detail: string,
+    art: ListArtData,
+    // How far through it is, nought to one; -1 where that means nothing.
+    progress: float,
+}
+
+// The tree's ways in (crates/app/src/quick.rs): the lists pinned, a pin on their
+// art, then those made from listening (Most played, Recently played and the rest), no heading
+// over them; each opened by a press, played or shuffled from the buttons along its right, which
+// show while the pointer is over it.
+export global Quick {
+    in property <[QuickItem]> lists;
+    in property <string> play-said: Words.say.play;
+    in property <string> shuffle-said: Words.say.shuffle;
+    callback open(int);
+    callback play(int);
+    callback shuffle(int);
+    // Every row's buttons shown, for a picture of them (JUKEBOX_QUICK_BUTTONS=1).
+    in property <bool> buttons-shown;
+}
+
+// One way in: its picture and name, the line under it, and a bar of how far through it is.
+component QuickRow inherits Pressable {
+    in property <QuickItem> item;
+    in property <bool> narrow;
+    // Its place among the tree's ways in: a song carried and let go over it is put into it
+    // (ui/carry.slint), where it is a list.
+    in property <int> at;
+    property <int> released: Carry.released;
+    changed released => {
+        if Carry.over(self.absolute-position.x, self.absolute-position.y, self.width, self.height) {
+            Carry.dropped("list:" + self.at);
+        }
+    }
+    if Carry.over(self.absolute-position.x, self.absolute-position.y, self.width, self.height): Rectangle {
+        border-radius: Theme.radius-control;
+        border-width: Sizes.ring;
+        border-color: Theme.accent;
+    }
+    // Played or shuffled whole from the buttons along its right, shown while the pointer is over it.
+    callback play();
+    callback shuffle();
+    // While the pointer is over the row or over one of its buttons: drawn over the row's press,
+    // the buttons hold the pointer themselves.
+    property <bool> showing-buttons: !root.narrow && (root.hovered || play-button.hovered || shuffle-button.hovered || Quick.buttons-shown);
+    height: Sizes.nav-row + Measures.space-s;
+    border-radius: Theme.radius-control;
+    accessible-role: button;
+    accessible-label: root.item.title;
+    HorizontalLayout {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        padding-left: root.narrow ? (root.width - Sizes.nav-row) / 2 : Measures.space-s;
+        // Room for the buttons only while they are there: the whole name otherwise.
+        padding-right: root.showing-buttons ? buttons.width + 2 * Measures.space-s : Measures.space-s;
+        spacing: Measures.space-s;
+        VerticalLayout {
+            alignment: center;
+            ListArt {
+                art: root.item.art;
+                size: Sizes.nav-row;
+            }
+        }
+        // As wide as the row leaves, not as its name: the buttons after it stand at the same place
+        // on every row, a long name cut short (Favorites' stood elsewhere).
+        if !root.narrow: VerticalLayout {
+            alignment: center;
+            spacing: Measures.space-xxs;
+            horizontal-stretch: 1;
+            min-width: 0px;
+            preferred-width: 0px;
+            Text {
+                text: root.item.title;
+                color: Theme.text;
+                font-size: Measures.type-small;
+                overflow: elide;
+            }
+            if root.item.detail != "": Text {
+                text: root.item.detail;
+                color: Theme.text-muted;
+                font-size: Measures.type-label;
+                overflow: elide;
+            }
+            if root.item.progress >= 0: Rectangle {
+                height: Sizes.mini-progress;
+                border-radius: self.height / 2;
+                background: Theme.border;
+                Rectangle {
+                    x: 0;
+                    width: parent.width * clamp(root.item.progress, 0, 1);
+                    border-radius: parent.border-radius;
+                    background: Theme.accent;
+                }
+            }
+        }
+    }
+    // Along its right, over it, while the pointer is over the row or them; their clicks theirs,
+    // the row's press under them (Pressable).
+    buttons := HorizontalLayout {
+        x: root.width - self.width - Measures.space-s;
+        y: (root.height - self.height) / 2;
+        width: self.preferred-width;
+        height: self.preferred-height;
+        spacing: Measures.space-xxs;
+        visible: root.showing-buttons;
+        play-button := MarkButton {
+            width: Sizes.quick-button;
+            height: Sizes.quick-button;
+            label: Quick.play-said;
+            mark: Marks.play;
+            mark-size: Measures.icon;
+            filled: true;
+            clicked => {
+                root.play();
+            }
+        }
+        shuffle-button := IconButton {
+            width: Sizes.quick-button;
+            height: Sizes.quick-button;
+            label: Quick.shuffle-said;
+            icon: @image-url("icons/shuffle.svg");
+            icon-size: Measures.icon;
+            filled: true;
+            clicked => {
+                root.shuffle();
+            }
+        }
+    }
+}
+
+// A tab in the tree: its icon, and its name where the tree is wide enough; the one open marked
+// as the tabs along the top marked it, a capsule in the accent's soft tone, its icon in the accent.
+component NavTab inherits Pressable {
+    in property <image> icon;
+    in property <bool> bars;
+    in property <string> label;
+    in property <bool> on;
+    in property <bool> narrow;
+    height: Sizes.nav-row;
+    border-radius: Theme.radius-control;
+    accessible-role: tab;
+    accessible-label: root.label;
+    accessible-checked: root.on;
+    property <color> ink: root.on ? Theme.accent : Theme.text-muted;
+    if root.on: Rectangle {
+        border-radius: Theme.radius-control;
+        background: Theme.accent-soft;
+    }
+    // Placed, so that the row is not sized from what is in it (its icon is in the middle of it
+    // where it is only an icon).
+    HorizontalLayout {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        padding-left: root.narrow ? (root.width - Sizes.nav-icon) / 2 : Measures.space-m;
+        padding-right: Measures.space-m;
+        spacing: Measures.space-m;
+        VerticalLayout {
+            alignment: center;
+            if !root.bars: Icon {
+                source: root.icon;
+                ink: root.ink;
+                width: Sizes.nav-icon;
+                height: Sizes.nav-icon;
+            }
+            if root.bars: BarsIcon {
+                ink: root.ink;
+                width: Sizes.nav-icon;
+                height: Sizes.nav-icon;
+            }
+        }
+        if !root.narrow: Text {
+            text: root.label;
+            color: root.on ? Theme.accent : Theme.text;
+            font-size: Sizes.type-nav;
+            font-weight: root.on ? 600 : 400;
+            vertical-alignment: center;
+            overflow: elide;
+            horizontal-stretch: 1;
+        }
+    }
+}
+
+// One of a tab's views under it (Library: Tracks, Albums…; Lists: Your lists, From your
+// listening), in as far as the tab's name; the one chosen in the accent, filled while its tab
+// is the one open.
+component NavView inherits Pressable {
+    in property <string> label;
+    in property <bool> on;
+    in property <bool> open;
+    height: Sizes.nav-view-row;
+    border-radius: Theme.radius-control;
+    accessible-role: tab;
+    accessible-label: root.label;
+    accessible-checked: root.on && root.open;
+    if root.on && root.open: Rectangle {
+        x: Measures.space-m + Sizes.nav-icon;
+        width: parent.width - self.x;
+        border-radius: Theme.radius-control;
+        background: Theme.accent;
+    }
+    Text {
+        x: Measures.space-m + Sizes.nav-icon + Measures.space-m;
+        width: parent.width - self.x - Measures.space-s;
+        text: root.label;
+        color: root.on && root.open ? Theme.on-accent : root.on ? Theme.accent : Theme.text-muted;
+        font-size: Measures.type-body;
+        font-weight: root.on ? 600 : 500;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+}
+
+// An icon at the foot of the tree down the left: a tab with no views (Stats, Settings), in the
+// accent while it is the one open.
+component FootIcon inherits Pressable {
+    in property <string> label;
+    in property <image> icon;
+    in property <bool> bars;
+    in property <bool> on;
+    width: Sizes.foot-button;
+    height: Sizes.foot-button;
+    border-radius: self.width / 2;
+    accessible-role: tab;
+    accessible-label: root.label;
+    accessible-checked: root.on;
+    property <color> ink: root.on ? Theme.accent : Theme.text-muted;
+    if !root.bars: Icon {
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        width: Sizes.foot-icon;
+        height: Sizes.foot-icon;
+        source: root.icon;
+        ink: root.ink;
+    }
+    if root.bars: BarsIcon {
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        width: Sizes.foot-icon;
+        height: Sizes.foot-icon;
+        ink: root.ink;
+    }
+}
+
+// The tabs down the left as a tree ("A"): the Library and its views, the Lists and
+// theirs, Search, Discover, Stats; at its foot the downloads and Settings. A press on a view opens
+// its tab there, as the tabs along the top did (Tabs.picked); a press on the tab or the view
+// already open is the phone's tab pressed again (Tabs.again). Too narrow for words, its icons.
+export component NavColumn inherits Pane {
+    // Whether the whole player is coming up over it: what the phone plays is not over the player.
+    in property <bool> under-player;
+    docks: true;
+    framed: true;
+    inner: PaneSide.right;
+    property <bool> narrow: root.width < Sizes.nav-words;
+    // Search's two ways (Tabs.search: Discover, Download): Search is the downloading one.
+    property <bool> searching: Tabs.open == 4 && Tabs.search-at == 1;
+    property <bool> discovering: Tabs.open == 4 && Tabs.search-at == 0;
+    accessible-role: tab-list;
+    VerticalLayout {
+        padding-top: Measures.page-top;
+        padding-bottom: Measures.space-m;
+        padding-left: Measures.space-s;
+        padding-right: Measures.space-s;
+        spacing: Measures.space-s;
+        // No scrolling ("nothing that does not fit"): the tabs always whole, and
+        // under them the ways in, a group at a time, as many rows of each as the room left holds;
+        // a row or a heading that would not fit whole is not there at all.
+        area := Rectangle {
+            vertical-stretch: 1;
+            // As tall as the column leaves it, not as what is in it: what is in it is counted
+            // from that.
+            min-height: 0px;
+            preferred-height: 0px;
+            clip: true;
+            property <length> gap: Measures.space-xxs;
+            property <length> row-h: Sizes.nav-row + Measures.space-s + self.gap;
+            property <length> room: self.height - tree.preferred-height + self.gap;
+            // How many fit whole under the tabs.
+            property <int> shown: max(0, min(Quick.lists.length, floor(self.room / self.row-h)));
+            // No spacing of its own, so that a row not there leaves no gap either: each row and
+            // heading counted with its gap above it, as a step of padding.
+            VerticalLayout {
+                x: 0;
+                y: 0;
+                width: area.width;
+                height: self.preferred-height;
+                alignment: start;
+                tree := VerticalLayout {
+                    spacing: area.gap;
+                    NavTab {
+                        icon: @image-url("icons/library.svg");
+                        label: Words.say.library;
+                        on: Tabs.open == 0;
+                        narrow: root.narrow;
+                        clicked => {
+                            if Tabs.open == 0 {
+                                Tabs.again(0, true);
+                            } else {
+                                Tabs.open = 0;
+                            }
+                        }
+                    }
+                    if !root.narrow: VerticalLayout {
+                        for view[i] in Tabs.library: NavView {
+                            label: view;
+                            on: i == Tabs.library-at;
+                            open: Tabs.open == 0;
+                            clicked => {
+                                if Tabs.open == 0 && i == Tabs.library-at {
+                                    Tabs.again(0, false);
+                                } else {
+                                    Tabs.open = 0;
+                                    Tabs.picked(0, i);
+                                }
+                            }
+                        }
+                    }
+                    NavTab {
+                        icon: @image-url("icons/lists.svg");
+                        label: Words.say.lists;
+                        on: Tabs.open == 1;
+                        narrow: root.narrow;
+                        clicked => {
+                            if Tabs.open == 1 {
+                                Tabs.again(1, true);
+                            } else {
+                                Tabs.open = 1;
+                            }
+                        }
+                    }
+                    if !root.narrow: VerticalLayout {
+                        for view[i] in Tabs.lists: NavView {
+                            label: view;
+                            on: i == Tabs.lists-at;
+                            open: Tabs.open == 1;
+                            clicked => {
+                                if Tabs.open == 1 && i == Tabs.lists-at {
+                                    Tabs.again(1, false);
+                                } else {
+                                    Tabs.open = 1;
+                                    Tabs.picked(1, i);
+                                }
+                            }
+                        }
+                    }
+                    NavTab {
+                        icon: @image-url("icons/search.svg");
+                        label: Words.say.search;
+                        on: root.searching;
+                        narrow: root.narrow;
+                        clicked => {
+                            if root.searching {
+                                Tabs.again(4, true);
+                            } else {
+                                Tabs.open = 4;
+                                Tabs.picked(4, 1);
+                            }
+                        }
+                    }
+                    NavTab {
+                        icon: @image-url("icons/compass.svg");
+                        label: Search.words.discover;
+                        on: root.discovering;
+                        narrow: root.narrow;
+                        clicked => {
+                            if root.discovering {
+                                Tabs.again(4, false);
+                            } else {
+                                Tabs.open = 4;
+                                Tabs.picked(4, 0);
+                            }
+                        }
+                    }
+                    // A line between the tabs and the lists under them.
+                    Rectangle {
+                        height: Measures.space-m * 2 + Sizes.hairline;
+                        Rectangle {
+                            x: Measures.space-s;
+                            y: Measures.space-m;
+                            width: parent.width - 2 * Measures.space-s;
+                            height: Sizes.hairline;
+                            background: Theme.border;
+                        }
+                    }
+                }
+                for item[i] in Quick.lists: Rectangle {
+                    // Not there at all past what fits: no height, nothing drawn; each with its gap
+                    // above it.
+                    height: i < area.shown ? area.row-h : 0px;
+                    if i < area.shown: QuickRow {
+                        at: i;
+                        y: i == 0 ? 0px : area.gap;
+                        height: area.row-h - area.gap;
+                        item: item;
+                        narrow: root.narrow;
+                        clicked => {
+                            Quick.open(i);
+                        }
+                        play => {
+                            Quick.play(i);
+                        }
+                        shuffle => {
+                            Quick.shuffle(i);
+                        }
+                    }
+                }
+            }
+        }
+        // At its foot, as icons, larger than a row's: the downloads (the button
+        // that floated over the pages, flat here, its ring while something comes and its count,
+        // its card opening over it), Stats and Settings.
+        HorizontalLayout {
+            alignment: root.narrow ? center : end;
+            spacing: Measures.space-xs;
+            DownloadsButton {
+                kept: true;
+            }
+            FootIcon {
+                label: Words.say.stats;
+                bars: true;
+                on: Tabs.open == 2;
+                clicked => {
+                    if Tabs.open == 2 {
+                        Tabs.again(2, true);
+                    } else {
+                        Tabs.open = 2;
+                    }
+                }
+            }
+            FootIcon {
+                label: Words.say.settings;
+                icon: @image-url("icons/settings.svg");
+                on: Tabs.open == 3;
+                clicked => {
+                    if Tabs.open == 3 {
+                        Tabs.again(3, true);
+                    } else {
+                        Tabs.open = 3;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Under the player's buttons (the mini mode): its card of settings while open,
+// else what comes next, the words or the artist, chosen on a tray; under the buttons where there
+// is room, in the place of the player where there is not (PlayerColumn `swapped`).
+component ColumnTabs inherits VerticalLayout {
+    in property <bool> shown;
+    in property <bool> has-words;
+    in property <float> position;
+    spacing: Measures.space-m;
+    if Panel.open && root.shown: PlayerPanel {
+        vertical-stretch: 1;
+    }
+    // What comes next, or the words (the same choice as the whole player's, Lyrics.shown), or
+    // the artist.
+    if !(Panel.open && root.shown): Segmented {
+        options: root.has-words ? [Words.say.up-next, Tape.playing ? Translate.captions-said : Words.say.lyrics, ArtistNow.heading]
+            : [Words.say.up-next, ArtistNow.heading];
+        chosen: Columns.artist ? (root.has-words ? 2 : 1) : Lyrics.shown && root.has-words ? 1 : 0;
+        picked(i) => {
+            Columns.artist = i == (root.has-words ? 2 : 1);
+            if !Columns.artist {
+                Lyrics.show(i == 1);
+            }
+        }
+    }
+    if !(Panel.open && root.shown) && Columns.artist: ArtistView {
+        vertical-stretch: 1;
+    }
+    if !(Panel.open && root.shown) && !Columns.artist && (!Lyrics.shown || !root.has-words): QueueList {
+        vertical-stretch: 1;
+        shown: true;
+    }
+    if !(Panel.open && root.shown) && !Columns.artist && Lyrics.shown && root.has-words: LyricsView {
+        vertical-stretch: 1;
+        position: root.position;
+        none-text: Tape.playing ? Translate.captions-none : Words.say.no-lyrics;
+    }
+}
+
+// The player down the right: the song playing, or the last played while nothing
+// plays; its cover, names, where it is and its buttons; under them what comes next or its words.
+// A press on the cover or the names opens the whole player (`open`). As the bar of what is playing
+// was: the wheel over it goes through the song or sets the volume where that is chosen
+// (Settings › Mini player, MiniSwipe.does), said under the name as it goes; a name longer than
+// its room runs along. As the whole player's cover: its record or cassette (Face), and what moves
+// with the music round it and behind it (Spectrum), drawn here while the whole player is closed.
+export component PlayerColumn inherits Pane {
+    // A song carried and let go over it goes to the end of the queue (ui/carry.slint).
+    property <int> released: Carry.released;
+    changed released => {
+        if Carry.over(self.absolute-position.x, self.absolute-position.y, self.width, self.height) {
+            Carry.dropped("queue");
+        }
+    }
+    if Carry.over(self.absolute-position.x, self.absolute-position.y, self.width, self.height): Rectangle {
+        border-width: Sizes.ring;
+        border-color: Theme.accent;
+    }
+    in property <Song> song;
+    in property <image> cover;
+    in property <bool> playing;
+    in property <float> position;
+    in property <float> duration;
+    callback open;
+    callback toggle;
+    callback next;
+    callback previous;
+    callback jump(bool);
+    callback seek(float);
+    // Whether it is in sight: the whole player not over it.
+    in property <bool> shown: true;
+    // Alone in the window, its mini mode (crates/app/src/mini_window.rs): its own glass, and the
+    // button by its settings back to the big window rather than to the mini one.
+    in property <bool> alone;
+    callback mini-asked();
+    docks: true;
+    framed: !root.alone;
+    // As the window is made shorter (the mini mode): what comes next or the words
+    // go first, down to the least they are shown at; then the cover is made smaller; and once it
+    // is too small for that, the column is a pill, its cover, its names and its buttons in a row.
+    // What stands under the cover, as tall as it is laid out (guessed, it was short of
+    // the buttons, which were cut off under a cover alone).
+    property <length> rest: names.preferred-height + seek.preferred-height + transport.preferred-height
+        // The row of the shuffle, the repeat and the rest: a button's height, whichever are in it.
+        // and the room the names' running line and the seek bar's times take over their own.
+        + Measures.touch-normal + 6 * Measures.space-m + Measures.space-l;
+    property <length> cover-side: max(0px, min(root.width - 2 * Measures.space-m, root.height - Measures.page-top - root.rest));
+    property <bool> roomy: root.height - Measures.page-top - root.cover-side - root.rest >= Sizes.player-tabs-least;
+    // Too short for the cover over the rest: the cover beside the names, the seek bar and the
+    // buttons; shorter still, a pill, all in one row.
+    property <bool> small: root.cover-side < Sizes.player-cover-least;
+    property <bool> pill: root.small && root.height < Sizes.player-compact-least;
+    property <bool> compact: root.small && !root.pill;
+    property <length> compact-side: min(root.height - 2 * Measures.space-m, root.width * 0.4);
+    // What comes next or the words asked for where there is no room for them under the buttons:
+    // in the place of the player, until asked back or there is room again.
+    in-out property <bool> asked-tabs;
+    property <bool> swapped: root.asked-tabs && !root.roomy;
+    inner: PaneSide.left;
+    // What moves with the music stays inside it (the aurora and the sparks ran
+    // out over the page); its edge, outside it, is drawn by the window (app.slint).
+    clip: true;
+    edge-drawn: false;
+    // Where its cover is in it, for what moves with the music (the whole player draws it there
+    // while it is closed: Player.column-place).
+    property <int> face: Tape.playing ? (Face.tape-look == 1 ? 2 : 0) : (Face.song-look == 1 ? 1 : 0);
+    property <length> side: root.cover-side - (Spectrum.drawn ? Spectrum.room : 0);
+    // The artist asked for while their tab is open, as the song changes.
+    property <string> artist-key: Columns.artist && root.shown ? root.song.title + root.song.artist + root.song.length : "";
+    changed artist-key => {
+        if root.artist-key != "" {
+            ArtistNow.asked(root.artist-key);
+        }
+    }
+    out property <SpectrumPlace> music-place: {
+        x: column.x + cover.x + (cover.width - root.side) / 2,
+        y: column.y + cover.y + (cover.height - root.side) / 2,
+        size: root.side,
+        face: root.face,
+        corner: Theme.cover-at-step(Sizes.player-cover-corner),
+    };
+    // A breath's glow and the clouds of the cover's colours lie behind the whole frame, not this
+    // column alone (frame.slint), and its sparks over everything (app.slint).
+    // Whether the words can be shown: a song's always, a tape's where it has captions.
+    property <bool> has-words: !Tape.playing || Translate.captions;
+    // What comes next or the words in the place of the player, the way back to it at their head.
+    if root.swapped: VerticalLayout {
+        padding: Measures.space-m;
+        padding-top: root.alone ? Measures.space-m : Measures.page-top;
+        spacing: Measures.space-s;
+        HorizontalLayout {
+            alignment: start;
+            MarkButton {
+                label: Words.say.back;
+                mark: Marks.back;
+                clicked => {
+                    root.asked-tabs = false;
+                }
+            }
+        }
+        ColumnTabs {
+            vertical-stretch: 1;
+            shown: root.shown;
+            has-words: root.has-words;
+            position: root.position;
+        }
+    }
+    // Too short for the cover over the rest: the cover beside the names, the seek bar and the
+    // buttons.
+    if root.compact && !root.swapped: HorizontalLayout {
+        padding: Measures.space-m;
+        spacing: Measures.space-m;
+        VerticalLayout {
+            alignment: center;
+            Pressable {
+                width: root.compact-side;
+                height: self.width;
+                border-radius: Theme.radius-cover;
+                accessible-label: Words.say.opens-player;
+                clicked => {
+                    root.open();
+                }
+                Rectangle {
+                    border-radius: Theme.radius-cover;
+                    background: Theme.surface-raised;
+                    clip: true;
+                    Image {
+                        width: parent.width;
+                        height: parent.height;
+                        source: root.cover;
+                        image-fit: ImageFit.cover;
+                    }
+                }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: Measures.space-xs;
+            Text {
+                text: root.song.title;
+                color: Theme.text;
+                font-size: Measures.type-body;
+                font-weight: 600;
+                overflow: elide;
+            }
+            ByOn {
+                song: root.song;
+                font-size: Measures.type-small;
+            }
+            HorizontalLayout {
+                alignment: start;
+                SideButton {
+                    keeps: true;
+                }
+                SideButton {
+                    keeps: false;
+                }
+            }
+            SeekBar {
+                position: root.position;
+                duration: root.duration;
+                seek(at) => {
+                    root.seek(at);
+                }
+            }
+            HorizontalLayout {
+                alignment: start;
+                spacing: Measures.space-xs;
+                MarkButton {
+                    label: Words.say.previous;
+                    mark: Marks.previous;
+                    mark-size: Sizes.transport-skip;
+                    clicked => {
+                        root.previous();
+                    }
+                }
+                MarkButton {
+                    label: root.playing ? Words.say.pause : Words.say.play;
+                    mark: root.playing ? Marks.pause : Marks.play;
+                    mark-size: Sizes.transport-play;
+                    clicked => {
+                        root.toggle();
+                    }
+                }
+                MarkButton {
+                    label: Words.say.next;
+                    mark: Marks.next;
+                    mark-size: Sizes.transport-skip;
+                    clicked => {
+                        root.next();
+                    }
+                }
+                compact-tabs := ModeButton {
+                    label: Words.say.up-next;
+                    clicked => {
+                        root.asked-tabs = true;
+                    }
+                    Icon {
+                        source: @image-url("icons/queue.svg");
+                        ink: compact-tabs.ink;
+                    }
+                }
+                compact-mini := ModeButton {
+                    label: root.alone ? Columns.big-said : Columns.mini-said;
+                    clicked => {
+                        root.mini-asked();
+                    }
+                    Icon {
+                        source: root.alone ? @image-url("icons/big-window.svg") : @image-url("icons/mini-window.svg");
+                        ink: compact-mini.ink;
+                    }
+                }
+            }
+        }
+    }
+    // Too short for its cover: the pill, its cover, its names and its buttons in a row.
+    if root.pill && !root.swapped: HorizontalLayout {
+        padding: Measures.space-s;
+        spacing: Measures.space-m;
+        Rectangle {
+            width: self.height;
+            border-radius: Theme.radius-cover;
+            background: Theme.surface-raised;
+            clip: true;
+            Image {
+                width: parent.width;
+                height: parent.height;
+                source: root.cover;
+                image-fit: ImageFit.cover;
+            }
+        }
+        Pressable {
+            horizontal-stretch: 1;
+            accessible-label: Words.say.opens-player;
+            clicked => {
+                root.open();
+            }
+            VerticalLayout {
+                alignment: center;
+                Text {
+                    text: root.song.title;
+                    color: Theme.text;
+                    font-size: Measures.type-body;
+                    font-weight: 600;
+                    overflow: elide;
+                }
+                ByOn {
+                    song: root.song;
+                    font-size: Measures.type-small;
+                }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            HorizontalLayout {
+                alignment: center;
+                MarkButton {
+                    label: Words.say.previous;
+                    mark: Marks.previous;
+                    mark-size: Sizes.transport-skip;
+                    clicked => {
+                        root.previous();
+                    }
+                }
+                MarkButton {
+                    label: root.playing ? Words.say.pause : Words.say.play;
+                    mark: root.playing ? Marks.pause : Marks.play;
+                    mark-size: Sizes.transport-skip;
+                    clicked => {
+                        root.toggle();
+                    }
+                }
+                MarkButton {
+                    label: Words.say.next;
+                    mark: Marks.next;
+                    mark-size: Sizes.transport-skip;
+                    clicked => {
+                        root.next();
+                    }
+                }
+                pill-mini := ModeButton {
+                    label: root.alone ? Columns.big-said : Columns.mini-said;
+                    clicked => {
+                        root.mini-asked();
+                    }
+                    Icon {
+                        source: root.alone ? @image-url("icons/big-window.svg") : @image-url("icons/mini-window.svg");
+                        ink: pill-mini.ink;
+                    }
+                }
+            }
+        }
+    }
+    column := VerticalLayout {
+        visible: !root.small && !root.swapped;
+        padding: Measures.space-m;
+        padding-top: Measures.page-top;
+        spacing: Measures.space-m;
+        // With nothing under the buttons to take the rest, the rest below them.
+        alignment: root.roomy ? LayoutAlignment.stretch : LayoutAlignment.start;
+        // The cover, as wide as the column, square; or its record or cassette, with what moves
+        // with the music round it (SpectrumFace, smaller by the room that takes).
+        cover := Pressable {
+            height: root.cover-side;
+            border-radius: Theme.cover-at-step(Sizes.player-cover-corner);
+            accessible-label: Words.say.opens-player;
+            wheel: MiniSwipe.does >= 2;
+            wheeled(delta) => {
+                MiniSwipe.wheeled(delta);
+            }
+            clicked => {
+                root.open();
+            }
+            SpectrumFace {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                size: root.side;
+                // Only while the whole player is closed: there is one Face, read by one at a time.
+                if root.face != 0 && root.shown: CoverFace {
+                    x: 0;
+                    y: 0;
+                    look: root.face;
+                    size: root.side;
+                    cover: root.cover;
+                    position: root.position;
+                    playing: root.playing;
+                    live: root.shown;
+                    song: root.song.title + root.song.artist + root.song.length;
+                }
+                if root.face == 0: Rectangle {
+                    x: 0;
+                    y: 0;
+                    width: root.side;
+                    height: root.side;
+                    border-radius: Theme.cover-at-step(Sizes.player-cover-corner);
+                    background: Theme.surface-raised;
+                    clip: true;
+                    Image {
+                        width: parent.width;
+                        height: parent.height;
+                        source: root.cover;
+                        image-fit: ImageFit.cover;
+                    }
+                }
+            }
+        }
+        // One line each, run along where longer than the room; under the name, while the wheel
+        // goes through the song or sets the volume, where it has it.
+        // The name, and keep and let go at its end where the song has them (player-side.slint),
+        // beside the name's press rather than in it, to be pressed on their own.
+        HorizontalLayout {
+            names := Pressable {
+                horizontal-stretch: 1;
+                height: words.preferred-height;
+                accessible-label: Words.say.opens-player;
+                wheel: MiniSwipe.does >= 2;
+                wheeled(delta) => {
+                    MiniSwipe.wheeled(delta);
+                }
+                clicked => {
+                    root.open();
+                }
+                words := VerticalLayout {
+                    x: 0;
+                    y: 0;
+                    width: parent.width;
+                    spacing: Measures.space-xxs;
+                    RunningText {
+                        text: root.song.title;
+                        font-size: Measures.type-heading;
+                        font-weight: 600;
+                        runs: root.shown;
+                    }
+                    RunningText {
+                        text: MiniSwipe.pulled ? MiniSwipe.pulled-said : SongSaid.by-on(root.song);
+                        color: Theme.text-muted;
+                        font-size: Measures.type-hint;
+                        runs: root.shown && !MiniSwipe.pulled;
+                    }
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                SideButton {
+                    keeps: true;
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                SideButton {
+                    keeps: false;
+                }
+        }
+        }
+        seek := SeekBar {
+            position: root.position;
+            duration: root.duration;
+            marks: Tape.playing ? Tape.marks : [];
+            seek(at) => {
+                root.seek(at);
+            }
+        }
+        // Close together in the middle, not spread over the width.
+        transport := HorizontalLayout {
+            alignment: center;
+            spacing: Measures.space-m;
+            MarkButton {
+                label: Words.say.previous;
+                mark: Marks.previous;
+                mark-size: Sizes.transport-skip;
+                clicked => {
+                    root.previous();
+                }
+            }
+            JumpButton {
+                size: Sizes.transport-skip;
+                clicked => {
+                    root.jump(false);
+                }
+            }
+            MarkButton {
+                label: root.playing ? Words.say.pause : Words.say.play;
+                mark: root.playing ? Marks.pause : Marks.play;
+                mark-size: Sizes.transport-play;
+                clicked => {
+                    root.toggle();
+                }
+            }
+            JumpButton {
+                forward: true;
+                size: Sizes.transport-skip;
+                clicked => {
+                    root.jump(true);
+                }
+            }
+            MarkButton {
+                label: Words.say.next;
+                mark: Marks.next;
+                mark-size: Sizes.transport-skip;
+                clicked => {
+                    root.next();
+                }
+            }
+        }
+        // The whole player's choices under its buttons that are not what comes next or the words
+        // (those are the tabs under them): the shuffle, the repeat, its card of settings, putting
+        // the song into a list, the heart.
+        extras := HorizontalLayout {
+            alignment: center;
+            spacing: Measures.space-m;
+            if !Tape.playing: ShuffleButton { }
+            if !Tape.playing: RepeatButton { }
+            settings-button := ModeButton {
+                label: Panel.settings-said;
+                on: Panel.open;
+                clicked => {
+                    if Panel.open {
+                        Panel.open = false;
+                    } else {
+                        Panel.show(Sleep.running ? 1 : 0);
+                    }
+                }
+                Icon {
+                    source: @image-url("icons/settings.svg");
+                    ink: settings-button.ink;
+                }
+            }
+            // The song playing into a list in two presses, as the whole player has it (where
+            // Settings shows it, `player:listButton`), then its heart.
+            if Heart.list-shown: list-button := ModeButton {
+                label: Heart.list-said;
+                clicked => {
+                    Heart.to-list(self.absolute-position.x + self.width / 2, self.absolute-position.y + self.height / 2);
+                }
+                Icon {
+                    source: @image-url("icons/list-add.svg");
+                    ink: list-button.ink;
+                }
+            }
+            if Heart.shown: HeartButton { }
+            // What comes next or the words, where there is no room for them under the buttons.
+            if !root.roomy: tabs-button := ModeButton {
+                label: Words.say.up-next;
+                on: root.swapped;
+                clicked => {
+                    root.asked-tabs = !root.asked-tabs;
+                }
+                Icon {
+                    source: @image-url("icons/queue.svg");
+                    ink: tabs-button.ink;
+                }
+            }
+            // The window made the mini one, this column alone in it, or the big one again.
+            mini-button := ModeButton {
+                label: root.alone ? Columns.big-said : Columns.mini-said;
+                clicked => {
+                    root.mini-asked();
+                }
+                Icon {
+                    source: root.alone ? @image-url("icons/big-window.svg") : @image-url("icons/mini-window.svg");
+                    ink: mini-button.ink;
+                }
+            }
+        }
+        // Its card of settings in the place of the tabs while it is open (sound, sleep, look).
+        if root.roomy: ColumnTabs {
+            vertical-stretch: 1;
+            shown: root.shown;
+            has-words: root.has-words;
+            position: root.position;
+        }
+    }
+}
+
+// The line between two columns, taken this far either side of it and dragged: `dragged` how far
+// the pointer is from where it took it, right being more, in the window (the line moves with the
+// column it is the edge of, so not in its own place); `taken` as it is pressed, `let-go-edge`
+// as it is let go, for the widths to be kept.
+export component ColumnEdge inherits Pressable {
+    // No ripple: an edge dragged to size a column.
+    ripples: false;
+    callback taken;
+    callback dragged(length);
+    callback let-go-edge;
+    property <length> from;
+    drags: true;
+    width: 2 * Sizes.column-grip;
+    cursor: MouseCursor.col-resize;
+    accessible-role: none;
+    moved => {
+        root.dragged(self.absolute-position.x + self.pointer-x - root.from);
+    }
+    pointer-event(event) => {
+        if event.kind == PointerEventKind.down {
+            root.from = self.absolute-position.x + self.pressed-x;
+            root.taken();
+        }
+        if event.kind == PointerEventKind.up {
+            root.let-go-edge();
+        }
+    }
+}

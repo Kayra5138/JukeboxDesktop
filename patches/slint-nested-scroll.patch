@@ -1,0 +1,302 @@
+diff --git a/i-slint-core/input.rs b/i-slint-core/input.rs
+index 8b08ed1..f3b8dda 100644
+--- a/i-slint-core/input.rs
++++ b/i-slint-core/input.rs
+@@ -1925,6 +1925,43 @@ pub(crate) fn process_delayed_event(
+     mouse_input_state
+ }
+ 
++/// Jukebox (patches/slint-nested-scroll.patch): a press held back by a Flickable
++/// (`DelayForwarding`) handed on to what is inside it at once, before [event] (a move) is
++/// dispatched, where the move shows a drag the way that Flickable cannot go
++/// (`Flickable::hands_on`): a sideways drag on a page that only goes up and down is a shelf's, and
++/// the shelf has the press, its time kept for the fling's speed, and this move as the first of its
++/// drag. Held back the whole tenth of a second, a fast fling had ended before the shelf heard of
++/// it. Anything else is left as it was.
++pub(crate) fn hand_on_delayed_press(
++    window_adapter: &Rc<dyn WindowAdapter>,
++    mut mouse_input_state: MouseInputState,
++    event: &MouseEvent,
++) -> MouseInputState {
++    let (MouseEvent::Moved { position, .. }, Some(delayed)) = (event, &mouse_input_state.delayed)
++    else {
++        return mouse_input_state;
++    };
++    let Some(pressed) = delayed.original_event.position() else {
++        return mouse_input_state;
++    };
++    let Some(holder) = mouse_input_state.top_item() else {
++        return mouse_input_state;
++    };
++    let Some(flickable) = holder.downcast::<crate::items::Flickable>() else {
++        return mouse_input_state;
++    };
++    let delta = (*position - mouse_input_state.offset.to_vector()) - pressed;
++    let Some(pressed_at) = flickable.as_pin_ref().hands_on(&holder, delta) else {
++        return mouse_input_state;
++    };
++    if let Some(DelayedPress { event_for_children: MouseEvent::Pressed { event_time, .. }, .. }) =
++        &mut mouse_input_state.delayed
++    {
++        event_time.get_or_insert(pressed_at);
++    }
++    process_delayed_event(window_adapter, mouse_input_state)
++}
++
+ // #13118
+ pub(crate) fn resolve_delayed_event_on_release(
+     window_adapter: &Rc<dyn WindowAdapter>,
+diff --git a/i-slint-core/items/flickable.rs b/i-slint-core/items/flickable.rs
+index e34a964..c0c3cae 100644
+--- a/i-slint-core/items/flickable.rs
++++ b/i-slint-core/items/flickable.rs
+@@ -370,6 +370,28 @@ impl Flickable {
+         Self::FIELD_OFFSETS.carry_momentum().apply_pin(self).set(carry_momentum);
+     }
+ 
++    /// Jukebox (patches/slint-nested-scroll.patch): whether this Flickable, holding a press back
++    /// from what is inside it (`FORWARD_DELAY`) to see whether it is a drag of its own, should
++    /// give it up at once for a drag by [delta] from it: the drag has gone the way this Flickable
++    /// cannot move (sideways on a page that only goes up and down), so it is not its own, and a
++    /// shelf inside it should have the press now rather than a tenth of a second later. A shelf
++    /// flung faster than about a thousand points a second went that far in the time held back,
++    /// none of it reached the shelf, and the fling was lost. Returns when the press was made, for
++    /// what it is handed to to count the fling's speed from.
++    pub(crate) fn hands_on(
++        self: Pin<&Self>,
++        self_rc: &ItemRc,
++        delta: LogicalVector,
++    ) -> Option<Instant> {
++        let mut inner = self.data.inner.borrow_mut();
++        let (pressed_at, _) = inner.pressed_mouse_state?;
++        if inner.capture_events.is_some() {
++            return None;
++        }
++        let way = inner.drag_way(delta)?;
++        (!FlickableData::can_pan_along(self, self_rc, way)).then_some(pressed_at)
++    }
++
+     /// Whether the event may pan this Flickable, given that `interactive` and
+     /// `mouse-drag-pan-enabled` can disable it.
+     fn accepts_pan_event(self: Pin<&Self>, event: &MouseEvent) -> bool {
+@@ -568,6 +590,10 @@ struct FlickableDataInner {
+     retained_velocity: Velocity,
+ 
+     pending_flicked: bool,
++
++    /// Jukebox (patches/slint-nested-scroll.patch): the way the drag in hand goes, decided once
++    /// it has gone further than the slop (`drag_way`) and kept until the next press.
++    drag_way: Option<Dimension>,
+ }
+ 
+ impl FlickableDataInner {
+@@ -582,6 +608,21 @@ impl FlickableDataInner {
+         }
+     }
+ 
++    /// Jukebox: the way a drag by [delta] from the press goes, decided the first time it has gone
++    /// further than the slop (sideways where it has gone further sideways than up or down) and kept
++    /// for the rest of the drag, so that a drag begun along a shelf moves only the shelf, and one
++    /// begun up or down only the page round it, however it wanders afterwards. Each Flickable
++    /// under the pointer decides alike, from the same press and the same moves.
++    fn drag_way(&mut self, delta: LogicalVector) -> Option<Dimension> {
++        if self.drag_way.is_none() {
++            let (x, y) = (abs(delta.x_length()), abs(delta.y_length()));
++            if x > DISTANCE_THRESHOLD || y > DISTANCE_THRESHOLD {
++                self.drag_way = Some(if x > y { Dimension::X } else { Dimension::Y });
++            }
++        }
++        self.drag_way
++    }
++
+     fn subtract_distance_threshold(delta: Coord) -> Coord {
+         if delta >= 0 as Coord {
+             (delta - DISTANCE_THRESHOLD.0).max(0 as Coord)
+@@ -1240,6 +1281,8 @@ pub struct FlickableData {
+ impl FlickableData {
+     fn scroll_delta(
+         window_adapter: &Rc<dyn WindowAdapter>,
++        flick: Pin<&Flickable>,
++        flick_rc: &ItemRc,
+         delta_x: Coord,
+         delta_y: Coord,
+     ) -> LogicalVector {
+@@ -1249,11 +1292,42 @@ impl FlickableData {
+             // Shift invert coordinate for the purpose of scrolling.
+             // But not on macOs because there the OS already take care of the change
+             LogicalVector::new(delta_y, delta_x)
++        } else if delta_x == 0 as Coord
++            && delta_y != 0 as Coord
++            && Self::wheel_goes_across(flick, flick_rc, delta_y)
++        {
++            LogicalVector::new(delta_y, delta_x)
+         } else {
+             LogicalVector::new(delta_x, delta_y)
+         }
+     }
+ 
++    /// Jukebox (patches/slint-nested-scroll.patch): whether a plain wheel turned by [delta_y]
++    /// over this Flickable moves it sideways. A Flickable that only goes sideways (a row of covers
++    /// on a page) is scrolled by the wheel under the pointer as Shift and the wheel scroll it:
++    /// Slint passed a wheel it could not take up or down on to the page round it.
++    /// Only where it can still go that way: at its end the wheel goes on to the page, as a
++    /// browser's scrollers hand on what they cannot take.
++    fn wheel_goes_across(flick: Pin<&Flickable>, flick_rc: &ItemRc, delta_y: Coord) -> bool {
++        let geometry = Flickable::geometry_without_virtual_keyboard(flick_rc);
++        let width = geometry.width_length();
++        let content_width = flick.content_width();
++        if flick.content_height() > geometry.height_length()
++            || flick.content_y() != LogicalLength::zero()
++            || content_width <= width
++        {
++            return false;
++        }
++        // A point short of the end is the end: a wheel's run there may stop a hair before it.
++        let point = LogicalLength::new(1 as Coord);
++        let content_x = flick.content_x();
++        if delta_y > 0 as Coord {
++            content_x < -point
++        } else {
++            content_x > point - (content_width - width)
++        }
++    }
++
+     fn handle_mouse_filter(
+         &self,
+         flick: Pin<&Flickable>,
+@@ -1266,6 +1340,8 @@ impl FlickableData {
+             MouseEvent::Pressed {
+                 position, button: PointerEventButton::Left, event_time, ..
+             } => {
++                // Jukebox: a new press, a new drag, whose way is not yet known.
++                inner.drag_way = None;
+                 if inner.capture_events.is_none() && !Self::can_pan(flick, flick_rc) {
+                     // There is nothing to pan in either direction: don't hold up the press waiting to see if it turns into a drag,
+                     // just let it fall through to whatever is underneath,
+@@ -1298,17 +1374,16 @@ impl FlickableData {
+                 }
+             }
+             MouseEvent::Moved { position, .. } => {
++                let pressed = inner.pressed_mouse_state;
+                 let do_intercept = inner.capture_events.is_some()
+-                    || inner.pressed_mouse_state.is_some_and(
+-                        |(_, pressed_mouse_position)| {
+-                            let mouse_delta = *position - pressed_mouse_position;
+-
+-                            // Jukebox: a press held still a while and then dragged still drags
+-                            // the list, as a finger does the phone's; Slint gave the drag up after
+-                            // half a second. What is dragged itself turns the panning off instead.
+-                            self.should_capture_mouse_direction(mouse_delta, flick, flick_rc)
+-                        },
+-                    );
++                    || pressed.is_some_and(|(_, pressed_mouse_position)| {
++                        let mouse_delta = *position - pressed_mouse_position;
++
++                        // Jukebox: a press held still a while and then dragged still drags
++                        // the list, as a finger does the phone's; Slint gave the drag up after
++                        // half a second. What is dragged itself turns the panning off instead.
++                        Self::should_capture_mouse_direction(&mut inner, mouse_delta, flick, flick_rc)
++                    });
+                 if do_intercept {
+                     InputEventFilterResult::Intercept
+                 } else if inner.pressed_mouse_state.is_some() {
+@@ -1323,7 +1398,7 @@ impl FlickableData {
+                         // Qt sends the Cancelled Phase
+                         // If we recently handled a wheel event, intercept it to prevent children from grabbing
+                         // the scroll event
+-                        let delta = Self::scroll_delta(window_adapter, *delta_x, *delta_y);
++                        let delta = Self::scroll_delta(window_adapter, flick, flick_rc, *delta_x, *delta_y);
+                         if FlickableDataInner::is_allowed_scroll_direction(flick, delta, flick_rc)
+                             && inner.should_capture_scroll(SCROLL_FILTER_DURATION, *position)
+                         {
+@@ -1340,7 +1415,7 @@ impl FlickableData {
+                         } else {
+                             // If we recently handled a wheel event, intercept it to prevent children from grabbing
+                             // the scroll event
+-                            let delta = Self::scroll_delta(window_adapter, *delta_x, *delta_y);
++                            let delta = Self::scroll_delta(window_adapter, flick, flick_rc, *delta_x, *delta_y);
+                             if !FlickableDataInner::is_allowed_scroll_direction(
+                                 flick, delta, flick_rc,
+                             ) {
+@@ -1380,26 +1455,32 @@ impl FlickableData {
+         }
+     }
+ 
++    // Jukebox: the drag is captured where the Flickable can move the way the drag was found to
++    // go (`drag_way`), not wherever it has gone past the slop: Slint took a drag along a shelf for
++    // the page as soon as it had wandered eight points up or down, and both moved.
+     fn should_capture_mouse_direction(
+-        &self,
++        inner: &mut FlickableDataInner,
+         mouse_delta: LogicalVector,
+         flick: Pin<&Flickable>,
+         flick_rc: &ItemRc,
+     ) -> bool {
++        inner.drag_way(mouse_delta).is_some_and(|way| Self::can_pan_along(flick, flick_rc, way))
++    }
++
++    /// Jukebox: whether the Flickable has anything to move along [way].
++    fn can_pan_along(flick: Pin<&Flickable>, flick_rc: &ItemRc, way: Dimension) -> bool {
+         let flickable_geometry = Flickable::geometry_without_virtual_keyboard(flick_rc);
+-        let flickable_width = flickable_geometry.width_length();
+-        let flickable_height = flickable_geometry.height_length();
+-        let content_width = flick.content_width();
+-        let content_height = flick.content_height();
+         let zero = LogicalLength::zero();
+-
+-        // We should capture the mouse movement, if the flickable can move in this
+-        // axis, and the mouse has moved more than the threshold in this axis.
+-        let should_capture_x = (content_width > flickable_width || flick.content_x() != zero)
+-            && abs(mouse_delta.x_length()) > DISTANCE_THRESHOLD;
+-        let should_capture_y = (content_height > flickable_height || flick.content_y() != zero)
+-            && abs(mouse_delta.y_length()) > DISTANCE_THRESHOLD;
+-        should_capture_x || should_capture_y
++        match way {
++            Dimension::X => {
++                flick.content_width() > flickable_geometry.width_length()
++                    || flick.content_x() != zero
++            }
++            Dimension::Y => {
++                flick.content_height() > flickable_geometry.height_length()
++                    || flick.content_y() != zero
++            }
++        }
+     }
+ 
+     /// Whether the flickable has any content to pan in either direction, regardless of mouse movement.
+@@ -1480,7 +1561,9 @@ impl FlickableData {
+                     );
+ 
+                     if is_capturing
+-                        || self.should_capture_mouse_direction(mouse_delta, flick, flick_rc)
++                        || Self::should_capture_mouse_direction(
++                            &mut inner, mouse_delta, flick, flick_rc,
++                        )
+                     {
+                         // The drag event is meant to move the content, set it to the new position
+                         // and start capturing mouse events.
+@@ -1517,7 +1600,7 @@ impl FlickableData {
+                 }
+             }
+             MouseEvent::Wheel { delta_x, delta_y, position, phase } => {
+-                let delta = Self::scroll_delta(window_adapter, *delta_x, *delta_y);
++                let delta = Self::scroll_delta(window_adapter, flick, flick_rc, *delta_x, *delta_y);
+                 inner.process_wheel_event(flick, delta, *position, *phase, flick_rc)
+             }
+             MouseEvent::PinchGesture { .. } | MouseEvent::RotationGesture { .. } => {
+diff --git a/i-slint-core/window.rs b/i-slint-core/window.rs
+index e6ef421..6073daa 100644
+--- a/i-slint-core/window.rs
++++ b/i-slint-core/window.rs
+@@ -1086,6 +1086,11 @@ impl WindowInner {
+             .then_some(popup.popup_id)
+         });
+ 
++        // Jukebox: a press a page holds back given to the shelf inside it as soon as the drag is
++        // seen to go sideways (patches/slint-nested-scroll.patch).
++        mouse_input_state =
++            crate::input::hand_on_delayed_press(&window_adapter, mouse_input_state, &event);
++
+         let grab_result =
+             crate::input::handle_mouse_grab(&event, &window_adapter, &mut mouse_input_state);
+         let grab_accepted = grab_result.accepted;
