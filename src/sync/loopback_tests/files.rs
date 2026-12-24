@@ -197,7 +197,7 @@ fn the_open_link_catches_up_again_both_ways() {
     phone.record("song.about", &sid, json!({"title": "Desktop Song", "artist": "Desk", "dur_s": 200, "size": 5000, "tail": fingerprint::tail_of(&rock)}));
     phone.record("song.cover", &sid, json!({"hash": hash}));
     phone.push(&mut meeting, from);
-    phone.linger(&mut meeting, Duration::from_secs(1));
+    phone.linger_until(&mut meeting, Duration::from_secs(1), |phone, _| phone.asked.contains(&hash));
     assert!(phone.asked.contains(&hash), "the desktop asked for the cover");
     let kept = desktop.folder.path().join("album-artwork").join(format!("{hash}.jpg"));
     assert_eq!(std::fs::read(&kept).unwrap(), picture);

@@ -170,7 +170,8 @@ fn putting_one_down_by_hand_moves_nobody_else() {
         let away = (put.x - shift.x - x).hypot(put.y - shift.y - y);
         assert!(away <= SEAT_REACH * put.r + 1e-9, "never far from where it was let go: {away}");
         let clear = after.nodes.iter().filter(|n| n.key != "a7").all(|n| (n.x - put.x).hypot(n.y - put.y) >= n.r + put.r + PAD - 1e-6);
-        assert!(clear || away == 0., "clear of everyone, or where it was let go");
+        // Where the map was moved to start at nought, taking that off again leaves a rounding.
+        assert!(clear || away < 1e-9, "clear of everyone, or where it was let go");
         for n in &after.nodes {
             assert!(n.x - n.r >= 0. && n.y - n.r >= 0. && n.x + n.r <= after.width && n.y + n.r <= after.height);
         }

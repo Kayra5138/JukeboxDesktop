@@ -193,9 +193,18 @@ impl Phone {
     /// What else the desktop says within [wait] (pushed entries, asks for pictures), answered;
     /// the entries received.
     fn linger(&mut self, meeting: &mut Meeting, wait: Duration) -> Vec<Entry> {
-        meeting.stream.set_read_timeout(Some(wait)).unwrap();
+        self.linger_until(meeting, wait, |_, _| true)
+    }
+
+    /// The same where something is to come, told by [come]: waited for as long as a slow machine
+    /// takes, and [wait] of silence after it. A wait of its own length for what the desktop sends
+    /// a little over two seconds after a change was too short on one.
+    fn linger_until(&mut self, meeting: &mut Meeting, wait: Duration, come: impl Fn(&Self, &[Entry]) -> bool) -> Vec<Entry> {
         let mut got = Vec::new();
-        while let Some(said) = meeting.hear() {
+        loop {
+            let patience = if come(self, &got) { wait } else { Duration::from_secs(20) };
+            meeting.stream.set_read_timeout(Some(patience)).unwrap();
+            let Some(said) = meeting.hear() else { break };
             match said["t"].as_str().unwrap() {
                 "get" => self.give(meeting, &said),
                 "songs?" => self.list_songs(meeting, &said),

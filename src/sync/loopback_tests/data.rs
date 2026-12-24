@@ -202,7 +202,7 @@ fn every_kind_goes_both_ways() {
     phone.record_at(now, "setting", "player:repeat", json!("one"));
     phone.record_at(now, "setting", "ui:tabFloating", json!("false"));
     phone.push(&mut meeting, from);
-    let pushed = phone.linger(&mut meeting, Duration::from_millis(3500));
+    let pushed = phone.linger_until(&mut meeting, Duration::from_millis(3500), |phone, got| phone.asked.len() >= 2 && got.iter().any(|e| e.k == "song.alias"));
     assert_eq!(phone.asked, [hash.clone(), found_hash.clone()], "the covers were fetched by their hash");
 
     // Listening: both songs' plays and the play of a song not here, under the phone's absent id.
@@ -258,7 +258,7 @@ fn every_kind_goes_both_ways() {
     // Edited here, the list keeps the song only the phone has, where it was (the phone's rule).
     crate::lists::write::add_to_list(&desktop.db(), list, &["desktop:2".to_string()], now).unwrap();
     desktop.db().execute("INSERT INTO plays (track_id, title, started_at, seconds_played, completed) VALUES ('desktop:3', 'Night Drive', 99000, 40, 0)", []).unwrap();
-    let live = phone.linger(&mut meeting, Duration::from_millis(5500));
+    let live = phone.linger_until(&mut meeting, Duration::from_millis(5500), |_, got| ["list", "list.items", "play"].iter().all(|k| got.iter().any(|e| e.k == *k)));
     assert!(live.iter().any(|e| e.k == "list" && e.key == list_gid && e.v["name"] == "Road again"), "{live:?}");
     let items = &live.iter().rev().find(|e| e.k == "list.items" && e.key == list_gid).expect("the list's songs, edited here, sent").v;
     assert_eq!(items, &json!([c, "S9", smaller]), "the phone's own song kept after the one it followed");
@@ -293,7 +293,7 @@ fn the_latest_wins_under_crossing_edits() {
     crate::settings::write("ui:theme", "sunset");
     let favorites = crate::lists::write::ensure_favorites(&desktop.db(), "Favorites", now).unwrap();
     crate::lists::write::add_to_list(&desktop.db(), favorites, &["desktop:2".into()], now).unwrap();
-    let got = phone.linger(&mut meeting, Duration::from_millis(3000));
+    let got = phone.linger_until(&mut meeting, Duration::from_millis(3000), |_, got| ["song.about", "song.field"].iter().all(|k| got.iter().any(|e| e.k == *k)));
     let b = got.iter().find(|e| e.k == "song.about" && e.v["path"] == "b.mp3").unwrap().key.clone();
     assert!(got.iter().any(|e| e.k == "song.field" && e.key == format!("{b}/title")));
 
@@ -372,7 +372,8 @@ fn shows_followed_go_both_ways() {
     };
     crate::podcasts::store::subscribe(&desktop.db(), "https://talk.example/feed", &show, 1234).unwrap();
     crate::podcasts::store::set_next_count(&desktop.db(), "https://talk.example/feed", 5).unwrap();
-    let got = phone.linger(&mut meeting, Duration::from_millis(3000));
+    let told_of = |_: &Phone, got: &[Entry]| got.iter().any(|e| e.k == "tape.follow");
+    let got = phone.linger_until(&mut meeting, Duration::from_millis(3000), |_, got| got.iter().filter(|e| e.k == "tape.follow").count() >= 2);
     let follows: Vec<&Entry> = got.iter().filter(|e| e.k == "tape.follow").collect();
     assert_eq!(follows.len(), 2, "followed, then its episodes ahead changed: {got:?}");
     assert_eq!(
@@ -384,7 +385,7 @@ fn shows_followed_go_both_ways() {
     crate::podcasts::store::note_checked(&desktop.db(), "https://talk.example/feed", &show, 99).unwrap();
     assert!(phone.linger(&mut meeting, Duration::from_millis(2500)).iter().all(|e| e.k != "tape.follow"));
     crate::podcasts::store::unsubscribe(&desktop.db(), "https://talk.example/feed").unwrap();
-    let gone = phone.linger(&mut meeting, Duration::from_millis(2500));
+    let gone = phone.linger_until(&mut meeting, Duration::from_millis(2500), told_of);
     assert!(gone.iter().any(|e| e.k == "tape.follow" && e.key == "https://talk.example/feed" && e.v.is_null()), "{gone:?}");
 
     // Followed on the phone, with a field of its own kept; then let go there.
@@ -397,7 +398,7 @@ fn shows_followed_go_both_ways() {
     assert!(phone.linger(&mut meeting, Duration::from_millis(2500)).iter().all(|e| e.k != "tape.follow"), "not sent back");
     // Changed here after, the phone's own field goes back with it.
     crate::podcasts::store::set_next_count(&desktop.db(), "https://phone.example/feed", 2).unwrap();
-    let back = phone.linger(&mut meeting, Duration::from_millis(2500));
+    let back = phone.linger_until(&mut meeting, Duration::from_millis(2500), told_of);
     let sent = back.iter().find(|e| e.k == "tape.follow").expect("the change sent");
     assert_eq!((sent.v["next"].clone(), sent.v["theirs"].clone()), (json!(2), json!(1)));
     let from = phone.log.len();

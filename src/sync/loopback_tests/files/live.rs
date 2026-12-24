@@ -109,7 +109,7 @@ fn what_plays_goes_both_ways_and_is_handed_over() {
     let at = crate::library::now_ms();
     meeting.send(json!({"t": "now", "sid": only_there, "pos": 1000, "at": at, "playing": true, "speed": 1.0,
         "queue": [only_there], "index": 0, "title": "Only There", "device": "Pixel", "cover_hash": cover_hash}));
-    phone.linger(&mut meeting, Duration::from_secs(1));
+    phone.linger_until(&mut meeting, Duration::from_secs(1), |phone, _| phone.asked.contains(&cover_hash));
     assert!(phone.asked.contains(&cover_hash), "the cover asked for");
     let picture = desktop.folder.path().join("album-artwork").join(format!("{cover_hash}.jpg"));
     assert_eq!(std::fs::read(&picture).unwrap(), cover, "kept by its hash");
