@@ -27,6 +27,7 @@ pub fn open(path: &Path) -> rusqlite::Result<Connection> {
     if let Some(folder) = path.parent() {
         let _ = std::fs::create_dir_all(folder);
     }
+    let anew = std::fs::metadata(path).map_or(true, |m| m.len() == 0);
     let mut database = Connection::open(path)?;
     // Another connection writing (the sync's batch, a lookup) is waited for, not taken for a
     // database that cannot be opened: every opening writes (`migrate`), and one refused at once
@@ -38,10 +39,12 @@ pub fn open(path: &Path) -> rusqlite::Result<Connection> {
     // the window opens it for a heart, a listen, the queue, and each opening's checks and its
     // cleaning of listens kept twice cost a few milliseconds of the window's frames
     // (the first seconds stuttered, the player's showing 77 ms). A file made anew (another
-    // created in its place) is brought up to date again.
+    // created in its place) is brought up to date again, and so is one that was not there or was
+    // empty: Windows gives a file made within seconds of another's removal, under the same name,
+    // the time the other was made.
     let file = (path.to_path_buf(), std::fs::metadata(path).and_then(|m| m.created()).ok());
     let mut migrated = MIGRATED.lock().unwrap_or_else(|p| p.into_inner());
-    if !migrated.contains(&file) {
+    if anew || !migrated.contains(&file) {
         migrate(&database)?;
         migrated.insert(file);
     }

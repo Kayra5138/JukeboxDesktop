@@ -247,7 +247,10 @@ fn works_colours_out_as_the_phone_does() {
         assert_eq!(palette::legible_stop(one), case["legible"].as_str().unwrap(), "{one}");
         assert_eq!(palette::readable_under(one), case["readable"].as_bool().unwrap(), "{one}");
         let lch = colour::to_lch(one);
-        same(&serde_json::json!({ "l": lch.l, "c": lch.c, "h": lch.h }), &case["lch"], one).unwrap();
+        // A grey has no hue: what is worked out for it is the last digits' rounding, which
+        // differs from one system's arithmetic to another's.
+        let hue = if lch.c < 1e-6 { case["lch"]["h"].clone() } else { serde_json::json!(lch.h) };
+        same(&serde_json::json!({ "l": lch.l, "c": lch.c, "h": hue }), &case["lch"], one).unwrap();
         assert_eq!(colour::from_lch(lch), case["back"].as_str().unwrap(), "{one}");
         assert_eq!(colour::mix(one, "#ffffff", 0.35), case["mixed"].as_str().unwrap(), "{one}");
         same(&serde_json::json!(colour::contrast(one, "#f6f3ec")), &case["contrast"], one).unwrap();

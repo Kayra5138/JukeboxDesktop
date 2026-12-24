@@ -180,8 +180,8 @@ mod tests {
         let other = tempfile::tempdir().unwrap();
         std::fs::write(other.path().join("a.mp3"), b"").unwrap();
         let plan = copy_plan(&[o.join("a.mp3"), o.join("notes.txt"), o.join("Record"), other.path().join("a.mp3")], into.path());
-        let to: Vec<String> = plan.iter().map(|(_, to)| to.strip_prefix(into.path()).unwrap().to_string_lossy().to_string()).collect();
-        assert_eq!(to, ["a (2).mp3", "Record/1.flac", "Record/Disc 2/2.flac", "a (3).mp3"]);
+        let to: Vec<&Path> = plan.iter().map(|(_, to)| to.strip_prefix(into.path()).unwrap()).collect();
+        assert_eq!(to, ["a (2).mp3", "Record/1.flac", "Record/Disc 2/2.flac", "a (3).mp3"].map(Path::new));
     }
 
     /// A song dropped is itself, a folder every song under it, in the order of their paths, none
