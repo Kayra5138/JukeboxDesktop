@@ -25,7 +25,7 @@ use crate::audio::loudness::normaliser::{Normaliser, hearing_order};
 use crate::audio::mix::MixPlan;
 use crate::audio::music_speed::MusicSpeed;
 use crate::audio::{equalizer, shaping};
-use crate::audio::player::{Event, Fade, Player, Upcoming};
+use crate::audio::player::{Event, Fade, Player, Source, Upcoming};
 use crate::audio::transitions::Transitions;
 use crate::audio::wind_down;
 use crate::library::Track;
@@ -45,6 +45,7 @@ use crate::queue::{
 use crate::songs::Rows;
 use crate::jumps::Steps;
 use crate::tapes::keeper::Keeper;
+use crate::trim::{self, Part};
 use crate::tapes::speed::{next_tape_speed, set_tape_speed, speed_label, tape_key_of, tape_speed_of};
 use crate::{AppWindow, Going, Library, Queue, Sleep, Tape, covers, db, library, places, sections, settings, tapes};
 
@@ -75,8 +76,12 @@ struct Now {
     /// queue from its menu, which waits there to be played (insertPlan's replace).
     ready: bool,
     playing: bool,
-    /// Where the song is, in seconds, as last heard.
+    /// Where the song is, in seconds into its file, as last heard.
     at: f64,
+    /// The part of its file the song at `at_queue` is played in (src/trim.rs), as it was when it
+    /// came on: a trim changed while it plays holds from its next start (§5.4). The windows show
+    /// its places counted from the part's start (`place_shown`).
+    part: Part,
     /// The desktop's own controls, told what plays: none where the desktop has none.
     keys: Option<MediaControls>,
     /// The shuffle and repeat the desktop's controls were last told, told again only when they
@@ -158,6 +163,29 @@ impl Now {
         self.current().filter(|track| self.is_tape(track)).cloned()
     }
 
+    /// The part of [track] that is played: the phone's word while linked (§5.4), a tape whole.
+    fn part_of(&self, track: &Track) -> Part {
+        if self.is_tape(track) { Part::default() } else { crate::linked::trim_of(track).unwrap_or_else(|| trim::of(track)).into() }
+    }
+
+    /// What is trimmed of the queue from [at] on, as a phone is told it: the one playing by the
+    /// part it is being played in, the rest as they will be.
+    fn trims(&self, at: usize) -> std::collections::HashMap<String, trim::Trim> {
+        let window = self.queue.iter().skip(at).take(crate::sync::live::WINDOW);
+        let mut trims: std::collections::HashMap<_, _> = window.filter_map(|track| Some((track.id.clone(), self.part_of(track).trim()?))).collect();
+        if let Some(track) = self.queue.get(at) {
+            trims.remove(&track.id);
+            trims.extend(self.part.trim().map(|trim| (track.id.clone(), trim)));
+        }
+        trims
+    }
+
+    /// The song at `at_queue` stood at the start of its part: waiting to be played, or come on.
+    fn at_its_start(&mut self) {
+        self.part = self.at_queue.and_then(|at| self.queue.get(at)).map_or(Part::default(), |track| self.part_of(track));
+        self.at = self.part.from;
+    }
+
     /// The listen of the song playing ended: written down, a skip where [skipped] (moved on from
     /// while it played: next, previous, another song chosen), heard to its end where [completed]
     /// (flushSession).
@@ -173,7 +201,9 @@ impl Now {
 
     /// [track] come on: its listen begun, counted while it plays.
     fn listen_began(&mut self, track: &Track) {
-        self.listen = Some(listening::Session::begin(track.clone(), self.playing, now_ms()));
+        // Judged by what is played of it (§5.4), as is a skip.
+        let track = Track { duration_sec: self.part.length(track.duration_sec), ..track.clone() };
+        self.listen = Some(listening::Session::begin(track, self.playing, now_ms()));
     }
 
     fn listen_playing(&mut self, playing: bool) {
@@ -243,6 +273,21 @@ pub fn when_asked(window: &AppWindow) -> Option<slint::Timer> {
         }
     });
     Some(timer)
+}
+
+/// Where the song in the player is and how long it is, as the windows show it: in its part.
+fn place_shown(window: &AppWindow) {
+    let Some((at, length, from)) = with_now(|now| {
+        let track = now.at_queue.and_then(|at| now.queue.get(at))?;
+        Some((now.at - now.part.from, now.part.length(track.duration_sec), now.part.from))
+    })
+    .flatten() else {
+        return;
+    };
+    window.set_duration(length as f32);
+    window.set_position(at.max(0.) as f32);
+    // The words are timed to the file.
+    window.global::<crate::Lyrics>().set_from(from as f32);
 }
 
 fn with_now<T>(work: impl FnOnce(&mut Now) -> T) -> Option<T> {
@@ -318,6 +363,7 @@ pub fn start(window: &AppWindow, rows: Rc<Rows>, page: Rc<Rows>) {
             ready: false,
             playing: false,
             at: 0.,
+            part: Part::default(),
             keys,
             cover_of: None,
             transitions: transitions_read(),
@@ -696,6 +742,7 @@ pub fn play_held(window: &AppWindow, tracks: Vec<Track>, at: usize, seconds: f64
 pub fn seek_at(seconds: f64, begin: std::time::Instant, begin_ms: i64) {
     with_now(|now| {
         if now.at_queue.is_some() && now.ready {
+            let seconds = now.part.held(seconds);
             now.player.seek_at(begin, seconds, Fade { ms: 0, equal_power: now.transitions.equal_power });
             now.held = Some((begin_ms, seconds));
         }
@@ -784,9 +831,9 @@ pub fn step(window: &AppWindow, forward: bool) {
     skip(window, forward);
 }
 
-/// The song playing gone to [seconds] into it.
+/// The song playing gone to [seconds] into its file, as a phone says a place (§5.4).
 pub fn seek_to(window: &AppWindow, seconds: f64) {
-    seek(window, seconds);
+    seek_file(window, seconds);
 }
 
 /// The library's songs by their ids, each none where it is not in the library.
@@ -843,6 +890,7 @@ pub fn live() -> Option<crate::sync::live::Playing> {
             // Its own picture's hash, worked out where it is told (handoff::playing_changed).
             cover_hash: None,
             dur: Some((track.duration_sec * 1000.).round() as i64).filter(|dur| *dur > 0),
+            trims: now.trims(at),
         })
     })
     .flatten()
@@ -936,23 +984,27 @@ fn play_index_held(window: &AppWindow, at: usize, pressed: bool, start: Option<f
             now.keeper.music_came_on();
             (0., f64::from(now.music.speed), now.music.pitch)
         };
-        let from = start.map_or(from, |start| start.clamp(0., track.duration_sec.max(0.)));
+        // In the file's time; a place outside its part (nought) is the part's start.
+        let part = now.part_of(&track);
+        let from = part.start_at(start.map_or(from, |start| start.clamp(0., track.duration_sec.max(0.))));
+        let source = Source { id: track.id.clone(), path: track.path.clone(), part, speed: speed as f32, pitch };
         let fade = Fade { ms, equal_power: now.transitions.equal_power };
         // Moved on from a song while it played: a skip (the phone's recordSkip).
         let skipped = now.playing && now.ready && !now.ended;
         now.listen_ended(false, skipped);
         match held {
             Some((begin, begin_ms)) => {
-                now.player.play_held(track.id.clone(), track.path.clone(), from, speed as f32, pitch);
+                now.player.play_held(source, from);
                 now.player.resume_at(begin, Fade { ms: 0, equal_power: now.transitions.equal_power });
                 now.held = Some((begin_ms, from));
             }
             None => {
-                now.player.play_at(track.id.clone(), track.path.clone(), fade, from, speed as f32, pitch);
+                now.player.play_at(source, fade, from);
                 now.held = None;
             }
         }
         now.at_queue = Some(at);
+        now.part = part;
         now.ready = true;
         now.playing = true;
         now.listen_began(&track);
@@ -961,13 +1013,12 @@ fn play_index_held(window: &AppWindow, at: usize, pressed: bool, start: Option<f
         now.speed = speed;
         music_started(now);
         tell_next(now);
-        Some((track, from))
+        Some(track)
     })
     .flatten();
-    let Some((track, from)) = track else { return };
+    let Some(track) = track else { return };
     hear_as_tape(&track);
-    window.set_duration(track.duration_sec as f32);
-    window.set_position(from as f32);
+    place_shown(window);
     sections::places_moved();
     shown(window);
     see_to_end(window);
@@ -1075,9 +1126,7 @@ fn toggle_here(window: &AppWindow) {
     match chosen {
         Some(false) => play_row(window, 0),
         _ => {
-            if let Some(at) = with_now(|now| now.at) {
-                window.set_position(at as f32);
-            }
+            place_shown(window);
             sections::places_moved();
             shown(window);
             sleep_shown(window);
@@ -1112,7 +1161,7 @@ fn skip_here(window: &AppWindow, forward: bool) {
             return next_pressed(here, count, now.repeat).map_or(Go::Nothing, Go::To);
         }
         let tape = now.queue.get(here).is_some_and(|track| now.is_tape(track));
-        match previous_pressed(here, count, now.repeat, now.at * 1000., tape) {
+        match previous_pressed(here, count, now.repeat, (now.at - now.part.from) * 1000., tape) {
             Back::To(at) => Go::To(at),
             Back::Restart => Go::Restart(here),
             Back::Nothing => Go::Nothing,
@@ -1148,7 +1197,10 @@ fn tell_next(now: &Now) {
     let repeat = if linked { Repeat::Off } else { now.repeat };
     let next = if stops_here { None } else { after_end(at, now.queue.len(), repeat).and_then(|next| now.queue.get(next)) };
     let upcoming = next.map(|next| {
-        let duration_ms = (current.duration_sec * 1000.).round().max(0.) as u64;
+        // Reckoned by what is played of it: out of its part's end, in the file's time.
+        let ms = |seconds: f64| (seconds * 1000.).round().max(0.) as u64;
+        let duration_ms = ms(now.part.length(current.duration_sec));
+        let next_ms = ms(now.part_of(next).length(next.duration_sec));
         // Nothing is crossfaded into a tape, as on the phone (its Prefix decodes no tape ahead),
         // nor out of one played at another speed. Songs at the music's speed, Nightcore's or
         // Slowed's, are crossfaded in their own time (Song::at_speed), as the phone's are under
@@ -1157,9 +1209,9 @@ fn tell_next(now: &Now) {
         let (speed, pitch) = if tape { (tape_speed(next), 1.) } else { (f64::from(now.music.speed), now.music.pitch) };
         let start = now
             .transitions
-            .crossfade_start(duration_ms, true, current.album.as_deref(), next.album.as_deref(), now.repeat == Repeat::One, stops_here)
+            .crossfade_start(duration_ms, next_ms, true, current.album.as_deref(), next.album.as_deref(), now.repeat == Repeat::One, stops_here)
             .filter(|_| !tape && (!now.is_tape(current) || now.speed == 1.))
-            .map(|start| (start as f64 / 1000., (duration_ms - start) as f64 / 1000.));
+            .map(|start| (now.part.from + start as f64 / 1000., (duration_ms - start) as f64 / 1000.));
         let start = if linked { crate::linked::crossfade_of(&current.id) } else { start };
         // A song into itself is a loop, which is joined without a gap.
         let crossfade = start.filter(|_| next.id != current.id).map(|(start, length)| MixPlan {
@@ -1169,7 +1221,8 @@ fn tell_next(now: &Now) {
             length,
             equal_power: now.transitions.equal_power,
         });
-        Upcoming { id: next.id.clone(), path: next.path.clone(), crossfade, speed: speed as f32, pitch }
+        let source = Source { id: next.id.clone(), path: next.path.clone(), part: now.part_of(next), speed: speed as f32, pitch };
+        Upcoming { source, crossfade }
     });
     now.player.next(current.id.clone(), upcoming);
     level(now);
@@ -1207,6 +1260,21 @@ fn gain_arrived(id: String, gain: Option<crate::audio::loudness::FileGain>, late
             level(now);
         });
     });
+}
+
+/// Songs trimmed, or whole again ([changed]): their rows in the queue drawn again, the next song
+/// and the way into it told anew. The one playing goes on as it was started (§5.4), but one
+/// waiting to be played is at its new start.
+pub fn trims_changed(window: &AppWindow, changed: &HashSet<String>) {
+    with_now(|now| {
+        now.queue_rows.ticks_changed(changed);
+        if !now.ready {
+            now.at_its_start();
+        }
+        tell_next(now);
+    });
+    place_shown(window);
+    crate::handoff::playing_changed(true);
 }
 
 /// Whether a song is in the player, playing or paused: the equalizer is then shaping it.
@@ -1342,7 +1410,7 @@ fn moved(window: &AppWindow, id: &str) {
         now.listen_ended(true, false);
         now.at_queue = Some(at);
         now.transitions = transitions_read();
-        now.at = 0.;
+        now.at_its_start();
         let track = now.queue[at].clone();
         now.listen_began(&track);
         // Come on by itself from its top: a tape is sent on to where it was left.
@@ -1362,7 +1430,7 @@ fn moved(window: &AppWindow, id: &str) {
     .flatten();
     let Some(track) = track else { return };
     hear_as_tape(&track);
-    window.set_duration(track.duration_sec as f32);
+    place_shown(window);
     sections::places_moved();
     shown(window);
     see_to_end(window);
@@ -1399,25 +1467,34 @@ pub fn swiped_to(window: &AppWindow, at: usize) {
         now.at_queue = Some(at);
         now.ready = false;
         now.ended = false;
-        now.at = 0.;
+        now.at_its_start();
         Some(false)
     })
     .flatten();
     match playing {
         Some(true) => play_index(window, at, true),
         Some(false) => {
-            let duration = with_now(|now| now.queue.get(at).map(|track| track.duration_sec)).flatten().unwrap_or(0.);
-            window.set_position(0.);
-            window.set_duration(duration as f32);
+            place_shown(window);
             shown(window);
         }
         None => {}
     }
 }
 
-/// Goes to [seconds] into the song playing, the phone told the same while the two play together.
+/// Goes to [seconds] into the song playing as the windows show it, counted from its part's start.
 fn seek(window: &AppWindow, seconds: f64) {
-    let seconds = seconds.clamp(0., f64::from(window.get_duration()).max(0.));
+    let from = with_now(|now| now.part.from).unwrap_or(0.);
+    seek_file(window, from + seconds.clamp(0., f64::from(window.get_duration()).max(0.)));
+}
+
+/// Goes to [seconds] into the file of the song playing, the phone told the same while the two
+/// play together.
+fn seek_file(window: &AppWindow, seconds: f64) {
+    let seconds = with_now(|now| {
+        let length = now.current().map_or(0., |track| track.duration_sec);
+        now.part.held(seconds.clamp(0., length.max(0.)))
+    })
+    .unwrap_or(0.);
     if crate::linked::wants(Want::Seek((seconds * 1000.).round() as i64)) {
         return;
     }
@@ -1425,9 +1502,10 @@ fn seek(window: &AppWindow, seconds: f64) {
     crate::together::quietly(|| seek_here(window, seconds));
 }
 
-/// Goes to [seconds] into the song playing.
+/// Goes to [seconds] into the file of the song playing.
 fn seek_here(window: &AppWindow, seconds: f64) {
     with_now(|now| {
+        let seconds = now.part.held(seconds);
         if now.at_queue.is_some() && now.ready {
             now.held = None;
             // A tape moved about in: where it was, kept.
@@ -1436,7 +1514,7 @@ fn seek_here(window: &AppWindow, seconds: f64) {
             now.at = seconds;
         }
     });
-    window.set_position(seconds as f32);
+    place_shown(window);
     shown(window);
 }
 
@@ -1466,7 +1544,7 @@ fn heard(window: &AppWindow, event: Event) {
                 tapes::places::with(|kept| now.keeper.playing(kept, &tape.id, at, tape.duration_sec, now_ms()));
                 Some(before != tapes::places::generation())
             });
-            window.set_position(at as f32);
+            place_shown(window);
             if kept.flatten() == Some(true) {
                 sections::places_moved();
             }
@@ -1503,7 +1581,6 @@ pub fn insert(window: &AppWindow, track: Track, place: Place) {
             Plan::Replace => {
                 // A tape played until now: where it was, kept.
                 now.leave();
-                let duration = track.duration_sec;
                 now.queue_id += 1;
                 now.shuffle_light.put_out();
                 now.auto_from = -1;
@@ -1515,8 +1592,8 @@ pub fn insert(window: &AppWindow, track: Track, place: Place) {
                 now.at_queue = Some(0);
                 now.ready = false;
                 now.playing = false;
-                now.at = 0.;
-                Some(duration)
+                now.at_its_start();
+                Some(())
             }
             Plan::Insert(at) => {
                 // In front of any picked songs still to come: what somebody queued is never
@@ -1535,9 +1612,8 @@ pub fn insert(window: &AppWindow, track: Track, place: Place) {
         }
     })
     .flatten();
-    if let Some(duration) = waiting {
-        window.set_position(0.);
-        window.set_duration(duration as f32);
+    if waiting.is_some() {
+        place_shown(window);
     }
     shown(window);
 }
@@ -1558,13 +1634,15 @@ pub fn put_back(window: &AppWindow, tracks: Vec<Track>, at: usize, seconds: f64)
         now.ready = false;
         now.playing = false;
         now.ended = false;
-        now.at = seconds;
-        Some((duration, seconds))
+        now.at_its_start();
+        now.at = now.part.start_at(seconds);
+        Some(())
     })
     .flatten();
-    let Some((duration, seconds)) = put else { return };
-    window.set_duration(duration as f32);
-    window.set_position(seconds as f32);
+    if put.is_none() {
+        return;
+    }
+    place_shown(window);
     shown(window);
 }
 
@@ -1648,16 +1726,15 @@ pub fn take_out(window: &AppWindow, index: usize) {
         }
         now.at_queue = Some(at);
         now.ready = false;
-        now.at = 0.;
-        Some(Err(now.queue[at].duration_sec))
+        now.at_its_start();
+        Some(Err(()))
     })
     .flatten();
     match then {
         Some(Ok(at)) => play_index(window, at, true),
         // Waiting from its start, as a song put into the queue does.
-        Some(Err(duration)) => {
-            window.set_position(0.);
-            window.set_duration(duration as f32);
+        Some(Err(())) => {
+            place_shown(window);
             shown(window);
         }
         None => shown(window),
@@ -1764,7 +1841,7 @@ fn shown_in_player(window: &AppWindow) {
         if let Some(showing) = &showing {
             window.set_now(now.rows.song_of(showing));
             if track.is_none() {
-                window.set_duration(showing.duration_sec as f32);
+                window.set_duration(now.part_of(showing).length(showing.duration_sec) as f32);
             }
             if now.cover_of.as_deref() != Some(&showing.id) {
                 now.cover_of = Some(showing.id.clone());
@@ -1863,10 +1940,10 @@ fn shown_in_player(window: &AppWindow) {
                 artist: track.artist.as_deref(),
                 album: track.album.as_deref(),
                 cover_url: cover.as_deref(),
-                duration: Some(Duration::from_secs_f64(track.duration_sec)),
+                duration: Some(Duration::from_secs_f64(now.part.length(track.duration_sec))),
             });
         }
-        let progress = Some(MediaPosition(Duration::from_secs_f64(now.at)));
+        let progress = Some(MediaPosition(Duration::from_secs_f64((now.at - now.part.from).max(0.))));
         let _ = keys.set_playback(match (&track, now.playing) {
             (None, _) => MediaPlayback::Stopped,
             (Some(_), true) => MediaPlayback::Playing { progress },
@@ -2110,7 +2187,7 @@ fn repeat_of(status: LoopStatus) -> Repeat {
 fn ended(window: &AppWindow) {
     enum Then {
         Play(usize),
-        Stood(f64),
+        Stood,
     }
     let then = with_now(|now| {
         // Heard to its end.
@@ -2130,26 +2207,26 @@ fn ended(window: &AppWindow) {
             reset_sleep(now);
             now.playing = false;
             now.ready = false;
-            now.at = 0.;
             if let Some(next) = after {
                 now.at_queue = Some(next);
             }
-            return Some(Then::Stood(now.queue[now.at_queue?].duration_sec));
+            now.at_its_start();
+            return Some(Then::Stood);
         }
         match after {
             Some(next) => Some(Then::Play(next)),
             None => {
                 now.ended = true;
                 now.playing = false;
-                Some(Then::Stood(now.queue[here].duration_sec))
+                Some(Then::Stood)
             }
         }
     })
     .flatten();
     match then {
         Some(Then::Play(at)) => play_index(window, at, false),
-        Some(Then::Stood(duration)) => {
-            window.set_duration(duration as f32);
+        Some(Then::Stood) => {
+            place_shown(window);
             sections::places_moved();
             shown(window);
             sleep_shown(window);
@@ -2412,6 +2489,7 @@ pub fn give_speaker() {
 fn music_started(now: &mut Now) {
     // The app's own player taking the speaker: a preview stops, and says so.
     crate::audio::preview::taken();
+    crate::trimming::taken();
     if now.sleep.kind == Kind::Duration && !now.sleep.finishing && wind_down::now_ms() >= now.sleep.deadline {
         reset_sleep(now);
     }
@@ -2628,7 +2706,7 @@ fn mini_line(window: &AppWindow) {
         let song = now.rows.song_of(&track);
         let next = now.at_queue.and_then(|at| now.queue.get(at + 1)).map(|next| next.title.clone());
         let playing = now.at_queue.is_some();
-        let left = (f64::from(window.get_duration()) - now.at).max(0.);
+        let left = (f64::from(window.get_duration()) - (now.at - now.part.from)).max(0.);
         let line = pages::second_line(&song.artist, track.album.as_deref(), playing, left, next.as_deref());
         window.global::<crate::MiniLook>().set_second(line.into());
     });

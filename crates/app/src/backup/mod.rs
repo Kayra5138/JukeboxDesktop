@@ -60,6 +60,9 @@ fn go_in(weak: slint::Weak<AppWindow>, opened: Opened, mode: Mode) {
             let _ = slint::invoke_from_event_loop(|| {
                 crate::songs::plays_changed();
                 crate::songs::covers_changed();
+                if let Some(window) = crate::youtube::page::the_window() {
+                    crate::trimming::read_again(&window);
+                }
             });
         }
         BUSY.store(false, Ordering::SeqCst);

@@ -41,9 +41,10 @@
     "\n  CREATE TABLE IF NOT EXISTS history_videos (\n    track_id TEXT PRIMARY KEY,\n    video_id TEXT NOT NULL\n  );\n",
     "\n  CREATE TABLE IF NOT EXISTS sync_log (\n    device  TEXT    NOT NULL,\n    seq     INTEGER NOT NULL,\n    ms      INTEGER NOT NULL,\n    counter INTEGER NOT NULL,\n    kind    TEXT    NOT NULL,\n    key     TEXT    NOT NULL,\n    value   TEXT,\n    applied INTEGER NOT NULL DEFAULT 1,\n    PRIMARY KEY (device, seq)\n  );\n  CREATE INDEX IF NOT EXISTS sync_log_kind_key ON sync_log (kind, key);\n  CREATE TABLE IF NOT EXISTS sync_seen (\n    device TEXT PRIMARY KEY NOT NULL,\n    seq    INTEGER NOT NULL\n  );\n  CREATE TABLE IF NOT EXISTS sync_songs (\n    sid      TEXT PRIMARY KEY NOT NULL,\n    track_id TEXT,\n    size     INTEGER,\n    dur_s    INTEGER,\n    tail     TEXT\n  );\n  CREATE INDEX IF NOT EXISTS sync_songs_track ON sync_songs (track_id);\n",
     "\n  CREATE TABLE IF NOT EXISTS sync_ids (kind TEXT NOT NULL, gid TEXT NOT NULL, local TEXT NOT NULL, PRIMARY KEY (kind, gid));\n  CREATE INDEX IF NOT EXISTS sync_ids_local ON sync_ids (kind, local);\n",
-    "\n  CREATE INDEX IF NOT EXISTS sync_log_waiting ON sync_log (applied, kind);\n"
+    "\n  CREATE INDEX IF NOT EXISTS sync_log_waiting ON sync_log (applied, kind);\n",
+    "\n  CREATE TABLE IF NOT EXISTS song_trims (\n    track_id TEXT PRIMARY KEY NOT NULL,\n    from_ms  INTEGER NOT NULL,\n    to_ms    INTEGER\n  );\n  -- One the other device sent before this table was here may have been put by as seen to.\n  UPDATE sync_log SET applied = 0 WHERE kind = 'song.trim';\n"
   ],
-  "version": 41,
+  "version": 42,
   "mark": -468280436,
   "tables": [
     {
@@ -243,6 +244,12 @@
       "name": "skips",
       "tbl_name": "skips",
       "sql": "CREATE TABLE skips (\n    id             INTEGER PRIMARY KEY AUTOINCREMENT,\n    track_id       TEXT    NOT NULL,\n    title          TEXT    NOT NULL,\n    artist         TEXT,\n    started_at     INTEGER NOT NULL,\n    seconds_played REAL    NOT NULL,\n    duration_sec   REAL    NOT NULL\n  )"
+    },
+    {
+      "type": "table",
+      "name": "song_trims",
+      "tbl_name": "song_trims",
+      "sql": "CREATE TABLE song_trims (\n    track_id TEXT PRIMARY KEY NOT NULL,\n    from_ms  INTEGER NOT NULL,\n    to_ms    INTEGER\n  )"
     },
     {
       "type": "table",

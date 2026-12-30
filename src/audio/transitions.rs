@@ -123,7 +123,8 @@ impl Transitions {
         if self.enabled { self.manual_ms } else { 0 }
     }
 
-    /// Where in a song of [duration_ms] the crossfade into the next begins, or none for a
+    /// Where in a song of [duration_ms] the crossfade into the next, of [next_ms] (nought where not
+    /// known), begins, or none for a
     /// handover that should not happen: the phone's crossfadeStartMs. None where the sleep timer
     /// stops the music at this song's end ([stops_here]: the next would begin early, under it),
     /// nor with [repeat_one], whose next is the song itself, joined to its start without a gap.
@@ -131,6 +132,7 @@ impl Transitions {
     pub fn crossfade_start(
         &self,
         duration_ms: u64,
+        next_ms: u64,
         has_next: bool,
         album: Option<&str>,
         next_album: Option<&str>,
@@ -144,7 +146,9 @@ impl Transitions {
             return None;
         }
         let fade = self.auto_ms.min(MAX_AUTO_MS);
-        if duration_ms < fade + MIN_BODY_MS {
+        // The next as well: one shorter than the overlap runs out in the middle of it.
+        let short = |ms: u64| ms < fade + MIN_BODY_MS;
+        if short(duration_ms) || (next_ms > 0 && short(next_ms)) {
             return None;
         }
         Some(duration_ms - fade)
@@ -205,19 +209,21 @@ mod tests {
     #[test]
     fn books_as_the_phone_does() {
         let on = Transitions { enabled: true, ..Transitions::default() };
-        assert_eq!(Transitions::default().crossfade_start(200_000, true, None, None, false, false), None);
-        assert_eq!(on.crossfade_start(200_000, true, None, None, false, false), Some(197_500));
-        assert_eq!(on.crossfade_start(200_000, false, None, None, false, false), None);
-        assert_eq!(on.crossfade_start(0, true, None, None, false, false), None);
+        assert_eq!(Transitions::default().crossfade_start(200_000, 200_000, true, None, None, false, false), None);
+        assert_eq!(on.crossfade_start(200_000, 200_000, true, None, None, false, false), Some(197_500));
+        assert_eq!(on.crossfade_start(200_000, 200_000, false, None, None, false, false), None);
+        assert_eq!(on.crossfade_start(0, 200_000, true, None, None, false, false), None);
         // Too short to have five seconds left over.
-        assert_eq!(on.crossfade_start(7_499, true, None, None, false, false), None);
-        assert_eq!(on.crossfade_start(7_500, true, None, None, false, false), Some(5_000));
+        assert_eq!(on.crossfade_start(7_499, 200_000, true, None, None, false, false), None);
+        assert_eq!(on.crossfade_start(7_500, 200_000, true, None, None, false, false), Some(5_000));
+        assert_eq!(on.crossfade_start(200_000, 7_499, true, None, None, false, false), None, "the next too short");
+        assert_eq!(on.crossfade_start(200_000, 0, true, None, None, false, false), Some(197_500), "its length not known");
         let albums = Transitions { skip_same_album: true, ..on };
-        assert_eq!(albums.crossfade_start(200_000, true, Some("Rumours "), Some("rumours"), false, false), None);
-        assert_eq!(albums.crossfade_start(200_000, true, None, None, false, false), Some(197_500));
-        assert_eq!(on.crossfade_start(200_000, true, Some("A"), Some("A"), false, false), Some(197_500));
+        assert_eq!(albums.crossfade_start(200_000, 200_000, true, Some("Rumours "), Some("rumours"), false, false), None);
+        assert_eq!(albums.crossfade_start(200_000, 200_000, true, None, None, false, false), Some(197_500));
+        assert_eq!(on.crossfade_start(200_000, 200_000, true, Some("A"), Some("A"), false, false), Some(197_500));
         // The next of a song on repeat one is itself; the sleep timer's last song is left whole.
-        assert_eq!(on.crossfade_start(200_000, true, None, None, true, false), None);
-        assert_eq!(on.crossfade_start(200_000, true, None, None, false, true), None);
+        assert_eq!(on.crossfade_start(200_000, 200_000, true, None, None, true, false), None);
+        assert_eq!(on.crossfade_start(200_000, 200_000, true, None, None, false, true), None);
     }
 }

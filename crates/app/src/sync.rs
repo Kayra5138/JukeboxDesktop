@@ -203,6 +203,9 @@ fn data_arrived_now(window: &AppWindow, changed: &apply::Changed) {
         crate::songs::aside_changed();
         crate::songs::read_again(|_| crate::songs::covers_changed());
     }
+    if changed.trims {
+        crate::trimming::read_again(window);
+    }
     if changed.tapes {
         crate::sections::places_moved();
     }
@@ -211,6 +214,10 @@ fn data_arrived_now(window: &AppWindow, changed: &apply::Changed) {
 
 /// The library read again: what waited for a song not known here is tried again.
 pub fn library_read() {
+    // A song's trim may have moved with it to another file.
+    if let Some(window) = crate::youtube::page::the_window() {
+        crate::trimming::read_again(&window);
+    }
     SERVER.with(|server| {
         if let Some(server) = server.borrow().as_ref() {
             server.songs_known();

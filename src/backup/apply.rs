@@ -180,7 +180,7 @@ pub fn remap_tables(tables: &Tables, to: &HashMap<String, String>, tracks: &[Bac
         }
     }
 
-    for name in ["track_metadata", "track_tags", "track_lyrics", "lyric_translations", "tape_marks"] {
+    for name in ["track_metadata", "track_tags", "track_lyrics", "lyric_translations", "tape_marks", "song_trims"] {
         for row in tables.of(name) {
             let Some(id) = row.text("track_id").and_then(|id| to.get(id)) else {
                 dropped += 1;
@@ -383,6 +383,9 @@ fn merge_keyed(here: &Tables, there: &Tables) -> Tables {
     // Set aside on either side is set aside: the same thing on both is one row, the one here.
     let (a, b) = both("set_aside");
     *out.of_mut("set_aside") = one_of_each(a, b, |row| format!("{}\u{0}{}", row.get("kind").js(), row.get("key").js()), first);
+    // A song trimmed on both sides is played as it is here.
+    let (a, b) = both("song_trims");
+    *out.of_mut("song_trims") = one_of_each(a, b, |row| row.get("track_id").js(), first);
     // A mark is one place in one tape: the same place to the millisecond is one mark, its note
     // the one here; two marks a moment apart are two.
     let (a, b) = both("tape_marks");
@@ -401,7 +404,7 @@ fn merge_keyed(here: &Tables, there: &Tables) -> Tables {
 /// where they are, by whoever is moving them.
 pub fn join_songs(here: &Tables, there: &Tables) -> Tables {
     let mut out = merge_keyed(here, there);
-    for name in ["plays", "skips", "discover_exclusions", "podcasts", "tape_marks"] {
+    for name in ["plays", "skips", "discover_exclusions", "podcasts", "tape_marks", "song_trims"] {
         out.of_mut(name).clear();
     }
     out

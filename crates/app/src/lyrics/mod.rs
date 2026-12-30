@@ -70,8 +70,8 @@ pub fn attach(window: &AppWindow) {
         let Some(window) = weak.upgrade() else { return };
         let at = SHOWN.with(|shown| shown.borrow().lines.get(line.max(0) as usize).map(|line| line.at));
         if let Some(at) = at {
-            let offset = window.global::<LyricsGlobal>().get_offset();
-            window.invoke_seek((at + f64::from(offset)) as f32);
+            let lyrics = window.global::<LyricsGlobal>();
+            window.invoke_seek((at + f64::from(lyrics.get_offset() - lyrics.get_from())) as f32);
         }
     });
     let weak = window.as_weak();

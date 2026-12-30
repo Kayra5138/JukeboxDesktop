@@ -54,7 +54,7 @@ Privacy & Security* and press *Open Anyway*.
 Jukebox plays everything under one folder, `Music/Jukebox` in your home folder
 to begin with. Put your music there, or choose another folder in Settings.
 
-If you have Jukebox on your phone, pair the two:
+If you have Jukebox on your phone (0.43.0 or newer), pair the two:
 
 1. On the computer, open *Settings → Sync → Pair a phone*. It shows a QR code
    and a code you can type.
@@ -73,6 +73,8 @@ about it.
 - Your own lists, smart lists, and lists made from what you listen to.
 - Details, covers and lyrics looked up, and written into the files if you want.
 - Copies of the same song found, so that you can keep one.
+- Songs trimmed: a long intro or a silent end left out, the two ends chosen by
+  ear. The file itself is never changed.
 
 <p align="center">
   <img src="docs/screenshots/artist-map.jpg" width="70%" alt="The artists of the library as a map, those alike near each other">
@@ -96,8 +98,8 @@ about it.
 
 ### With your phone
 
-- Listens, lists, favorites, edits and settings kept in step, directly between
-  the two over your home network, encrypted.
+- Listens, lists, favorites, edits, trims and settings kept in step, directly
+  between the two over your home network, encrypted.
 - Songs brought over from the phone, new ones by themselves if you like.
 - Carry on here what the phone is playing, or the other way round.
 - Play on both at the same moment.

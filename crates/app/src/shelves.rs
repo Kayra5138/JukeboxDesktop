@@ -290,7 +290,7 @@ pub fn show_placeholder(window: &AppWindow, songs: &[Song]) {
 /// A shelf as the window draws it, its covers [covers].
 fn data_of(shelf: &Shelf, tracks: &[Track], covers: &Rc<VecModel<Song>>) -> ShelfData {
     let words = &crate::words::library().shelf;
-    let seconds: f64 = tracks.iter().map(|track| track.duration_sec.max(0.)).sum();
+    let seconds: f64 = tracks.iter().map(crate::trim::length_of).sum();
     ShelfData {
         key: shelf.key.as_str().into(),
         name: shelf.name.as_str().into(),

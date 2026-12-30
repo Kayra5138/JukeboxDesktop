@@ -1499,7 +1499,7 @@ WORDS_OF.menus = (t) => {
   const menuSaid = (action) => ({ label: said(`library.menu.${action}.label`), hint: said(`library.menu.${action}.hint`) });
   return {
     entries: Object.fromEntries(
-      ['playNext', 'addToQueue', 'addToPlaylist', 'share', 'keepListened', 'playSimilar', 'playOnly', 'album', 'details', 'tapeFolder', 'takeOutQueue', 'takeOutList', 'setAside', 'bringBack', 'asideWith', 'delete'].map((action) => [action, menuSaid(action)]),
+      ['playNext', 'addToQueue', 'addToPlaylist', 'share', 'keepListened', 'playSimilar', 'playOnly', 'album', 'details', 'tapeFolder', 'trim', 'takeOutQueue', 'takeOutList', 'setAside', 'bringBack', 'asideWith', 'delete'].map((action) => [action, menuSaid(action)]),
     ),
     quick: { playNext: said('library.menu.quickNext'), addToQueue: said('library.menu.quickQueue'), addToPlaylist: said('library.menu.quickList') },
     // The heart beside a song's name, as it is filled and as it is emptied.
@@ -1512,6 +1512,8 @@ WORDS_OF.menus = (t) => {
     sample: { title: t.lists.list.deleteQuestion('Road trip'), body: said('lists.list.deleteHint'), yes: said('common.delete') },
   };
 };
+// The card that trims a song (TrimCard.tsx), `{length}` where how long it plays for goes.
+WORDS_OF.trim = (t) => ({ ...t.trim, plays: t.trim.plays('{length}') });
 write('menus.json', {
   queue: {
     afterInsert: QUEUE_PLACES.flatMap((current) => QUEUE_PLACES.map((at) => [current, at, queue.indexAfterInsert(current, at)])),

@@ -50,6 +50,12 @@ pub fn gain() -> f32 {
     gain_at(step())
 }
 
+/// Silent from here on, and not kept: for a test on the real sound card.
+#[cfg(test)]
+pub fn silence_for_tests() {
+    STEP.store(0, Ordering::Release);
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

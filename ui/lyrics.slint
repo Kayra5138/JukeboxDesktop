@@ -27,6 +27,8 @@ export global Lyrics {
     in property <string> origin;
     // How far every time is shifted, in seconds, later being positive.
     in property <float> offset;
+    // Where in its file the song's own start is, in seconds: the words are timed to the file.
+    in property <float> from;
     // Which words these are, counted: new ones start at the top and follow the song.
     in property <int> words;
     // The line sung at [at] seconds into the words, -1 before the first (lineAt); [words] is
@@ -42,7 +44,7 @@ export component LyricsView inherits Rectangle {
     in property <string> none-text: Words.say.no-lyrics;
 
     property <bool> timed: Lyrics.shape == LyricsShape.timed;
-    property <int> now: root.timed ? Lyrics.line-at(root.position - Lyrics.offset, Lyrics.words) : -1;
+    property <int> now: root.timed ? Lyrics.line-at(root.position + Lyrics.from - Lyrics.offset, Lyrics.words) : -1;
     // Whether the words go along with the song: not once scrolled by hand.
     property <bool> following: true;
     // The line last scrolled to; -1 for none, which has the line sung placed again.

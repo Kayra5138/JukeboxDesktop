@@ -157,9 +157,7 @@ fn repeat_pressed(window: &AppWindow, now: i64) {
     });
     let mood = mood_of(run);
     let fun = window.global::<Fun>();
-    let (turned, upright) = repeat_turn(run.count, mood);
-    fun.set_repeat_turned(turned as f32);
-    fun.set_repeat_upright(upright as f32);
+    fun.set_repeat_turned(repeat_turn(run.count, mood) as f32);
     if mood == Mood::One || window.global::<Motion>().get_still() {
         return;
     }

@@ -8,10 +8,13 @@
 //! output latency (`Together::begin`), joins a song it already plays only where it is more than
 //! [DRIFT_MS] out, and says its output latency (`latency_frame`).
 
+use std::collections::HashMap;
+
 use rusqlite::Connection;
 use serde_json::{Value, json};
 
 use super::{Me, songs};
+use crate::trim::Trim;
 
 /// The most sids a `now` names, from the song playing onward (§7.2: a shuffled library of ten
 /// thousand would otherwise go every five seconds).
@@ -45,6 +48,8 @@ pub struct Playing {
     /// How long the song is, in ms (§7.2 `dur`): for the other side's seek bar where it lacks
     /// the song.
     pub dur: Option<i64>,
+    /// The songs of the queue that are trimmed (§5.4), the one playing as it is being played.
+    pub trims: HashMap<String, Trim>,
 }
 
 impl Playing {
@@ -68,8 +73,13 @@ pub fn frame(db: &Connection, me: &Me, playing: Option<&Playing>, device: &str, 
     };
     let work = crate::db::work(db)?;
     let mut queue = Vec::new();
+    let mut trims = serde_json::Map::new();
     for track in playing.queue.iter().take(WINDOW) {
-        queue.push(songs::sid_of(&work, me, track)?);
+        let sid = songs::sid_of(&work, me, track)?;
+        if let Some(trim) = playing.trims.get(track) {
+            trims.insert(sid.clone(), trim.json());
+        }
+        queue.push(sid);
     }
     let sid = match playing.track.as_deref() {
         Some(track) if playing.queue.first().map(String::as_str) == Some(track) => queue[0].clone(),
@@ -99,6 +109,9 @@ pub fn frame(db: &Connection, me: &Me, playing: Option<&Playing>, device: &str, 
     if let Some(dur) = playing.dur.filter(|dur| *dur > 0) {
         frame["dur"] = json!(dur);
     }
+    if !trims.is_empty() {
+        frame["trims"] = Value::Object(trims);
+    }
     Ok(frame)
 }
 
@@ -122,6 +135,13 @@ pub struct Now {
     pub cover_hash: Option<String>,
     /// How long its song is, in ms, where it said (§7.2 `dur`).
     pub dur: Option<i64>,
+    /// What it plays of the songs of its queue, by sid, where not the whole (§5.4).
+    pub trims: HashMap<String, Trim>,
+}
+
+/// The `trims` of a frame (§5.4): by sid, each as it was said.
+pub fn trims_of(said: &Value) -> HashMap<String, Trim> {
+    said["trims"].as_object().into_iter().flatten().filter_map(|(sid, trim)| Some((sid.clone(), Trim::read(trim)?))).collect()
 }
 
 impl Now {
@@ -140,6 +160,7 @@ impl Now {
             device: text("device"),
             cover_hash: text("cover_hash").filter(|hash| super::files::is_hash(hash)).map(|hash| hash.to_ascii_lowercase()),
             dur: said["dur"].as_f64().filter(|dur| *dur > 0.).map(|dur| dur as i64),
+            trims: trims_of(said),
         }
     }
 

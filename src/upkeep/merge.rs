@@ -18,12 +18,14 @@ use crate::backup::{Cell, Row, Tables, join_songs};
 const PER_SONG: [&str; 4] = ["track_metadata", "track_tags", "track_lyrics", "lyric_translations"];
 
 /// The tables whose rows are moved where they lie, by the column that names the song.
-const IN_PLACE: [(&str, &str); 7] = [
+const IN_PLACE: [(&str, &str); 8] = [
     ("plays", "track_id"),
     ("skips", "track_id"),
     ("playlist_tracks", "track_id"),
     ("playlists", "cover_track_id"),
     ("shared_covers", "track_id"),
+    // The part of it that is played.
+    ("song_trims", "track_id"),
     // A tape's marks go with it to its new name, and the time it was listened to, which the
     // recap counts. Where it was left is the player's, and stays with the old.
     ("tape_marks", "track_id"),
@@ -149,11 +151,11 @@ pub fn readdress(db: &Connection, moves: &[(String, String)], stays: impl Fn(&st
         for from in &moving {
             let onto = to[from.as_str()];
             match table {
-                // A cover the record gave the song goes with it, unless the new id was given
-                // one of its own already, which stays.
-                "shared_covers" => {
-                    db.execute("UPDATE OR IGNORE shared_covers SET track_id = ? WHERE track_id = ?", [onto, &between(from)])?;
-                    db.execute("DELETE FROM shared_covers WHERE track_id = ?", [between(from)])?;
+                // A cover the record gave the song goes with it, and its trim, unless the new id
+                // was given one of its own already, which stays.
+                "shared_covers" | "song_trims" => {
+                    db.execute(&format!("UPDATE OR IGNORE {table} SET track_id = ? WHERE track_id = ?"), [onto, &between(from)])?;
+                    db.execute(&format!("DELETE FROM {table} WHERE track_id = ?"), [between(from)])?;
                 }
                 "playlist_tracks" => {
                     let mut query = db.prepare("SELECT playlist_id FROM playlist_tracks WHERE track_id = ?")?;

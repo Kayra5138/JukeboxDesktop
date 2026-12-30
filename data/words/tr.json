@@ -650,6 +650,10 @@
       "delete": {
         "label": "Telefondan sil",
         "hint": "Yalnızca bu satırı değil, dosyanın kendisini siler"
+      },
+      "trim": {
+        "label": "Kırp",
+        "hint": "Nereden başlayıp nerede biteceği"
       }
     },
     "quick": {
@@ -7102,5 +7106,24 @@
       "title": "Animasyonları azalt",
       "note": "Daha az animasyon, bulanıklık ve cam efekti yok: takılan telefonlar için."
     }
+  },
+  "trim": {
+    "title": "Kırp",
+    "start": "Başlangıç",
+    "end": "Bitiş",
+    "startEarlier": "Biraz daha erken başlat",
+    "startLater": "Biraz daha geç başlat",
+    "endEarlier": "Biraz daha erken bitir",
+    "endLater": "Biraz daha geç bitir",
+    "startHere": "Burada başlat",
+    "endHere": "Burada bitir",
+    "play": "Çal",
+    "stop": "Durdur",
+    "how": "Bir ucu tutup kaydır, kaydırdıkça duyarsın. Şarkıya dokununca oradan çalar.",
+    "findSilence": "Sessizliği bul",
+    "noSilence": "İki uçta da atılacak bir sessizlik yok.",
+    "reset": "Sıfırla",
+    "plays": "Çalacağı süre: {length}",
+    "note": "Dosya değişmez. Şu an çalan şarkıda bir sonraki başlayışında geçerli olur."
   }
 }

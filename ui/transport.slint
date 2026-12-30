@@ -118,18 +118,15 @@ export component ShuffleButton inherits ModeButton {
 }
 
 // The repeat, round from off to all to one, its icon with a one in it for one; at a press it
-// turns half round in 480 ms, out past the end by a little and back (Easing.back(1.4)), the
-// other way at every other press of a run, and goes on round to the next whole turn in 260 ms
-// more out of a quadratic, to rest upright. Pressed again and again it turns
+// turns once round in 480 ms, out past the end by a little and back (Easing.back(1.4)), the
+// other way at every other press of a run. Pressed again and again it turns
 // further (Fun.repeat-turned), and the cover becomes a record that spins (Fun, player.slint).
 export component RepeatButton inherits ModeButton {
     label: Going.repeat-said;
     on: Going.repeat != 0;
-    property <bool> goes-on: Fun.repeat-upright != Fun.repeat-turned;
     turn := Moment {
-        length: (480 + (root.goes-on ? 260 : 0)) * 1ms;
+        length: 480ms;
     }
-    property <float> ms: turn.at * (480 + (root.goes-on ? 260 : 0));
     clicked => {
         Going.cycle-repeat();
         turn.start();
@@ -138,9 +135,7 @@ export component RepeatButton inherits ModeButton {
     Icon {
         source: Going.repeat == 2 ? @image-url("icons/repeat-one.svg") : @image-url("icons/repeat.svg");
         ink: root.ink;
-        transform-rotation: !turn.going ? 0deg
-            : root.ms < 480 ? Curves.out-back(root.ms / 480, 1.4) * Fun.repeat-turned * 360deg
-            : (Fun.repeat-turned + (Fun.repeat-upright - Fun.repeat-turned) * Curves.in-out-quad((root.ms - 480) / 260)) * 360deg;
+        transform-rotation: turn.going ? Curves.out-back(turn.at, 1.4) * Fun.repeat-turned * 360deg : 0deg;
     }
 }
 

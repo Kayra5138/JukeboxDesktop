@@ -98,7 +98,7 @@ pub fn folder_tree<F: Borrow<Folder>>(folders: &[F], root_name: &str, leave_out:
         let making = &mut arena[at];
         let tracks = std::mem::take(&mut making.tracks);
         let mut total = tracks.len();
-        let mut seconds = tracks.iter().fold(0., |sum, track| sum + track.duration_sec);
+        let mut seconds = tracks.iter().fold(0., |sum, track| sum + crate::trim::length_of(track));
         for child in &children {
             total += child.total;
             seconds += child.seconds;
@@ -112,7 +112,7 @@ pub fn folder_tree<F: Borrow<Folder>>(folders: &[F], root_name: &str, leave_out:
         return root.children;
     }
     let FolderNode { key, path, name, tracks, children, .. } = root;
-    let seconds = tracks.iter().fold(0., |sum, track| sum + track.duration_sec);
+    let seconds = tracks.iter().fold(0., |sum, track| sum + crate::trim::length_of(track));
     let own = FolderNode { key, path, name, total: tracks.len(), seconds, tracks, children: Vec::new() };
     std::iter::once(own).chain(children).collect()
 }

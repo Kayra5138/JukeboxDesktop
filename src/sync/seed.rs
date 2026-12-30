@@ -49,6 +49,10 @@ pub fn once(db: &Connection, me: &Me, tape_places: &std::path::Path) -> rusqlite
             .query_map([], |r| r.get(0))?
             .collect::<rusqlite::Result<_>>()?;
         edits::tags_after(&work, &tagged, Some(vec![Default::default(); tagged.len()]));
+        let trims: Vec<String> = work.prepare("SELECT track_id FROM song_trims ORDER BY track_id")?.query_map([], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?;
+        for track in &trims {
+            edits::trimmed(&work, track, crate::trim::kept(&work, track)?);
+        }
         let aside: Vec<(String, String)> =
             work.prepare("SELECT kind, key FROM set_aside ORDER BY kind, key")?.query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?.collect::<rusqlite::Result<_>>()?;
         for (kind, key) in aside {

@@ -1,0 +1,24 @@
+diff -ruN a/fxtranslate/Cargo.toml b/fxtranslate/Cargo.toml
+--- a/fxtranslate/Cargo.toml
++++ b/fxtranslate/Cargo.toml
+@@ -140,7 +140,7 @@
+ optional = true
+ 
+ [dependencies.ruzstd]
+-version = "0.7"
++version = "0.9.1"
+ optional = true
+ 
+ [dependencies.sha2]
+diff -ruN a/fxtranslate/src/cache.rs b/fxtranslate/src/cache.rs
+--- a/fxtranslate/src/cache.rs
++++ b/fxtranslate/src/cache.rs
+@@ -21,7 +21,7 @@
+ /// Decompress a zstd stream fully into memory (pure-Rust decoder).
+ pub fn zstd_decode(input: &[u8]) -> Result<Vec<u8>, String> {
+     use std::io::Read;
+-    let mut dec = ruzstd::StreamingDecoder::new(input).map_err(|e| format!("zstd init: {e}"))?;
++    let mut dec = ruzstd::decoding::StreamingDecoder::new(input).map_err(|e| format!("zstd init: {e}"))?;
+     let mut out = Vec::new();
+     dec.read_to_end(&mut out)
+         .map_err(|e| format!("zstd decode: {e}"))?;

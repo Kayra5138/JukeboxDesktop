@@ -26,6 +26,7 @@ use super::shaping::Shaper;
 use super::sonic::{AtSpeed, Sonic};
 use super::spectrum::{Clock, Hearing, Tap};
 use super::wind_down::WindDown;
+use crate::trim::Part;
 
 /// A fade the player is asked for with what it is asked to do: its length, none for nought,
 /// and its curve.
@@ -44,24 +45,38 @@ impl Fade {
     }
 }
 
-/// The song to come after the one playing, and the crossfade into it, if any; and its speed and
-/// pitch: a tape's own speed at its own pitch, the music's (one, or Nightcore's or Slowed's).
+/// A song to be opened: the part of its file that is played, and its speed and pitch: a tape's
+/// own speed at its own pitch, the music's (one, or Nightcore's or Slowed's).
 #[derive(Debug, Clone, PartialEq)]
-pub struct Upcoming {
+pub struct Source {
     pub id: String,
     pub path: PathBuf,
-    pub crossfade: Option<MixPlan>,
+    pub part: Part,
     pub speed: f32,
     pub pitch: f32,
 }
 
+impl Source {
+    /// The whole of a file as it is.
+    pub fn whole(id: impl Into<String>, path: impl Into<PathBuf>) -> Source {
+        Source { id: id.into(), path: path.into(), part: Part::default(), speed: 1., pitch: 1. }
+    }
+}
+
+/// The song to come after the one playing, and the crossfade into it, if any.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Upcoming {
+    pub source: Source,
+    pub crossfade: Option<MixPlan>,
+}
+
 /// What the player is asked to do.
 enum Command {
-    /// Plays a song from [from] seconds into it (its beginning, or where a tape was left) at
-    /// [speed] and [pitch], rising over [fade] (a pressed next or previous).
+    /// Plays a song from [from] seconds into its file (its part's beginning, or where a tape was
+    /// left), rising over [fade] (a pressed next or previous).
     /// [held]: opened and readied there, the ring filled, but silent until a `Resume` (playing
     /// together, §7.3: begun at a moment set ahead).
-    Play { id: String, path: PathBuf, fade: Fade, from: f64, speed: f32, pitch: f32, held: bool },
+    Play { source: Source, fade: Fade, from: f64, held: bool },
     /// The song playing at another speed and pitch from where it is heard: a tape's, or the
     /// music played otherwise.
     Speed(f32, f32, Fade),
@@ -156,13 +171,13 @@ impl Player {
 
     #[cfg(any(test, feature = "testing"))]
     pub fn play(&self, id: String, path: PathBuf, fade: Fade) {
-        self.play_at(id, path, fade, 0., 1., 1.);
+        self.play_at(Source::whole(id, path), fade, 0.);
     }
     /// As `play_at`, the song readied there and silent until `resume` (or `resume_at`): begun at
     /// a moment set ahead, together with the phone (§7.3).
-    pub fn play_held(&self, id: String, path: PathBuf, from: f64, speed: f32, pitch: f32) {
+    pub fn play_held(&self, source: Source, from: f64) {
         let fade = Fade { ms: 0, equal_power: true };
-        let _ = self.commands.send(Command::Play { id, path, fade, from, speed, pitch, held: true });
+        let _ = self.commands.send(Command::Play { source, fade, from, held: true });
     }
     /// Resumed at [at] (`Instant`), to the millisecond: a song held, begun together.
     pub fn resume_at(&self, at: Instant, fade: Fade) {
@@ -172,10 +187,9 @@ impl Player {
     pub fn seek_at(&self, at: Instant, seconds: f64, fade: Fade) {
         let _ = self.commands.send(Command::Later(at, Box::new(Command::Seek(seconds, fade))));
     }
-    /// Plays a song from [from] seconds into it at [speed] and [pitch]: a tape where it was left,
-    /// at its own speed; the music at its own.
-    pub fn play_at(&self, id: String, path: PathBuf, fade: Fade, from: f64, speed: f32, pitch: f32) {
-        let _ = self.commands.send(Command::Play { id, path, fade, from, speed, pitch, held: false });
+    /// Plays [source] from [from] seconds into its file: a tape where it was left.
+    pub fn play_at(&self, source: Source, fade: Fade, from: f64) {
+        let _ = self.commands.send(Command::Play { source, fade, from, held: false });
     }
     /// The song playing at [speed] and [pitch] from here on.
     pub fn set_speed(&self, speed: f32, pitch: f32, fade: Fade) {
@@ -367,7 +381,7 @@ fn run(commands: Receiver<Command>, told: impl Fn(Event), ready: Sender<Result<H
     let mut shaper = Shaper::new(rate);
     let mut upcoming: Option<Upcoming> = None;
     // The song playing as it was opened, for opening it again at another speed or pitch.
-    let mut current: Option<(String, PathBuf, f32, f32)> = None;
+    let mut current: Option<Source> = None;
     // Frames handed to the ring since it was last emptied, where each song is heard from in
     // them, and whether the last one has ended in them with nothing after it.
     let mut pushed = 0u64;
@@ -419,7 +433,7 @@ fn run(commands: Receiver<Command>, told: impl Fn(Event), ready: Sender<Result<H
         };
         match asked {
             Some(Command::Later(..)) => {}
-            Some(Command::Play { id, path, fade, from, speed, pitch, held: holding }) => {
+            Some(Command::Play { source, fade, from, held: holding }) => {
                 flush(&shared);
                 pushed = 0;
                 marks.clear();
@@ -429,14 +443,15 @@ fn run(commands: Receiver<Command>, told: impl Fn(Event), ready: Sender<Result<H
                 last_told = -1.0;
                 shaper.flush();
                 tap.reset();
-                match open(&id, &path, rate, speed, pitch) {
+                match open(&source, rate) {
                     Some(song) => {
-                        mixer.play(song);
-                        if from > 0. {
+                        mixer.play(song, source.part);
+                        let from = source.part.start_at(from);
+                        if from > source.part.from {
                             mixer.seek(from);
                         }
-                        current = Some((id.clone(), path, speed, pitch));
-                        marks.push_back(Mark { at: 0, id, from, joined: false, speed: f64::from(speed) });
+                        marks.push_back(Mark { at: 0, id: source.id.clone(), from, joined: false, speed: f64::from(source.speed) });
+                        current = Some(source);
                         shared.fade.set(fade.plan(Shape::In, rate));
                         // Held: silent, the ring filled meanwhile, heard from its first frame
                         // as it is resumed.
@@ -455,23 +470,24 @@ fn run(commands: Receiver<Command>, told: impl Fn(Event), ready: Sender<Result<H
                 // was made at the old one.
                 let playing = current
                     .clone()
-                    .filter(|(id, _, was, pitched)| mixer.current_id() == Some(id.as_str()) && (*was != speed || *pitched != pitch));
+                    .filter(|was| mixer.current_id() == Some(was.id.as_str()) && (was.speed != speed || was.pitch != pitch))
+                    .map(|was| Source { speed, pitch, ..was });
                 let latency = shared.latency.load(Ordering::Acquire);
                 let heard = shared.played.load(Ordering::Acquire).saturating_sub(latency);
                 let here = marks.front().map(|m| m.from + heard.saturating_sub(m.at) as f64 / f64::from(rate) * m.speed);
-                if let (Some((id, path, _, _)), Some(here)) = (playing, here)
-                    && let Some(song) = open(&id, &path, rate, speed, pitch)
+                if let (Some(source), Some(here)) = (playing, here)
+                    && let Some(song) = open(&source, rate)
                 {
                     flush(&shared);
                     shaper.flush();
                     tap.reset();
-                    mixer.play(song);
+                    mixer.play(song, source.part);
                     mixer.seek(here);
                     set_next(&mut mixer, upcoming.as_ref(), rate);
-                    current = Some((id.clone(), path, speed, pitch));
                     pushed = 0;
                     marks.clear();
-                    marks.push_back(Mark { at: 0, id, from: here, joined: false, speed: f64::from(speed) });
+                    marks.push_back(Mark { at: 0, id: source.id.clone(), from: mixer.place(), joined: false, speed: f64::from(speed) });
+                    current = Some(source);
                     ended = false;
                     given_all_at = None;
                     last_told = -1.0;
@@ -508,8 +524,8 @@ fn run(commands: Receiver<Command>, told: impl Fn(Event), ready: Sender<Result<H
                     set_next(&mut mixer, upcoming.as_ref(), rate);
                     pushed = 0;
                     marks.clear();
-                    let speed = current.as_ref().map_or(1., |(_, _, speed, _)| f64::from(*speed));
-                    marks.push_back(Mark { at: 0, id, from: seconds, joined: false, speed });
+                    let speed = current.as_ref().map_or(1., |source| f64::from(source.speed));
+                    marks.push_back(Mark { at: 0, id, from: mixer.place(), joined: false, speed });
                     ended = false;
                     given_all_at = None;
                     last_told = -1.0;
@@ -579,9 +595,8 @@ fn run(commands: Receiver<Command>, told: impl Fn(Event), ready: Sender<Result<H
             for happened in mixer.render(&mut chunk, CHUNK) {
                 match happened {
                     Happened::Joined { at, id, from } => {
-                        let next = upcoming.as_ref().filter(|next| next.id == id);
-                        let speed = next.map_or(1., |next| next.speed);
-                        current = next.map(|next| (id.clone(), next.path.clone(), speed, next.pitch));
+                        current = upcoming.as_ref().map(|next| next.source.clone()).filter(|next| next.id == id);
+                        let speed = current.as_ref().map_or(1., |next| next.speed);
                         marks.push_back(Mark { at: pushed + at as u64, id, from, joined: true, speed: f64::from(speed) });
                         // What comes after it is to be told anew.
                         upcoming = None;
@@ -606,9 +621,11 @@ fn run(commands: Receiver<Command>, told: impl Fn(Event), ready: Sender<Result<H
     }
 }
 
-/// Opens song [id] at [path] for the mixer, at the card's [rate], at [speed] and [pitch] where
-/// either is not one (a tape's speed at its own pitch, the music played otherwise; sonic.rs).
-fn open(id: &str, path: &std::path::Path, rate: u32, speed: f32, pitch: f32) -> Option<Song> {
+/// Opens [source] for the mixer, at the card's [rate], at its speed and pitch where either is
+/// not one (a tape's speed at its own pitch, the music played otherwise; sonic.rs).
+fn open(source: &Source, rate: u32) -> Option<Song> {
+    let Source { id, path, speed, pitch, .. } = source;
+    let (speed, pitch) = (*speed, *pitch);
     match Decoding::open(path) {
         Ok(decoding) if Sonic::changes(speed, pitch) => {
             let from = decoding.rate;
@@ -626,8 +643,10 @@ fn open(id: &str, path: &std::path::Path, rate: u32, speed: f32, pitch: f32) -> 
 /// Tells the mixer what comes next, opening it only where it has not got it already.
 fn set_next(mixer: &mut Mixer, upcoming: Option<&Upcoming>, rate: u32) {
     match upcoming {
-        Some(next) => mixer.set_next(Some(&next.id), next.crossfade.clone(), || open(&next.id, &next.path, rate, next.speed, next.pitch)),
-        None => mixer.set_next(None, None, || None),
+        Some(next) => {
+            mixer.set_next(Some(&next.source.id), next.source.part, next.crossfade.clone(), || open(&next.source, rate));
+        }
+        None => mixer.set_next(None, Part::default(), None, || None),
     }
 }
 
@@ -856,9 +875,9 @@ mod tests {
             let length = 2.5;
             let start = a_frames as f64 / f64::from(rate) - length;
             let mut mixer = Mixer::new(rate);
-            mixer.play(open("a", &first, rate, 1., 1.).unwrap());
+            mixer.play(open(&Source::whole("a", &first), rate).unwrap(), Part::default());
             let plan = MixPlan { from: "a".into(), to: "b".into(), start, length, equal_power: true };
-            mixer.set_next(Some("b"), Some(plan), || open("b", &second, rate, 1., 1.));
+            mixer.set_next(Some("b"), Part::default(), Some(plan), || open(&Source::whole("b", &second), rate));
             let mut out = Vec::new();
             let mut joined = None;
             while mixer.current_id().is_some() {
@@ -949,7 +968,7 @@ mod tests {
         silence(&path, 4.);
         let (player, events) = listen();
         let began = Instant::now();
-        player.play_at("tape".into(), path, Fade::NONE, 1., 2., 1.);
+        player.play_at(Source { speed: 2., ..Source::whole("tape", path) }, Fade::NONE, 1.);
         wait_for(&events, &Event::Ended, 8);
         let took = began.elapsed().as_secs_f64();
         let events = events.lock().unwrap();
@@ -977,7 +996,7 @@ mod tests {
             let began = Instant::now();
             player.play("a".into(), first.clone(), Fade::NONE);
             let plan = crossfade.map(|length| MixPlan { from: "a".into(), to: "b".into(), start: 2. - length, length, equal_power: true });
-            player.next("a".into(), Some(Upcoming { id: "b".into(), path: second.clone(), crossfade: plan, speed: 1., pitch: 1. }));
+            player.next("a".into(), Some(Upcoming { source: Source::whole("b", second.clone()), crossfade: plan }));
             wait_for(&events, &Event::Ended, 8);
             let events = events.lock().unwrap();
             let moved = events.iter().position(|(_, e)| *e == Event::Moved("b".into())).expect("moved on");
@@ -1021,12 +1040,13 @@ mod tests {
                 by_id: [("a".to_owned(), Applied { gain: gains.0, late: false }), ("b".to_owned(), Applied { gain: gains.1, late: false })].into(),
             }));
             let mut mixer = Mixer::new(rate);
-            mixer.play(open("a", std::path::Path::new(&a), rate, 1., 1.).expect("the first song"));
+            mixer.play(open(&Source::whole("a", &a), rate).expect("the first song"), Part::default());
             let b = b.clone();
             mixer.set_next(
                 Some("b"),
+                Part::default(),
                 Some(MixPlan { from: "a".into(), to: "b".into(), start, length, equal_power: true }),
-                move || open("b", std::path::Path::new(&b), rate, 1., 1.),
+                move || open(&Source::whole("b", &b), rate),
             );
             let mut out = Vec::new();
             while out.len() < ((start + length + 6.) * f64::from(rate)) as usize * 2 {

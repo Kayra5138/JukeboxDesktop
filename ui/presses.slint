@@ -189,6 +189,13 @@ export component Pressable inherits Rectangle {
                 root.middled(event.modifiers);
             }
             root.pointer-event(event);
+            // What is dragged itself is clicked wherever it is let go, but Slint tells `clicked`
+            // only of a press let go over the thing: the rest is told here (the seek bar let go
+            // above or below it showed the new time and left the song where it was).
+            if root.drags && event.button == PointerEventButton.left && event.kind == PointerEventKind.up
+                && (self.mouse-x < 0 || self.mouse-x >= self.width || self.mouse-y < 0 || self.mouse-y >= self.height) {
+                root.clicked();
+            }
         }
     }
     @children

@@ -181,6 +181,16 @@ mod tests {
         assert_eq!(hops("ja", "tr"), vec![("ja".into(), "en".into()), ("en".into(), "tr".into())]);
     }
 
+    /// What a downloaded model is unpacked by (patches/fxtranslate-ruzstd.patch): a file made by
+    /// zstd itself comes out as it went in, and one cut short is refused.
+    #[test]
+    fn unpacks_what_zstd_packed() {
+        #[rustfmt::skip]
+        let packed = [0x28, 0xb5, 0x2f, 0xfd, 0x04, 0x68, 0x55, 0x00, 0x00, 0x20, 0x6c, 0x61, 0x20, 0x6c, 0x01, 0x00, 0x36, 0x8e, 0x08, 0x90, 0x7f, 0x5b, 0xf2u8];
+        assert_eq!(fxtranslate::cache::zstd_decode(&packed).unwrap(), b"la la la la la la la la la la la la");
+        assert!(fxtranslate::cache::zstd_decode(&packed[..packed.len() / 2]).is_err());
+    }
+
     /// Asks Mozilla's catalogue and fetches the Turkish-to-English model (some 20 MB) into a
     /// folder of the test's own, then translates two lines and a silence between them:
     /// `JUKEBOX_DATA_DIR=<folder> cargo test --release -- --ignored translates_with_mozillas_models`.

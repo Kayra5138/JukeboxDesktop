@@ -58,6 +58,11 @@ pub fn after(db: &Connection, track: &str, before: Option<Option<Row>>) {
     }
 }
 
+/// Song [track] trimmed, or made whole again (trim::set): logged (§5.4).
+pub fn trimmed(db: &Connection, track: &str, trim: Option<crate::trim::Trim>) {
+    super::note_song(db, "song.trim", track, None, trim.map_or(Value::Null, |trim| trim.json()));
+}
+
 /// The tags of somebody's own on [track], by their place.
 pub fn own_tags(db: &Connection, track: &str) -> BTreeMap<String, i64> {
     let read = || -> rusqlite::Result<BTreeMap<String, i64>> {

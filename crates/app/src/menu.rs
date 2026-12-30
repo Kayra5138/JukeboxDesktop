@@ -20,7 +20,7 @@ use crate::{AppWindow, Asking, Telling, Choosing, Library, MenuItem, OptionRow, 
 /// What a song's menu has, across the top and in the list, the phone's own (SONG_MENU).
 const SONG_QUICK: &[&str] = &["playNext", "addToQueue", "addToPlaylist", "share"];
 const SONG_ROWS: &[&str] =
-    &["keepListened", "playSimilar", "playOnly", "phone", "album", "details", "tiles", "setAside", "bringBack", "asideWith", "delete"];
+    &["keepListened", "playSimilar", "playOnly", "phone", "album", "details", "tiles", "trim", "setAside", "bringBack", "asideWith", "delete"];
 /// A tape's, in place of a song's (TAPE_MENU).
 const TAPE_QUICK: &[&str] = &["playFromStart", "playNext", "addToQueue", "share"];
 const TAPE_ROWS: &[&str] = &["markTape", "phone", "series", "tapeFolder", "tapeDetails", "delete"];
@@ -28,7 +28,7 @@ const TAPE_ROWS: &[&str] = &["markTape", "phone", "series", "tapeFolder", "tapeD
 /// What the desktop does of those so far (sharing as a desktop can: src/share.rs). The game and
 /// the tapes' places come with what they need.
 const DONE_HERE: &[&str] = &[
-    "playNext", "addToQueue", "addToPlaylist", "share", "keepListened", "playSimilar", "playOnly", "album", "details", "tapeFolder", "setAside", "bringBack",
+    "playNext", "addToQueue", "addToPlaylist", "share", "keepListened", "playSimilar", "playOnly", "album", "details", "tapeFolder", "trim", "setAside", "bringBack",
     "asideWith", "delete",
 ];
 
@@ -36,7 +36,7 @@ const DONE_HERE: &[&str] = &[
 /// app's own and the library has no such song, so there is no record to go to, no details to
 /// edit and no file of the library's to delete. Put in a list or hearted, it is kept, and
 /// becomes one.
-const NOT_FOR_LISTENED: &[&str] = &["album", "tiles", "details", "delete", "setAside", "bringBack", "asideWith", "phone"];
+const NOT_FOR_LISTENED: &[&str] = &["album", "tiles", "trim", "details", "delete", "setAside", "bringBack", "asideWith", "phone"];
 
 /// What a song can be done with on the phone connected, in one place under its menu's one entry,
 /// On the phone (the phone's SongOnComputer, mirrored): played there, next there,
@@ -168,6 +168,7 @@ fn icon(action: &str) -> &'static str {
         "playOnly" => "play-outline",
         "album" => "disc",
         "details" => "pencil",
+        "trim" => "trim",
         "tapeFolder" => "library",
         "addToPlaylist" => "list-add",
         "share" => "share",
@@ -367,6 +368,7 @@ fn chose(window: &AppWindow, action: &str) {
             window.set_player_open(false);
             crate::details::open(window, &track.id);
         }
+        "trim" => crate::trimming::open(window, track),
         "tapeFolder" => {
             leave(window);
             sections::go_to_folder(&track);
@@ -780,18 +782,18 @@ mod tests {
         let not = Aside::Not;
         assert_eq!(
             layout(&on_record, false, not, None, &[]),
-            (vec!["playNext", "addToQueue", "addToPlaylist", "share"], vec!["playSimilar", "playOnly", "album", "details", "setAside", "delete"])
+            (vec!["playNext", "addToQueue", "addToPlaylist", "share"], vec!["playSimilar", "playOnly", "album", "details", "trim", "setAside", "delete"])
         );
-        assert_eq!(layout(&on_record, false, not, None, &["album"]).1, vec!["playSimilar", "playOnly", "details", "setAside", "delete"]);
-        assert_eq!(layout(&song(Some("  ")), false, not, None, &[]).1, vec!["playSimilar", "playOnly", "details", "setAside", "delete"]);
+        assert_eq!(layout(&on_record, false, not, None, &["album"]).1, vec!["playSimilar", "playOnly", "details", "trim", "setAside", "delete"]);
+        assert_eq!(layout(&song(Some("  ")), false, not, None, &[]).1, vec!["playSimilar", "playOnly", "details", "trim", "setAside", "delete"]);
         assert_eq!(
             layout(&song(None), false, not, Some("takeOutQueue"), &[]).1,
-            vec!["takeOutQueue", "playSimilar", "playOnly", "details", "setAside", "delete"]
+            vec!["takeOutQueue", "playSimilar", "playOnly", "details", "trim", "setAside", "delete"]
         );
-        assert_eq!(layout(&song(None), false, not, Some("takeOutList"), &[]).1, vec!["takeOutList", "playSimilar", "playOnly", "details", "setAside", "delete"]);
+        assert_eq!(layout(&song(None), false, not, Some("takeOutList"), &[]).1, vec!["takeOutList", "playSimilar", "playOnly", "details", "trim", "setAside", "delete"]);
         // Set aside by itself, its menu brings it back; with something else, it says so.
-        assert_eq!(layout(&song(None), false, Aside::Itself, None, &[]).1, vec!["playSimilar", "playOnly", "details", "bringBack", "delete"]);
-        assert_eq!(layout(&song(None), false, Aside::Others, None, &[]).1, vec!["playSimilar", "playOnly", "details", "asideWith", "delete"]);
+        assert_eq!(layout(&song(None), false, Aside::Itself, None, &[]).1, vec!["playSimilar", "playOnly", "details", "trim", "bringBack", "delete"]);
+        assert_eq!(layout(&song(None), false, Aside::Others, None, &[]).1, vec!["playSimilar", "playOnly", "details", "trim", "asideWith", "delete"]);
     }
 
     /// A tape's: no record, nothing played only, never set aside; its folder, and deleting it; and

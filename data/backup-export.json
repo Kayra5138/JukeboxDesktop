@@ -913,7 +913,8 @@
           "key": "desktop:9",
           "added_at": 4
         }
-      ]
+      ],
+      "song_trims": []
     }
   },
   "pictures": [
@@ -1193,6 +1194,7 @@
           "added_at": 4
         }
       ],
+      "song_trims": [],
       "tape_marks": [
         {
           "track_id": "503",

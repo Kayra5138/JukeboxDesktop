@@ -279,6 +279,8 @@ pub const TABLES: &[(&str, &[Column])] = &[
         &[col("track_id", T, true), col("position_sec", R, true), col("note", T, false), col("created_at", I, true)],
     ),
     ("set_aside", &[col("kind", T, true), col("key", T, true), col("added_at", I, true)]),
+    // The part of a song that is played (src/trim); absent from a backup made before it.
+    ("song_trims", &[col("track_id", T, true), col("from_ms", I, true), col("to_ms", I, false)]),
 ];
 
 /// The columns of [table].

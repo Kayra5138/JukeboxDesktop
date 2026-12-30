@@ -188,3 +188,13 @@ Touched: `i-slint-compiler` (the properties, moved onto the `BackdropBlur` item 
 `i-slint-core` (the item's fields), `i-slint-renderer-skia` (the hole cut out of the clip,
 `ClipOp::Difference`, before the backdrop is laid). Applied after slint-lens.patch, whose lines it
 sits beside; its name keeps it last.
+
+## fxtranslate-ruzstd.patch: models unpacked by a safe ruzstd
+
+The translation engine unpacks the models it downloads with `ruzstd`, and its newest release
+(0.5.1) asks for 0.7, in which a small crafted file can take gigabytes of memory
+(RUSTSEC-2026-0344, put right in 0.9.1). The models come from Mozilla over HTTPS, so somebody
+would have to get in between; still, the patch asks for 0.9.1 and names the decoder where that
+version keeps it. Gone once a release of the engine asks for it itself.
+
+Touched: `fxtranslate` (`Cargo.toml`, `src/cache.rs`).

@@ -14,6 +14,16 @@ export global Sizes {
     // The pairing QR in Settings › Sync (the desktop's own: the phone scans it, it draws none):
     // big enough for a phone's camera at arm's length, its modules drawn whole (pixelated).
     out property <length> pair-code: 232px;
+    // A song's sound on the card that trims it (the phone's TrimCard): the whole of it, and what
+    // lies about one end, each as tall as takes hold of an end anywhere along it; the line at each
+    // end, a bar of the sound and the line of what is being heard.
+    out property <length> trim-whole: 56px;
+    out property <length> trim-near: 72px;
+    out property <length> trim-edge: 3px;
+    out property <length> trim-bar: 2px;
+    out property <length> trim-now: 1.5px;
+    // How near an end the pointer takes hold of it as it goes down.
+    out property <length> trim-reach: 28px;
     // The ring round the one chosen among pictures: a theme, later a cover.
     out property <length> ring: 2px;
     // The stripe down a chosen row's left (Chosen, "B").

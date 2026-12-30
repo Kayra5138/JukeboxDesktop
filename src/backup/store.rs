@@ -15,7 +15,7 @@ fn order(table: &str) -> &'static str {
     match table {
         "discover_exclusions" => "id",
         "plays" | "skips" => "started_at, id",
-        "track_metadata" | "track_lyrics" => "track_id",
+        "track_metadata" | "track_lyrics" | "song_trims" => "track_id",
         "track_tags" => "track_id, position",
         "lyric_translations" => "track_id, target",
         "playlists" => "id",

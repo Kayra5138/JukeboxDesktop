@@ -5,10 +5,13 @@
 //! crossfade begins, so that a song's end is mixed alike on both. The start of a song in step,
 //! the clock, the latency and the correction are `together`'s (§7.3, live.rs).
 
+use std::collections::HashMap;
+
 use serde_json::{Value, json};
 
 use super::live::{Begin, Put, Together};
 use crate::audio::transitions::Transitions;
+use crate::trim::Trim;
 
 /// The longest crossfade the phone books (its ceiling, transitions.rs).
 const MOST_CROSSFADE_MS: u64 = 8_000;
@@ -47,6 +50,9 @@ pub struct Linked {
     /// Where in the song playing the crossfade into the next begins, in ms; none: gapless.
     pub fade_at: Option<i64>,
     pub fade: Fades,
+    /// What the phone plays of the songs of its window, by this device's own ids: both play by it
+    /// while linked, a song it does not name played whole (§5.4).
+    pub trims: HashMap<String, Trim>,
 }
 
 impl Linked {
@@ -65,7 +71,9 @@ impl Linked {
             Some(sid) => vec![sid.clone()],
             None => Vec::new(),
         };
-        let tracks = sids.iter().map(|sid| find(sid)).collect();
+        let tracks: Vec<Option<String>> = sids.iter().map(|sid| find(sid)).collect();
+        let said_trims = super::live::trims_of(said);
+        let trims = sids.iter().zip(&tracks).filter_map(|(sid, track)| Some((track.clone()?, *said_trims.get(sid)?))).collect();
         let fade = &said["fade"];
         let ms = |key: &str| fade[key].as_f64().unwrap_or(0.).max(0.) as u64;
         Some(Linked {
@@ -82,6 +90,7 @@ impl Linked {
             speed: Some(number("speed", 1.)).filter(|speed| *speed > 0.).unwrap_or(1.),
             pitch: Some(number("pitch", 1.)).filter(|pitch| *pitch > 0.).unwrap_or(1.),
             fade_at: said["fade_at"].as_f64().map(|at| at.max(0.) as i64),
+            trims,
             fade: Fades {
                 auto_ms: ms("auto_ms"),
                 manual_ms: ms("manual_ms"),
@@ -90,6 +99,12 @@ impl Linked {
                 equal_power: fade["equal_power"].as_bool().unwrap_or(true),
             },
         })
+    }
+
+    /// What is played of [track] while linked: none where the song is not in the phone's window;
+    /// in it, its trim or the whole of it.
+    pub fn trim_of(&self, track: &str) -> Option<Option<Trim>> {
+        self.tracks.iter().any(|here| here.as_deref() == Some(track)).then(|| self.trims.get(track).copied())
     }
 
     /// The phone's fades as this device's transitions (§7.4: both use the phone's while linked):
@@ -212,6 +227,16 @@ mod tests {
         let linked = Linked::read(&said, "p", find).unwrap();
         assert_eq!((linked.start, linked.crossfade()), (None, None));
         assert_eq!(linked.begin(0, 0), None);
+    }
+
+    #[test]
+    fn the_phones_trims_are_what_both_play_by() {
+        let mut said = frame();
+        said["trims"] = json!({"b": {"from": 2000, "to": 170_000}, "gone": {"from": 5, "to": null}});
+        let linked = Linked::read(&said, "p", |sid| (sid != "gone").then(|| sid.to_string())).unwrap();
+        assert_eq!(linked.trim_of("b"), Some(Some(Trim { from: 2000, to: Some(170_000) })));
+        assert_eq!(linked.trim_of("c"), Some(None), "one of its window it does not name is whole");
+        assert_eq!(linked.trim_of("elsewhere"), None, "one outside it is this device's to say");
     }
 
     #[test]

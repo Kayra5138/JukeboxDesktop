@@ -64,7 +64,7 @@ pub fn tell(window: &AppWindow, album: Album) {
     told.set_name(album.name.as_str().into());
     told.set_artist(album.artist.clone().unwrap_or_default().into());
     told.set_year(album.year.map(|year| year.to_string()).unwrap_or_default().into());
-    let total: f64 = album.tracks.iter().map(|track| track.duration_sec).sum();
+    let total: f64 = album.tracks.iter().map(crate::trim::length_of).sum();
     let count = crate::words::common().tracks.say(album.tracks.len() as i64);
     told.set_count(if total > 0. { format!("{count} · {}", crate::words::duration(total)) } else { count }.into());
     let plays = heard(&album);

@@ -9,7 +9,7 @@ default-members = [".", "crates/ui", "crates/app"]
 resolver = "3"
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.95"
 publish = false
@@ -264,6 +264,9 @@ i-slint-renderer-skia = { path = "vendor/i-slint-renderer-skia" }
 # applet takes the player's icon from (patches/souvlaki-desktop-entry.patch), and its shuffle
 # and repeat, which the applet's buttons read and set (patches/souvlaki-shuffle-loop.patch).
 souvlaki = { path = "vendor/souvlaki" }
+# The translation engine with the ruzstd that is safe from a decompression bomb
+# (RUSTSEC-2026-0344, patches/fxtranslate-ruzstd.patch). Gone once a release of it asks for 0.9.1.
+fxtranslate = { path = "vendor/fxtranslate" }
 
 # What goes into the packages: the release build without what only a debugger reads, 49 MB
 # rather than 250.

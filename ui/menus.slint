@@ -10,6 +10,7 @@ import { CardAnswers, ConfirmSheet, Dialog, MenuCard, MenuEntry, MenuHeader, Men
 import { PageScroll } from "page.slint";
 import { Song } from "media-row.slint";
 import { Shortcuts, ShortcutsCard } from "keys.slint";
+import { TrimCard, Trimming } from "trim.slint";
 import { DownloadsCard, DownloadsFloat } from "downloads-button.slint";
 import { Sizes } from "sizes.slint";
 import { Check } from "check.slint";
@@ -58,6 +59,7 @@ global MenuIcons {
             : name == "search" ? @image-url("icons/search.svg")
             : name == "refresh" ? @image-url("icons/refresh.svg")
             : name == "settings" ? @image-url("icons/settings.svg")
+            : name == "trim" ? @image-url("icons/trim.svg")
             : name == "phone" ? @image-url("icons/phone.svg")
             : name == "both-devices" ? @image-url("icons/both-devices.svg")
             : @image-url("icons/more.svg");
@@ -571,6 +573,11 @@ export component Floats inherits Rectangle {
             DownloadsFloat.closed();
             root.done();
         }
+        if Trimming.open {
+            Trimming.open = false;
+            Trimming.closed();
+            root.done();
+        }
         if SongMenu.open || Asking.open || Prompting.open || ListMenu.open || AddToList.open || Choosing.open || TapeMarks.open {
             TapeMarks.open = false;
             Choosing.open = false;
@@ -695,6 +702,13 @@ export component Floats inherits Rectangle {
         close => {
             DownloadsFloat.open = false;
             DownloadsFloat.closed();
+            root.done();
+        }
+    }
+    if Trimming.open: TrimCard {
+        close => {
+            Trimming.open = false;
+            Trimming.closed();
             root.done();
         }
     }

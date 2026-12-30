@@ -62,10 +62,8 @@ export global Fun {
     in property <float> queue-shake: 1;
     in property <float> screen-shake;
     in property <int> scattered;
-    // Repeat: how far its button turns at the last press and the whole turn it goes on to, in
-    // turns; the cover a record while a run spins it, how far it and the player have turned.
-    in property <float> repeat-turned: 0.5;
-    in property <float> repeat-upright: 1;
+    // Repeat: how many whole turns its button makes at the last press; the cover a record while a run spins it, how far it and the player have turned.
+    in property <float> repeat-turned: 1;
     in property <bool> vinyl;
     in property <float> record;
     in property <float> screen-round;

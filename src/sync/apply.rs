@@ -171,6 +171,8 @@ pub fn apply(db: &Connection, here: &Here, entry: &Entry) -> rusqlite::Result<Ap
                 return Ok(Applied::Done);
             }
             let (title, artist, filename, duration) = named(db, &track, &entry.key)?;
+            // A skip is early or not by what is played of the song (§5.4).
+            let duration = crate::trim::Part::from(crate::trim::kept(db, &track)?.and_then(|trim| trim.within(duration))).length(duration);
             if heard_already(db, table, &track, at, &title)? {
                 return Ok(Applied::Done);
             }
@@ -399,8 +401,14 @@ fn latest_row(db: &Connection, here: &Here, entry: &Entry) -> rusqlite::Result<A
             // Translations made of the words that were there are of other words now.
             db.execute("DELETE FROM lyric_translations WHERE track_id = ?1", [&track])?;
         }
-        // A kind of a later version, kept as it is.
-        _ => {}
+        // Where the song starts and stops being played (§5.4), kept as it was said: whether it
+        // holds for the file here is asked where it is played.
+        "song.trim" => {
+            let Some(track) = songs::track_of(db, &here.home, here.me.as_ref(), &entry.key)? else { return Ok(Applied::Waits) };
+            crate::trim::write(db, &track, crate::trim::Trim::read(v))?;
+        }
+        // A kind of a later version, kept as it is for the version that knows it to make real.
+        _ => return Ok(Applied::Waits),
     }
     Ok(Applied::Done)
 }
@@ -460,6 +468,8 @@ pub struct Changed {
     pub lists: bool,
     /// Songs' details, covers, tags, things set aside.
     pub songs: bool,
+    /// Songs' own starts and ends.
+    pub trims: bool,
     /// Tapes' places, marks, shows followed.
     pub tapes: bool,
     /// Pictures asked for, by hash: wanted by entries that wait for them.
@@ -476,13 +486,14 @@ impl Changed {
             "setting" if is_shared(&entry.key) => self.settings.push(entry.key.clone()),
             "list" | "list.items" | "song.fav" => self.lists = true,
             "song.field" | "song.cover" | "song.tags" | "aside" | "cache.lyrics" | "cache.lookup" => self.songs = true,
+            "song.trim" => self.trims = true,
             "tape.place" | "tape.mark" | "tape.follow" => self.tapes = true,
             _ => {}
         }
     }
 
     pub fn any(&self) -> bool {
-        self.plays || self.lists || self.songs || self.tapes || !self.settings.is_empty()
+        self.plays || self.lists || self.songs || self.trims || self.tapes || !self.settings.is_empty()
     }
 }
 
@@ -701,6 +712,29 @@ mod tests {
         let tag: (String, i64, String) =
             db.query_row("SELECT tag, position, source FROM track_tags WHERE track_id = 'desktop:4'", [], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?))).unwrap();
         assert_eq!(tag, ("calm".into(), 2, "manual".into()));
+    }
+
+    /// A song's own start and end: kept as it was said, the latest standing, taken away by null;
+    /// one of a song not here waits for it, and a kind not known waits for the version that is.
+    #[test]
+    fn a_trim_follows_the_latest_and_waits_for_its_song() {
+        let db = log::database();
+        db.execute_batch("INSERT INTO sync_songs (sid, track_id) VALUES ('S1', 'desktop:4');").unwrap();
+        let here = here_in(std::path::Path::new("/nonexistent-jukebox-test"));
+        let trim = |from, to| Some(crate::trim::Trim { from, to });
+        let kept = || crate::trim::kept(&db, "desktop:4").unwrap();
+        let changed = take(&db, &here, &[entry("p", 1, "10.0", "song.trim", "S1", json!({"from": 1500, "to": null}))]).unwrap();
+        assert!(changed.trims && changed.any());
+        assert_eq!(kept(), trim(1500, None));
+        take(&db, &here, &[entry("p", 2, "12.0", "song.trim", "S1", json!({"from": 0, "to": 90_000}))]).unwrap();
+        take(&db, &here, &[entry("q", 1, "11.0", "song.trim", "S1", Value::Null)]).unwrap();
+        assert_eq!(kept(), trim(0, Some(90_000)), "an older one come late changes nothing");
+        take(&db, &here, &[entry("p", 3, "13.0", "song.trim", "S1", Value::Null)]).unwrap();
+        assert_eq!(kept(), None);
+        let later = [entry("p", 4, "14.0", "song.trim", "S9", json!({"from": 1, "to": null})), entry("p", 5, "15.0", "song.dance", "S1", json!(1))];
+        assert!(!take(&db, &here, &later).unwrap().any());
+        let waiting: Vec<String> = log::waiting(&db).unwrap().into_iter().map(|entry| entry.k).collect();
+        assert_eq!(waiting, ["song.trim", "song.dance"]);
     }
 
     /// A group kept apart takes in nothing of its own (held, still), and logs nothing; joined

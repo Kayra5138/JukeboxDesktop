@@ -59,6 +59,7 @@ pub mod table;
 pub mod tapes;
 pub mod text;
 pub mod theme;
+pub mod trim;
 pub mod upkeep;
 pub mod wall;
 pub mod warmth;

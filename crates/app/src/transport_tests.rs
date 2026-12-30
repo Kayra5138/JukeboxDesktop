@@ -213,7 +213,7 @@ fn a_run_of_repeats_spins_the_record() {
     let press = || all(&window, "Repeat", AccessibleRole::Button)[0].mock_single_click(PointerEventButton::Left);
     press();
     assert!(!fun.get_vinyl());
-    assert_eq!((fun.get_repeat_turned(), fun.get_repeat_upright()), (0.5, 1.0), "half round, then on to upright");
+    assert_eq!(fun.get_repeat_turned(), 1.0, "once round, in one movement");
     for _ in 1..9 {
         mock_elapsed_time(Duration::from_millis(100));
         press();
@@ -228,4 +228,35 @@ fn a_run_of_repeats_spins_the_record() {
         mock_elapsed_time(Duration::from_millis(100));
     }
     assert!(!fun.get_vinyl(), "held still, nothing spins");
+}
+
+/// The seek bar held and let go away from it, above, below or past either end, moves the song to
+/// the time it showed, as let go on it does; once each time, and never by a drag of the other
+/// button.
+#[test]
+fn the_seek_bar_let_go_away_from_it_moves_the_song() {
+    let (window, _folder) = window_with(&["playPause"]);
+    window.set_duration(200.);
+    window.set_position(50.);
+    let asked = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
+    let told = asked.clone();
+    window.on_seek(move |at| told.borrow_mut().push(at));
+    let bar = all(&window, "Playback position", AccessibleRole::Slider).into_iter().find(|bar| bar.size().width > 0.).expect("a seek bar");
+    let (at, size) = (bar.absolute_position(), bar.size());
+    let from = slint::LogicalPosition::new(at.x + size.width / 4., at.y + size.height / 2.);
+    let half = size.width / 2.;
+    for (by, to) in [((half, 0.), 150.), ((half, -60.), 150.), ((half, 60.), 150.), ((size.width, -60.), 200.), ((-half, 60.), 0.)] {
+        crate::presses_tests::drag(&window, from, by);
+        let seeks = std::mem::take(&mut *asked.borrow_mut());
+        assert_eq!(seeks.len(), 1, "one seek for a drag by {by:?}: {seeks:?}");
+        assert!((seeks[0] - to).abs() < 1., "a drag by {by:?} goes to {to}: {seeks:?}");
+    }
+
+    let pointer = window.window();
+    let away = slint::LogicalPosition::new(from.x + half, from.y - 60.);
+    let button = PointerEventButton::Right;
+    pointer.dispatch_event(slint::platform::WindowEvent::PointerPressed { position: from, button });
+    pointer.dispatch_event(slint::platform::WindowEvent::PointerMoved { position: away });
+    pointer.dispatch_event(slint::platform::WindowEvent::PointerReleased { position: away, button });
+    assert!(asked.borrow().is_empty(), "the other button moves nothing");
 }

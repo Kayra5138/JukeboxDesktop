@@ -661,7 +661,7 @@ impl Tab {
     /// How long a list plays, in seconds, where it has songs worked out.
     fn seconds(&self, list: &List) -> Option<f64> {
         let songs = self.songs.get(&list.id)?;
-        Some(songs.iter().map(|&at| self.library[at].duration_sec.max(0.)).sum())
+        Some(songs.iter().map(|&at| crate::trim::length_of(&self.library[at])).sum())
     }
 
     /// The rows as they stand: the lists people made, those pinned first in the order they were
@@ -949,7 +949,7 @@ impl Tab {
                 (name, hint, nothing, self.square_of(&first))
             }
         };
-        let total: f64 = tracks.iter().map(|track| track.duration_sec.max(0.)).sum();
+        let total: f64 = tracks.iter().map(crate::trim::length_of).sum();
         let count = if total > 0. { format!("{} · {}", self::tracks(tracks.len() as i64), duration(total)) } else { self::tracks(tracks.len() as i64) };
         // The same list read again holding the same songs keeps its rows: rows made anew at each
         // reading (a song played from it marks the list played and reads it again) lost what was

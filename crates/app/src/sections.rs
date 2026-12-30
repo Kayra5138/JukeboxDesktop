@@ -716,8 +716,7 @@ impl Sections {
                 (kind, group.name.clone(), group.by.clone().unwrap_or_default(), tracks.clone(), tracks, false)
             }
         };
-        let total: f64 = tracks.iter().map(|t| t.duration_sec).sum();
-        let line = if total > 0. { format!("{} · {}", tracks_said(tracks.len()), crate::words::duration(total)) } else { tracks_said(tracks.len()) };
+        let line = songs_line(&tracks);
         let cover_of: Vec<Track> = cover_of.into_iter().take(COVER_LOOKED).collect();
         let library = window.global::<Library>();
         library.set_opened(Opened {
@@ -1816,6 +1815,30 @@ pub fn page_songs() -> Vec<Track> {
 
 pub fn view_chooses() -> bool {
     with_sections(|sections| sections.view.get() != View::Tapes).unwrap_or(false)
+}
+
+/// Songs trimmed, or whole again: what says how long many of them play for together said again,
+/// the open page's line and the folders' tree.
+pub fn trims_changed() {
+    let songs = page_songs();
+    with_sections(|sections| {
+        if let Some(window) = sections.window.upgrade() {
+            let library = window.global::<Library>();
+            let opened = library.get_opened();
+            if opened.open {
+                library.set_opened(Opened { line: songs_line(&songs).into(), ..opened });
+            }
+        }
+        if sections.view.get() == View::Folders {
+            sections.refresh();
+        }
+    });
+}
+
+/// How many songs there are and how long they play for together, as a page's head says it.
+fn songs_line(tracks: &[Track]) -> String {
+    let total: f64 = tracks.iter().map(crate::trim::length_of).sum();
+    if total > 0. { format!("{} · {}", tracks_said(tracks.len()), crate::words::duration(total)) } else { tracks_said(tracks.len()) }
 }
 
 /// What is chosen has changed ([changed] the songs ticked or let go): the rows that show it drawn

@@ -42,6 +42,7 @@ fn phone_plays_with(sid: &str, playing: bool, cover_hash: Option<String>) -> Vec
             device: Some("Pixel".into()),
             cover_hash,
             dur: None,
+            trims: Default::default(),
         },
         track: None,
     }]
@@ -166,6 +167,7 @@ fn what_plays_is_told_where_it_changed() {
         artist: None,
         cover_hash: None,
         dur: None,
+        trims: Default::default(),
     };
     let on = Playing { pos: 15_000, at: 1_005_000, ..playing.clone() };
     assert!(!moved(Some(&playing), Some(&on)), "going on as it plays");

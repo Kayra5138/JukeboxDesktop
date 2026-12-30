@@ -20,7 +20,7 @@ pub fn forget_tracks(db: &Connection, track_ids: &[String]) -> rusqlite::Result<
     db.execute_batch("SAVEPOINT forgetting")?;
     let done = (|| {
         // A tape's marks too: places in a recording that is no longer there to go back to.
-        for table in ["track_metadata", "track_tags", "track_lyrics", "lyric_translations", "shared_covers", "tape_marks"] {
+        for table in ["track_metadata", "track_tags", "track_lyrics", "lyric_translations", "shared_covers", "tape_marks", "song_trims"] {
             db.execute(&format!("DELETE FROM {table} WHERE track_id IN (SELECT value FROM json_each(?))"), [&ids])?;
         }
         crate::lists::write::drop_from_every_list(db, track_ids)?;

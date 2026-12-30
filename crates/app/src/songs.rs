@@ -301,7 +301,8 @@ impl Rows {
 
     /// A song as a row draws it.
     pub fn song_of(&self, track: &Track) -> Song {
-        let seconds = track.duration_sec.round() as u64;
+        // As long as it plays for, trimmed.
+        let seconds = crate::trim::length_of(track).round() as u64;
         // A tape says how far in it is, under its cover, and how much of it was heard.
         let (length, progress) = crate::tapes::row_said(&track.id, track.duration_sec)
             .unwrap_or_else(|| (format!("{}:{:02}", seconds / 60, seconds % 60), 0.));
@@ -323,7 +324,7 @@ impl Rows {
         }
     }
 
-    /// The songs whose tick has changed ([changed]) drawn again, where they are shown; the whole
+    /// The songs whose tick or length has changed ([changed]) drawn again, where they are shown; the whole
     /// list where it is most of it.
     pub fn ticks_changed(&self, changed: &std::collections::HashSet<String>) {
         if changed.len() > COVERS_KEPT {
@@ -774,6 +775,11 @@ pub fn library() -> (Vec<Track>, String) {
     SHOWN.with(|kept| kept.borrow().as_ref().map(|rows| (rows.library(), rows.root())))
         .or_else(|| READ.read().unwrap().as_ref().map(|read| read.as_ref().clone()))
         .unwrap_or_default()
+}
+
+/// Songs trimmed, or whole again ([changed]): their rows say how long they play for.
+pub fn trims_changed(changed: &std::collections::HashSet<String>) {
+    shown(|rows| rows.ticks_changed(changed));
 }
 
 /// The plays in the shared database have changed: the library sorted by them is sorted again.

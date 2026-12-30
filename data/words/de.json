@@ -650,6 +650,10 @@
       "delete": {
         "label": "Vom Gerät löschen",
         "hint": "Löscht die Datei selbst, nicht nur diese Zeile"
+      },
+      "trim": {
+        "label": "Zuschneiden",
+        "hint": "Wo der Titel beginnt und endet"
       }
     },
     "quick": {
@@ -7102,5 +7106,24 @@
       "title": "Weniger Bewegung",
       "note": "Weniger Animationen, keine Unschärfe und keine Glaseffekte, für Telefone, die ruckeln."
     }
+  },
+  "trim": {
+    "title": "Zuschneiden",
+    "start": "Anfang",
+    "end": "Ende",
+    "startEarlier": "Etwas früher beginnen",
+    "startLater": "Etwas später beginnen",
+    "endEarlier": "Etwas früher enden",
+    "endLater": "Etwas später enden",
+    "startHere": "Hier beginnen",
+    "endHere": "Hier enden",
+    "play": "Abspielen",
+    "stop": "Stoppen",
+    "how": "Halte ein Ende und bewege es: Du hörst es dabei. Tippe auf den Titel, um ab dort zu hören.",
+    "findSilence": "Stille finden",
+    "noSilence": "An keinem Ende gibt es Stille zum Entfernen.",
+    "reset": "Zurücksetzen",
+    "plays": "Spieldauer: {length}",
+    "note": "Die Datei bleibt unverändert. Beim gerade laufenden Titel gilt es ab dem nächsten Start."
   }
 }

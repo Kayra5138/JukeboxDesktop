@@ -85,6 +85,13 @@ pub fn crossfade_of(track: &str) -> Option<(f64, f64)> {
     })
 }
 
+/// What is played of [track] while linked, by the phone's word (§5.4): its trim there, or all of
+/// it; none where not linked, or the song is not in the phone's window.
+pub fn trim_of(track: &crate::library::Track) -> Option<Option<crate::trim::Trim>> {
+    let said = with(|state| state.link.as_ref()?.last.as_ref()?.trim_of(&track.id))?;
+    Some(said.and_then(|trim| trim.within(track.duration_sec)))
+}
+
 /// [want] done here by hand while linked: asked of the phone, which answers with what both do.
 /// True where it was (and is not to be done here).
 pub fn wants(want: Want) -> bool {

@@ -14,6 +14,7 @@ use std::collections::VecDeque;
 
 use super::fade::fade_gain;
 use super::loudness::Levelling;
+use crate::trim::Part;
 
 /// Something that gives frames, two channels side by side at the sound card's rate.
 pub trait Sound {
@@ -32,8 +33,12 @@ pub struct Song {
     spent: bool,
     /// Frames of it played since [began].
     taken: u64,
-    /// Where in it the playing began, in seconds: nought, or where a seek went.
+    /// Where in it the playing began, in seconds: its part's start, or where a seek went.
     began: f64,
+    /// The part of the file that is played, and how many frames of it are left before its end
+    /// where that is before the file's.
+    part: Part,
+    left: Option<u64>,
     scratch: Vec<f32>,
     /// Its loudness evened out as its frames are taken, by its own gain (the phone's
     /// LoudnessProcessor, ahead of the mix-in): the song coming into a crossfade is levelled
@@ -54,6 +59,8 @@ impl Song {
             spent: false,
             taken: 0,
             began: 0.,
+            part: Part::default(),
+            left: None,
             scratch: Vec::new(),
             levelling: Levelling::default(),
             rate: 48_000,
@@ -67,7 +74,37 @@ impl Song {
         Song { speed, ..self }
     }
 
+    /// The same song, only [part] of its file played: opened at its start, over at its end. Said
+    /// after its speed and once its rate is the mixer's, which its frames are counted by.
+    fn of_part(mut self, part: Part) -> Song {
+        self.part = part;
+        if part.from > 0. {
+            self.seek(part.from);
+        } else {
+            self.left = self.left_from(0.);
+        }
+        self
+    }
+
+    /// How many frames there are from [seconds] into the file to the part's end.
+    fn left_from(&self, seconds: f64) -> Option<u64> {
+        self.part.to.map(|to| ((to - seconds).max(0.) * f64::from(self.rate) / self.speed).round() as u64)
+    }
+
+    /// The level of the frame about to be given at an end that was cut: a song cut where it
+    /// sounds would click, so it comes up from silence at the start of its part and goes down to
+    /// it at the end, over [EDGE_MS]. Nothing at the file's own ends, nor after a seek.
+    fn edge(&self) -> f32 {
+        let length = u64::from(self.rate) * EDGE_MS / 1000;
+        let share = |frames: u64| if frames < length { (frames + 1) as f32 / (length + 1) as f32 } else { 1. };
+        let rise = if self.part.from > 0. && self.began == self.part.from { share(self.taken) } else { 1. };
+        rise.min(self.left.map_or(1., |left| share(left)))
+    }
+
     fn frame(&mut self) -> Option<[f32; 2]> {
+        if self.left == Some(0) {
+            return None;
+        }
         while self.ahead.len() < 2 {
             if self.spent {
                 return None;
@@ -76,8 +113,9 @@ impl Song {
         }
         let left = self.ahead.pop_front().unwrap_or(0.);
         let right = self.ahead.pop_front().unwrap_or(0.);
+        self.left = self.left.map(|left| left - 1);
+        let gain = self.edge() * self.levelling.next(&self.id, self.rate);
         self.taken += 1;
-        let gain = self.levelling.next(&self.id, self.rate);
         Some([left * gain, right * gain])
     }
 
@@ -103,13 +141,16 @@ impl Song {
         self.began + self.taken as f64 / f64::from(rate) * self.speed
     }
 
-    /// Nothing of it played yet, from its beginning.
+    /// Nothing of it played yet, from the beginning of what is played of it.
     fn untouched(&self) -> bool {
-        self.taken == 0 && self.began == 0.
+        self.taken == 0 && self.began == self.part.from
     }
 
+    /// Goes to [seconds] into the file, no further out than its part's ends.
     fn seek(&mut self, seconds: f64) -> bool {
+        let seconds = self.part.held(seconds);
         let done = self.sound.seek(seconds);
+        self.left = self.left_from(seconds);
         self.ahead.clear();
         self.spent = false;
         self.taken = 0;
@@ -156,6 +197,8 @@ const LATE_START: f64 = 0.25;
 /// How long a crossfade called off in the middle takes to give the old song back its level and
 /// take the new one away.
 const CALLED_OFF_MS: u64 = 300;
+/// How long a song cut where it sounds takes to come up from silence, or to go down to it.
+const EDGE_MS: u64 = 5;
 /// Where a sum starts to be bent rather than passed as it is: nine tenths of full scale.
 const KNEE: f32 = 0.9;
 
@@ -205,11 +248,15 @@ impl Mixer {
         Mixer { rate, current: None, next: None, plan: None, mixing: None, done: None, off: None, finish: None, clipped: 0 }
     }
 
-    /// Plays [song] from where it is, in place of everything: nothing after it until told.
-    pub fn play(&mut self, mut song: Song) {
+    /// Plays [part] of [song] from its start, in place of everything: nothing after it until told.
+    pub fn play(&mut self, song: Song, part: Part) {
         *self = Mixer { clipped: self.clipped, ..Mixer::new(self.rate) };
-        song.rate = self.rate;
-        self.current = Some(song);
+        self.current = Some(Song { rate: self.rate, ..song }.of_part(part));
+    }
+
+    /// Where in its file the song playing's next frame is, in seconds.
+    pub fn place(&self) -> f64 {
+        self.current.as_ref().map_or(0., |song| song.at(self.rate))
     }
 
     /// Plays nothing.
@@ -221,10 +268,10 @@ impl Mixer {
         self.current.as_ref().map(|song| song.id.as_str())
     }
 
-    /// The song after the one playing, [id], opened by [open] only when it is not already
+    /// The song after the one playing, [part] of [id], opened by [open] only when it is not already
     /// there untouched, and the crossfade into it, if any. A crossfade booked afresh as itself
     /// goes on being mixed; one no longer booked is called off in the middle (Crossfader.reschedule).
-    pub fn set_next(&mut self, id: Option<&str>, plan: Option<MixPlan>, open: impl FnOnce() -> Option<Song>) {
+    pub fn set_next(&mut self, id: Option<&str>, part: Part, plan: Option<MixPlan>, open: impl FnOnce() -> Option<Song>) {
         if let Some(mix) = &self.mixing {
             if id == Some(mix.plan.to.as_str()) && plan.as_ref().is_some_and(|p| p.same_as(Some(&mix.plan))) {
                 self.plan = plan;
@@ -234,12 +281,12 @@ impl Mixer {
         }
         self.plan = plan;
         let kept = match (&self.next, id) {
-            (Some(next), Some(id)) => next.id == id && next.untouched(),
+            (Some(next), Some(id)) => next.id == id && next.part == part && next.untouched(),
             _ => false,
         };
         if !kept {
             let rate = self.rate;
-            self.next = id.and_then(|_| open()).map(|song| Song { rate, ..song });
+            self.next = id.and_then(|_| open()).map(|song| Song { rate, ..song }.of_part(part));
         }
     }
 
@@ -481,8 +528,8 @@ mod tests {
     fn a_gapless_join_loses_and_repeats_nothing() {
         for piece in [1, 64, 333, 4096] {
             let mut mixer = Mixer::new(RATE);
-            mixer.play(song("a", counting(0, 1_234)));
-            mixer.set_next(Some("b"), None, || Some(song("b", counting(1_234, 999))));
+            mixer.play(song("a", counting(0, 1_234)), Part::default());
+            mixer.set_next(Some("b"), Part::default(), None, || Some(song("b", counting(1_234, 999))));
             while mixer.decode_ahead() {}
             let (out, happened) = render_all(&mut mixer, piece);
             assert_eq!(out, counting(0, 1_234 + 999), "in pieces of {piece}");
@@ -498,9 +545,9 @@ mod tests {
         let a = vec![[0.5, 0.]; 10_000];
         let b: Vec<[f32; 2]> = (0..6_000).map(|n| [0., if n < 2_000 { 0.5 } else { n as f32 }]).collect();
         let mut mixer = Mixer::new(RATE);
-        mixer.play(song("a", a));
+        mixer.play(song("a", a), Part::default());
         // Eight seconds into a ten second song, two seconds long.
-        mixer.set_next(Some("b"), Some(plan("a", "b", 8., 2.)), || Some(song("b", b.clone())));
+        mixer.set_next(Some("b"), Part::default(), Some(plan("a", "b", 8., 2.)), || Some(song("b", b.clone())));
         let (out, happened) = render_all(&mut mixer, 256);
         assert_eq!(out.len(), 10_000 + 4_000);
         assert!(out[..8_000].iter().all(|f| *f == [0.5, 0.]));
@@ -528,8 +575,8 @@ mod tests {
         let a = vec![[0.5, 0.]; 8_000];
         let b: Vec<[f32; 2]> = (0..8_000).map(|n| [0., if n < 1_600 { 0.5 } else { n as f32 }]).collect();
         let mut mixer = Mixer::new(RATE);
-        mixer.play(song("a", a).at_speed(1.25));
-        mixer.set_next(Some("b"), Some(plan("a", "b", 8., 2.)), || Some(song("b", b.clone()).at_speed(1.25)));
+        mixer.play(song("a", a).at_speed(1.25), Part::default());
+        mixer.set_next(Some("b"), Part::default(), Some(plan("a", "b", 8., 2.)), || Some(song("b", b.clone()).at_speed(1.25)));
         let (out, happened) = render_all(&mut mixer, 256);
         assert_eq!(out.len(), 8_000 + 8_000 - 1_600);
         assert!(out[..6_400].iter().all(|f| *f == [0.5, 0.]));
@@ -551,8 +598,8 @@ mod tests {
         let applied = |gain| Applied { gain, late: false };
         publish(Some(Levels { by_id: [(a.to_owned(), applied(0.5)), (b.to_owned(), applied(0.25))].into() }));
         let mut mixer = Mixer::new(RATE);
-        mixer.play(song(a, vec![[0.8, 0.]; 10_000]));
-        mixer.set_next(Some(b), Some(plan(a, b, 8., 2.)), || Some(song(b, vec![[0., 0.8]; 6_000])));
+        mixer.play(song(a, vec![[0.8, 0.]; 10_000]), Part::default());
+        mixer.set_next(Some(b), Part::default(), Some(plan(a, b, 8., 2.)), || Some(song(b, vec![[0., 0.8]; 6_000])));
         let (out, _) = render_all(&mut mixer, 256);
         publish(None);
         assert!(out[..8_000].iter().all(|f| *f == [0.4, 0.]));
@@ -570,12 +617,12 @@ mod tests {
     #[test]
     fn a_call_off_gives_the_old_song_back() {
         let mut mixer = Mixer::new(RATE);
-        mixer.play(song("a", vec![[0.5, 0.]; 10_000]));
-        mixer.set_next(Some("b"), Some(plan("a", "b", 6., 4.)), || Some(song("b", vec![[0., 0.5]; 9_000])));
+        mixer.play(song("a", vec![[0.5, 0.]; 10_000]), Part::default());
+        mixer.set_next(Some("b"), Part::default(), Some(plan("a", "b", 6., 4.)), || Some(song("b", vec![[0., 0.5]; 9_000])));
         let mut out = Vec::new();
         mixer.render(&mut out, 7_000);
         // A thousand frames into the overlap, the queue changes: "c" comes next, with no crossfade.
-        mixer.set_next(Some("c"), None, || Some(song("c", counting(0, 100))));
+        mixer.set_next(Some("c"), Part::default(), None, || Some(song("c", counting(0, 100))));
         let mut after = Vec::new();
         let happened = mixer.render(&mut after, 3_100);
         let from_a = fade_gain(false, true, 1_000, 4_000);
@@ -595,12 +642,12 @@ mod tests {
     fn booking_the_same_again_changes_nothing() {
         let make = |again: bool| {
             let mut mixer = Mixer::new(RATE);
-            mixer.play(song("a", vec![[0.5, 0.]; 4_000]));
-            mixer.set_next(Some("b"), Some(plan("a", "b", 2., 2.)), || Some(song("b", vec![[0., 0.5]; 4_000])));
+            mixer.play(song("a", vec![[0.5, 0.]; 4_000]), Part::default());
+            mixer.set_next(Some("b"), Part::default(), Some(plan("a", "b", 2., 2.)), || Some(song("b", vec![[0., 0.5]; 4_000])));
             let mut out = Vec::new();
             mixer.render(&mut out, 3_000);
             if again {
-                mixer.set_next(Some("b"), Some(plan("a", "b", 2., 2.)), || panic!("opened again"));
+                mixer.set_next(Some("b"), Part::default(), Some(plan("a", "b", 2., 2.)), || panic!("opened again"));
             }
             mixer.render(&mut out, 5_000);
             out
@@ -614,25 +661,25 @@ mod tests {
     #[test]
     fn a_seek_into_the_overlap_calls_it_off() {
         let mut mixer = Mixer::new(RATE);
-        mixer.play(song("a", vec![[0.5, 0.]; 10_000]));
+        mixer.play(song("a", vec![[0.5, 0.]; 10_000]), Part::default());
         let open = || Some(song("b", counting(0, 500)));
-        mixer.set_next(Some("b"), Some(plan("a", "b", 8., 2.)), open);
+        mixer.set_next(Some("b"), Part::default(), Some(plan("a", "b", 8., 2.)), open);
         let mut out = Vec::new();
         mixer.render(&mut out, 8_500);
         mixer.seek(9.);
         assert!(!mixer.has_next());
-        mixer.set_next(Some("b"), Some(plan("a", "b", 8., 2.)), open);
+        mixer.set_next(Some("b"), Part::default(), Some(plan("a", "b", 8., 2.)), open);
         let (out, happened) = render_all(&mut mixer, 100);
         assert!(out[..1_000].iter().all(|f| *f == [0.5, 0.]));
         assert_eq!(&out[1_000..], &counting(0, 500)[..]);
         assert_eq!(happened[0], Happened::Joined { at: 1_000, id: "b".into(), from: 0. });
 
-        mixer.play(song("a", vec![[0.5, 0.]; 10_000]));
-        mixer.set_next(Some("b"), Some(plan("a", "b", 8., 2.)), open);
+        mixer.play(song("a", vec![[0.5, 0.]; 10_000]), Part::default());
+        mixer.set_next(Some("b"), Part::default(), Some(plan("a", "b", 8., 2.)), open);
         let mut out = Vec::new();
         mixer.render(&mut out, 9_000);
         mixer.seek(5.);
-        mixer.set_next(Some("b"), Some(plan("a", "b", 8., 2.)), open);
+        mixer.set_next(Some("b"), Part::default(), Some(plan("a", "b", 8., 2.)), open);
         let mut out = Vec::new();
         mixer.render(&mut out, 3_011);
         assert_eq!(out[6_000..6_002], [0.5 * fade_gain(false, true, 0, 2_000), 0.]);
@@ -644,8 +691,8 @@ mod tests {
     #[test]
     fn an_early_end_finishes_the_rise() {
         let mut mixer = Mixer::new(RATE);
-        mixer.play(song("a", vec![[0., 0.]; 9_000]));
-        mixer.set_next(Some("b"), Some(plan("a", "b", 8., 2.)), || Some(song("b", vec![[0.5, 0.5]; 5_000])));
+        mixer.play(song("a", vec![[0., 0.]; 9_000]), Part::default());
+        mixer.set_next(Some("b"), Part::default(), Some(plan("a", "b", 8., 2.)), || Some(song("b", vec![[0.5, 0.5]; 5_000])));
         let (out, happened) = render_all(&mut mixer, 512);
         assert_eq!(happened[0], Happened::Joined { at: 9_000, id: "b".into(), from: 1. });
         let from = fade_gain(true, true, 1_000, 2_000);
@@ -668,5 +715,66 @@ mod tests {
         assert!(bent > 0.9 && bent < 1.);
         assert_eq!(mixer.knee(-1.4), -bent);
         assert_eq!(mixer.clipped, 2);
+    }
+
+    /// Songs cut where they sound: each is heard from its start to its end and no further, the
+    /// next one's first frame straight after the last one's, their places the file's; the cut
+    /// ends alone come up and go down over a few frames, without a click.
+    #[test]
+    fn only_its_part_of_a_song_is_played() {
+        let edge = (u64::from(RATE) * EDGE_MS / 1000) as usize;
+        for piece in [1, 64, 4096] {
+            let mut mixer = Mixer::new(RATE);
+            mixer.play(song("a", counting(0, 5_000)), Part { from: 1., to: Some(3.) });
+            mixer.set_next(Some("b"), Part { from: 0.5, to: None }, None, || Some(song("b", counting(10_000, 1_500))));
+            while mixer.decode_ahead() {}
+            let (out, happened) = render_all(&mut mixer, piece);
+            assert_eq!(happened, vec![Happened::Joined { at: 2_000, id: "b".into(), from: 0.5 }, Happened::Ended { at: 3_000 }]);
+            assert_eq!(out[edge..2_000 - edge], counting(1_000, 2_000)[edge..2_000 - edge], "in pieces of {piece}");
+            assert_eq!(out[2_000 + edge..], counting(10_500, 1_000)[edge..], "to the file's own end, untouched");
+            assert!(out[0][0] < 1_000. / 2. && out[1_999][0] < 2_999. / 2. && out[2_000][0] < 10_500. / 2., "cut ends are eased");
+        }
+    }
+
+    /// The crossfade out of a trimmed song ends at its cut end, and the next one comes in from
+    /// its own start; a seek goes no further out than the ends, and back again counts to the
+    /// same end; the same song with another part is opened again.
+    #[test]
+    fn a_trimmed_song_is_crossfaded_and_sought_in_its_part() {
+        let mut mixer = Mixer::new(RATE);
+        mixer.play(song("a", vec![[0.5, 0.]; 10_000]), Part { from: 1., to: Some(6.) });
+        let part = Part { from: 2., to: None };
+        mixer.set_next(Some("b"), part, Some(plan("a", "b", 4., 2.)), || Some(song("b", vec![[0., 0.5]; 5_000])));
+        assert!(mixer.has_next());
+        mixer.seek(0.);
+        assert_eq!(mixer.place(), 1.);
+        mixer.seek(9.);
+        assert_eq!(mixer.place(), 6.);
+        mixer.seek(3.);
+        let (out, happened) = render_all(&mut mixer, 333);
+        assert_eq!(happened, vec![Happened::Joined { at: 3_000, id: "b".into(), from: 4. }, Happened::Ended { at: 4_000 }]);
+        assert_eq!(out[999], [0.5, 0.]);
+        assert!(out[2_000][0] > 0. && out[2_000][1] > 0., "both heard in the overlap");
+        assert_eq!(out[3_500], [0., 0.5]);
+
+        let mut mixer = Mixer::new(RATE);
+        mixer.play(song("a", counting(0, 100)), Part::default());
+        let mut opened = 0;
+        for part in [part, part, Part::default()] {
+            mixer.set_next(Some("b"), part, None, || {
+                opened += 1;
+                Some(song("b", counting(0, 5_000)))
+            });
+        }
+        assert_eq!(opened, 2);
+    }
+
+    /// Played faster, a part is as much shorter, and its places are still the file's.
+    #[test]
+    fn a_part_at_another_speed_ends_where_it_should() {
+        let mut mixer = Mixer::new(RATE);
+        mixer.play(song("a", counting(0, 5_000)).at_speed(2.), Part { from: 1., to: Some(3.) });
+        let (out, _) = render_all(&mut mixer, 64);
+        assert_eq!(out.len(), 1_000);
     }
 }

@@ -650,6 +650,10 @@
       "delete": {
         "label": "Delete from phone",
         "hint": "Erases the file itself, not just this row"
+      },
+      "trim": {
+        "label": "Trim",
+        "hint": "Where it starts and ends"
       }
     },
     "quick": {
@@ -7102,5 +7106,24 @@
       "title": "Hold the decoration still",
       "note": "Fewer animations, no blur or glass effects, for phones that stutter."
     }
+  },
+  "trim": {
+    "title": "Trim",
+    "start": "Start",
+    "end": "End",
+    "startEarlier": "Start a little earlier",
+    "startLater": "Start a little later",
+    "endEarlier": "End a little earlier",
+    "endLater": "End a little later",
+    "startHere": "Start here",
+    "endHere": "End here",
+    "play": "Play",
+    "stop": "Stop",
+    "how": "Hold an end and move it: you hear it as you go. Tap the song to play from there.",
+    "findSilence": "Find the silence",
+    "noSilence": "No silence to take off at either end.",
+    "reset": "Reset",
+    "plays": "Plays for {length}",
+    "note": "The file is not changed. A song playing now follows from its next start."
   }
 }

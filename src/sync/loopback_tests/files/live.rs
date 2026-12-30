@@ -8,7 +8,8 @@
 //! with it.
 
 use super::*;
-use crate::sync::live::{Command, Handed, Playing};
+use crate::sync::live::{self, Command, Handed, Playing};
+use crate::trim::Trim;
 
 /// Waits (answering the phone's part) until the desktop tells the window what [pick] finds.
 fn told<T>(phone: &mut Phone, meeting: &mut Meeting, desktop: &Desktop, pick: impl Fn(&Event) -> Option<T>) -> T {
@@ -52,6 +53,7 @@ fn playing(at: i64) -> Playing {
         artist: Some("Desk".into()),
         cover_hash: None,
         dur: Some(200_000),
+        trims: [("desktop:3".to_string(), Trim { from: 1200, to: None })].into(),
     }
 }
 
@@ -73,6 +75,8 @@ fn what_plays_goes_both_ways_and_is_handed_over() {
     let began = crate::library::now_ms();
     desktop.server().playing_is(Some(playing(began)));
     let now = heard(&mut phone, &mut meeting, "now");
+    let trimmed = now["queue"][1].as_str().unwrap();
+    assert_eq!(live::trims_of(&now), [(trimmed.to_string(), Trim { from: 1200, to: None })].into(), "its trimmed songs named by sid");
     assert!(now.get("cover_hash").is_none(), "none said where the song has no picture of its own");
     let sid = now["sid"].as_str().unwrap().to_string();
     assert_eq!(now["queue"].as_array().unwrap().len(), 2);

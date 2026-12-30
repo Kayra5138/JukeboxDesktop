@@ -228,20 +228,19 @@ pub fn shake(mood: Mood) -> (f64, f64) {
 /// record's speed in turns a second (PlayerSheet.tsx's RECORD_TURNS).
 pub fn repeat_turns(mood: Mood) -> (f64, f64) {
     match mood {
-        Mood::One => (0.5, 0.0),
+        Mood::One => (1.0, 0.0),
         Mood::Flurry => (1.0, 0.25),
         Mood::Storm => (1.0, 0.35),
-        Mood::Frenzy => (1.5, 0.45),
+        Mood::Frenzy => (2.0, 0.45),
         Mood::Glory => (2.0, 0.6),
     }
 }
 
 /// How far the repeat button turns at press [count] of a run in [mood]: the other way at every
-/// other press, and the whole turn it goes on to so as to come to rest upright
-/// (upright is right).
-pub fn repeat_turn(count: u32, mood: Mood) -> (f64, f64) {
-    let turned = if count % 2 == 0 { -1.0 } else { 1.0 } * repeat_turns(mood).0;
-    (turned, turned.signum() * turned.abs().ceil())
+/// other press, and always by whole turns, so that one movement leaves it upright. It went half
+/// way and then on to upright, and the two were seen as two turns.
+pub fn repeat_turn(count: u32, mood: Mood) -> f64 {
+    if count % 2 == 0 { -repeat_turns(mood).0 } else { repeat_turns(mood).0 }
 }
 
 /// The longest the record goes on after the last press of repeat; at the fastest it runs down in
@@ -488,10 +487,11 @@ mod tests {
 
     #[test]
     fn the_repeat_button_comes_to_rest_upright() {
-        assert_eq!(repeat_turn(1, Mood::One), (0.5, 1.0));
-        assert_eq!(repeat_turn(2, Mood::One), (-0.5, -1.0));
-        assert_eq!(repeat_turn(31, Mood::Frenzy), (1.5, 2.0));
-        assert_eq!(repeat_turn(10, Mood::Flurry), (-1.0, -1.0));
+        assert_eq!(repeat_turn(1, Mood::One), 1.0);
+        assert_eq!(repeat_turn(2, Mood::One), -1.0);
+        for mood in [Mood::One, Mood::Flurry, Mood::Storm, Mood::Frenzy, Mood::Glory] {
+            assert_eq!(repeat_turn(1, mood).fract(), 0.0, "{mood:?} leaves it on its side");
+        }
     }
 
     #[test]

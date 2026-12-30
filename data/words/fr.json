@@ -650,6 +650,10 @@
       "delete": {
         "label": "Supprimer du téléphone",
         "hint": "Efface le fichier lui-même, pas seulement cette ligne"
+      },
+      "trim": {
+        "label": "Rogner",
+        "hint": "Où il commence et où il finit"
       }
     },
     "quick": {
@@ -7096,5 +7100,24 @@
       "title": "Figer la décoration",
       "note": "Moins d’animations, ni flou ni effets de verre, pour les téléphones qui saccadent."
     }
+  },
+  "trim": {
+    "title": "Rogner",
+    "start": "Début",
+    "end": "Fin",
+    "startEarlier": "Commencer un peu plus tôt",
+    "startLater": "Commencer un peu plus tard",
+    "endEarlier": "Finir un peu plus tôt",
+    "endLater": "Finir un peu plus tard",
+    "startHere": "Commencer ici",
+    "endHere": "Finir ici",
+    "play": "Lire",
+    "stop": "Arrêter",
+    "how": "Maintenez une extrémité et déplacez-la : vous l’entendez en même temps. Touchez le titre pour écouter à partir de là.",
+    "findSilence": "Trouver le silence",
+    "noSilence": "Aucun silence à retirer au début ni à la fin.",
+    "reset": "Réinitialiser",
+    "plays": "Durée de lecture : {length}",
+    "note": "Le fichier n’est pas modifié. Pour le titre en cours, cela vaudra à sa prochaine lecture."
   }
 }

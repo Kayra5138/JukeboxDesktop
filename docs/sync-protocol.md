@@ -128,6 +128,7 @@ k_sc = HKDF-SHA256(ikm = K, salt = n_client ‖ n_server, info = "jukebox s2c v1
 | `song.fav` | sid | true / null | latest wins |
 | `aside` | `<kind>/<key>`: kind is `track` (key sid), `album` (album name + U+001F + album artist), `artist`, `folder` (path relative to the library root) or `tag` | true / null | latest wins |
 | `song.tags` | `sid/<tag>` | `{at: position}` / null | latest wins per tag. Only tags whose source is `manual`; looked-up ones (`musicbrainz`, `itunes`) travel as `cache.lookup` |
+| `song.trim` | sid | `{from: ms, to: ms or null}` or null | latest wins. Where the song starts and stops being played (§5.4) |
 | `list` | list id (UUIDv4; Favorites is `favorites`) | `{name, smart?, rule?, tag?, pinned?, cover_sid?, cover_hash?}` or null | latest wins. Extra fields are kept as they are |
 | `list.items` | list id | `[sid, …]` (whole order) | latest wins, for the whole list |
 | `tape.place` | sid | `{p: ms, d: ms, u: at, f: finished}` | latest wins (`TapeStore`'s fields) |
@@ -202,6 +203,33 @@ CREATE INDEX IF NOT EXISTS sync_ids_local ON sync_ids (kind, local);
   - **While a group is apart:** the device logs no changes of its own to the group's keys, and applies no incoming `setting` entries for them. They are still stored and acknowledged like any entry.
   - **Joining again:** the device applies the latest entry it holds for each of the group's keys. If it holds none for a key, it logs its own value.
 - **Shared settings.** `sync-settings.json` (the phone's file is the one copy both keep) lists every setting key with `"shared"`, `"local"` or its group. Keys that are not listed are local. Both apps' tests check that every key they define is listed.
+
+### 5.4 Trimmed songs (`song.trim`)
+
+A song can be given a start and an end of its own. The file is never touched: the player plays only that part of it.
+
+- **The value.** `from` and `to` are whole milliseconds into the **file**, as it is with nothing trimmed. `from` is 0 where only the end is trimmed, and `to` is null where only the start is. A song played whole has no trim: it is logged as null, never as `{from: 0, to: null}`.
+- **What counts as one.** `from` ≥ 0, and at least 1000 ms are left between `from` and `to` (or the file's end, where `to` is null). A `to` past the file's end is read as null. A trim that fails this for the file here is kept and passed on, and the song is played whole.
+- **The table**, the same on both:
+
+```sql
+CREATE TABLE IF NOT EXISTS song_trims (
+  track_id TEXT PRIMARY KEY NOT NULL,
+  from_ms  INTEGER NOT NULL,
+  to_ms    INTEGER
+);
+```
+
+- **Every place on the wire is in the file's time**, trimmed or not: `pos` in `now`, `linked` and every `do`, `fade_at`, and `dur`, which stays the whole file's length. So a side that does not know of the trim, or not yet, is never sent to the wrong place. Each app turns it into the trimmed song's own time only to show it. A place before the trimmed start (`pos: 0`, a song from its beginning) is that start, in every frame. One at or past the trimmed end is the start where a song is started, and the end in a seek.
+- **`now` and `linked` carry `trims`** (optional): `{"<sid>": {from, to}}` for the songs of the window that have one. While linked, the phone's `trims` is what both play by, whatever each has in its own table. For the song playing it is the trim it was started with, not one set since, and gives the remote bar its two ends.
+- **`fade_at`** is reckoned from the trimmed end, and "too short to crossfade" from the trimmed length: no crossfade where either song, the one going out or the one coming in, plays for less than the crossfade and 5000 ms.
+- **Lyrics, tape marks and anything else timed to the recording** stay in the file's time.
+- **A listen** is judged on the trimmed length (`done`, and when a skip counts as early); `heard` is what was heard. `skips.duration_sec` is written with the trimmed length, by the receiver's own table for one received.
+- **When it takes effect:** a trim changed while its song plays holds from the next time the song is started; a song repeating starts anew each time round, at `from`.
+- **An entry received before the table was there** may have been marked applied: the migration that makes the table sets every `song.trim` back to waiting.
+- **Backups** carry the table. Merged, the trim of the device merging stays where both have one.
+- **What it does not touch:** loudness, which stays measured over the whole file; fingerprints and matching (`dur_s` is the file's); tapes, which cannot be trimmed; Piano Tiles and the DJ deck, which use the whole song for now.
+- **A version from before this** ignores the kind and plays the song whole. Nothing on the wire changes for it, so the version stays 1.
 
 ## 6. Catching up
 

@@ -13,7 +13,7 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{LazyLock, Mutex};
 
-use super::player::{Event, Fade, Player};
+use super::player::{Event, Fade, Player, Source};
 
 /// Whether a preview may be played from [address] (PreviewSource.checked): https, no port, no
 /// name and password, and one of the hosts Deezer really serves previews from,
@@ -94,7 +94,7 @@ pub fn start(id: &str, address: &str) -> bool {
             preview.player = Player::start(heard).ok();
         }
         match preview.player.as_ref() {
-            Some(player) => player.play_at(format!("preview:{run}"), path, Fade { ms: 0, equal_power: true }, 0., 1., 1.),
+            Some(player) => player.play_at(Source::whole(format!("preview:{run}"), path), Fade { ms: 0, equal_power: true }, 0.),
             None => {
                 preview.playing = None;
                 drop(preview);

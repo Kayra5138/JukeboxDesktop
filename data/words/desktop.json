@@ -2362,5 +2362,17 @@
     "ru": "Перемешать выбранное",
     "ja": "選択をシャッフル",
     "zh-Hans": "随机播放所选"
+  },
+  "trimHow": {
+    "en": "Hold an end and move it: you hear it as you go. Click the song to play from there. ← and → move the end a little, Space plays and stops.",
+    "tr": "Bir ucu tutup kaydır, kaydırdıkça duyarsın. Şarkıya tıklayınca oradan çalar. ← ve → ucu biraz kaydırır, boşluk çalar ve durdurur.",
+    "de": "Halte ein Ende und bewege es: Du hörst es dabei. Klicke auf den Titel, um ab dort zu hören. ← und → verschieben das Ende ein wenig, die Leertaste spielt ab und stoppt.",
+    "es": "Mantén un extremo y muévelo: lo oyes mientras tanto. Haz clic en la canción para oírla desde ahí. ← y → mueven el extremo un poco; la barra espaciadora reproduce y para.",
+    "fr": "Maintenez une extrémité et déplacez-la : vous l’entendez en même temps. Cliquez sur le titre pour écouter à partir de là. ← et → déplacent un peu l’extrémité, la barre d’espace lit et arrête.",
+    "it": "Tieni un’estremità e spostala: la senti mentre la muovi. Fai clic sul brano per ascoltare da lì. ← e → spostano un po’ l’estremità, la barra spaziatrice riproduce e ferma.",
+    "pt-BR": "Segure uma ponta e mova: você ouve enquanto move. Clique na música para ouvir a partir dali. ← e → movem a ponta um pouco, a barra de espaço toca e para.",
+    "ru": "Удерживайте край и двигайте его: вы сразу слышите результат. Щёлкните по песне, чтобы слушать с этого места. ← и → немного сдвигают край, пробел включает и останавливает.",
+    "ja": "端を押さえて動かすと、その位置の音が聞こえます。曲をクリックするとそこから再生します。← と → で端を少し動かし、スペースキーで再生と停止ができます。",
+    "zh-Hans": "按住一端移动，即可边移边听。点击歌曲可从该处播放。← 和 → 可稍微移动该端，空格键播放和停止。"
   }
 }

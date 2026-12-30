@@ -23,6 +23,11 @@ done
 SOUVLAKI=0.9.3
 curl -sSfL "https://static.crates.io/crates/souvlaki/souvlaki-$SOUVLAKI.crate" | tar -xz -f - -C "$VENDOR"
 mv "$VENDOR/souvlaki-$SOUVLAKI" "$VENDOR/souvlaki"
+# The translation engine, whose newest release still asks for a ruzstd that a small file can make
+# take gigabytes (patches/fxtranslate-ruzstd.patch).
+FXTRANSLATE=0.5.1
+curl -sSfL "https://static.crates.io/crates/fxtranslate/fxtranslate-$FXTRANSLATE.crate" | tar -xz -f - -C "$VENDOR"
+mv "$VENDOR/fxtranslate-$FXTRANSLATE" "$VENDOR/fxtranslate"
 quiet=""
 if patch --version 2>/dev/null | grep -q GNU; then
   quiet=--no-backup-if-mismatch

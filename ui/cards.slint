@@ -180,6 +180,7 @@ export component CardAnswers inherits HorizontalLayout {
                 label: answer.label;
                 tone: TextTone.plain;
                 body: true;
+                enabled: !answer.off;
                 clicked => {
                     root.answered(i);
                 }
@@ -231,6 +232,8 @@ export component Floating inherits Rectangle {
     // How wide the card is, where the room allows: a menu's or a question's.
     in property <length> card-width: Measures.card-widest;
     callback close;
+    // A key pressed while it is up, other than Escape: for a card with keys of its own.
+    callback typed(string);
 
     property <length> margin: Measures.space-l;
     property <length> here-x: root.at-x - root.absolute-position.x;
@@ -251,6 +254,8 @@ export component Floating inherits Rectangle {
         key-pressed(event) => {
             if event.text == Key.Escape {
                 root.close();
+            } else {
+                root.typed(event.text);
             }
             accept
         }

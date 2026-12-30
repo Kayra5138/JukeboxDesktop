@@ -50,6 +50,7 @@ mod window_kept;
 mod winit_events;
 mod zoom;
 mod kept_queue;
+mod trimming;
 mod listen;
 mod linked;
 mod lists;
@@ -234,6 +235,7 @@ fn main() -> Result<(), slint::PlatformError> {
     handoff::attach(&window);
     sync::attach(&window, testing);
     menu::attach(&window);
+    trimming::attach(&window);
     keys::attach(&window);
     // The mouse's back button, as Escape.
     winit_events::mouse_back(&window);
