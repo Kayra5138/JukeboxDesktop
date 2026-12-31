@@ -60,6 +60,17 @@ jobs:
       - name: Package
         run: cargo packager --profile dist
 
+      # The app as it stands in the .dmg people download: one whose signature does not hold is
+      # called damaged by macOS and cannot be opened at all (0.2.0's could not).
+      - name: The app's signature holds
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p "$RUNNER_TEMP/dmg"
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" target/packages/*.dmg
+          codesign --verify --deep --strict --verbose=2 "$RUNNER_TEMP/dmg/Jukebox.app"
+          codesign --display --verbose=2 "$RUNNER_TEMP/dmg/Jukebox.app"
+          hdiutil detach "$RUNNER_TEMP/dmg"
+
       # The .app itself is left out: an artifact is a zip, which loses what in it may be run;
       # the .dmg carries it whole.
       - uses: actions/upload-artifact@v4

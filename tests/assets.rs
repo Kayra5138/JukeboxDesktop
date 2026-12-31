@@ -39,3 +39,15 @@ fn every_themes_photograph_can_be_drawn() {
         assert!(may_be_absent || root().join(format!("ui/backdrops/{name}.jpg")).exists(), "{id}: no ui/backdrops/{name}.jpg");
     }
 }
+
+/// macOS calls a downloaded app whose bundle is not signed "damaged" and offers only the Trash; the
+/// packager signs it only when told as whom, and the build looks at what it made.
+#[test]
+fn the_mac_app_is_signed() {
+    let manifest = fs::read_to_string(root().join("crates/app/Cargo.toml")).unwrap();
+    let mac = manifest.split("[package.metadata.packager.macos]").nth(1).expect("no macOS part");
+    let mac = mac.split("\n[").next().unwrap();
+    assert!(mac.lines().any(|line| line.starts_with("signing-identity = ")), "the macOS package has no signing-identity");
+    let build = fs::read_to_string(root().join(".github/workflows/build.yml")).unwrap();
+    assert!(build.contains("codesign --verify --deep --strict"), "the build does not check the Mac app's signature");
+}

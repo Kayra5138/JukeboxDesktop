@@ -118,3 +118,7 @@ installer-icon = "../../packaging/icons/icon.ico"
 
 [package.metadata.packager.macos]
 minimum-system-version = "11.0"
+# Signed as nobody in particular ("-"), there being no Apple certificate. Left out, only the program
+# inside is signed and the bundle around it is not, and macOS calls what was downloaded "damaged",
+# with no way to open it; so signed it says that it does not know the maker, and Open Anyway opens it.
+signing-identity = "-"
