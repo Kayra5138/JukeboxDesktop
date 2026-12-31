@@ -58,22 +58,25 @@ jobs:
         run: cargo install cargo-packager --locked --version "$CARGO_PACKAGER_VERSION"
 
       - name: Package
+        id: package
         run: cargo packager --profile dist
 
       # The app as it stands in the .dmg people download: one whose signature does not hold is
-      # called damaged by macOS and cannot be opened at all (0.2.0's could not).
+      # called damaged by macOS and cannot be opened at all (0.2.0's could not). The .dmg shows the
+      # licence and waits for a yes before it opens: it is given one, and no pager to stop in.
       - name: The app's signature holds
         if: runner.os == 'macOS'
         run: |
           mkdir -p "$RUNNER_TEMP/dmg"
-          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" target/packages/*.dmg
+          PAGER=cat hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" target/packages/*.dmg < <(yes) > /dev/null
           codesign --verify --deep --strict --verbose=2 "$RUNNER_TEMP/dmg/Jukebox.app"
           codesign --display --verbose=2 "$RUNNER_TEMP/dmg/Jukebox.app"
           hdiutil detach "$RUNNER_TEMP/dmg"
 
       # The .app itself is left out: an artifact is a zip, which loses what in it may be run;
-      # the .dmg carries it whole.
+      # the .dmg carries it whole. Kept when the look at the signature fails too, to be looked into.
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         with:
           name: jukebox-${{ runner.os }}
           if-no-files-found: error
