@@ -666,7 +666,7 @@ fn show(window: &AppWindow) {
     rest.set_empty("".into());
     set_links(&rest, links);
     let cards: Vec<ListCardData> = cards.into_iter().map(|rows| ListCardData { rows: ModelRc::new(VecModel::from(rows)), ..ListCardData::default() }).collect();
-    rest.set_cards(ModelRc::new(VecModel::from(cards)));
+    crate::models::put_cards(rest.get_cards(), cards, |cards| rest.set_cards(cards));
     let waiting = !unsought(&jobs, &key).is_empty();
     let mut foot = Vec::new();
     let mut actions = Vec::new();
@@ -682,11 +682,12 @@ fn show(window: &AppWindow) {
         ..CardAction::default()
     });
     rest.set_footed(missing > 0);
-    rest.set_foot(FootBarData {
+    let bar = FootBarData {
         text: "".into(),
         note: with(|state| state.refused.clone()).unwrap_or_default().into(),
         actions: ModelRc::new(VecModel::from(actions)),
-    });
+    };
+    rest.set_foot(crate::models::kept(rest.get_foot(), bar));
     with(|state| {
         state.slots = slots;
         state.foot = foot;

@@ -9,6 +9,8 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
+use socket2::{Domain, Protocol, Socket, Type};
+
 use super::apply::Changed;
 use super::live::{Command, Handed, Now, Playing};
 use super::session::{Ask, Heard};
@@ -263,7 +265,7 @@ pub fn start(config: Config, told: impl Fn(Event) + Send + Sync + 'static) -> st
 }
 
 /// The first of [wanted] that binds; with none given, every address on 47123, then any free
-/// port. `[::]` takes IPv4 as well where the system lets one socket hear both.
+/// port. `[::]` takes IPv4 as well (`listen`), or is passed over for IPv4 alone.
 fn bind(wanted: &[SocketAddr]) -> std::io::Result<TcpListener> {
     let every = |port| {
         [SocketAddr::new(IpAddr::V6(Ipv6Addr::UNSPECIFIED), port), SocketAddr::new(IpAddr::V4(Ipv4Addr::UNSPECIFIED), port)]
@@ -271,12 +273,29 @@ fn bind(wanted: &[SocketAddr]) -> std::io::Result<TcpListener> {
     let tried: Vec<SocketAddr> = if wanted.is_empty() { every(PORT).into_iter().chain(every(0)).collect() } else { wanted.to_vec() };
     let mut last = std::io::Error::other("nowhere to listen");
     for address in tried {
-        match TcpListener::bind(address) {
+        match listen(address) {
             Ok(listener) => return Ok(listener),
             Err(error) => last = error,
         }
     }
     Err(last)
+}
+
+/// Listens on [address]; on `[::]`, for IPv4 too. Left to itself Windows hears IPv6 alone there
+/// (Linux and macOS both), and every phone comes by IPv4: it was refused at the address the QR
+/// gave it. A system that will not hear both on one socket fails here, and IPv4 is tried next.
+fn listen(address: SocketAddr) -> std::io::Result<TcpListener> {
+    let socket = Socket::new(Domain::for_address(address), Type::STREAM, Some(Protocol::TCP))?;
+    if address.is_ipv6() && address.ip().is_unspecified() {
+        socket.set_only_v6(false)?;
+    }
+    // As the standard library's own listener: a port just let go of is taken again at once. On
+    // Windows the same word would let two programs have it.
+    #[cfg(unix)]
+    socket.set_reuse_address(true)?;
+    socket.bind(&address.into())?;
+    socket.listen(128)?;
+    Ok(socket.into())
 }
 
 /// Every address the desktop can be reached at on [port], as `addr:port`: IPv4 first, then
@@ -650,5 +669,18 @@ mod hello_tests {
     fn hello_says_what_the_announcement_says() {
         let frame: serde_json::Value = serde_json::from_str(&super::hello_frame("d-1", "Living room PC", 47123)).unwrap();
         assert_eq!(frame, serde_json::json!({"t": "hello", "id": "d-1", "name": "Living room PC", "port": 47123}));
+    }
+
+    /// A phone reaches the desktop by IPv4, whatever the system makes of a socket that listens on
+    /// IPv6: Windows leaves IPv4 out of it unless told otherwise. IPv6 only where there is any.
+    #[test]
+    fn a_phone_is_heard_by_ipv4_and_ipv6() {
+        use std::net::{Ipv4Addr, Ipv6Addr, TcpListener, TcpStream};
+        let listener = super::bind(&[]).unwrap();
+        let port = listener.local_addr().unwrap().port();
+        TcpStream::connect((Ipv4Addr::LOCALHOST, port)).expect("heard by IPv4");
+        if TcpListener::bind((Ipv6Addr::LOCALHOST, 0)).is_ok() {
+            TcpStream::connect((Ipv6Addr::LOCALHOST, port)).expect("heard by IPv6");
+        }
     }
 }

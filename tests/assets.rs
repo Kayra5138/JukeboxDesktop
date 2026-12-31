@@ -51,3 +51,14 @@ fn the_mac_app_is_signed() {
     let build = fs::read_to_string(root().join(".github/workflows/build.yml")).unwrap();
     assert!(build.contains("codesign --verify --deep --strict"), "the build does not check the Mac app's signature");
 }
+
+/// A shortcut on Windows shows the icon in the program it opens, not the installer's: the build
+/// puts it there, and looks that it is there.
+#[test]
+fn the_windows_program_has_its_icon() {
+    let script = fs::read_to_string(root().join("crates/app/build.rs")).unwrap();
+    assert!(script.contains(".set_icon(\"../../packaging/icons/icon.ico\")"), "crates/app/build.rs puts no icon in the program");
+    assert!(root().join("packaging/icons/icon.ico").exists());
+    let build = fs::read_to_string(root().join(".github/workflows/build.yml")).unwrap();
+    assert!(build.contains("ExtractIconEx"), "the build does not look for the program's icon");
+}

@@ -686,3 +686,39 @@ fn what_stands_on_the_chosen_fill_takes_its_colour() {
     }
     assert_none(broken);
 }
+
+/// A page of cards is changed in its place (`models::put_cards`), never given a list of cards
+/// anew: they are of many heights, and the page would jump as one is ticked.
+#[test]
+fn a_page_of_cards_is_put_and_not_set_anew() {
+    let setters: Vec<String> = lines()
+        .iter()
+        .filter(|(_, _, text)| text.contains("property <[CardGroupData]>") || text.contains("property <[ListCardData]>"))
+        .filter_map(|(_, _, text)| text.split("]>").nth(1).map(|rest| rest.trim().trim_end_matches(';').replace('-', "_")))
+        .map(|name| format!(".set_{name}("))
+        .collect();
+    assert!(setters.len() >= 3, "the pages of cards are not found: {setters:?}");
+    let mut broken = Vec::new();
+    let mut folders = vec![Path::new(env!("CARGO_MANIFEST_DIR")).join("crates/app/src")];
+    while let Some(folder) = folders.pop() {
+        for entry in fs::read_dir(folder).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                folders.push(path);
+                continue;
+            }
+            let Ok(text) = fs::read_to_string(&path) else { continue };
+            // Other pages have cards of other kinds under the same name.
+            if !text.contains("CardGroupData") && !text.contains("ListCardData") {
+                continue;
+            }
+            for (at, line) in text.lines().enumerate() {
+                let set = setters.iter().any(|setter| line.contains(setter.as_str()));
+                if set && !line.contains("put_cards(") && !line.contains("ModelRc::default()") {
+                    broken.push(format!("{}:{}: put it with models::put_cards", path.display(), at + 1));
+                }
+            }
+        }
+    }
+    assert_none(broken);
+}

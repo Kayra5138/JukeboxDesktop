@@ -61,6 +61,17 @@ jobs:
         id: package
         run: cargo packager --profile dist
 
+      # A shortcut shows the icon in the program it opens; the installer's own is another.
+      - name: The program has its icon
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Add-Type -Namespace Win -Name Icons -MemberDefinition '[DllImport("shell32.dll", CharSet = CharSet.Unicode)] public static extern uint ExtractIconEx(string file, int index, IntPtr[] large, IntPtr[] small, uint count);'
+          $program = (Resolve-Path target/dist/jukebox-desktop.exe).Path
+          $icons = [Win.Icons]::ExtractIconEx($program, -1, $null, $null, 0)
+          "$icons icon(s) in $program"
+          if ($icons -lt 1) { exit 1 }
+
       # The app as it stands in the .dmg people download: one whose signature does not hold is
       # called damaged by macOS and cannot be opened at all (0.2.0's could not). The .dmg shows the
       # licence and waits for a yes before it opens: it is given one, and no pager to stop in.

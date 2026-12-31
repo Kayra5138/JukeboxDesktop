@@ -28,11 +28,11 @@ Download the file for your system from the
 | System | File | State |
 |---|---|---|
 | Linux | `.AppImage`, or `.deb` for Debian and Ubuntu | What I use every day |
-| Windows | `-setup.exe` | **Not tested yet** |
-| macOS (Apple Silicon) | `.dmg` | **Not tested yet** |
+| Windows | `-setup.exe` | Opened by a friend, **little tested** |
+| macOS (Apple Silicon) | `.dmg` | Opened by a friend, **little tested** |
 
-I only have a Linux computer, so the Windows and macOS versions are built but
-nobody has tried them. If you do, please
+I only have a Linux computer, so what I know of the Windows and macOS versions
+is what friends tell me. If you try one, please
 [tell me how it went](https://github.com/Kayra5138/JukeboxDesktop/issues), even
 if everything worked. I will update this table as I hear.
 

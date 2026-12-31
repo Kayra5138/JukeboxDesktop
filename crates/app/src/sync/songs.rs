@@ -6,7 +6,7 @@
 //! asks again, and what came is gone from it.
 
 use std::cell::RefCell;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use slint::{ComponentHandle, ModelRc, VecModel};
 
@@ -52,22 +52,29 @@ fn folder_of(song: &Offered) -> &str {
 /// folder's name.
 const TAPES: &str = "\u{1}tapes";
 
-/// The songs by folder, in the order of their paths: each folder and its songs; the tapes
-/// (said so, or under a tapes folder) in one group of their own, last.
+/// The songs by folder, in the order of their paths: each folder and its songs, the library's own
+/// first; the tapes (said so, or under a tapes folder) in one group of their own, last. A folder's
+/// songs are not always together in that order: the names of folders in it come between them.
 fn groups_of(songs: &[Offered]) -> Vec<(String, Vec<&Offered>)> {
     let mut groups: Vec<(String, Vec<&Offered>)> = Vec::new();
     let mut tapes: Vec<&Offered> = Vec::new();
+    let mut at: HashMap<&str, usize> = HashMap::new();
     for song in songs {
         if song.is_tape() {
             tapes.push(song);
             continue;
         }
         let folder = folder_of(song);
-        match groups.last_mut() {
-            Some((last, held)) if last == folder => held.push(song),
-            _ => groups.push((folder.to_string(), vec![song])),
+        match at.get(folder) {
+            Some(&at) => groups[at].1.push(song),
+            None => {
+                at.insert(folder, groups.len());
+                groups.push((folder.to_string(), vec![song]));
+            }
         }
     }
+    // The rest stay in their order.
+    groups.sort_by_key(|(folder, _)| !folder.is_empty());
     if !tapes.is_empty() {
         groups.push((TAPES.to_string(), tapes));
     }
@@ -110,10 +117,14 @@ pub fn shown(window: &AppWindow) {
                 } else {
                     held.iter()
                         .map(|song| {
-                            let artist = song.artist.clone().filter(|a| !a.is_empty()).unwrap_or_else(|| own("syncSongsNoArtist"));
+                            // A tape is told by its folder, its group being all of them.
+                            let under = Some(folder_of(song)).filter(|folder| song.is_tape() && !folder.is_empty()).map(String::from);
+                            let under = under
+                                .or_else(|| song.artist.clone().filter(|a| !a.is_empty()))
+                                .unwrap_or_else(|| own("syncSongsNoArtist"));
                             CardRowData {
                                 title: song.title.as_str().into(),
-                                subtitle: format!("{artist} · {}", crate::upkeep::pages::size_said(song.size as f64)).into(),
+                                subtitle: format!("{under} · {}", crate::upkeep::pages::size_said(song.size as f64)).into(),
                                 choice: true,
                                 on: state.choosing.has(&song.sid),
                                 shape: CheckShape::Box,
@@ -171,8 +182,8 @@ pub fn shown(window: &AppWindow) {
         page.set_songs_note(note.into());
         page.set_songs_empty(own(if state.away { "syncSongsAway" } else { "syncSongsNone" }).into());
         page.set_songs_loading(state.songs.is_none() && !state.away);
-        page.set_songs_groups(model(groups));
-        page.set_songs_foot(foot);
+        crate::models::put_cards(page.get_songs_groups(), groups, |groups| page.set_songs_groups(groups));
+        page.set_songs_foot(crate::models::kept(page.get_songs_foot(), foot));
         page.set_songs_footed(state.fetching.is_some() || !ticked.is_empty());
     });
 }
@@ -400,11 +411,93 @@ mod tests {
         assert_eq!(
             groups,
             [
+                ("".to_string(), vec!["top.mp3"]),
                 ("Rock".to_string(), vec!["Rock/a.mp3"]),
                 ("Zed".to_string(), vec!["Zed/c.mp3"]),
-                ("".to_string(), vec!["top.mp3"]),
                 (TAPES.to_string(), vec!["Kasetler/Book/1.mp3", "Stories/b.mp3", "Tapes/Show/2.mp3"]),
             ]
         );
+    }
+
+    /// A folder is one group wherever its songs come in the order of their paths, folders of
+    /// its own or others' names between them; the library's own folder first, as on the phone.
+    #[test]
+    fn a_folder_is_one_group() {
+        let songs = [
+            offered("Abba.mp3", false),
+            offered("Jazz/a.mp3", false),
+            offered("Jazz/Live/b.mp3", false),
+            offered("Jazz/z.mp3", false),
+            offered("Kiss.mp3", false),
+            offered("Rock/c.mp3", false),
+            offered("Toto.mp3", false),
+        ];
+        let groups = groups_of(&songs);
+        let keys: Vec<(&str, usize)> = groups.iter().map(|(key, held)| (key.as_str(), held.len())).collect();
+        assert_eq!(keys, [("", 3), ("Jazz", 2), ("Jazz/Live", 1), ("Rock", 1)]);
+    }
+
+    /// Ticking a song or a folder leaves the page scrolled to where it was, a folder open above
+    /// it or not, and the rows under the pointer the same ones.
+    #[test]
+    fn ticking_leaves_the_page_where_it_is() {
+        use i_slint_backend_testing::{AccessibleRole, ElementHandle, ElementQuery};
+        use slint::platform::{PointerEventButton, WindowEvent};
+        use slint::{LogicalPosition, Model};
+
+        i_slint_backend_testing::init_no_event_loop();
+        let folder = tempfile::tempdir().unwrap();
+        crate::settings::keep_in(&folder.path().join("jukebox.db"));
+        let window = AppWindow::new().unwrap();
+        crate::words::show(&window);
+        attach(&window);
+        let songs: Vec<Offered> =
+            (0..30).flat_map(|f| (0..4).map(move |n| format!("Folder {f:02}/Song {f:02}-{n}"))).map(|path| offered(&path, false)).collect();
+        with_state(|state| {
+            *state = State { peer: "phone".into(), name: "Phone".into(), songs: Some(songs), ..State::default() };
+            state.open = ["Folder 01", "Folder 05", "Folder 06"].map(String::from).into();
+        });
+        shown(&window);
+        window.set_tab(3);
+        window.global::<crate::Settings>().set_page("sync-songs".into());
+        crate::columns::page_size(&window, 1200., 800.);
+        window.show().unwrap();
+
+        let song = |n: usize| -> ElementHandle {
+            let label = format!("Folder 06/Song 06-{n}");
+            ElementQuery::from_root(&window)
+                .match_accessible_role(AccessibleRole::Button)
+                .match_predicate(move |e| e.accessible_label().is_some_and(|said| said.contains(&label)))
+                .find_first()
+                .unwrap_or_else(|| panic!("song {n} is not on the page"))
+        };
+        for _ in 0..40 {
+            window.window().dispatch_event(WindowEvent::PointerScrolled { position: LogicalPosition::new(600., 400.), delta_x: 0., delta_y: -30. });
+            i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_millis(50));
+            let found = ElementQuery::from_root(&window)
+                .match_accessible_role(AccessibleRole::Button)
+                .match_predicate(|e| e.accessible_label().is_some_and(|said| said.contains("Song 06-3")))
+                .find_first();
+            if found.is_some_and(|e| e.absolute_position().y < 500.) {
+                break;
+            }
+        }
+        i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_millis(600));
+        let was = song(2).absolute_position();
+        assert!(was.y > 0. && was.y < 700., "on the page: {}", was.y);
+        let rows = window.global::<SyncPage>().get_songs_groups();
+        for n in [2, 3, 2] {
+            song(n).mock_single_click(PointerEventButton::Left);
+            i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_millis(100));
+            assert_eq!(song(2).absolute_position(), was, "the page moved as song {n} was ticked");
+        }
+        assert_eq!(with_state(|state| state.choosing.count()), 1);
+        // How far fetching has come is said without the page moving either.
+        let coming = Fetching { peer: "phone".into(), total: 1, bytes: 1, bytes_total: 2, ..Fetching::default() };
+        fetching(&window, coming);
+        i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_millis(100));
+        let found = window.global::<SyncPage>().get_songs_groups();
+        assert!(found == rows, "the same list");
+        assert!(found.row_data(6).unwrap().rows == rows.row_data(6).unwrap().rows, "and the same rows in it");
     }
 }

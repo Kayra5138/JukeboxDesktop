@@ -9,7 +9,7 @@ default-members = [".", "crates/ui", "crates/app"]
 resolver = "3"
 
 [workspace.package]
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.95"
 publish = false
@@ -71,6 +71,7 @@ fxtranslate.workspace = true
 percent-encoding.workspace = true
 mdns-sd.workspace = true
 if-addrs.workspace = true
+socket2.workspace = true
 quick-xml.workspace = true
 material-colors.workspace = true
 
@@ -187,6 +188,8 @@ i-slint-backend-testing = "=1.19.1"
 chrono-tz = "0.10"
 # A Windows window's handle, for its media controls (crates/app, playing.rs).
 raw-window-handle = "0.6"
+# The icon and the name put in the program on Windows as it is built (crates/app/build.rs).
+winresource = "0.1.34"
 slint-build = "1.19.1"
 
 # Phone <-> desktop sync (src/sync, docs/sync-protocol.md): the QR's name read back as
@@ -198,6 +201,8 @@ slint-build = "1.19.1"
 percent-encoding = "2.3"
 mdns-sd = "0.22"
 if-addrs = "0.15"
+# A socket told to hear IPv4 beside IPv6 before it is bound (in the tree already, under mdns-sd).
+socket2 = "0.6"
 qrcode = { version = "0.15", default-features = false }
 
 jukebox-logic = { path = "." }

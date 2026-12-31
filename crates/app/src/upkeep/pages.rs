@@ -538,7 +538,7 @@ fn show_copies(window: &AppWindow) {
             CardAction::default()
         };
         upkeep.set_clean_all(clean_all);
-        upkeep.set_copy_cards(model(cards));
+        crate::models::put_cards(upkeep.get_copy_cards(), cards, |cards| upkeep.set_copy_cards(cards));
         upkeep.set_copies_loading(false);
     });
 }
@@ -761,8 +761,8 @@ fn show_space(window: &AppWindow) {
     });
     let (groups, foot, count) = shown;
     let upkeep = window.global::<Upkeep>();
-    upkeep.set_space_groups(model(groups));
-    upkeep.set_space_foot(foot);
+    crate::models::put_cards(upkeep.get_space_groups(), groups, |groups| upkeep.set_space_groups(groups));
+    upkeep.set_space_foot(crate::models::kept(upkeep.get_space_foot(), foot));
     upkeep.set_space_footed(count > 0);
     upkeep.set_space_loading(false);
     // Back unticks them all before it leaves the page; set outside the state, as what it sets
